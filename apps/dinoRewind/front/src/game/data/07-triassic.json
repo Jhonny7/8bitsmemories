@@ -1,0 +1,2087 @@
+[
+  {
+    "id": 45,
+    "world": 7,
+    "worldKey": "triassic",
+    "missionNumber": 1,
+    "nameKey": "missions.m45.name",
+    "objectiveKey": "missions.m45.objective",
+    "design": "dunes@180+660 > pools@840+570 > ridge@1410+730",
+    "region": "Chinle Basin, western Pangaea",
+    "ageMa": 215,
+    "timeLimit": 101,
+    "timeCap": 126,
+    "medalTime": 56,
+    "width": 2560,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2495,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 299,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p2",
+        "x": 490,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p3",
+        "x": 642,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p4",
+        "x": 895,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p5",
+        "x": 1032,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p6",
+        "x": 1168,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p7",
+        "x": 1305,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p8",
+        "x": 1445,
+        "y": 208,
+        "w": 108,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p9",
+        "x": 1592,
+        "y": 176,
+        "w": 108,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p10",
+        "x": 1740,
+        "y": 144,
+        "w": 108,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p11",
+        "x": 1888,
+        "y": 176,
+        "w": 108,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p12",
+        "x": 2035,
+        "y": 208,
+        "w": 108,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p13",
+        "x": 0,
+        "y": 240,
+        "w": 576,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p14",
+        "x": 652,
+        "y": 240,
+        "w": 883,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p15",
+        "x": 2015,
+        "y": 240,
+        "w": 545,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1239,
+        "y": 226,
+        "species": "coelophysis",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 33,
+        "period": 3.3,
+        "harmless": false
+      }
+    ],
+    "hazards": [],
+    "waters": [
+      {
+        "x": 840,
+        "y": 166,
+        "w": 570,
+        "h": 74,
+        "currentX": 8,
+        "currentY": 0
+      }
+    ],
+    "airPockets": [
+      {
+        "x": 880,
+        "y": 88,
+        "w": 120,
+        "h": 76
+      },
+      {
+        "x": 1250,
+        "y": 88,
+        "w": 110,
+        "h": 76
+      }
+    ],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 550,
+        "y": 156
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1077,
+        "y": 158
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1780,
+        "y": 126
+      },
+      {
+        "id": "c4",
+        "x": 568,
+        "y": 154,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2280,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1229,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "sandstorm",
+    "wind": -8,
+    "chase": null,
+    "waterLevel": null,
+    "power": "dash"
+  },
+  {
+    "id": 46,
+    "world": 7,
+    "worldKey": "triassic",
+    "missionNumber": 2,
+    "nameKey": "missions.m46.name",
+    "objectiveKey": "missions.m46.objective",
+    "design": "tracks@180+660 > burrows@840+650 > garden@1490+620",
+    "region": "Chinle Basin, western Pangaea",
+    "ageMa": 215,
+    "timeLimit": 103,
+    "timeCap": 128,
+    "medalTime": 58,
+    "width": 2530,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2465,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 299,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p2",
+        "x": 490,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p3",
+        "x": 642,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p4",
+        "x": 900,
+        "y": 142,
+        "w": 214,
+        "h": 18,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p5",
+        "x": 1224,
+        "y": 92,
+        "w": 182,
+        "h": 18,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p6",
+        "x": 1054,
+        "y": 208,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p7",
+        "x": 1136,
+        "y": 176,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p8",
+        "x": 1218,
+        "y": 144,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p9",
+        "x": 1602,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p10",
+        "x": 1781,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p11",
+        "x": 1924,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p12",
+        "x": 0,
+        "y": 240,
+        "w": 576,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p13",
+        "x": 652,
+        "y": 240,
+        "w": 1210,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p14",
+        "x": 1938,
+        "y": 240,
+        "w": 592,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 682,
+        "y": 226,
+        "species": "placerias",
+        "kind": "walker",
+        "patrol": 65,
+        "speed": 18,
+        "period": 3.3,
+        "harmless": true
+      },
+      {
+        "id": "e2",
+        "x": 1308,
+        "y": 226,
+        "species": "postosuchus",
+        "kind": "ambusher",
+        "patrol": 45,
+        "speed": 40,
+        "period": 3.6999999999999997,
+        "harmless": false
+      }
+    ],
+    "hazards": [
+      {
+        "id": "h1",
+        "x": 1405,
+        "y": 230,
+        "w": 26,
+        "h": 10,
+        "kind": "spikes",
+        "period": 1,
+        "phase": 0
+      }
+    ],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 550,
+        "y": 156
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1263,
+        "y": 126
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1841,
+        "y": 156
+      },
+      {
+        "id": "c4",
+        "x": 568,
+        "y": 154,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2250,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1214,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "dash"
+  },
+  {
+    "id": 47,
+    "world": 7,
+    "worldKey": "triassic",
+    "missionNumber": 3,
+    "nameKey": "missions.m47.name",
+    "objectiveKey": "missions.m47.objective",
+    "design": "hot@180+660 > shade@840+710 > hot@1550+580",
+    "region": "Chinle Basin, western Pangaea",
+    "ageMa": 215,
+    "timeLimit": 105,
+    "timeCap": 130,
+    "medalTime": 60,
+    "width": 2550,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2485,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 299,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p2",
+        "x": 490,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p3",
+        "x": 642,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "hot"
+      },
+      {
+        "id": "p4",
+        "x": 968,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p5",
+        "x": 1174,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p6",
+        "x": 1337,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p7",
+        "x": 911,
+        "y": 146,
+        "w": 199,
+        "h": 16,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p8",
+        "x": 1273,
+        "y": 145,
+        "w": 170,
+        "h": 16,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p9",
+        "x": 1654,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p10",
+        "x": 1823,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p11",
+        "x": 1956,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "hot"
+      },
+      {
+        "id": "p12",
+        "x": 0,
+        "y": 240,
+        "w": 576,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p13",
+        "x": 652,
+        "y": 240,
+        "w": 614,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p14",
+        "x": 1342,
+        "y": 240,
+        "w": 556,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p15",
+        "x": 1974,
+        "y": 240,
+        "w": 576,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1337,
+        "y": 226,
+        "species": "coelophysis",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 33,
+        "period": 3.3,
+        "harmless": false
+      }
+    ],
+    "hazards": [
+      {
+        "id": "h1",
+        "x": 378,
+        "y": 230,
+        "w": 30,
+        "h": 10,
+        "kind": "geyser",
+        "period": 4.2,
+        "phase": 0.3
+      },
+      {
+        "id": "h2",
+        "x": 622,
+        "y": 230,
+        "w": 30,
+        "h": 10,
+        "kind": "geyser",
+        "period": 4.2,
+        "phase": 0.67
+      },
+      {
+        "id": "h3",
+        "x": 1724,
+        "y": 230,
+        "w": 30,
+        "h": 10,
+        "kind": "geyser",
+        "period": 4.2,
+        "phase": 0.3
+      },
+      {
+        "id": "h4",
+        "x": 1939,
+        "y": 230,
+        "w": 30,
+        "h": 10,
+        "kind": "geyser",
+        "period": 4.2,
+        "phase": 0.67
+      }
+    ],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 550,
+        "y": 156
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1234,
+        "y": 156
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1883,
+        "y": 156
+      },
+      {
+        "id": "c4",
+        "x": 568,
+        "y": 154,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2270,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1224,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "dash"
+  },
+  {
+    "id": 48,
+    "world": 7,
+    "worldKey": "triassic",
+    "missionNumber": 4,
+    "nameKey": "missions.m48.name",
+    "objectiveKey": "missions.m48.objective",
+    "design": "locks1@180+610 > bridge@790+790 > tide@1580+680",
+    "region": "Chinle Basin, western Pangaea",
+    "ageMa": 215,
+    "timeLimit": 107,
+    "timeCap": 132,
+    "medalTime": 62,
+    "width": 2680,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2615,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 260,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p2",
+        "x": 390,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p3",
+        "x": 520,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p4",
+        "x": 845,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "p5",
+        "x": 1485,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "p6",
+        "x": 1635,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p7",
+        "x": 1808,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p8",
+        "x": 1982,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p9",
+        "x": 2155,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p10",
+        "x": 0,
+        "y": 240,
+        "w": 870,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p11",
+        "x": 1510,
+        "y": 240,
+        "w": 1170,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1343,
+        "y": 226,
+        "species": "coelophysis",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 33,
+        "period": 3.3,
+        "harmless": false
+      }
+    ],
+    "hazards": [],
+    "waters": [
+      {
+        "x": 870,
+        "y": 195,
+        "w": 640,
+        "h": 45,
+        "currentX": 10,
+        "currentY": 0
+      },
+      {
+        "x": 1580,
+        "y": 166,
+        "w": 680,
+        "h": 74,
+        "currentX": 8,
+        "currentY": 0
+      }
+    ],
+    "airPockets": [
+      {
+        "x": 1620,
+        "y": 88,
+        "w": 120,
+        "h": 76
+      },
+      {
+        "x": 2100,
+        "y": 88,
+        "w": 110,
+        "h": 76
+      }
+    ],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 435,
+        "y": 158
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 895,
+        "y": 204
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1853,
+        "y": 158
+      },
+      {
+        "id": "c4",
+        "x": 453,
+        "y": 156,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2400,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      },
+      {
+        "id": "c7",
+        "x": 1715,
+        "y": 215,
+        "kind": "clock10"
+      }
+    ],
+    "switches": [
+      {
+        "id": "s1",
+        "x": 235,
+        "y": 214,
+        "w": 26,
+        "h": 26,
+        "kind": "touch"
+      },
+      {
+        "id": "s2",
+        "x": 802,
+        "y": 214,
+        "w": 26,
+        "h": 26,
+        "kind": "touch"
+      }
+    ],
+    "mechanisms": [
+      {
+        "id": "g1",
+        "x": 720,
+        "y": 174,
+        "w": 24,
+        "h": 66,
+        "kind": "gate",
+        "switchIds": [
+          "s1"
+        ]
+      },
+      {
+        "id": "b2",
+        "x": 870,
+        "y": 236,
+        "w": 640,
+        "h": 10,
+        "kind": "bridge",
+        "switchIds": [
+          "s2"
+        ]
+      }
+    ],
+    "checkpoints": [
+      {
+        "x": 1540,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": {
+      "amplitude": 16,
+      "period": 13
+    },
+    "power": "dash"
+  },
+  {
+    "id": 49,
+    "world": 7,
+    "worldKey": "triassic",
+    "missionNumber": 5,
+    "nameKey": "missions.m49.name",
+    "objectiveKey": "missions.m49.objective",
+    "design": "arch@180+700 > burrows@880+600 > ridge@1480+680",
+    "region": "Chinle Basin, western Pangaea",
+    "ageMa": 215,
+    "timeLimit": 109,
+    "timeCap": 134,
+    "medalTime": 64,
+    "width": 2580,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2515,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 240,
+        "y": 142,
+        "w": 231,
+        "h": 18,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p2",
+        "x": 593,
+        "y": 92,
+        "w": 196,
+        "h": 18,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p3",
+        "x": 411,
+        "y": 208,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p4",
+        "x": 493,
+        "y": 176,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p5",
+        "x": 575,
+        "y": 144,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p6",
+        "x": 940,
+        "y": 142,
+        "w": 198,
+        "h": 18,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p7",
+        "x": 1234,
+        "y": 92,
+        "w": 168,
+        "h": 18,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p8",
+        "x": 1078,
+        "y": 208,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p9",
+        "x": 1160,
+        "y": 176,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p10",
+        "x": 1242,
+        "y": 144,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p11",
+        "x": 1515,
+        "y": 208,
+        "w": 95,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p12",
+        "x": 1650,
+        "y": 176,
+        "w": 95,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p13",
+        "x": 1785,
+        "y": 144,
+        "w": 95,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p14",
+        "x": 1920,
+        "y": 176,
+        "w": 95,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p15",
+        "x": 2055,
+        "y": 208,
+        "w": 95,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p16",
+        "x": 0,
+        "y": 240,
+        "w": 1605,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p17",
+        "x": 2035,
+        "y": 240,
+        "w": 545,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1312,
+        "y": 226,
+        "species": "postosuchus",
+        "kind": "ambusher",
+        "patrol": 45,
+        "speed": 40,
+        "period": 3.3,
+        "harmless": false
+      }
+    ],
+    "hazards": [
+      {
+        "id": "h1",
+        "x": 1395,
+        "y": 230,
+        "w": 26,
+        "h": 10,
+        "kind": "spikes",
+        "period": 1,
+        "phase": 0
+      }
+    ],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 620,
+        "y": 126
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1287,
+        "y": 126
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1825,
+        "y": 126
+      },
+      {
+        "id": "c4",
+        "x": 638,
+        "y": 124,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2300,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1238,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "dash"
+  },
+  {
+    "id": 50,
+    "world": 7,
+    "worldKey": "triassic",
+    "missionNumber": 6,
+    "nameKey": "missions.m50.name",
+    "objectiveKey": "missions.m50.objective",
+    "design": "lava@180+640 > steps@820+620 > lava@1440+710",
+    "region": "Chinle Basin, western Pangaea",
+    "ageMa": 215,
+    "timeLimit": 111,
+    "timeCap": 136,
+    "medalTime": 66,
+    "width": 2570,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2505,
+      "y": 220
+    },
+    "breakables": [
+      {
+        "id": "b1",
+        "kind": "crate",
+        "x": 165,
+        "y": 216,
+        "w": 24,
+        "h": 24
+      }
+    ],
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 235,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p2",
+        "x": 358,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p3",
+        "x": 480,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p4",
+        "x": 602,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p5",
+        "x": 725,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p6",
+        "x": 855,
+        "y": 204,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p7",
+        "x": 975,
+        "y": 168,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p8",
+        "x": 1095,
+        "y": 132,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p9",
+        "x": 1215,
+        "y": 168,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p10",
+        "x": 1335,
+        "y": 204,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p11",
+        "x": 1495,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p12",
+        "x": 1607,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p13",
+        "x": 1719,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p14",
+        "x": 1831,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p15",
+        "x": 1943,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p16",
+        "x": 2055,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p17",
+        "x": 0,
+        "y": 240,
+        "w": 260,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p18",
+        "x": 750,
+        "y": 240,
+        "w": 195,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p19",
+        "x": 1315,
+        "y": 240,
+        "w": 205,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p20",
+        "x": 2080,
+        "y": 240,
+        "w": 490,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1254,
+        "y": 226,
+        "species": "coelophysis",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 33,
+        "period": 3.3,
+        "harmless": false
+      }
+    ],
+    "hazards": [
+      {
+        "id": "h1",
+        "x": 260,
+        "y": 258,
+        "w": 490,
+        "h": 12,
+        "kind": "lava",
+        "period": 1,
+        "phase": 0
+      },
+      {
+        "id": "h2",
+        "x": 1520,
+        "y": 258,
+        "w": 560,
+        "h": 12,
+        "kind": "lava",
+        "period": 1,
+        "phase": 0
+      }
+    ],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 525,
+        "y": 172
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1135,
+        "y": 114
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1876,
+        "y": 204
+      },
+      {
+        "id": "c4",
+        "x": 543,
+        "y": 170,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2290,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1345,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "ash",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "dash"
+  },
+  {
+    "id": 51,
+    "world": 7,
+    "worldKey": "triassic",
+    "missionNumber": 7,
+    "nameKey": "missions.m51.name",
+    "objectiveKey": "missions.m51.objective",
+    "design": "crumble@180+700 > gap@880+590 > silt@1470+730",
+    "region": "Chinle Basin, western Pangaea",
+    "ageMa": 215,
+    "timeLimit": 90,
+    "timeCap": 115,
+    "medalTime": 45,
+    "width": 2620,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2555,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 235,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "sand",
+        "delay": 1.1
+      },
+      {
+        "id": "p2",
+        "x": 345,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "sand",
+        "delay": 1.1
+      },
+      {
+        "id": "p3",
+        "x": 455,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "sand",
+        "delay": 1.1
+      },
+      {
+        "id": "p4",
+        "x": 565,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "sand",
+        "delay": 1.1
+      },
+      {
+        "id": "p5",
+        "x": 675,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "sand",
+        "delay": 1.1
+      },
+      {
+        "id": "p6",
+        "x": 785,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "sand",
+        "delay": 1.1
+      },
+      {
+        "id": "p7",
+        "x": 935,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p8",
+        "x": 1082,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p9",
+        "x": 1228,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p10",
+        "x": 1375,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p11",
+        "x": 1601,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p12",
+        "x": 1813,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p13",
+        "x": 1981,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p14",
+        "x": 0,
+        "y": 240,
+        "w": 260,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p15",
+        "x": 810,
+        "y": 240,
+        "w": 150,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p16",
+        "x": 1400,
+        "y": 240,
+        "w": 508,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p17",
+        "x": 1984,
+        "y": 240,
+        "w": 636,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1293,
+        "y": 226,
+        "species": "coelophysis",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 33,
+        "period": 3.3,
+        "harmless": false
+      }
+    ],
+    "hazards": [
+      {
+        "id": "h1",
+        "x": 1996,
+        "y": 202,
+        "w": 42,
+        "h": 38,
+        "kind": "gas",
+        "period": 4.8,
+        "phase": 1.4
+      }
+    ],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 610,
+        "y": 204
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1273,
+        "y": 172
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1873,
+        "y": 156
+      },
+      {
+        "id": "c4",
+        "x": 628,
+        "y": 202,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2340,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 930,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "sandstorm",
+    "wind": -8,
+    "chase": {
+      "kind": "collapse",
+      "speed": 72,
+      "startDelay": 6
+    },
+    "waterLevel": null,
+    "power": "dash"
+  },
+  {
+    "id": 52,
+    "world": 7,
+    "worldKey": "triassic",
+    "missionNumber": 8,
+    "nameKey": "missions.m52.name",
+    "objectiveKey": "missions.m52.objective",
+    "design": "arch@180+630 > dunes@810+650",
+    "region": "Chinle Basin, western Pangaea",
+    "ageMa": 215,
+    "timeLimit": 100,
+    "timeCap": 125,
+    "medalTime": 25,
+    "width": 1800,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 1735,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 240,
+        "y": 142,
+        "w": 208,
+        "h": 18,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p2",
+        "x": 552,
+        "y": 92,
+        "w": 176,
+        "h": 18,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p3",
+        "x": 388,
+        "y": 208,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p4",
+        "x": 470,
+        "y": 176,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p5",
+        "x": 552,
+        "y": 144,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p6",
+        "x": 927,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p7",
+        "x": 1116,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p8",
+        "x": 1265,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "sand"
+      },
+      {
+        "id": "p9",
+        "x": 0,
+        "y": 240,
+        "w": 1200,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      },
+      {
+        "id": "p10",
+        "x": 1276,
+        "y": 240,
+        "w": 524,
+        "h": 30,
+        "kind": "solid",
+        "surface": "sand"
+      }
+    ],
+    "enemies": [],
+    "hazards": [],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 597,
+        "y": 126
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1176,
+        "y": 156
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1660,
+        "y": 218
+      },
+      {
+        "id": "c4",
+        "x": 615,
+        "y": 124,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 1520,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [
+      {
+        "id": "s1",
+        "x": 432,
+        "y": 182,
+        "w": 26,
+        "h": 26,
+        "kind": "touch"
+      },
+      {
+        "id": "s2",
+        "x": 864,
+        "y": 214,
+        "w": 26,
+        "h": 26,
+        "kind": "attack"
+      },
+      {
+        "id": "s3",
+        "x": 1278,
+        "y": 179,
+        "w": 26,
+        "h": 26,
+        "kind": "pressure"
+      }
+    ],
+    "mechanisms": [
+      {
+        "id": "coreGate",
+        "x": 1640,
+        "y": 162,
+        "w": 22,
+        "h": 78,
+        "kind": "gate",
+        "switchIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "checkpoints": [],
+    "boss": {
+      "kind": "postosuchus",
+      "x": 1380,
+      "y": 214,
+      "health": 6,
+      "arenaStart": 160,
+      "arenaEnd": 1620,
+      "period": 4.24,
+      "switchIds": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "weather": "sandstorm",
+    "wind": -8,
+    "chase": null,
+    "waterLevel": null,
+    "power": "dash"
+  }
+]

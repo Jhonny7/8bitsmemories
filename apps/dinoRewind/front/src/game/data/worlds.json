@@ -1,0 +1,249 @@
+[
+  {
+    "id": 1,
+    "key": "cambrian",
+    "nameKey": "worlds.w1.name",
+    "eraKey": "worlds.w1.era",
+    "ageKey": "worlds.w1.age",
+    "region": "Burgess Shale, Laurentia",
+    "boss": "anomalocaris",
+    "firstMission": 1,
+    "count": 7,
+    "palette": {
+      "sky": "#175f7c",
+      "far": "#16425d",
+      "near": "#237c86",
+      "ground": "#b69a65",
+      "accent": "#7fe5cd",
+      "water": "#267fa6"
+    }
+  },
+  {
+    "id": 2,
+    "key": "ordovician",
+    "nameKey": "worlds.w2.name",
+    "eraKey": "worlds.w2.era",
+    "ageKey": "worlds.w2.age",
+    "region": "Anticosti, Laurentia",
+    "boss": "orthocone",
+    "firstMission": 8,
+    "count": 7,
+    "palette": {
+      "sky": "#3e778e",
+      "far": "#19384f",
+      "near": "#365c75",
+      "ground": "#778b91",
+      "accent": "#dbcb93",
+      "water": "#315d90"
+    }
+  },
+  {
+    "id": 3,
+    "key": "silurian",
+    "nameKey": "worlds.w3.name",
+    "eraKey": "worlds.w3.era",
+    "ageKey": "worlds.w3.age",
+    "region": "Ludlow, Avalonia",
+    "boss": "pterygotus",
+    "firstMission": 15,
+    "count": 7,
+    "palette": {
+      "sky": "#98c5bd",
+      "far": "#436f76",
+      "near": "#698f7d",
+      "ground": "#8eae8e",
+      "accent": "#e8b993",
+      "water": "#468d9c"
+    }
+  },
+  {
+    "id": 4,
+    "key": "devonian",
+    "nameKey": "worlds.w4.name",
+    "eraKey": "worlds.w4.era",
+    "ageKey": "worlds.w4.age",
+    "region": "Cleveland Shale, Laurentia",
+    "boss": "dunkleosteus",
+    "firstMission": 22,
+    "count": 7,
+    "palette": {
+      "sky": "#478e9a",
+      "far": "#1b4f62",
+      "near": "#326c76",
+      "ground": "#aeaf87",
+      "accent": "#e8b567",
+      "water": "#276b8f"
+    }
+  },
+  {
+    "id": 5,
+    "key": "carboniferous",
+    "nameKey": "worlds.w5.name",
+    "eraKey": "worlds.w5.era",
+    "ageKey": "worlds.w5.age",
+    "region": "Montceau-les-Mines, Euramerica",
+    "boss": "arthropleura",
+    "firstMission": 29,
+    "count": 8,
+    "palette": {
+      "sky": "#9cbb8d",
+      "far": "#294f42",
+      "near": "#497343",
+      "ground": "#574f37",
+      "accent": "#c7df69",
+      "water": "#496f6e"
+    }
+  },
+  {
+    "id": 6,
+    "key": "permian",
+    "nameKey": "worlds.w6.name",
+    "eraKey": "worlds.w6.era",
+    "ageKey": "worlds.w6.age",
+    "region": "Sokolki, eastern Pangaea",
+    "boss": "inostrancevia",
+    "firstMission": 37,
+    "count": 8,
+    "palette": {
+      "sky": "#e8b279",
+      "far": "#9b5945",
+      "near": "#bd7853",
+      "ground": "#90503a",
+      "accent": "#f9df91",
+      "water": "#738f88"
+    }
+  },
+  {
+    "id": 7,
+    "key": "triassic",
+    "nameKey": "worlds.w7.name",
+    "eraKey": "worlds.w7.era",
+    "ageKey": "worlds.w7.age",
+    "region": "Chinle Basin, western Pangaea",
+    "boss": "postosuchus",
+    "firstMission": 45,
+    "count": 8,
+    "palette": {
+      "sky": "#edc68f",
+      "far": "#9c6f4a",
+      "near": "#bf955d",
+      "ground": "#b28151",
+      "accent": "#e9e3a4",
+      "water": "#568c90"
+    }
+  },
+  {
+    "id": 8,
+    "key": "jurassic",
+    "nameKey": "worlds.w8.name",
+    "eraKey": "worlds.w8.era",
+    "ageKey": "worlds.w8.age",
+    "region": "Morrison Basin, North America",
+    "boss": "allosaurus",
+    "firstMission": 53,
+    "count": 8,
+    "palette": {
+      "sky": "#91c6b3",
+      "far": "#2d6559",
+      "near": "#4f8b61",
+      "ground": "#77664a",
+      "accent": "#c8df75",
+      "water": "#4d94ac"
+    }
+  },
+  {
+    "id": 9,
+    "key": "earlyCretaceous",
+    "nameKey": "worlds.w9.name",
+    "eraKey": "worlds.w9.era",
+    "ageKey": "worlds.w9.age",
+    "region": "Yellow Cat, Cedar Mountain, Utah",
+    "boss": "utahraptor",
+    "firstMission": 61,
+    "count": 8,
+    "palette": {
+      "sky": "#b6cfa2",
+      "far": "#517363",
+      "near": "#789967",
+      "ground": "#887856",
+      "accent": "#f2ce82",
+      "water": "#649aa7"
+    }
+  },
+  {
+    "id": 10,
+    "key": "lateCretaceous",
+    "nameKey": "worlds.w10.name",
+    "eraKey": "worlds.w10.era",
+    "ageKey": "worlds.w10.age",
+    "region": "Hell Creek, Laramidia",
+    "boss": "trex",
+    "firstMission": 69,
+    "count": 8,
+    "palette": {
+      "sky": "#d7af88",
+      "far": "#64564f",
+      "near": "#8d7257",
+      "ground": "#85614b",
+      "accent": "#f6a967",
+      "water": "#737e8b"
+    }
+  },
+  {
+    "id": 11,
+    "key": "paleogene",
+    "nameKey": "worlds.w11.name",
+    "eraKey": "worlds.w11.era",
+    "ageKey": "worlds.w11.age",
+    "region": "Geiseltal, central Europe",
+    "boss": "gastornis",
+    "firstMission": 77,
+    "count": 8,
+    "palette": {
+      "sky": "#b5d1b2",
+      "far": "#526b5b",
+      "near": "#70936b",
+      "ground": "#8b7955",
+      "accent": "#e7ce84",
+      "water": "#6b9eae"
+    }
+  },
+  {
+    "id": 12,
+    "key": "neogene",
+    "nameKey": "worlds.w12.name",
+    "eraKey": "worlds.w12.era",
+    "ageKey": "worlds.w12.age",
+    "region": "Collón Curá, Patagonia",
+    "boss": "kelenken",
+    "firstMission": 85,
+    "count": 8,
+    "palette": {
+      "sky": "#e3cb9d",
+      "far": "#8e8564",
+      "near": "#b6a475",
+      "ground": "#a08b5c",
+      "accent": "#efd88b",
+      "water": "#6c9fa3"
+    }
+  },
+  {
+    "id": 13,
+    "key": "quaternary",
+    "nameKey": "worlds.w13.name",
+    "eraKey": "worlds.w13.era",
+    "ageKey": "worlds.w13.age",
+    "region": "Rancho La Brea, North America",
+    "boss": "smilodon",
+    "firstMission": 93,
+    "count": 8,
+    "palette": {
+      "sky": "#c9e2ec",
+      "far": "#6e8ca5",
+      "near": "#98afba",
+      "ground": "#8296a2",
+      "accent": "#ffe7a4",
+      "water": "#6793b7"
+    }
+  }
+]

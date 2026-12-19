@@ -1,0 +1,1898 @@
+[
+  {
+    "id": 22,
+    "world": 4,
+    "worldKey": "devonian",
+    "missionNumber": 1,
+    "nameKey": "missions.m22.name",
+    "objectiveKey": "missions.m22.objective",
+    "design": "reef@180+640 > ridge@820+560 > shelf@1380+700",
+    "region": "Cleveland Shale, Laurentia",
+    "ageMa": 360,
+    "timeLimit": 95,
+    "timeCap": 120,
+    "medalTime": 50,
+    "width": 2500,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2435,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 215,
+        "y": 210,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 340,
+        "y": 180,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 465,
+        "y": 150,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 590,
+        "y": 180,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 715,
+        "y": 210,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 855,
+        "y": 208,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 960,
+        "y": 176,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1065,
+        "y": 144,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1170,
+        "y": 176,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1275,
+        "y": 208,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 1425,
+        "y": 208,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p12",
+        "x": 1507,
+        "y": 176,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p13",
+        "x": 1589,
+        "y": 144,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p14",
+        "x": 1680,
+        "y": 144,
+        "w": 340,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p15",
+        "x": 1970,
+        "y": 184,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p16",
+        "x": 0,
+        "y": 240,
+        "w": 305,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p17",
+        "x": 695,
+        "y": 240,
+        "w": 250,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p18",
+        "x": 1255,
+        "y": 240,
+        "w": 250,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p19",
+        "x": 1955,
+        "y": 240,
+        "w": 545,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [],
+    "hazards": [],
+    "waters": [
+      {
+        "x": 180,
+        "y": 150,
+        "w": 640,
+        "h": 90,
+        "currentX": -12,
+        "currentY": 0
+      },
+      {
+        "x": 820,
+        "y": 150,
+        "w": 560,
+        "h": 90,
+        "currentX": 15,
+        "currentY": 0
+      }
+    ],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 505,
+        "y": 132
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1105,
+        "y": 126
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1740,
+        "y": 126
+      },
+      {
+        "id": "c4",
+        "x": 523,
+        "y": 130,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2220,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1285,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "bubble"
+  },
+  {
+    "id": 23,
+    "world": 4,
+    "worldKey": "devonian",
+    "missionNumber": 2,
+    "nameKey": "missions.m23.name",
+    "objectiveKey": "missions.m23.objective",
+    "design": "channelR@180+710 > bowl@890+550 > cave@1440+710",
+    "region": "Cleveland Shale, Laurentia",
+    "ageMa": 360,
+    "timeLimit": 97,
+    "timeCap": 122,
+    "medalTime": 52,
+    "width": 2570,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2505,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 235,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 418,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 602,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 785,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 945,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 1075,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 1205,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1335,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1500,
+        "y": 142,
+        "w": 234,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1859,
+        "y": 92,
+        "w": 199,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 1674,
+        "y": 208,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p12",
+        "x": 1756,
+        "y": 176,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p13",
+        "x": 1838,
+        "y": 144,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p14",
+        "x": 0,
+        "y": 240,
+        "w": 2570,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 691,
+        "y": 190,
+        "species": "cladoselache",
+        "kind": "swimmer",
+        "patrol": 75,
+        "speed": 25,
+        "period": 3.3,
+        "harmless": false
+      },
+      {
+        "id": "e2",
+        "x": 1286,
+        "y": 190,
+        "species": "cladoselache",
+        "kind": "swimmer",
+        "patrol": 75,
+        "speed": 25,
+        "period": 3.6999999999999997,
+        "harmless": false
+      }
+    ],
+    "hazards": [],
+    "waters": [
+      {
+        "x": 180,
+        "y": 166,
+        "w": 710,
+        "h": 74,
+        "currentX": 38,
+        "currentY": 0
+      },
+      {
+        "x": 890,
+        "y": 130,
+        "w": 550,
+        "h": 110,
+        "currentX": 8,
+        "currentY": 0
+      }
+    ],
+    "airPockets": [
+      {
+        "x": 220,
+        "y": 88,
+        "w": 120,
+        "h": 76
+      },
+      {
+        "x": 730,
+        "y": 88,
+        "w": 110,
+        "h": 76
+      },
+      {
+        "x": 930,
+        "y": 88,
+        "w": 120,
+        "h": 76
+      },
+      {
+        "x": 1280,
+        "y": 88,
+        "w": 110,
+        "h": 76
+      }
+    ],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 463,
+        "y": 158
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1120,
+        "y": 158
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1883,
+        "y": 126
+      },
+      {
+        "id": "c4",
+        "x": 481,
+        "y": 156,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2290,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1234,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "mist",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "bubble"
+  },
+  {
+    "id": 24,
+    "world": 4,
+    "worldKey": "devonian",
+    "missionNumber": 3,
+    "nameKey": "missions.m24.name",
+    "objectiveKey": "missions.m24.objective",
+    "design": "pools@180+610 > ridge@790+610 > channelL@1400+680",
+    "region": "Cleveland Shale, Laurentia",
+    "ageMa": 360,
+    "timeLimit": 99,
+    "timeCap": 124,
+    "medalTime": 54,
+    "width": 2500,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2435,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 235,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 385,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 535,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 685,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 825,
+        "y": 208,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 942,
+        "y": 176,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 1060,
+        "y": 144,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1178,
+        "y": 176,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1295,
+        "y": 208,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1455,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 1628,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p12",
+        "x": 1802,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p13",
+        "x": 1975,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p14",
+        "x": 0,
+        "y": 240,
+        "w": 915,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p15",
+        "x": 1275,
+        "y": 240,
+        "w": 1225,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 619,
+        "y": 190,
+        "species": "cladoselache",
+        "kind": "swimmer",
+        "patrol": 75,
+        "speed": 25,
+        "period": 3.3,
+        "harmless": false
+      },
+      {
+        "id": "e2",
+        "x": 1890,
+        "y": 190,
+        "species": "cladoselache",
+        "kind": "swimmer",
+        "patrol": 75,
+        "speed": 25,
+        "period": 3.6999999999999997,
+        "harmless": false
+      }
+    ],
+    "hazards": [],
+    "waters": [
+      {
+        "x": 180,
+        "y": 166,
+        "w": 610,
+        "h": 74,
+        "currentX": 8,
+        "currentY": 0
+      },
+      {
+        "x": 790,
+        "y": 150,
+        "w": 610,
+        "h": 90,
+        "currentX": 15,
+        "currentY": 0
+      },
+      {
+        "x": 1400,
+        "y": 166,
+        "w": 680,
+        "h": 74,
+        "currentX": -42,
+        "currentY": 0
+      }
+    ],
+    "airPockets": [
+      {
+        "x": 220,
+        "y": 88,
+        "w": 120,
+        "h": 76
+      },
+      {
+        "x": 630,
+        "y": 88,
+        "w": 110,
+        "h": 76
+      },
+      {
+        "x": 1440,
+        "y": 88,
+        "w": 120,
+        "h": 76
+      },
+      {
+        "x": 1920,
+        "y": 88,
+        "w": 110,
+        "h": 76
+      }
+    ],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 430,
+        "y": 158
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1100,
+        "y": 126
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1673,
+        "y": 158
+      },
+      {
+        "id": "c4",
+        "x": 448,
+        "y": 156,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2220,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1305,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "bubble"
+  },
+  {
+    "id": 25,
+    "world": 4,
+    "worldKey": "devonian",
+    "missionNumber": 4,
+    "nameKey": "missions.m25.name",
+    "objectiveKey": "missions.m25.objective",
+    "design": "shelf@180+550 > arch@730+660 > ridge@1390+760",
+    "region": "Cleveland Shale, Laurentia",
+    "ageMa": 360,
+    "timeLimit": 101,
+    "timeCap": 126,
+    "medalTime": 56,
+    "width": 2570,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2505,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 225,
+        "y": 208,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 307,
+        "y": 176,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 389,
+        "y": 144,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 480,
+        "y": 144,
+        "w": 190,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 620,
+        "y": 184,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 790,
+        "y": 142,
+        "w": 218,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 1119,
+        "y": 92,
+        "w": 185,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 948,
+        "y": 208,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1030,
+        "y": 176,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1112,
+        "y": 144,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 1425,
+        "y": 208,
+        "w": 115,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p12",
+        "x": 1580,
+        "y": 176,
+        "w": 115,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p13",
+        "x": 1735,
+        "y": 144,
+        "w": 115,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p14",
+        "x": 1890,
+        "y": 176,
+        "w": 115,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p15",
+        "x": 2045,
+        "y": 208,
+        "w": 115,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p16",
+        "x": 0,
+        "y": 240,
+        "w": 305,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p17",
+        "x": 605,
+        "y": 240,
+        "w": 910,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p18",
+        "x": 2025,
+        "y": 240,
+        "w": 545,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [],
+    "hazards": [],
+    "waters": [
+      {
+        "x": 1390,
+        "y": 150,
+        "w": 760,
+        "h": 90,
+        "currentX": -12,
+        "currentY": 0
+      }
+    ],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 540,
+        "y": 126
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1157,
+        "y": 126
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1775,
+        "y": 126
+      },
+      {
+        "id": "c4",
+        "x": 558,
+        "y": 124,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2290,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1234,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "bubble"
+  },
+  {
+    "id": 26,
+    "world": 4,
+    "worldKey": "devonian",
+    "missionNumber": 5,
+    "nameKey": "missions.m26.name",
+    "objectiveKey": "missions.m26.objective",
+    "design": "bowl@180+640 > steps@820+580 > beach@1400+610",
+    "region": "Cleveland Shale, Laurentia",
+    "ageMa": 360,
+    "timeLimit": 103,
+    "timeCap": 128,
+    "medalTime": 58,
+    "width": 2430,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2365,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 235,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 395,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 555,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 715,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 855,
+        "y": 204,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 965,
+        "y": 168,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 1075,
+        "y": 132,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1185,
+        "y": 168,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1295,
+        "y": 204,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1510,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 1687,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p12",
+        "x": 1827,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p13",
+        "x": 0,
+        "y": 240,
+        "w": 945,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p14",
+        "x": 1275,
+        "y": 240,
+        "w": 1155,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 641,
+        "y": 190,
+        "species": "cladoselache",
+        "kind": "swimmer",
+        "patrol": 75,
+        "speed": 25,
+        "period": 3.3,
+        "harmless": false
+      }
+    ],
+    "hazards": [],
+    "waters": [
+      {
+        "x": 180,
+        "y": 130,
+        "w": 640,
+        "h": 110,
+        "currentX": 8,
+        "currentY": 0
+      },
+      {
+        "x": 820,
+        "y": 150,
+        "w": 580,
+        "h": 90,
+        "currentX": 15,
+        "currentY": 0
+      }
+    ],
+    "airPockets": [
+      {
+        "x": 220,
+        "y": 88,
+        "w": 120,
+        "h": 76
+      },
+      {
+        "x": 660,
+        "y": 88,
+        "w": 110,
+        "h": 76
+      }
+    ],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 440,
+        "y": 158
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1115,
+        "y": 114
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1747,
+        "y": 156
+      },
+      {
+        "id": "c4",
+        "x": 458,
+        "y": 156,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2150,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1305,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "bubble"
+  },
+  {
+    "id": 27,
+    "world": 4,
+    "worldKey": "devonian",
+    "missionNumber": 6,
+    "nameKey": "missions.m27.name",
+    "objectiveKey": "missions.m27.objective",
+    "design": "channelR@180+580 > tide@760+720 > islands@1480+660",
+    "region": "Cleveland Shale, Laurentia",
+    "ageMa": 360,
+    "timeLimit": 75,
+    "timeCap": 100,
+    "medalTime": 30,
+    "width": 2560,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2495,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 235,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 375,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 515,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 655,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 815,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 1002,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 1188,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1375,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1535,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1662,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 1790,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p12",
+        "x": 1918,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p13",
+        "x": 2045,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p14",
+        "x": 0,
+        "y": 240,
+        "w": 1560,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p15",
+        "x": 2070,
+        "y": 240,
+        "w": 490,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 598,
+        "y": 190,
+        "species": "cladoselache",
+        "kind": "swimmer",
+        "patrol": 75,
+        "speed": 25,
+        "period": 3.3,
+        "harmless": false
+      },
+      {
+        "id": "e2",
+        "x": 1278,
+        "y": 190,
+        "species": "cladoselache",
+        "kind": "swimmer",
+        "patrol": 75,
+        "speed": 25,
+        "period": 3.6999999999999997,
+        "harmless": false
+      }
+    ],
+    "hazards": [],
+    "waters": [
+      {
+        "x": 180,
+        "y": 166,
+        "w": 580,
+        "h": 74,
+        "currentX": 38,
+        "currentY": 0
+      },
+      {
+        "x": 760,
+        "y": 166,
+        "w": 720,
+        "h": 74,
+        "currentX": 8,
+        "currentY": 0
+      },
+      {
+        "x": 1560,
+        "y": 195,
+        "w": 510,
+        "h": 45,
+        "currentX": 10,
+        "currentY": 0
+      }
+    ],
+    "airPockets": [
+      {
+        "x": 220,
+        "y": 88,
+        "w": 120,
+        "h": 76
+      },
+      {
+        "x": 600,
+        "y": 88,
+        "w": 110,
+        "h": 76
+      },
+      {
+        "x": 800,
+        "y": 88,
+        "w": 120,
+        "h": 76
+      },
+      {
+        "x": 1320,
+        "y": 88,
+        "w": 110,
+        "h": 76
+      }
+    ],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 420,
+        "y": 158
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1047,
+        "y": 158
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1835,
+        "y": 172
+      },
+      {
+        "id": "c4",
+        "x": 438,
+        "y": 156,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2280,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1229,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": {
+      "kind": "wave",
+      "speed": 64,
+      "startDelay": 6
+    },
+    "waterLevel": {
+      "amplitude": 16,
+      "period": 15
+    },
+    "power": "bubble"
+  },
+  {
+    "id": 28,
+    "world": 4,
+    "worldKey": "devonian",
+    "missionNumber": 7,
+    "nameKey": "missions.m28.name",
+    "objectiveKey": "missions.m28.objective",
+    "design": "ridge@180+620 > reef@800+580",
+    "region": "Cleveland Shale, Laurentia",
+    "ageMa": 360,
+    "timeLimit": 100,
+    "timeCap": 125,
+    "medalTime": 25,
+    "width": 1720,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 1655,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 215,
+        "y": 208,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 335,
+        "y": 176,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 455,
+        "y": 144,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 575,
+        "y": 176,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 695,
+        "y": 208,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 835,
+        "y": 210,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 945,
+        "y": 180,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1055,
+        "y": 150,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1165,
+        "y": 180,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1275,
+        "y": 210,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 0,
+        "y": 240,
+        "w": 305,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p12",
+        "x": 675,
+        "y": 240,
+        "w": 250,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p13",
+        "x": 1255,
+        "y": 240,
+        "w": 465,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [],
+    "hazards": [],
+    "waters": [
+      {
+        "x": 180,
+        "y": 150,
+        "w": 620,
+        "h": 90,
+        "currentX": -12,
+        "currentY": 0
+      },
+      {
+        "x": 800,
+        "y": 150,
+        "w": 580,
+        "h": 90,
+        "currentX": 15,
+        "currentY": 0
+      }
+    ],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 495,
+        "y": 126
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1095,
+        "y": 132
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1580,
+        "y": 218
+      },
+      {
+        "id": "c4",
+        "x": 513,
+        "y": 124,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 1440,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [
+      {
+        "id": "s1",
+        "x": 413,
+        "y": 150,
+        "w": 26,
+        "h": 26,
+        "kind": "touch"
+      },
+      {
+        "id": "s2",
+        "x": 826,
+        "y": 184,
+        "w": 26,
+        "h": 26,
+        "kind": "attack"
+      },
+      {
+        "id": "s3",
+        "x": 1221,
+        "y": 154,
+        "w": 26,
+        "h": 26,
+        "kind": "pressure"
+      }
+    ],
+    "mechanisms": [
+      {
+        "id": "coreGate",
+        "x": 1560,
+        "y": 162,
+        "w": 22,
+        "h": 78,
+        "kind": "gate",
+        "switchIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "checkpoints": [],
+    "boss": {
+      "kind": "dunkleosteus",
+      "x": 1300,
+      "y": 194,
+      "health": 6,
+      "arenaStart": 160,
+      "arenaEnd": 1540,
+      "period": 4.4799999999999995,
+      "switchIds": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "bubble"
+  }
+]

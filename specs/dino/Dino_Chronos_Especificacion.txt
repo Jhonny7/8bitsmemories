@@ -1,0 +1,548 @@
+DINO CHRONOS: ESCAPE EXTINCTION
+Documento de diseño de videojuegos (GDD) — versión conceptual 1.0
+ArSa Consulting · 18 diciembre 2026
+
+13 mundos | 100 misiones | arte pixel art 16-bit
+
+Una aventura arcade de plataformas, acción y supervivencia a través de la historia de la Tierra.
+
+Nota de formato: transcripción del PDF de diseño; los ocho prototipos se conservan como descripciones de pantalla (TXT no admite imágenes).
+
+==============================================================================
+SECCIÓN 01
+==============================================================================
+El juego en una mirada
+Base recuperada de nuestra conversación y criterios para convertirla en una campaña completa.
+Dino Chronos: Escape Extinction es una aventura 2D de acción y plataformas en pixel
+art de 16 bits. Un pequeño dinosaurio herbívoro ficticio escapa de la extinción de hace
+unos 66 millones de años cuando una anomalía temporal lo lanza al pasado. Debe
+atravesar 13 mundos y superar 100 misiones para reconstruir el portal y decidir su
+destino. Cada misión tiene un reloj que no perdona: si llega a cero, el personaje muere y
+debe reintentarlo.
+Arcade de precisión
+Saltos, carreras, coletazos y mordidas;
+respuesta rápida y niveles de lectura
+inmediata.
+Tiempo como amenaza
+El reloj limita la exploración, el combate y la
+búsqueda de fósiles. No hay una partida
+ganada sin llegar al portal a tiempo.
+Viaje paleontológico
+Entornos, fauna y eventos propios de cada
+período. El viaje temporal es la ficción, no la
+coexistencia de especies.
+Nostalgia y humor
+Animaciones expresivas, humor visual, música
+retro variable y jefes memorables; apto para
+distintas edades.
+Pilares que no deben perderse
+Sensación arcade. Fácil de empezar; dominar rutas y tiempos requiere práctica.
+Tensión justa. Cada fracaso enseña: reinicio inmediato, peligros anticipados y lectura clara.
+Campaña con propósito. Cada mundo revela una pieza de la historia, no solo un cambio de
+fondo.
+Originalidad. Evocar consolas de 16 bits sin copiar personajes, niveles, interfaz ni música de
+juegos existentes.
+Decisiones pendientes: nombre definitivo del protagonista, plataformas de lanzamiento, motor,
+volumen de diálogos y monetización. Los valores numéricos de diseño son propuestas iniciales.
+
+==============================================================================
+SECCIÓN 02
+==============================================================================
+El último salto
+Trama propuesta: la desaparición del mundo conocido se transforma en una carrera por recuperar el
+tiempo.
+Prólogo · Cretácico tardío
+El cielo se enciende. Una cría llamada provisionalmente Chrono ve cómo su manada huye de una
+catástrofe. Al buscar refugio encuentra una piedra luminosa, la cual reacciona al impacto y abre una
+grieta temporal. La cría cae a un océano imposible: el Cámbrico. La piedra se fragmenta en 13 núcleos,
+uno por mundo. Su única oportunidad es reconstruirla.
+Estructura narrativa de la campaña
+ACTO I / Antes de los dinosaurios
+Cámbrico a Pérmico: aprender a sobrevivir en mares, pantanos y tierra hostil. Descubrir que la
+anomalía consume energía en cada salto.
+ACTO II / La era de los gigantes
+Triásico a Cretácico tardío: volver a paisajes reconocibles, enfrentar depredadores y hallar la grieta del
+impacto. El T. rex es el gran rival del mundo original.
+ACTO III / Después de la extinción
+Paleógeno a Cuaternario: conocer el mundo que surgió después. Chrono completa la piedra y
+comprende que no puede borrar la historia sin consecuencias.
+Finales propuestos
+Final principal. Cerrar la fractura y hallar refugio temporal sin alterar la extinción real.
+Final secreto. Completar el fosilario y recuperar los 13 núcleos perfectos revela una línea alternativa
+ficticia donde Chrono rescata a su familia.
+Tono. Aventura emotiva y cómica; el protagonista es ficticio, no una especie histórica documentada.
+
+==============================================================================
+SECCIÓN 03
+==============================================================================
+Dominar el reloj
+El movimiento, la ruta y el tiempo restante forman el núcleo de cada partida.
+Bucle de juego
+ENTRAR › EXPLORAR › RESOLVER › PORTAL › RECOMPENSA
+Controles base (móvil horizontal / mando)
+Izquierda / derecha Desplazar; mantener para carrera progresiva.
+A: salto Toque corto = salto bajo, mantener = salto alto.
+B: ataque Mordida corta; coletazo si se combina con dirección.
+Poder temporal Botón contextual al desbloquear la habilidad; enfriamiento e indicador de
+carga.
+Reglas del tiempo y daño
+Cuenta regresiva. Cada misión empieza con su propio límite (45-150 s como punto de partida). El
+reloj se ve siempre, cambia a ámbar y rojo en el tramo final.
+Muerte inmediata. A 00:00 el portal se cierra y Chrono muere, incluso con corazones restantes.
+Un golpe quita salud; caer a un abismo mata.
+Fósiles y reloj. Tres fósiles opcionales por misión, relojes especiales +5 s o +10 s (con tope), y
+núcleo obligatorio en el jefe. Recoger extras exige decidir si arriesgar tiempo.
+Progreso. Volver a intentar sin perder misiones desbloqueadas. Guardar coleccionables al
+completar; el modo pausa congela reloj y simulación.
+Dificultad ajustable, no injusta
+Clásico: tiempo diseñado y tres corazones. Aventura: tiempo ampliado y ayudas visuales. Experto:
+menos tiempo, menos margen y récord independiente. Los checkpoints no reinician el reloj salvo que
+se reinicie la misión.
+
+==============================================================================
+SECCIÓN 04
+==============================================================================
+13 mundos, 100 misiones
+La división en 13 mundos separa el Cretácico en dos capítulos. Ma = millones de años antes del
+presente; edades redondeadas.
+
+ MUNDO / EDAD                      ENTORNO                               JEFE                          M
+
+ 01 Cámbrico                       Mares someros, arrecifes primitivos   Anomalocaris
+ 539-485 Ma                                                                                                7
+
+ 02 Ordovícico                     Mar abierto, cefalópodos              Nautiloideo ortocónico
+ 485-444 Ma                                                                                                7
+
+ 03 Silúrico                       Costas y estuarios                    Pterygotus
+ 444-419 Ma                                                                                                7
+
+ 04 Devónico                       Arrecifes, peces acorazados           Dunkleosteus
+ 419-359 Ma                                                                                                7
+
+ 05 Carbonífero                    Pantanos y bosques húmedos            Arthropleura
+ 359-299 Ma                                                                                                8
+
+ 06 Pérmico                        Interiores áridos de Pangea           Inostrancevia
+ 299-252 Ma                                                                                                8
+
+ 07 Triásico                       Llanuras estacionales, desiertos      Postosuchus
+ 252-201 Ma                                                                                                8
+
+ 08 Jurásico                       Bosques de coníferas y helechos       Allosaurus
+ 201-145 Ma                                                                                                8
+
+ 09 Cretácico temprano             Bosques y llanuras aluviales          Utahraptor
+ 145-100.5 Ma                                                                                              8
+
+ 10 Cretácico tardío               Bosques y llanuras costeras           Tyrannosaurus rex
+ 100.5-66 Ma                                                                                               8
+
+ 11 Paleógeno                      Bosques y mamíferos tempranos         Gastornis
+ 66-23 Ma                                                                                                  8
+
+ 12 Neógeno                        Pastizales y bosques abiertos         Kelenken
+ 23-2.58 Ma                                                                                                8
+
+ 13 Cuaternario                    Glaciares, estepas y refugios         Smilodon
+ 2.58 Ma-actual                                                                                            8
+
+  Coherencia: solo aparecen dinosaurios no avianos nativos en el Mesozoico; en el resto de los mundos
+  Chrono es un viajero. Gastornis, Kelenken y Smilodon no son dinosaurios no avianos. Elige subperíodo y
+  región concretos por nivel antes de cerrar arte y fauna. Fuentes geológicas al final.
+
+==============================================================================
+SECCIÓN 05
+==============================================================================
+Catálogo de campaña · 1/4
+Propuesta de nombres y objetivos jugables. La última misión de cada mundo entrega su núcleo; el
+Cuaternario incluye jefe y fuga final.
+
+ 01     CÁMBRICO                                                                                7 MISIONES
+
+001 | La grieta azul | Aprende a moverte y atraviesa el portal.
+002 | Mar de trilobites | Recoge fósiles entre pozas.
+003 | Corriente inversa | Nada contra corrientes y cambia de ruta.
+004 | Arrecife de burbujas | Usa la burbuja temporal para respirar.
+005 | Caverna de caparazones | Activa dos mecanismos marinos.
+006 | La gran marea | Escapa de una ola y plataformas que ceden.
+007 | Anomalocaris | Esquiva embestidas; activa el núcleo.
+
+ 02     ORDOVÍCICO                                                                              7 MISIONES
+
+008 | Bajo el mar antiguo | Salta entre cornisas sumergidas.
+009 | Espirales profundas | Evita cefalópodos y recoge fósiles.
+010 | Tormenta de arena marina | Cruza con visibilidad reducida.
+011 | Canales cruzados | Alterna corrientes de dos direcciones.
+012 | El arrecife perdido | Encuentra tres interruptores.
+013 | Glaciación | Huye de la caída del nivel marino.
+014 | Cefalópodo gigante | Desvía su embestida hacia obstáculos.
+
+ 03     SILÚRICO                                                                                7 MISIONES
+
+015 | La primera orilla | Alterna zonas terrestres y agua.
+016 | El litoral fracturado | Salta por rocas que se desprenden.
+017 | Pinzas en la niebla | Esquiva euriptéridos en estuarios.
+018 | El jardín diminuto | Cruza vegetación terrestre temprana.
+019 | Túnel del estuario | Resuelve una ruta de marea variable.
+020 | Fuga de la costa | Corre antes de que el agua suba.
+021 | Pterygotus | Esquiva pinzas y aprovecha aperturas.
+
+  Regla de diseño de misiones: alternar precisión, exploración, persecución, acertijo, supervivencia y
+  combate. Integrar tres fósiles opcionales y un desafío de tiempo; ajustar duración con pruebas de juego.
+
+==============================================================================
+SECCIÓN 06
+==============================================================================
+Catálogo de campaña · 2/4
+Propuesta de nombres y objetivos jugables. La última misión de cada mundo entrega su núcleo; el
+Cuaternario incluye jefe y fuga final.
+
+ 04     DEVÓNICO                                                                                7 MISIONES
+
+022 | El mundo de los peces | Cruza un arrecife rocoso.
+023 | Mandíbulas de piedra | Evita peces acorazados.
+024 | Cauce ancestral | Combina saltos y tramos de nado.
+025 | Fósil en la grieta | Escoge una ruta corta o tres fósiles.
+026 | Tierra firme | Sal de una charca hacia la ribera.
+027 | Corriente final | Escapa de una inundación.
+028 | Dunkleosteus | Sobrevive cargas y activa el portal.
+
+ 05     CARBONÍFERO                                                                             8 MISIONES
+
+029 | Bosques gigantes | Aprende a usar lianas y troncos.
+030 | Pantano de raíces | Salta evitando hundirte.
+031 | Alas primitivas | Esquiva insectos de gran tamaño.
+032 | Troncos flotantes | Equilibra el paso sobre agua.
+033 | Lluvia de esporas | Lee plataformas con visibilidad baja.
+034 | Reloj entre helechos | Combina interruptores y relojes.
+035 | El bosque que cae | Escapa de derrumbes encadenados.
+036 | Arthropleura | Supera sus segmentos y rutas alternas.
+
+ 06     PÉRMICO                                                                                 8 MISIONES
+
+037 | Pangea ardiente | Cruza el suelo seco y caliente.
+038 | Cañón rojo | Usa carrera para saltos largos.
+039 | Refugio de sinápsidos | Evita madrigueras y depredadores.
+040 | La presa de sal | Resuelve compuertas bajo presión.
+041 | Tormenta seca | Busca refugio y sigue las señales.
+042 | Falla volcánica | Avanza entre gases y roca caliente.
+043 | El gran morir | Escapa del colapso ambiental.
+044 | Inostrancevia | Provoca ataques y abre paso al núcleo.
+
+  Regla de diseño de misiones: alternar precisión, exploración, persecución, acertijo, supervivencia y
+  combate. Integrar tres fósiles opcionales y un desafío de tiempo; ajustar duración con pruebas de juego.
+
+==============================================================================
+SECCIÓN 07
+==============================================================================
+Catálogo de campaña · 3/4
+Propuesta de nombres y objetivos jugables. La última misión de cada mundo entrega su núcleo; el
+Cuaternario incluye jefe y fuga final.
+
+ 07     TRIÁSICO                                                                                8 MISIONES
+
+045 | Pangea despierta | Cruza dunas y llanuras de ríos.
+046 | Huellas nuevas | Identifica señales de criaturas tempranas.
+047 | Sol implacable | Administra trayectos sin sombra.
+048 | Río estacional | Activa un puente antes de la crecida.
+049 | Sombra de arcosaurio | Evita depredadores en curvas.
+050 | Grieta de lava | Combina carrera con salto alto.
+051 | La última sequía | Huye de plataformas inestables.
+052 | Postosuchus | Lee mordidas y gana distancia.
+
+ 08     JURÁSICO                                                                                8 MISIONES
+
+053 | Bosque de gigantes | Cruza coníferas y huellas de saurópodos.
+054 | Colas del camino | Esquiva grandes herbívoros sin atacarlos.
+055 | Puente de helechos | Recoge tres fósiles entre plataformas.
+056 | Cascada de niebla | Controla saltos con agua descendente.
+057 | Cañón de ecos | Distingue señales sonoras de peligro.
+058 | Rastro del cazador | Usa poderes en una persecución.
+059 | El nido perdido | Resuelve interruptores con peso.
+060 | Allosaurus | Evita mordida, zarpazo y carrera.
+
+ 09     CRETÁCICO TEMPRANO                                                                      8 MISIONES
+
+061 | Primavera antigua | Avanza entre vegetación y riberas.
+062 | Manada en fuga | Atraviesa plataformas móviles.
+063 | Lodo traicionero | Gana impulso fuera del suelo blando.
+064 | Garras veloces | Esquiva ataques de un dromeosáurido.
+065 | Fósiles cruzados | Resuelve una ruta de alto riesgo.
+066 | Puente quebrado | Usa ralentización para cruzar.
+067 | Emboscada en la ribera | Encadena saltos durante la huida.
+068 | Utahraptor | Evita saltos y ataques en dos fases.
+
+  Regla de diseño de misiones: alternar precisión, exploración, persecución, acertijo, supervivencia y
+  combate. Integrar tres fósiles opcionales y un desafío de tiempo; ajustar duración con pruebas de juego.
+
+==============================================================================
+SECCIÓN 08
+==============================================================================
+Catálogo de campaña · 4/4
+Propuesta de nombres y objetivos jugables. La última misión de cada mundo entrega su núcleo; el
+Cuaternario incluye jefe y fuga final.
+
+ 10     CRETÁCICO TARDÍO                                                                        8 MISIONES
+
+069 | De vuelta a casa | Reconoce la región del prólogo.
+070 | Llanura de cuernos | Cruza una manada sin dañarla.
+071 | Río del delta | Evita barro y obstáculos flotantes.
+072 | Cielo inquieto | El reloj acelera la sensación de peligro.
+073 | La primera roca | Escapa de fragmentos de la catástrofe.
+074 | Refugio en ruinas | Libera el acceso al siguiente portal.
+075 | Carrera de la extinción | Corre por un escenario que colapsa.
+076 | Tyrannosaurus rex | Sobrevive al rugido y abre la grieta.
+
+ 11     PALEÓGENO                                                                               8 MISIONES
+
+077 | Después del polvo | Explora un mundo sin dinosaurios no avianos.
+078 | Bosque renacido | Salta por ramas y zonas húmedas.
+079 | Huellas pequeñas | Evita mamíferos tempranos.
+080 | El lago silencioso | Cruza islotes y canales.
+081 | Ave territorial | Esquiva embestidas sin dañar el nido.
+082 | Franjas de lluvia | Usa el clima para planificar la ruta.
+083 | La memoria del mundo | Activa tres fragmentos de la piedra.
+084 | Gastornis | Esquiva su defensa territorial.
+
+ 12     NEÓGENO                                                                                 8 MISIONES
+
+085 | Pastizales abiertos | Corre y encadena saltos largos.
+086 | El río de polvo | Evita erosión y repisas que caen.
+087 | Huellas de mamíferos | Cruza rutas de animales locales.
+088 | Llanura en llamas | Encuentra pasos seguros antes del cierre.
+089 | Pico entre sombras | Esquiva acechos de aves terrestres.
+090 | Cañón del viento | Aprovecha corrientes y saltos precisos.
+091 | La piedra incompleta | Recoge fragmentos opcionales.
+092 | Kelenken | Lee sus carreras y ataques del pico.
+
+ 13     CUATERNARIO                                                                             8 MISIONES
+
+093 | La gran helada | Aprende a frenar en el hielo.
+094 | Pasos de mamut | Evita grietas y animales en movimiento.
+095 | Cueva de escarcha | Resuelve interruptores helados.
+096 | Avalancha | Corre mientras cae la nieve.
+097 | Último refugio | Elige ruta de fósiles o salida segura.
+098 | Puerta de las eras | Combina habilidades desbloqueadas.
+099 | Smilodon | Evita emboscadas desde cobertura.
+100 | El último segundo | Cierra la anomalía y supera la fuga final.
+
+==============================================================================
+SECCIÓN 09
+==============================================================================
+Habilidades, jefes y recompensas
+La campaña introduce una mecánica nueva por capítulo y vuelve a combinarla en desafíos posteriores.
+Habilidades y potenciadores
+Carrera / salto
+Control de altura y distancia; dominar el
+impulso es clave.
+Mordida / coletazo
+Ofensiva y objetos rompibles; evitar que sea un
+juego de golpes repetitivos.
+Burbuja temporal
+Permite atravesar niveles sumergidos sin
+alterar la fisiología del protagonista.
+Ralentización
+Afecta peligros móviles durante pocos
+segundos, no el reloj principal.
+Impulso temporal
+Avance breve para grietas; tiene enfriamiento y
+coste de energía.
+Relojes y escudo
++5 o +10 s con tope por misión; escudo
+absorbe un golpe. Se colocan como decisiones
+de ruta.
+Reglas de enfrentamiento
+Dos o tres patrones. Un jefe anuncia su ataque visual y sonoramente. El jugador esquiva, activa
+mecanismos o ataca en ventanas cortas.
+Cada jefe conserva identidad. Ejemplo: Anomalocaris = curvas de nado; Allosaurus =
+persecución; T. rex = rugido, mordida y pisotón. No es necesario matar a todas las criaturas.
+Guardado y récord. Registrar mejor tiempo restante y medallas por misión; una estrella por
+completar, otra por los tres fósiles y una tercera por la marca objetivo. Sin penalizar colecciones
+previamente guardadas.
+Motivación a largo plazo
+100 misiones, hasta 300 fósiles de misión, 13 núcleos, reliquias narrativas, récords y desbloqueos
+cosméticos. Fosilario con fichas de ubicación, edad, rasgos y curiosidades; las fichas distinguen
+reconstrucción científica de mecánica ficticia.
+
+==============================================================================
+SECCIÓN 10
+==============================================================================
+13 pruebas de supervivencia
+Propuesta de encuentros arcade. Ataques, patrones y funciones de los animales son ficciones jugables,
+no reconstrucciones de su conducta histórica.
+
+ JEFE                             PATRÓN                                        RESPUESTA
+
+ 01 Anomalocaris                  Ondas de nado y embestida curva.              Cambiar altura y activar dos consolas.
+
+ 02 Nautiloideo ortocónico Desplazamiento horizontal y chorro.                  Usar refugios, activar válvula de
+                                                                                marea.
+
+ 03 Pterygotus                    Pinzas que se abren y barridos de cola.       Saltar o cambiar de carril en el agua.
+
+ 04 Dunkleosteus                  Cargas rectas y mordida avisada.              Esquivar y dirigirlo a una pared.
+
+ 05 Arthropleura                  Barrido de suelo con cuerpo                   Subir plataformas y avanzar por
+                                  segmentado.                                   tramos.
+
+ 06 Inostrancevia                 Acecho desde rocas y carrera.                 Esperar su recuperación y crear
+                                                                                distancia.
+
+ 07 Postosuchus                   Mordidas seguidas de embestidas.              Retroceder, saltar y activar el cierre.
+
+ 08 Allosaurus                    Zarpazo, carrera y caída de ramas.            Leer aviso, usar altura y contraatacar.
+
+ 09 Utahraptor                    Saltos diagonales y ataque rápido.            Mantener movilidad y usar el impulso.
+
+ 10 T. rex                        Rugido, mordida y pisotón.                    Refugiarse, evadir y alcanzar la grieta.
+
+ 11 Gastornis                     Defensa del territorio y picotazo ficticio.   Evitar el nido y abrir ruta de salida.
+
+ 12 Kelenken                      Carreras y ataques con el pico.               Cambiar de ruta, saltar y esquivar.
+
+ 13 Smilodon                      Emboscada desde cobertura.                    Atender las señales y romper el
+                                                                                acecho.
+
+  Regla de encuentro: el temporizador sigue activo; el jefe puede ceder o ser superado sin violencia
+  explícita. Su derrota habilita el núcleo del mundo. El último jefe no sustituye la misión de cierre: el
+  jugador aún debe alcanzar el portal final.
+
+==============================================================================
+SECCIÓN 11
+==============================================================================
+Ejemplo: Puente de helechos
+Ficha propuesta de misión 8-3, pensada para que un desarrollador pueda construir y ajustar un primer
+nivel de plataformas.
+Configuración inicial
+Ambiente Jurásico tardío, bosque de coníferas y helechos.
+Temporizador 90 s; objetivo de medalla: terminar con al menos 20 s.
+Salud 3 corazones; 1 daño por golpe con invulnerabilidad breve.
+Objetivo Llegar al portal; fósiles 0/3 opcionales; reloj +5 s opcional.
+Enemigo Depredador local de patrulla; su ataque tiene señal de aviso.
+Ruta del nivel y decisiones
+1. ENTRADA
+Zona segura para identificar el reloj y el salto.
+2. RAMA SUPERIOR
+Dos plataformas: ruta larga con fósil y reloj.
+3. SUELO
+Ruta rápida con depredador; evitarlo o usar
+coletazo.
+4. CORNISA
+Último fósil, salto preciso y acceso al portal.
+Ejemplo de balance y estados
+El trayecto directo debe dejar tiempo de sobra para principiantes que llegan al portal. La ruta completa
+exige aprovechar carrera, salto alto y relojes, pero nunca depender del azar. Si el personaje llega al
+portal a 00:00, la derrota tiene prioridad. La simulación se detiene al pausar.
+Prueba de aceptación del prototipo
+Jugar tres veces: (1) completar sin fósiles; (2) completar con tres y superar la marca; (3) permanecer
+inmóvil hasta 00:00 y verificar muerte/reinicio. Asegurar que un mismo fósil no pueda incrementar el
+progreso dos veces.
+
+==============================================================================
+SECCIÓN 12
+==============================================================================
+Identidad retro y legibilidad
+Propuesta de dirección visual para producir assets originales, consistente entre mundos y pantallas.
+#19343C #2A7971 #87CE68 #E3B06D #9F6238 #E66A50 #85B6D4 #F7F5ED
+Arte de juego
+Pixel art 16-bit. Resolución lógica propuesta 480×270 (16:9), escalado entero sin suavizar.
+Personaje con silueta pequeña y expresiva frente a enemigos grandes.
+Mundos reconocibles. Paletas diferenciadas: turquesas oceánicos, verdes del
+Carbonífero/Jurásico, ocres del Pérmico, ámbar del impacto y azules de glaciación.
+Animación. Idle, carrera, salto, caída, ataque, golpe, muerte y portal; jefes con anticipación.
+Partículas y cámara nunca deben esconder plataformas.
+Audio. Temas chiptune originales por mundo con tempo e instrumentación propios; música de
+jefe y señal de urgencia con los últimos segundos. Efectos de salto, daño, reloj, fósil y portal.
+Interfaces
+HUD durante misión
+Salud, tiempo dominante, fósiles, pausa y
+controles. Barra de jefe solo durante su
+encuentro.
+Atlas y resultados
+Mundos bloqueados, medallas, récords, botón
+siguiente y reintento inmediato.
+Fosilario
+Ficha legible de especie y época, región, dieta
+cuando documentada y arte conceptual.
+Accesibilidad
+Contraste, tamaño de botones configurable,
+vibración opcional, señales de tiempo visuales
+y sonoras.
+
+==============================================================================
+SECCIÓN 13
+==============================================================================
+Inicio y selección
+Prototipos 01-02. El menú comunica la amenaza; el atlas favorece el progreso cronológico.
+01 / Menú principal
+Inicio, continuación, fosilario y opciones; meteorito y portal anticipan el conflicto.
+02 / Atlas temporal
+Selección de los 13 mundos agrupados en tres eras; bloqueo y progreso visibles.
+
+==============================================================================
+SECCIÓN 14
+==============================================================================
+Jugabilidad y variedad
+Prototipos 03-04. Dos biomas con la misma gramática de HUD y controles.
+03 / Plataformas del Jurásico
+Plataformas elevadas, fósiles, reloj adicional, ruta al portal y depredador.
+04 / Cámbrico bajo el agua
+Burbuja temporal, corrientes, fauna marina y rutas sumergidas; fósiles opcionales.
+
+==============================================================================
+SECCIÓN 15
+==============================================================================
+Jefe y derrota
+Prototipos 05-06. El riesgo permanece incluso durante el combate.
+05 / Jefe del Cretácico tardío
+T. rex, ataques anticipados, barra de jefe y tiempo en rojo. El portal es la salida.
+06 / Tiempo agotado
+00:00 termina el intento y ofrece reintento inmediato sin ocultar la causa de derrota.
+
+==============================================================================
+SECCIÓN 16
+==============================================================================
+Resultados y conocimiento
+Prototipos 07-08. Progreso persistente y curiosidad paleontológica.
+07 / Misión completada
+Reconoce medallas, fósiles, tiempo restante, récord y continuidad.
+08 / Fosilario
+Ficha ilustrada con edad y procedencia; desbloqueo de criaturas vistas durante la campaña.
+
+==============================================================================
+SECCIÓN 17
+==============================================================================
+De concepto a juego
+Primer objetivo: validar que el reloj y la jugabilidad realmente generan diversión antes de producir 100
+misiones.
+Primera versión jugable (propuesta de alcance)
+Vertical slice. Cinco misiones: prólogo, Cámbrico acuático, Jurásico de plataformas, jefe T. rex y
+salida de emergencia. Incluir HUD, muerte por tiempo, guardado y récord.
+Editor de niveles. Datos de misión: mundo, región, fecha aproximada, límite, aparición,
+plataformas, enemigos, fósiles, operaciones del portal y objetivos. Estructura repetible para
+producción.
+Validar diversión. Tiempo de primer intento, porcentaje de reintentos, muertes por peligro vs.
+tiempo y claridad de HUD. Revisar mapas si parecen injustos.
+Producción posterior. Entregar mundos por bloques; crear biblioteca de tiles/sprites, patrones de
+enemigos, música y pruebas automatizadas de reglas. Campaña de 100 niveles no es un
+compromiso de calendario.
+Criterios de aceptación
+Reloj y pausa. A cero se pierde; pausa y reinicio correctos; no hay victoria simultánea con derrota.
+Controles y colisiones. Saltos responsivos, hitboxes coherentes, no se atraviesan plataformas ni se
+bloquea el portal por error.
+Persistencia y contenido. Desbloqueo/medallas se guardan y los fósiles no se duplican; cada nivel
+usa fauna, periodo y región compatibles.
+Referencias de contexto científico
+International Commission on Stratigraphy. International Chronostratigraphic Chart, 2023/09.
+https://stratigraphy.org/ICSchart/ChronostratChart2023-09.pdf
+National Park Service. Dinosaurs through Geologic Time.
+https://home.nps.gov/subjects/fossils/dinosaurs.htm
+National Park Service. Fossils Through Geologic Time.
+https://www.nps.gov/subjects/fossils/fossils-through-geologic-time.htm
+National Park Service. Cenozoic Era.
+https://www.nps.gov/articles/000/cenozoic-era.htm
+American Museum of Natural History. T. rex Educator’s Guide. (68-66 Ma)
+https://www.amnh.org/content/download/242887/4197931/file/t.-rex-educator%27s-guide.pdf
+Estado: GDD inicial y mockups estáticos originales, no capturas de un juego ya implementado. Escala, cronología
+fina, regiones y conducta de cada taxón requieren validación paleontológica antes de producción.

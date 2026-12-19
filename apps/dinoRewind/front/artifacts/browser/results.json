@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "checks": {
+    "canvas": 1,
+    "horizontalOverflow": false,
+    "controls": 7,
+    "body": "01\nMISIÓN 1\nLa grieta azul\nfavorite\n3\ntimer\n75\npets\n0\npause\nAprende a moverte y atraviesa el portal.\nbolt\nchevron_left\nchevron_right\nkeyboard_arrow_up\nkeyboard_arrow_down\nbolt\nL\nflash_on\nJ\narrow_upward\nK"
+  },
+  "pausedTimer": "75",
+  "errors": []
+}

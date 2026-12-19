@@ -1,0 +1,523 @@
+{
+  "worlds": {
+    "w1": {
+      "name": "Cambrian",
+      "era": "Paleozoic",
+      "age": "539–485 Ma"
+    },
+    "w2": {
+      "name": "Ordovician",
+      "era": "Paleozoic",
+      "age": "485–444 Ma"
+    },
+    "w3": {
+      "name": "Silurian",
+      "era": "Paleozoic",
+      "age": "444–419 Ma"
+    },
+    "w4": {
+      "name": "Devonian",
+      "era": "Paleozoic",
+      "age": "419–359 Ma"
+    },
+    "w5": {
+      "name": "Carboniferous",
+      "era": "Paleozoic",
+      "age": "359–299 Ma"
+    },
+    "w6": {
+      "name": "Permian",
+      "era": "Paleozoic",
+      "age": "299–252 Ma"
+    },
+    "w7": {
+      "name": "Triassic",
+      "era": "Mesozoic",
+      "age": "252–201 Ma"
+    },
+    "w8": {
+      "name": "Jurassic",
+      "era": "Mesozoic",
+      "age": "201–145 Ma"
+    },
+    "w9": {
+      "name": "Early Cretaceous",
+      "era": "Mesozoic",
+      "age": "145–100.5 Ma"
+    },
+    "w10": {
+      "name": "Late Cretaceous",
+      "era": "Mesozoic",
+      "age": "100.5–66 Ma"
+    },
+    "w11": {
+      "name": "Paleogene",
+      "era": "Cenozoic",
+      "age": "66–23 Ma"
+    },
+    "w12": {
+      "name": "Neogene",
+      "era": "Cenozoic",
+      "age": "23–2.58 Ma"
+    },
+    "w13": {
+      "name": "Quaternary",
+      "era": "Cenozoic",
+      "age": "2.58 Ma–0"
+    }
+  },
+  "missions": {
+    "m1": {
+      "name": "The Blue Rift",
+      "objective": "Learn to move and cross the portal."
+    },
+    "m2": {
+      "name": "Sea of Trilobites",
+      "objective": "Collect fossils between tidal pools."
+    },
+    "m3": {
+      "name": "Reverse Current",
+      "objective": "Swim against currents and change routes."
+    },
+    "m4": {
+      "name": "Bubble Reef",
+      "objective": "Use the time bubble to breathe."
+    },
+    "m5": {
+      "name": "Cavern of Shells",
+      "objective": "Activate two marine mechanisms."
+    },
+    "m6": {
+      "name": "The Great Tide",
+      "objective": "Escape a wave and crumbling platforms."
+    },
+    "m7": {
+      "name": "Anomalocaris",
+      "objective": "Dodge charges and activate the core."
+    },
+    "m8": {
+      "name": "Beneath the Ancient Sea",
+      "objective": "Jump between submerged ledges."
+    },
+    "m9": {
+      "name": "Deep Spirals",
+      "objective": "Avoid cephalopods and collect fossils."
+    },
+    "m10": {
+      "name": "Seabed Sandstorm",
+      "objective": "Cross through reduced visibility."
+    },
+    "m11": {
+      "name": "Crossing Channels",
+      "objective": "Alternate currents flowing in two directions."
+    },
+    "m12": {
+      "name": "The Lost Reef",
+      "objective": "Find three switches."
+    },
+    "m13": {
+      "name": "Glaciation",
+      "objective": "Flee the falling sea level."
+    },
+    "m14": {
+      "name": "Giant Cephalopod",
+      "objective": "Divert its charge toward obstacles."
+    },
+    "m15": {
+      "name": "The First Shore",
+      "objective": "Alternate land and water sections."
+    },
+    "m16": {
+      "name": "The Fractured Coast",
+      "objective": "Jump across rocks that break away."
+    },
+    "m17": {
+      "name": "Claws in the Mist",
+      "objective": "Dodge eurypterids in estuaries."
+    },
+    "m18": {
+      "name": "The Tiny Garden",
+      "objective": "Cross early land vegetation."
+    },
+    "m19": {
+      "name": "Estuary Tunnel",
+      "objective": "Solve a route with a changing tide."
+    },
+    "m20": {
+      "name": "Coastal Escape",
+      "objective": "Run before the water rises."
+    },
+    "m21": {
+      "name": "Pterygotus",
+      "objective": "Dodge its claws and exploit openings."
+    },
+    "m22": {
+      "name": "The World of Fish",
+      "objective": "Cross a rocky reef."
+    },
+    "m23": {
+      "name": "Jaws of Stone",
+      "objective": "Avoid armored fish."
+    },
+    "m24": {
+      "name": "Ancestral Channel",
+      "objective": "Combine jumps and swimming sections."
+    },
+    "m25": {
+      "name": "Fossil in the Rift",
+      "objective": "Choose a shortcut or three fossils."
+    },
+    "m26": {
+      "name": "Solid Ground",
+      "objective": "Leave a pool and reach the riverbank."
+    },
+    "m27": {
+      "name": "Final Current",
+      "objective": "Escape a flood."
+    },
+    "m28": {
+      "name": "Dunkleosteus",
+      "objective": "Survive charges and activate the portal."
+    },
+    "m29": {
+      "name": "Giant Forests",
+      "objective": "Learn to use vines and logs."
+    },
+    "m30": {
+      "name": "Root Swamp",
+      "objective": "Jump without sinking."
+    },
+    "m31": {
+      "name": "Primitive Wings",
+      "objective": "Dodge giant insects."
+    },
+    "m32": {
+      "name": "Floating Logs",
+      "objective": "Balance your way over water."
+    },
+    "m33": {
+      "name": "Spore Rain",
+      "objective": "Read platforms in low visibility."
+    },
+    "m34": {
+      "name": "Clock Among Ferns",
+      "objective": "Combine switches and clocks."
+    },
+    "m35": {
+      "name": "The Falling Forest",
+      "objective": "Escape a chain of collapses."
+    },
+    "m36": {
+      "name": "Arthropleura",
+      "objective": "Overcome its segments and alternate routes."
+    },
+    "m37": {
+      "name": "Burning Pangaea",
+      "objective": "Cross the dry, hot ground."
+    },
+    "m38": {
+      "name": "Red Canyon",
+      "objective": "Use running speed for long jumps."
+    },
+    "m39": {
+      "name": "Synapsid Refuge",
+      "objective": "Avoid burrows and predators."
+    },
+    "m40": {
+      "name": "The Salt Dam",
+      "objective": "Solve floodgates under pressure."
+    },
+    "m41": {
+      "name": "Dry Storm",
+      "objective": "Find shelter and follow the signals."
+    },
+    "m42": {
+      "name": "Volcanic Fault",
+      "objective": "Advance through gas and hot rock."
+    },
+    "m43": {
+      "name": "The Great Dying",
+      "objective": "Escape the environmental collapse."
+    },
+    "m44": {
+      "name": "Inostrancevia",
+      "objective": "Bait attacks and clear a path to the core."
+    },
+    "m45": {
+      "name": "Pangaea Awakens",
+      "objective": "Cross dunes and river plains."
+    },
+    "m46": {
+      "name": "New Footprints",
+      "objective": "Read the signs of early creatures."
+    },
+    "m47": {
+      "name": "Relentless Sun",
+      "objective": "Manage routes without shade."
+    },
+    "m48": {
+      "name": "Seasonal River",
+      "objective": "Activate a bridge before the flood."
+    },
+    "m49": {
+      "name": "Archosaur Shadow",
+      "objective": "Avoid predators around bends."
+    },
+    "m50": {
+      "name": "Lava Rift",
+      "objective": "Combine running and high jumps."
+    },
+    "m51": {
+      "name": "The Last Drought",
+      "objective": "Flee unstable platforms."
+    },
+    "m52": {
+      "name": "Postosuchus",
+      "objective": "Read its bites and gain distance."
+    },
+    "m53": {
+      "name": "Forest of Giants",
+      "objective": "Cross conifers and sauropod tracks."
+    },
+    "m54": {
+      "name": "Tails on the Trail",
+      "objective": "Dodge large herbivores without attacking them."
+    },
+    "m55": {
+      "name": "Fern Bridge",
+      "objective": "Collect three fossils between platforms."
+    },
+    "m56": {
+      "name": "Mistfall",
+      "objective": "Control jumps through descending water."
+    },
+    "m57": {
+      "name": "Echo Canyon",
+      "objective": "Distinguish the sounds that warn of danger."
+    },
+    "m58": {
+      "name": "Hunter's Trail",
+      "objective": "Use powers during a chase."
+    },
+    "m59": {
+      "name": "The Lost Nest",
+      "objective": "Solve pressure switches."
+    },
+    "m60": {
+      "name": "Allosaurus",
+      "objective": "Avoid bites, claws and charges."
+    },
+    "m61": {
+      "name": "Ancient Spring",
+      "objective": "Advance through vegetation and riverbanks."
+    },
+    "m62": {
+      "name": "Fleeing Herd",
+      "objective": "Cross moving platforms."
+    },
+    "m63": {
+      "name": "Treacherous Mud",
+      "objective": "Build momentum away from soft ground."
+    },
+    "m64": {
+      "name": "Swift Claws",
+      "objective": "Dodge a dromaeosaur's attacks."
+    },
+    "m65": {
+      "name": "Crossed Fossils",
+      "objective": "Solve a high-risk route."
+    },
+    "m66": {
+      "name": "Broken Bridge",
+      "objective": "Use slow time to cross."
+    },
+    "m67": {
+      "name": "Riverbank Ambush",
+      "objective": "Chain jumps during an escape."
+    },
+    "m68": {
+      "name": "Utahraptor",
+      "objective": "Avoid jumps and two-stage attacks."
+    },
+    "m69": {
+      "name": "Back Home",
+      "objective": "Recognize the region from the prologue."
+    },
+    "m70": {
+      "name": "Plain of Horns",
+      "objective": "Cross a herd without harming it."
+    },
+    "m71": {
+      "name": "Delta River",
+      "objective": "Avoid mud and floating obstacles."
+    },
+    "m72": {
+      "name": "Restless Sky",
+      "objective": "The clock heightens the sense of danger."
+    },
+    "m73": {
+      "name": "The First Rock",
+      "objective": "Escape fragments of the catastrophe."
+    },
+    "m74": {
+      "name": "Ruined Shelter",
+      "objective": "Clear access to the next portal."
+    },
+    "m75": {
+      "name": "Extinction Run",
+      "objective": "Race through a collapsing landscape."
+    },
+    "m76": {
+      "name": "Tyrannosaurus rex",
+      "objective": "Survive the roar and open the rift."
+    },
+    "m77": {
+      "name": "After the Dust",
+      "objective": "Explore a world without non-avian dinosaurs."
+    },
+    "m78": {
+      "name": "Reborn Forest",
+      "objective": "Jump across branches and wet ground."
+    },
+    "m79": {
+      "name": "Small Footprints",
+      "objective": "Avoid early mammals."
+    },
+    "m80": {
+      "name": "The Silent Lake",
+      "objective": "Cross islets and channels."
+    },
+    "m81": {
+      "name": "Territorial Bird",
+      "objective": "Dodge charges without harming the nest."
+    },
+    "m82": {
+      "name": "Bands of Rain",
+      "objective": "Use the weather to plan your route."
+    },
+    "m83": {
+      "name": "The World's Memory",
+      "objective": "Activate three fragments of the stone."
+    },
+    "m84": {
+      "name": "Gastornis",
+      "objective": "Dodge its territorial defense."
+    },
+    "m85": {
+      "name": "Open Grasslands",
+      "objective": "Run and chain long jumps."
+    },
+    "m86": {
+      "name": "The River of Dust",
+      "objective": "Avoid erosion and falling ledges."
+    },
+    "m87": {
+      "name": "Mammal Tracks",
+      "objective": "Cross the paths of local animals."
+    },
+    "m88": {
+      "name": "Plain of Fire",
+      "objective": "Find safe passages before they close."
+    },
+    "m89": {
+      "name": "Beak in the Shadows",
+      "objective": "Dodge stalking ground birds."
+    },
+    "m90": {
+      "name": "Wind Canyon",
+      "objective": "Use currents and precise jumps."
+    },
+    "m91": {
+      "name": "The Incomplete Stone",
+      "objective": "Collect optional fragments."
+    },
+    "m92": {
+      "name": "Kelenken",
+      "objective": "Read its runs and beak attacks."
+    },
+    "m93": {
+      "name": "The Great Freeze",
+      "objective": "Learn to brake on ice."
+    },
+    "m94": {
+      "name": "Mammoth Steps",
+      "objective": "Avoid cracks and moving animals."
+    },
+    "m95": {
+      "name": "Frost Cave",
+      "objective": "Solve icy switches."
+    },
+    "m96": {
+      "name": "Avalanche",
+      "objective": "Run as the snow falls."
+    },
+    "m97": {
+      "name": "The Last Refuge",
+      "objective": "Choose the fossil route or a safe exit."
+    },
+    "m98": {
+      "name": "Gate of the Ages",
+      "objective": "Combine unlocked abilities."
+    },
+    "m99": {
+      "name": "Smilodon",
+      "objective": "Avoid ambushes from cover."
+    },
+    "m100": {
+      "name": "The Last Second",
+      "objective": "Close the anomaly and survive the final escape."
+    }
+  },
+  "species": {
+    "trilobite": "Trilobita",
+    "opabinia": "Opabinia",
+    "anomalocaris": "Anomalocaris",
+    "orthoceratida": "Orthoceratida",
+    "orthocone": "Orthoceratida",
+    "eurypterid": "Eurypterida",
+    "pterygotus": "Pterygotus",
+    "cladoselache": "Cladoselache",
+    "dunkleosteus": "Dunkleosteus",
+    "meganeura": "Meganeura",
+    "arthropleura": "Arthropleura",
+    "scutosaurus": "Scutosaurus",
+    "inostrancevia": "Inostrancevia",
+    "coelophysis": "Coelophysis",
+    "placerias": "Placerias",
+    "postosuchus": "Postosuchus",
+    "ceratosaurus": "Ceratosaurus",
+    "stegosaurus": "Stegosaurus",
+    "diplodocus": "Diplodocus",
+    "allosaurus": "Allosaurus",
+    "gastonia": "Gastonia",
+    "iguanacolossus": "Iguanacolossus",
+    "utahraptor": "Utahraptor",
+    "triceratops": "Triceratops",
+    "ankylosaurus": "Ankylosaurus",
+    "trex": "Tyrannosaurus rex",
+    "propalaeotherium": "Propalaeotherium",
+    "lophiodon": "Lophiodon",
+    "gastornis": "Gastornis",
+    "astrapotherium": "Astrapotherium",
+    "miotypotherium": "Miotypotherium",
+    "kelenken": "Kelenken",
+    "mammuthus": "Mammuthus",
+    "bison": "Bison antiquus",
+    "smilodon": "Smilodon"
+  },
+  "story": {
+    "w1": "In the Cambrian seas of Laurentia, the first shard of the Chrono Core glows among strange swimmers. Gather clues in the Burgess Shale and keep moving.",
+    "w2": "The Ordovician opens into a vast ocean. Straight-shelled cephalopods drift overhead while the trail leads toward the next core fragment.",
+    "w3": "Silurian reefs shelter scorpion-like eurypterids. The fragment is close, but the tide is turning.",
+    "w4": "Armored fish rule the Devonian waters. Cross the shallows and rocky shelves to recover the shard before the current closes in.",
+    "w5": "Carboniferous forests tower over giant millipedes. The air hums with wings, and the shard waits beyond the coal-lit ridge.",
+    "w6": "The Permian grows harsh. Gorgonopsians stalk the dry plains under a restless sky. Find the core piece and press on.",
+    "w7": "Triassic rivers cut through red earth. Pseudosuchians patrol the banks as the trail descends toward the next rendezvous.",
+    "w8": "In the Jurassic, long-necked giants shake the ground. The shard lies in the shadow of the great predators; watch their warnings.",
+    "w9": "Early Cretaceous fern plains hide swift raptors. The next fragment shines near Utah's ancient floodplains.",
+    "w10": "The Late Cretaceous sky darkens. Tyrannosaurs and triceratops share the land as the Chrono Core's pulse grows stronger.",
+    "w11": "After the great extinction, Paleogene forests belong to birds and early mammals. The shard rests where new life takes root.",
+    "w12": "Neogene grasslands stretch to the horizon. Terror birds and growing herds guard the path to the next core.",
+    "w13": "In the Pleistocene, ice and sabertooths shape the last leg of the journey. Recover the final shard and carry life's memory home."
+  }
+}

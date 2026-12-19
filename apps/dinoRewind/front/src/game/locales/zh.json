@@ -1,0 +1,523 @@
+{
+  "worlds": {
+    "w1": {
+      "name": "寒武纪",
+      "era": "古生代",
+      "age": "5.39亿—4.85亿年前"
+    },
+    "w2": {
+      "name": "奥陶纪",
+      "era": "古生代",
+      "age": "4.85亿—4.44亿年前"
+    },
+    "w3": {
+      "name": "志留纪",
+      "era": "古生代",
+      "age": "4.44亿—4.19亿年前"
+    },
+    "w4": {
+      "name": "泥盆纪",
+      "era": "古生代",
+      "age": "4.19亿—3.59亿年前"
+    },
+    "w5": {
+      "name": "石炭纪",
+      "era": "古生代",
+      "age": "3.59亿—2.99亿年前"
+    },
+    "w6": {
+      "name": "二叠纪",
+      "era": "古生代",
+      "age": "2.99亿—2.52亿年前"
+    },
+    "w7": {
+      "name": "三叠纪",
+      "era": "中生代",
+      "age": "2.52亿—2.01亿年前"
+    },
+    "w8": {
+      "name": "侏罗纪",
+      "era": "中生代",
+      "age": "2.01亿—1.45亿年前"
+    },
+    "w9": {
+      "name": "早白垩世",
+      "era": "中生代",
+      "age": "1.45亿—1.005亿年前"
+    },
+    "w10": {
+      "name": "晚白垩世",
+      "era": "中生代",
+      "age": "1.005亿—6600万年前"
+    },
+    "w11": {
+      "name": "古近纪",
+      "era": "新生代",
+      "age": "6600万—2300万年前"
+    },
+    "w12": {
+      "name": "新近纪",
+      "era": "新生代",
+      "age": "2300万—258万年前"
+    },
+    "w13": {
+      "name": "第四纪",
+      "era": "新生代",
+      "age": "258万年前至今"
+    }
+  },
+  "missions": {
+    "m1": {
+      "name": "蓝色裂隙",
+      "objective": "学习移动并穿过传送门。"
+    },
+    "m2": {
+      "name": "三叶虫之海",
+      "objective": "在潮池之间收集化石。"
+    },
+    "m3": {
+      "name": "逆流",
+      "objective": "逆着水流游泳并切换路线。"
+    },
+    "m4": {
+      "name": "气泡礁",
+      "objective": "利用时间气泡呼吸。"
+    },
+    "m5": {
+      "name": "贝壳洞穴",
+      "objective": "启动两个海洋机关。"
+    },
+    "m6": {
+      "name": "巨潮",
+      "objective": "逃离海浪和坍塌的平台。"
+    },
+    "m7": {
+      "name": "Anomalocaris",
+      "objective": "躲开冲撞并启动核心。"
+    },
+    "m8": {
+      "name": "远古海底",
+      "objective": "在水下岩台之间跳跃。"
+    },
+    "m9": {
+      "name": "深海螺旋",
+      "objective": "避开头足类动物并收集化石。"
+    },
+    "m10": {
+      "name": "海底沙暴",
+      "objective": "穿越能见度低的区域。"
+    },
+    "m11": {
+      "name": "交错水道",
+      "objective": "交替利用两个方向的水流。"
+    },
+    "m12": {
+      "name": "失落的礁石",
+      "objective": "找到三个开关。"
+    },
+    "m13": {
+      "name": "冰川降临",
+      "objective": "赶在海平面下降前逃离。"
+    },
+    "m14": {
+      "name": "巨型头足类",
+      "objective": "将它的冲撞引向障碍物。"
+    },
+    "m15": {
+      "name": "最初的岸边",
+      "objective": "交替穿越陆地和水域。"
+    },
+    "m16": {
+      "name": "破碎海岸",
+      "objective": "跳过不断崩落的岩石。"
+    },
+    "m17": {
+      "name": "雾中利钳",
+      "objective": "在河口躲避海蝎。"
+    },
+    "m18": {
+      "name": "小小花园",
+      "objective": "穿过早期陆生植物。"
+    },
+    "m19": {
+      "name": "河口隧道",
+      "objective": "随着潮汐变化找到通路。"
+    },
+    "m20": {
+      "name": "海岸逃生",
+      "objective": "在水位上涨前奔跑。"
+    },
+    "m21": {
+      "name": "Pterygotus",
+      "objective": "躲开它的钳子并利用空隙。"
+    },
+    "m22": {
+      "name": "鱼类世界",
+      "objective": "穿过岩礁。"
+    },
+    "m23": {
+      "name": "石之巨颚",
+      "objective": "避开盾皮鱼。"
+    },
+    "m24": {
+      "name": "远古水道",
+      "objective": "结合跳跃和游泳。"
+    },
+    "m25": {
+      "name": "裂隙中的化石",
+      "objective": "选择捷径或三块化石。"
+    },
+    "m26": {
+      "name": "坚实大地",
+      "objective": "离开水池，到达河岸。"
+    },
+    "m27": {
+      "name": "最后的水流",
+      "objective": "逃离洪水。"
+    },
+    "m28": {
+      "name": "Dunkleosteus",
+      "objective": "躲过冲撞并启动传送门。"
+    },
+    "m29": {
+      "name": "巨木森林",
+      "objective": "学习使用藤蔓和原木。"
+    },
+    "m30": {
+      "name": "树根沼泽",
+      "objective": "跳跃前进，不要下沉。"
+    },
+    "m31": {
+      "name": "原始之翼",
+      "objective": "躲开巨型昆虫。"
+    },
+    "m32": {
+      "name": "漂浮的原木",
+      "objective": "保持平衡，越过水面。"
+    },
+    "m33": {
+      "name": "孢子雨",
+      "objective": "在低能见度下辨认平台。"
+    },
+    "m34": {
+      "name": "蕨丛中的时钟",
+      "objective": "结合使用开关和时钟。"
+    },
+    "m35": {
+      "name": "倒塌的森林",
+      "objective": "逃离接连不断的坍塌。"
+    },
+    "m36": {
+      "name": "Arthropleura",
+      "objective": "越过它的体节并切换路线。"
+    },
+    "m37": {
+      "name": "燃烧的盘古大陆",
+      "objective": "穿过干燥炎热的地面。"
+    },
+    "m38": {
+      "name": "红色峡谷",
+      "objective": "利用奔跑速度进行远跳。"
+    },
+    "m39": {
+      "name": "合弓类庇护所",
+      "objective": "避开洞穴和捕食者。"
+    },
+    "m40": {
+      "name": "盐之堤坝",
+      "objective": "在压力下解开水闸机关。"
+    },
+    "m41": {
+      "name": "干燥风暴",
+      "objective": "寻找庇护并跟随标记。"
+    },
+    "m42": {
+      "name": "火山断层",
+      "objective": "穿过气体和灼热岩石。"
+    },
+    "m43": {
+      "name": "大灭绝",
+      "objective": "逃离环境崩溃。"
+    },
+    "m44": {
+      "name": "Inostrancevia",
+      "objective": "引诱攻击，清出通往核心的道路。"
+    },
+    "m45": {
+      "name": "盘古大陆苏醒",
+      "objective": "穿过沙丘和河流平原。"
+    },
+    "m46": {
+      "name": "新的足迹",
+      "objective": "辨认早期生物留下的痕迹。"
+    },
+    "m47": {
+      "name": "无情烈日",
+      "objective": "规划没有阴凉处的路线。"
+    },
+    "m48": {
+      "name": "季节性河流",
+      "objective": "在洪水到来前启动桥梁。"
+    },
+    "m49": {
+      "name": "主龙之影",
+      "objective": "避开转弯处的捕食者。"
+    },
+    "m50": {
+      "name": "熔岩裂隙",
+      "objective": "结合奔跑和高跳。"
+    },
+    "m51": {
+      "name": "最后的干旱",
+      "objective": "逃离不稳的平台。"
+    },
+    "m52": {
+      "name": "Postosuchus",
+      "objective": "预判它的撕咬并拉开距离。"
+    },
+    "m53": {
+      "name": "巨兽之林",
+      "objective": "穿过针叶林和蜥脚类足迹。"
+    },
+    "m54": {
+      "name": "路上的巨尾",
+      "objective": "躲开大型食草动物，不要攻击它们。"
+    },
+    "m55": {
+      "name": "蕨类之桥",
+      "objective": "在平台之间收集三块化石。"
+    },
+    "m56": {
+      "name": "雾瀑",
+      "objective": "在落水中控制跳跃。"
+    },
+    "m57": {
+      "name": "回声峡谷",
+      "objective": "分辨预示危险的声音。"
+    },
+    "m58": {
+      "name": "猎手之路",
+      "objective": "在追逐中使用能力。"
+    },
+    "m59": {
+      "name": "失落的巢穴",
+      "objective": "解开压力开关机关。"
+    },
+    "m60": {
+      "name": "Allosaurus",
+      "objective": "躲开撕咬、利爪和冲撞。"
+    },
+    "m61": {
+      "name": "远古之春",
+      "objective": "穿过植被和河岸。"
+    },
+    "m62": {
+      "name": "逃奔的兽群",
+      "objective": "穿过移动平台。"
+    },
+    "m63": {
+      "name": "危险泥潭",
+      "objective": "在松软地面之外积蓄冲力。"
+    },
+    "m64": {
+      "name": "疾速利爪",
+      "objective": "躲开驰龙类的攻击。"
+    },
+    "m65": {
+      "name": "交错的化石",
+      "objective": "找到通过高风险路线的方法。"
+    },
+    "m66": {
+      "name": "断桥",
+      "objective": "减慢时间以通过断桥。"
+    },
+    "m67": {
+      "name": "河岸伏击",
+      "objective": "逃跑时连续跳跃。"
+    },
+    "m68": {
+      "name": "Utahraptor",
+      "objective": "躲开飞扑和两段式攻击。"
+    },
+    "m69": {
+      "name": "重返家园",
+      "objective": "认出序章中的地区。"
+    },
+    "m70": {
+      "name": "角之平原",
+      "objective": "穿过兽群，不要伤害它们。"
+    },
+    "m71": {
+      "name": "河流三角洲",
+      "objective": "避开泥潭和漂浮障碍物。"
+    },
+    "m72": {
+      "name": "不安的天空",
+      "objective": "时钟让危险的气息更加浓重。"
+    },
+    "m73": {
+      "name": "第一块陨石",
+      "objective": "逃离灾难碎片。"
+    },
+    "m74": {
+      "name": "破败的庇护所",
+      "objective": "清出通往下一个传送门的道路。"
+    },
+    "m75": {
+      "name": "逃离灭绝",
+      "objective": "奔跑穿越崩塌的大地。"
+    },
+    "m76": {
+      "name": "Tyrannosaurus rex",
+      "objective": "挺过咆哮并打开裂隙。"
+    },
+    "m77": {
+      "name": "尘埃之后",
+      "objective": "探索没有非鸟类恐龙的世界。"
+    },
+    "m78": {
+      "name": "重生的森林",
+      "objective": "跳过树枝和湿地。"
+    },
+    "m79": {
+      "name": "小小足迹",
+      "objective": "避开早期哺乳动物。"
+    },
+    "m80": {
+      "name": "寂静之湖",
+      "objective": "穿过小岛和水道。"
+    },
+    "m81": {
+      "name": "守卫领地的鸟",
+      "objective": "躲开冲撞，不要破坏鸟巢。"
+    },
+    "m82": {
+      "name": "雨带",
+      "objective": "利用天气规划路线。"
+    },
+    "m83": {
+      "name": "世界的记忆",
+      "objective": "激活三块石头碎片。"
+    },
+    "m84": {
+      "name": "Gastornis",
+      "objective": "躲开它守卫领地的攻击。"
+    },
+    "m85": {
+      "name": "开阔草原",
+      "objective": "奔跑并连续远跳。"
+    },
+    "m86": {
+      "name": "尘土之河",
+      "objective": "避开侵蚀地带和坠落的岩台。"
+    },
+    "m87": {
+      "name": "哺乳动物的足迹",
+      "objective": "穿过当地动物的通道。"
+    },
+    "m88": {
+      "name": "烈火平原",
+      "objective": "在通道封闭前找到安全道路。"
+    },
+    "m89": {
+      "name": "暗影中的鸟喙",
+      "objective": "躲开潜伏的地栖鸟类。"
+    },
+    "m90": {
+      "name": "风之峡谷",
+      "objective": "利用气流并准确跳跃。"
+    },
+    "m91": {
+      "name": "残缺的石头",
+      "objective": "收集可选碎片。"
+    },
+    "m92": {
+      "name": "Kelenken",
+      "objective": "预判它的冲刺和啄击。"
+    },
+    "m93": {
+      "name": "大冰封",
+      "objective": "学习在冰面上停下。"
+    },
+    "m94": {
+      "name": "猛犸之步",
+      "objective": "避开裂缝和移动的动物。"
+    },
+    "m95": {
+      "name": "霜冻洞穴",
+      "objective": "解开结冰开关的机关。"
+    },
+    "m96": {
+      "name": "雪崩",
+      "objective": "在积雪落下时奔跑。"
+    },
+    "m97": {
+      "name": "最后的庇护所",
+      "objective": "选择化石路线或安全出口。"
+    },
+    "m98": {
+      "name": "时代之门",
+      "objective": "组合已解锁的能力。"
+    },
+    "m99": {
+      "name": "Smilodon",
+      "objective": "躲开来自隐蔽处的伏击。"
+    },
+    "m100": {
+      "name": "最后一秒",
+      "objective": "关闭异常，成功完成最后的逃脱。"
+    }
+  },
+  "species": {
+    "trilobite": "Trilobita",
+    "opabinia": "Opabinia",
+    "anomalocaris": "Anomalocaris",
+    "orthoceratida": "Orthoceratida",
+    "orthocone": "Orthoceratida",
+    "eurypterid": "Eurypterida",
+    "pterygotus": "Pterygotus",
+    "cladoselache": "Cladoselache",
+    "dunkleosteus": "Dunkleosteus",
+    "meganeura": "Meganeura",
+    "arthropleura": "Arthropleura",
+    "scutosaurus": "Scutosaurus",
+    "inostrancevia": "Inostrancevia",
+    "coelophysis": "Coelophysis",
+    "placerias": "Placerias",
+    "postosuchus": "Postosuchus",
+    "ceratosaurus": "Ceratosaurus",
+    "stegosaurus": "Stegosaurus",
+    "diplodocus": "Diplodocus",
+    "allosaurus": "Allosaurus",
+    "gastonia": "Gastonia",
+    "iguanacolossus": "Iguanacolossus",
+    "utahraptor": "Utahraptor",
+    "triceratops": "Triceratops",
+    "ankylosaurus": "Ankylosaurus",
+    "trex": "Tyrannosaurus rex",
+    "propalaeotherium": "Propalaeotherium",
+    "lophiodon": "Lophiodon",
+    "gastornis": "Gastornis",
+    "astrapotherium": "Astrapotherium",
+    "miotypotherium": "Miotypotherium",
+    "kelenken": "Kelenken",
+    "mammuthus": "Mammuthus",
+    "bison": "Bison antiquus",
+    "smilodon": "Smilodon"
+  },
+  "story": {
+    "w1": "在劳伦西亚的寒武纪海洋，时空核心的第一块碎片在奇特的游泳生物间发光。在伯吉斯页岩收集线索，继续前进。",
+    "w2": "奥陶纪展开为辽阔海洋。直壳头足类在头顶漂游，线索指向下一块碎片。",
+    "w3": "志留纪礁石间潜伏着形似蝎子的广翅鲎。碎片就在附近，但潮水正在转变。",
+    "w4": "有甲鱼类统治泥盆纪水域。在水流封路之前穿过浅滩与岩架，夺回碎片。",
+    "w5": "石炭纪森林高耸于巨型马陆之上。空气嗡嗡作响，碎片在煤光照亮的山脊后等待。",
+    "w6": "二叠纪愈发严酷。丽齿兽类在不安天空下的干平原潜行。找到核心碎片并继续。",
+    "w7": "三叠纪河流切割红色大地。伪鳄类在岸边巡逻，线索向下延伸至下一次相遇。",
+    "w8": "侏罗纪，长颈巨兽震动大地。碎片藏在大型掠食者的阴影中，留意它们的警告。",
+    "w9": "早白垩世的蕨类平原藏着迅捷掠食者。下一块碎片在犹他古老泛滥平原附近闪耀。",
+    "w10": "晚白垩世的天空渐暗。霸王龙与三角龙共处大地，时空核心的脉动愈发强烈。",
+    "w11": "大灭绝之后，古近纪森林属于鸟类与早期哺乳动物。碎片静卧在新生命扎根之处。",
+    "w12": "新近纪草原延伸至地平线。恐鹤与壮大的兽群守护着通往下一核心的道路。",
+    "w13": "更新世，冰雪与剑齿虎塑造最后的旅程。找回最后的碎片，把生命的记忆带回家。"
+  }
+}

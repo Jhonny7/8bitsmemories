@@ -1,0 +1,2190 @@
+[
+  {
+    "id": 69,
+    "world": 10,
+    "worldKey": "lateCretaceous",
+    "missionNumber": 1,
+    "nameKey": "missions.m69.name",
+    "objectiveKey": "missions.m69.objective",
+    "design": "beach@180+650 > tracks@830+680 > garden@1510+650",
+    "region": "Hell Creek, Laramidia",
+    "ageMa": 66.1,
+    "timeLimit": 107,
+    "timeCap": 132,
+    "medalTime": 62,
+    "width": 2580,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2515,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 297,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 486,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 635,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 952,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 1150,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 1306,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 1627,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1816,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1965,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 0,
+        "y": 240,
+        "w": 1238,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 1314,
+        "y": 240,
+        "w": 586,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p12",
+        "x": 1976,
+        "y": 240,
+        "w": 604,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1347,
+        "y": 226,
+        "species": "ankylosaurus",
+        "kind": "walker",
+        "patrol": 65,
+        "speed": 18,
+        "period": 3.3,
+        "harmless": true
+      }
+    ],
+    "hazards": [],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 546,
+        "y": 156
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1210,
+        "y": 156
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1876,
+        "y": 156
+      },
+      {
+        "id": "c4",
+        "x": 564,
+        "y": 154,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2300,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1344,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "dash"
+  },
+  {
+    "id": 70,
+    "world": 10,
+    "worldKey": "lateCretaceous",
+    "missionNumber": 2,
+    "nameKey": "missions.m70.name",
+    "objectiveKey": "missions.m70.objective",
+    "design": "herd@180+800 > ridge@980+610 > herd@1590+660",
+    "region": "Hell Creek, Laramidia",
+    "ageMa": 66.1,
+    "timeLimit": 109,
+    "timeCap": 134,
+    "medalTime": 64,
+    "width": 2670,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2605,
+      "y": 220
+    },
+    "breakables": [
+      {
+        "id": "b1",
+        "kind": "rock",
+        "x": 165,
+        "y": 216,
+        "w": 24,
+        "h": 24
+      }
+    ],
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 240,
+        "y": 204,
+        "w": 130,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 457,
+        "y": 204,
+        "w": 130,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 673,
+        "y": 204,
+        "w": 130,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 1015,
+        "y": 208,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 1132,
+        "y": 176,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 1250,
+        "y": 144,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 1368,
+        "y": 176,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1485,
+        "y": 208,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1650,
+        "y": 204,
+        "w": 130,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1820,
+        "y": 204,
+        "w": 130,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 1990,
+        "y": 204,
+        "w": 130,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p12",
+        "x": 0,
+        "y": 240,
+        "w": 1105,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p13",
+        "x": 1465,
+        "y": 240,
+        "w": 1205,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 330,
+        "y": 226,
+        "species": "ankylosaurus",
+        "kind": "walker",
+        "patrol": 50,
+        "speed": 22,
+        "period": 3.3,
+        "harmless": true
+      },
+      {
+        "id": "e2",
+        "x": 543,
+        "y": 226,
+        "species": "ankylosaurus",
+        "kind": "walker",
+        "patrol": 50,
+        "speed": 22,
+        "period": 3.6999999999999997,
+        "harmless": true
+      },
+      {
+        "id": "e3",
+        "x": 757,
+        "y": 226,
+        "species": "ankylosaurus",
+        "kind": "walker",
+        "patrol": 50,
+        "speed": 22,
+        "period": 4.1,
+        "harmless": true
+      },
+      {
+        "id": "e4",
+        "x": 1407,
+        "y": 226,
+        "species": "triceratops",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 36,
+        "period": 3.3,
+        "harmless": false
+      },
+      {
+        "id": "e5",
+        "x": 1740,
+        "y": 226,
+        "species": "ankylosaurus",
+        "kind": "walker",
+        "patrol": 50,
+        "speed": 22,
+        "period": 3.6999999999999997,
+        "harmless": true
+      },
+      {
+        "id": "e6",
+        "x": 1907,
+        "y": 226,
+        "species": "ankylosaurus",
+        "kind": "walker",
+        "patrol": 50,
+        "speed": 22,
+        "period": 4.1,
+        "harmless": true
+      },
+      {
+        "id": "e7",
+        "x": 2073,
+        "y": 226,
+        "species": "ankylosaurus",
+        "kind": "walker",
+        "patrol": 50,
+        "speed": 22,
+        "period": 3.3,
+        "harmless": true
+      }
+    ],
+    "hazards": [],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 512,
+        "y": 186
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1290,
+        "y": 126
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1875,
+        "y": 186
+      },
+      {
+        "id": "c4",
+        "x": 530,
+        "y": 184,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2390,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1075,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "dash"
+  },
+  {
+    "id": 71,
+    "world": 10,
+    "worldKey": "lateCretaceous",
+    "missionNumber": 3,
+    "nameKey": "missions.m71.name",
+    "objectiveKey": "missions.m71.objective",
+    "design": "mud@180+630 > logs@810+720 > channelR@1530+690",
+    "region": "Hell Creek, Laramidia",
+    "ageMa": 66.1,
+    "timeLimit": 111,
+    "timeCap": 136,
+    "medalTime": 66,
+    "width": 2640,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2575,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 293,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "p2",
+        "x": 476,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "p3",
+        "x": 621,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "p4",
+        "x": 865,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "p5",
+        "x": 979,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "moving",
+        "surface": "wood",
+        "motion": {
+          "axis": "y",
+          "distance": 12,
+          "period": 3.8,
+          "phase": 0.6
+        }
+      },
+      {
+        "id": "p6",
+        "x": 1093,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "p7",
+        "x": 1207,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "moving",
+        "surface": "wood",
+        "motion": {
+          "axis": "y",
+          "distance": 12,
+          "period": 4.4,
+          "phase": 1.7999999999999998
+        }
+      },
+      {
+        "id": "p8",
+        "x": 1321,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "p9",
+        "x": 1435,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "moving",
+        "surface": "wood",
+        "motion": {
+          "axis": "y",
+          "distance": 12,
+          "period": 5.0,
+          "phase": 3.0
+        }
+      },
+      {
+        "id": "p10",
+        "x": 1585,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "p11",
+        "x": 1762,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "p12",
+        "x": 1938,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "p13",
+        "x": 2115,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "p14",
+        "x": 0,
+        "y": 240,
+        "w": 558,
+        "h": 30,
+        "kind": "solid",
+        "surface": "mud"
+      },
+      {
+        "id": "p15",
+        "x": 634,
+        "y": 240,
+        "w": 256,
+        "h": 30,
+        "kind": "solid",
+        "surface": "mud"
+      },
+      {
+        "id": "p16",
+        "x": 1460,
+        "y": 240,
+        "w": 1180,
+        "h": 30,
+        "kind": "solid",
+        "surface": "mud"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1314,
+        "y": 226,
+        "species": "triceratops",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 36,
+        "period": 3.3,
+        "harmless": false
+      }
+    ],
+    "hazards": [],
+    "waters": [
+      {
+        "x": 890,
+        "y": 195,
+        "w": 570,
+        "h": 45,
+        "currentX": 10,
+        "currentY": 0
+      },
+      {
+        "x": 1530,
+        "y": 166,
+        "w": 690,
+        "h": 74,
+        "currentX": 38,
+        "currentY": 0
+      }
+    ],
+    "airPockets": [
+      {
+        "x": 1570,
+        "y": 88,
+        "w": 120,
+        "h": 76
+      },
+      {
+        "x": 2060,
+        "y": 88,
+        "w": 110,
+        "h": 76
+      }
+    ],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 536,
+        "y": 156
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1252,
+        "y": 204
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1807,
+        "y": 158
+      },
+      {
+        "id": "c4",
+        "x": 554,
+        "y": 154,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2360,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 860,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "dash"
+  },
+  {
+    "id": 72,
+    "world": 10,
+    "worldKey": "lateCretaceous",
+    "missionNumber": 4,
+    "nameKey": "missions.m72.name",
+    "objectiveKey": "missions.m72.objective",
+    "design": "fall@180+660 > ridge@840+650 > shade@1490+710",
+    "region": "Hell Creek, Laramidia",
+    "ageMa": 66.1,
+    "timeLimit": 113,
+    "timeCap": 138,
+    "medalTime": 68,
+    "width": 2620,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2555,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 215,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 348,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 480,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 612,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 875,
+        "y": 208,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 1002,
+        "y": 176,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 1130,
+        "y": 144,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1258,
+        "y": 176,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1385,
+        "y": 208,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1618,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 1824,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p12",
+        "x": 1987,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p13",
+        "x": 1561,
+        "y": 146,
+        "w": 199,
+        "h": 16,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p14",
+        "x": 1923,
+        "y": 145,
+        "w": 170,
+        "h": 16,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p15",
+        "x": 0,
+        "y": 240,
+        "w": 965,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p16",
+        "x": 1365,
+        "y": 240,
+        "w": 551,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p17",
+        "x": 1992,
+        "y": 240,
+        "w": 628,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1295,
+        "y": 226,
+        "species": "triceratops",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 36,
+        "period": 3.3,
+        "harmless": false
+      }
+    ],
+    "hazards": [
+      {
+        "id": "h1",
+        "x": 320,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.1,
+        "phase": 0.0
+      },
+      {
+        "id": "h2",
+        "x": 467,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.5,
+        "phase": 0.8
+      },
+      {
+        "id": "h3",
+        "x": 613,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.8999999999999995,
+        "phase": 1.6
+      }
+    ],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 392,
+        "y": 158
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1170,
+        "y": 126
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1884,
+        "y": 156
+      },
+      {
+        "id": "c4",
+        "x": 410,
+        "y": 156,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2340,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1395,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "dash"
+  },
+  {
+    "id": 73,
+    "world": 10,
+    "worldKey": "lateCretaceous",
+    "missionNumber": 5,
+    "nameKey": "missions.m73.name",
+    "objectiveKey": "missions.m73.objective",
+    "design": "fall@180+720 > crumble@900+610 > lava@1510+720",
+    "region": "Hell Creek, Laramidia",
+    "ageMa": 66.1,
+    "timeLimit": 115,
+    "timeCap": 140,
+    "medalTime": 70,
+    "width": 2650,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2585,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 215,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 362,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 510,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 658,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 955,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "p6",
+        "x": 1070,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "p7",
+        "x": 1185,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "p8",
+        "x": 1300,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "p9",
+        "x": 1415,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "p10",
+        "x": 1565,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 1679,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p12",
+        "x": 1793,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p13",
+        "x": 1907,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p14",
+        "x": 2021,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p15",
+        "x": 2135,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p16",
+        "x": 0,
+        "y": 240,
+        "w": 980,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p17",
+        "x": 1440,
+        "y": 240,
+        "w": 150,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p18",
+        "x": 2160,
+        "y": 240,
+        "w": 490,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1327,
+        "y": 226,
+        "species": "triceratops",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 36,
+        "period": 3.3,
+        "harmless": false
+      }
+    ],
+    "hazards": [
+      {
+        "id": "h1",
+        "x": 320,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.1,
+        "phase": 0.0
+      },
+      {
+        "id": "h2",
+        "x": 487,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.5,
+        "phase": 0.8
+      },
+      {
+        "id": "h3",
+        "x": 653,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.8999999999999995,
+        "phase": 1.6
+      },
+      {
+        "id": "h4",
+        "x": 1590,
+        "y": 258,
+        "w": 570,
+        "h": 12,
+        "kind": "lava",
+        "period": 1,
+        "phase": 0
+      }
+    ],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 408,
+        "y": 158
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1230,
+        "y": 172
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1952,
+        "y": 204
+      },
+      {
+        "id": "c4",
+        "x": 426,
+        "y": 156,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2370,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1470,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "ash",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "dash"
+  },
+  {
+    "id": 74,
+    "world": 10,
+    "worldKey": "lateCretaceous",
+    "missionNumber": 6,
+    "nameKey": "missions.m74.name",
+    "objectiveKey": "missions.m74.objective",
+    "design": "locks3@180+790 > cave@970+610 > ridge@1580+650",
+    "region": "Hell Creek, Laramidia",
+    "ageMa": 66.1,
+    "timeLimit": 117,
+    "timeCap": 142,
+    "medalTime": 72,
+    "width": 2650,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2585,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 414,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 260,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 450,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 640,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 1030,
+        "y": 142,
+        "w": 201,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 1330,
+        "y": 92,
+        "w": 171,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 1171,
+        "y": 208,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1253,
+        "y": 176,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1335,
+        "y": 144,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1615,
+        "y": 208,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 1742,
+        "y": 176,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p12",
+        "x": 1870,
+        "y": 144,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p13",
+        "x": 1998,
+        "y": 176,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p14",
+        "x": 2125,
+        "y": 208,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p15",
+        "x": 0,
+        "y": 240,
+        "w": 1705,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p16",
+        "x": 2105,
+        "y": 240,
+        "w": 545,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1397,
+        "y": 226,
+        "species": "triceratops",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 36,
+        "period": 3.3,
+        "harmless": false
+      }
+    ],
+    "hazards": [],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 495,
+        "y": 158
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1380,
+        "y": 126
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1910,
+        "y": 126
+      },
+      {
+        "id": "c4",
+        "x": 513,
+        "y": 156,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2370,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [
+      {
+        "id": "s1",
+        "x": 235,
+        "y": 214,
+        "w": 26,
+        "h": 26,
+        "kind": "touch"
+      },
+      {
+        "id": "s2",
+        "x": 438,
+        "y": 182,
+        "w": 26,
+        "h": 26,
+        "kind": "pressure"
+      },
+      {
+        "id": "s3",
+        "x": 642,
+        "y": 214,
+        "w": 26,
+        "h": 26,
+        "kind": "attack"
+      }
+    ],
+    "mechanisms": [
+      {
+        "id": "g1",
+        "x": 900,
+        "y": 174,
+        "w": 24,
+        "h": 66,
+        "kind": "gate",
+        "switchIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "checkpoints": [
+      {
+        "x": 1272,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "mist",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "dash"
+  },
+  {
+    "id": 75,
+    "world": 10,
+    "worldKey": "lateCretaceous",
+    "missionNumber": 7,
+    "nameKey": "missions.m75.name",
+    "objectiveKey": "missions.m75.objective",
+    "design": "crumble@180+730 > fall@910+700 > gap@1610+670",
+    "region": "Hell Creek, Laramidia",
+    "ageMa": 66.1,
+    "timeLimit": 90,
+    "timeCap": 115,
+    "medalTime": 45,
+    "width": 2700,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2635,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 235,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "p2",
+        "x": 351,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "p3",
+        "x": 467,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "p4",
+        "x": 583,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "p5",
+        "x": 699,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "p6",
+        "x": 815,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "p7",
+        "x": 945,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1088,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1230,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1372,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 1665,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p12",
+        "x": 1795,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p13",
+        "x": 1925,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p14",
+        "x": 2055,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p15",
+        "x": 2185,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p16",
+        "x": 0,
+        "y": 240,
+        "w": 260,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p17",
+        "x": 840,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p18",
+        "x": 2210,
+        "y": 240,
+        "w": 490,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1400,
+        "y": 226,
+        "species": "triceratops",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 36,
+        "period": 3.3,
+        "harmless": false
+      }
+    ],
+    "hazards": [
+      {
+        "id": "h1",
+        "x": 1050,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.1,
+        "phase": 0.0
+      },
+      {
+        "id": "h2",
+        "x": 1210,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.5,
+        "phase": 0.8
+      },
+      {
+        "id": "h3",
+        "x": 1370,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.8999999999999995,
+        "phase": 1.6
+      }
+    ],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 628,
+        "y": 204
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1132,
+        "y": 158
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1970,
+        "y": 172
+      },
+      {
+        "id": "c4",
+        "x": 646,
+        "y": 202,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2420,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1296,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "ash",
+    "wind": 0,
+    "chase": {
+      "kind": "collapse",
+      "speed": 72,
+      "startDelay": 6
+    },
+    "waterLevel": null,
+    "power": "dash"
+  },
+  {
+    "id": 76,
+    "world": 10,
+    "worldKey": "lateCretaceous",
+    "missionNumber": 8,
+    "nameKey": "missions.m76.name",
+    "objectiveKey": "missions.m76.objective",
+    "design": "shade@180+640 > fall@820+700",
+    "region": "Hell Creek, Laramidia",
+    "ageMa": 66.1,
+    "timeLimit": 100,
+    "timeCap": 125,
+    "medalTime": 25,
+    "width": 1860,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 1795,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 295,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 481,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 628,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 244,
+        "y": 146,
+        "w": 179,
+        "h": 16,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 570,
+        "y": 145,
+        "w": 154,
+        "h": 16,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 855,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 998,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1140,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1282,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 0,
+        "y": 240,
+        "w": 564,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 640,
+        "y": 240,
+        "w": 1220,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [],
+    "hazards": [
+      {
+        "id": "h1",
+        "x": 960,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.1,
+        "phase": 0.0
+      },
+      {
+        "id": "h2",
+        "x": 1120,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.5,
+        "phase": 0.8
+      },
+      {
+        "id": "h3",
+        "x": 1280,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.8999999999999995,
+        "phase": 1.6
+      }
+    ],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 541,
+        "y": 156
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1042,
+        "y": 158
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1720,
+        "y": 218
+      },
+      {
+        "id": "c4",
+        "x": 559,
+        "y": 154,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 1580,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [
+      {
+        "id": "s1",
+        "x": 446,
+        "y": 214,
+        "w": 26,
+        "h": 26,
+        "kind": "touch"
+      },
+      {
+        "id": "s2",
+        "x": 893,
+        "y": 182,
+        "w": 26,
+        "h": 26,
+        "kind": "attack"
+      },
+      {
+        "id": "s3",
+        "x": 1321,
+        "y": 150,
+        "w": 26,
+        "h": 26,
+        "kind": "pressure"
+      }
+    ],
+    "mechanisms": [
+      {
+        "id": "coreGate",
+        "x": 1700,
+        "y": 162,
+        "w": 22,
+        "h": 78,
+        "kind": "gate",
+        "switchIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "checkpoints": [],
+    "boss": {
+      "kind": "trex",
+      "x": 1440,
+      "y": 214,
+      "health": 6,
+      "arenaStart": 160,
+      "arenaEnd": 1680,
+      "period": 4.0,
+      "switchIds": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "weather": "ash",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "dash"
+  }
+]

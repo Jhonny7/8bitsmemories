@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: dino_rewind
+      POSTGRES_USER: dino_rewind
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Provide a local database password outside tracked files}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - dino_rewind_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dino_rewind -d dino_rewind"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  dino_rewind_postgres:

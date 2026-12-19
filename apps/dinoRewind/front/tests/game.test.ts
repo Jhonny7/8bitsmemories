@@ -1,0 +1,331 @@
+import "./catalog.test";
+import assert from "node:assert/strict";
+import test from "node:test";
+import { MISSIONS } from "../src/game/catalog";
+import { Simulation, intersects } from "../src/game/simulation";
+import type { Mission } from "../src/game/types";
+
+function fixture(changes: Partial<Mission> = {}): Mission {
+  return {
+    ...structuredClone(MISSIONS[0]),
+    width: 1000,
+    playerStart: { x: 40, y: 228 },
+    goal: { x: 900, y: 220 },
+    timeLimit: 60,
+    timeCap: 75,
+    medalTime: 20,
+    platforms: [{ id: "floor", x: 0, y: 240, w: 1000, h: 30, kind: "solid", surface: "rock" }],
+    enemies: [],
+    hazards: [],
+    waters: [],
+    airPockets: [],
+    collectibles: [],
+    switches: [],
+    mechanisms: [],
+    checkpoints: [],
+    boss: null,
+    chase: null,
+    waterLevel: null,
+    wind: 0,
+    ...changes,
+  };
+}
+
+function frames(simulation: Simulation, seconds: number): void {
+  for (let i = 0; i < Math.ceil(seconds * 60); i++) simulation.advance(1 / 60);
+}
+
+test("the simulation is deterministic at the fixed timestep across rendering rates", () => {
+  const a = new Simulation(fixture());
+  const b = new Simulation(fixture());
+  a.command({ type: "axis", value: 1 });
+  b.command({ type: "axis", value: 1 });
+  for (let i = 0; i < 120; i++) a.advance(1 / 60);
+  for (let i = 0; i < 60; i++) b.advance(1 / 30);
+  assert.equal(a.player.x, b.player.x);
+  assert.equal(a.remaining, b.remaining);
+});
+
+test("run builds naturally, stops without ice, and never tunnels through solid walls", () => {
+  const mission = fixture();
+  mission.platforms.push({ id: "wall", x: 300, y: 120, w: 20, h: 120, kind: "solid", surface: "rock" });
+  const simulation = new Simulation(mission);
+  simulation.command({ type: "axis", value: 1 });
+  frames(simulation, 3);
+  assert.equal(simulation.player.x, 291);
+  assert.equal(simulation.player.health, 3);
+  simulation.command({ type: "axis", value: 0 });
+  frames(simulation, 0.5);
+  assert.equal(simulation.player.vx, 0);
+});
+
+test("a held jump rises higher than a tap and returns to the same floor", () => {
+  const short = new Simulation(fixture());
+  const long = new Simulation(fixture());
+  frames(short, 0.05);
+  frames(long, 0.05);
+  short.command({ type: "jump", active: true });
+  long.command({ type: "jump", active: true });
+  frames(short, 0.05);
+  frames(long, 0.05);
+  short.command({ type: "jump", active: false });
+  let shortPeak = 228;
+  let longPeak = 228;
+  for (let i = 0; i < 45; i++) {
+    short.advance(1 / 60);
+    long.advance(1 / 60);
+    shortPeak = Math.min(shortPeak, short.player.y);
+    longPeak = Math.min(longPeak, long.player.y);
+  }
+  assert.ok(longPeak < shortPeak - 20);
+  frames(long, 0.4);
+  assert.equal(long.player.grounded, true);
+});
+
+test("a jump pressed just before landing is buffered and executes on contact", () => {
+  const simulation = new Simulation(fixture());
+  frames(simulation, 0.05);
+  simulation.command({ type: "jump", active: true });
+  frames(simulation, 0.25);
+  simulation.command({ type: "jump", active: false });
+  for (let i = 0; i < 90 && !(simulation.player.y > 214 && simulation.player.vy > 0); i++) simulation.advance(1 / 60);
+  assert.equal(simulation.player.grounded, false);
+  simulation.command({ type: "jump", active: true });
+  frames(simulation, 0.12);
+  assert.ok(simulation.player.vy < 0);
+});
+
+test("time expiry beats portal overlap and difficulty has independent time margins", () => {
+  const mission = fixture({ goal: { x: 40, y: 228 }, timeLimit: 1 / 60 });
+  const simulation = new Simulation(mission);
+  simulation.advance(1 / 60);
+  assert.equal(simulation.phase, "lost");
+  assert.equal(simulation.reason, "time");
+  assert.equal(simulation.result().stars, 0);
+  assert.ok(new Simulation(fixture(), "adventure").remaining > new Simulation(fixture(), "classic").remaining);
+  assert.ok(new Simulation(fixture(), "expert").remaining < new Simulation(fixture(), "classic").remaining);
+});
+
+test("not advancing freezes world and timer, clearing input prevents stuck movement", () => {
+  const simulation = new Simulation(fixture());
+  simulation.command({ type: "axis", value: 1 });
+  frames(simulation, 0.2);
+  const paused = simulation.snapshot();
+  simulation.clearInput();
+  assert.equal(simulation.elapsed, paused.elapsed);
+  assert.equal(simulation.player.x, paused.player.x);
+  frames(simulation, 0.4);
+  assert.equal(simulation.player.vx, 0);
+});
+
+test("fossils, time pickups and switches are collected once and respect the cap", () => {
+  const simulation = new Simulation(fixture({
+    timeCap: 61,
+    collectibles: [
+      { id: "f1", kind: "fossil", x: 40, y: 228 },
+      { id: "clock", kind: "clock10", x: 40, y: 228 },
+    ],
+    switches: [{ id: "s1", kind: "touch", x: 30, y: 215, w: 20, h: 25 }],
+  }));
+  frames(simulation, 0.1);
+  assert.equal(simulation.snapshot().fossils, 1);
+  assert.equal(simulation.collected.size, 2);
+  assert.equal(simulation.activated.size, 1);
+  assert.ok(simulation.remaining <= 61 && simulation.remaining > 60);
+  frames(simulation, 1);
+  assert.equal(simulation.snapshot().fossils, 1);
+  assert.ok(simulation.remaining < 61);
+});
+
+test("unactivated gates prevent exit and a touch switch opens the shared mechanism", () => {
+  const mission = fixture({
+    switches: [{ id: "s1", kind: "touch", x: 100, y: 216, w: 20, h: 24 }],
+    mechanisms: [{ id: "g1", kind: "gate", x: 300, y: 130, w: 18, h: 110, switchIds: ["s1"] }],
+  });
+  const simulation = new Simulation(mission);
+  simulation.command({ type: "axis", value: 1 });
+  frames(simulation, 3);
+  assert.ok(simulation.activated.has("s1"));
+  assert.ok(simulation.player.x > 300);
+});
+
+test("moving platforms carry the hero and crumbling platforms disappear after their delay", () => {
+  const mission = fixture({
+    playerStart: { x: 70, y: 168 },
+    platforms: [{ id: "lift", x: 40, y: 180, w: 100, h: 12, kind: "moving", surface: "wood", motion: { axis: "x", distance: 30, period: 4, phase: 0 } }],
+  });
+  const simulation = new Simulation(mission);
+  frames(simulation, 0.5);
+  assert.ok(simulation.player.x > 75);
+  assert.equal(simulation.player.grounded, true);
+  const crumbling = new Simulation(fixture({ platforms: [{ id: "weak", x: 0, y: 240, w: 1000, h: 12, kind: "crumble", surface: "rock", delay: 0.2 }] }));
+  frames(crumbling, 0.3);
+  assert.ok(crumbling.broken.has("weak"));
+  frames(crumbling, 0.5);
+  assert.equal(crumbling.phase, "lost");
+  assert.equal(crumbling.reason, "fall");
+});
+
+test("damage has invulnerability and a shield absorbs exactly one strike", () => {
+  const simulation = new Simulation(fixture({
+    collectibles: [{ id: "shield", kind: "shield", x: 40, y: 228 }],
+    hazards: [{ id: "spike", kind: "spikes", x: 20, y: 226, w: 50, h: 14, period: 1, phase: 0 }],
+  }));
+  frames(simulation, 0.2);
+  assert.equal(simulation.player.health, 3);
+  assert.equal(simulation.player.shield, false);
+  frames(simulation, 1.4);
+  assert.equal(simulation.player.health, 2);
+});
+
+test("swimming responds to stroke and current; air pockets restore oxygen", () => {
+  const mission = fixture({
+    waters: [{ x: 0, y: 60, w: 1000, h: 180, currentX: 20, currentY: 0 }],
+  });
+  const simulation = new Simulation(mission);
+  frames(simulation, 1);
+  assert.equal(simulation.player.swimming, true);
+  assert.ok(simulation.player.x > 40);
+  assert.ok(simulation.oxygen < 12);
+  simulation.command({ type: "jump", active: true });
+  frames(simulation, 0.2);
+  assert.ok(simulation.player.y < 220);
+  const pocket = new Simulation({ ...mission, airPockets: [{ x: 0, y: 200, w: 1000, h: 40 }] });
+  frames(pocket, 1);
+  assert.equal(pocket.oxygen, 12);
+});
+
+test("slowdown changes environment speed without slowing down the mission clock", () => {
+  const simulation = new Simulation(fixture({ power: "slow" }));
+  simulation.command({ type: "power", active: true });
+  frames(simulation, 1);
+  assert.ok(simulation.environmentTime < 0.4);
+  assert.ok(simulation.remaining < 59.01);
+  assert.ok(simulation.energy < 1);
+  assert.ok(simulation.powerCooldown > 0);
+});
+
+test("boss mechanisms provide a nonviolent route and exit stays shut until they activate", () => {
+  const simulation = new Simulation(fixture({
+    goal: { x: 40, y: 228 },
+    boss: { kind: "anomalocaris", x: 700, y: 180, health: 6, arenaStart: 500, arenaEnd: 800, period: 4, switchIds: ["s1", "s2"] },
+    switches: [
+      { id: "s1", kind: "touch", x: 35, y: 215, w: 15, h: 25 },
+      { id: "s2", kind: "attack", x: 55, y: 215, w: 15, h: 25 },
+    ],
+  }));
+  frames(simulation, 0.1);
+  assert.equal(simulation.phase, "playing");
+  simulation.command({ type: "attack", active: true });
+  frames(simulation, 0.1);
+  assert.equal(simulation.boss?.health, 0);
+  assert.equal(simulation.phase, "won");
+  assert.equal(simulation.result().core, true);
+});
+
+test("difficulty sets player health and checkpoint retry restores the run", () => {
+  assert.equal(new Simulation(fixture(), "adventure").player.maxHealth, 4);
+  assert.equal(new Simulation(fixture(), "classic").player.maxHealth, 3);
+  assert.equal(new Simulation(fixture(), "expert").player.maxHealth, 2);
+  const simulation = new Simulation(fixture({
+    playerStart: { x: 80, y: 228 },
+    checkpoints: [{ x: 100, y: 228 }],
+    hazards: [{ id: "spike", kind: "spikes", x: 150, y: 226, w: 20, h: 14, period: 1, phase: 0 }],
+  }));
+  frames(simulation, 0.3);
+  assert.equal(simulation.snapshot().checkpoint, 1);
+  simulation.player.health = 1;
+  simulation.player.invulnerable = 0;
+  simulation.command({ type: "axis", value: 1 });
+  frames(simulation, 0.7);
+  assert.equal(simulation.phase, "lost");
+  assert.equal(simulation.reason, "health");
+  assert.equal(simulation.resumeCheckpoint(), true);
+  assert.equal(simulation.phase, "playing");
+  assert.equal(simulation.player.x, 100);
+  assert.equal(simulation.player.health, 3);
+  assert.equal(simulation.snapshot().checkpoint, 1);
+});
+
+test("facing determines bite or tail, breakables block and shatter, and shots stay directional", () => {
+  const block = fixture({
+    playerStart: { x: 40, y: 228 },
+    breakables: [{ id: "crate", kind: "crate", x: 60, y: 216, w: 24, h: 24 }],
+  });
+  const simulation = new Simulation(block);
+  simulation.command({ type: "axis", value: 1 });
+  frames(simulation, 0.5);
+  assert.equal(simulation.player.x, 51);
+  assert.equal(simulation.broken.has("crate"), false);
+  simulation.command({ type: "axis", value: 0 });
+  simulation.command({ type: "attack", active: true });
+  simulation.advance(1 / 60);
+  assert.equal(simulation.player.attackKind, "bite");
+  assert.equal(simulation.broken.has("crate"), true);
+  simulation.command({ type: "attack", active: false });
+  simulation.command({ type: "axis", value: 1 });
+  frames(simulation, 1);
+  assert.ok(simulation.player.x > 100);
+
+  const behind = new Simulation(fixture({
+    breakables: [{ id: "rock", kind: "rock", x: 8, y: 216, w: 24, h: 24 }],
+  }));
+  frames(behind, 0.05);
+  behind.command({ type: "attack", active: true });
+  behind.advance(1 / 60);
+  assert.equal(behind.player.attackKind, "bite");
+  assert.equal(behind.broken.has("rock"), false);
+  behind.command({ type: "attack", active: false });
+  frames(behind, 0.5);
+  behind.command({ type: "axis", value: 1 });
+  behind.command({ type: "attack", active: true });
+  behind.advance(1 / 60);
+  assert.equal(behind.player.attackKind, "tail");
+  assert.equal(behind.broken.has("rock"), true);
+});
+
+test("pressure switches activate under the player or a pushed movable", () => {
+  const playerSwitch = new Simulation(fixture({
+    switches: [{ id: "pressure", kind: "pressure", x: 80, y: 215, w: 20, h: 25 }],
+  }));
+  playerSwitch.command({ type: "axis", value: 1 });
+  frames(playerSwitch, 0.5);
+  assert.equal(playerSwitch.activated.has("pressure"), true);
+
+  const movableSwitch = new Simulation(fixture({
+    playerStart: { x: 70, y: 228 },
+    switches: [{ id: "pressure", kind: "pressure", x: 140, y: 215, w: 20, h: 25 }],
+    movables: [{ id: "block", x: 112, y: 216, w: 24, h: 24 }],
+  }));
+  movableSwitch.command({ type: "axis", value: 1 });
+  frames(movableSwitch, 0.5);
+  assert.equal(movableSwitch.activated.has("pressure"), true);
+  assert.ok(movableSwitch.player.x < 140);
+});
+
+test("power selection changes the active temporal power before use", () => {
+  const simulation = new Simulation(fixture({
+    power: "bubble",
+    powers: ["bubble", "dash"],
+  }));
+  assert.equal(simulation.snapshot().power, "bubble");
+  simulation.command({ type: "selectPower", value: "dash" });
+  assert.equal(simulation.snapshot().power, "dash");
+  simulation.command({ type: "power", active: true });
+  simulation.advance(1 / 60);
+  assert.ok(simulation.snapshot().powerActive > 0);
+  assert.ok(simulation.snapshot().powerCooldown > 0);
+});
+
+test("every authored level initializes and runs without invalid physics or mutation of the JSON", () => {
+  for (const mission of MISSIONS) {
+    const before = JSON.stringify(mission);
+    const simulation = new Simulation(mission);
+    frames(simulation, 0.5);
+    const snapshot = simulation.snapshot();
+    assert.ok(Number.isFinite(snapshot.player.x) && Number.isFinite(snapshot.player.y), String(mission.id));
+    assert.equal(snapshot.phase, "playing", `${mission.id} must have a safe entry`);
+    assert.equal(JSON.stringify(mission), before);
+  }
+  assert.equal(intersects({ x: 0, y: 0, w: 10, h: 10 }, { x: 11, y: 0, w: 10, h: 10 }), false);
+});

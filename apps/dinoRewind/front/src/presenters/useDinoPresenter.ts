@@ -1,0 +1,236 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Capacitor } from "@capacitor/core";
+import { App as NativeApp } from "@capacitor/app";
+import { createGameRuntime } from "../game/runtime";
+import type { GameRuntime } from "../game/bridge";
+import { completeMission, isUnlocked, mergeProgress, MISSIONS, missionById, worldById } from "../game/catalog";
+import type { GameResult, GameSnapshot, Mission, TemporalPower } from "../game/types";
+import { type Account, type Preferences, type Screen, type Sheet, type SyncState } from "../models/profile";
+import { loadProfile, saveProfile } from "../services/storage";
+import { api } from "../services/api";
+import { playSound, setAudioPreferences, unlockAudio } from "../services/audio";
+import i18n from "../i18n";
+import { campaignMetrics } from "../models/campaignMetrics";
+import { useGameInput } from "./useGameInput";
+
+export function useDinoPresenter() {
+  const [profile, setProfile] = useState(loadProfile);
+  const profileRef = useRef(profile);
+  profileRef.current = profile;
+  const runtime = useRef<GameRuntime | null>(null);
+  const [screen, setScreen] = useState<Screen>("boot");
+  const [sheet, setSheet] = useState<Sheet>(null);
+  const [mission, setMission] = useState<Mission>(MISSIONS[0]);
+  const [snapshot, setSnapshot] = useState<GameSnapshot | null>(null);
+  const [result, setResult] = useState<GameResult | null>(null);
+  const [sync, setSync] = useState<SyncState>(profile.account ? "syncing" : "local");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [storageError, setStorageError] = useState(false);
+  const [syncRetry, setSyncRetry] = useState(0);
+  const [loadedAccount, setLoadedAccount] = useState("");
+  const latest = useRef({ screen, sheet });
+  latest.current = { screen, sheet };
+  const pause = useCallback(() => {
+    if (latest.current.screen !== "playing" || latest.current.sheet) return;
+    runtime.current?.pause(true);
+    setSheet("pause");
+  }, []);
+  const input = useGameInput(runtime, screen === "playing" && sheet === null, pause);
+
+  const attachRuntime = useCallback((host: HTMLElement) => {
+    let lastSnapshot = 0;
+    runtime.current = createGameRuntime(host, {
+      reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      onBootComplete() {
+        queueMicrotask(() => runtime.current?.title());
+        setScreen("title");
+      },
+      onSnapshot(value) {
+        const now = performance.now();
+        if (now - lastSnapshot > 70 || value.phase !== "playing") {
+          setSnapshot(value);
+          lastSnapshot = now;
+        }
+      },
+      onResult(value) {
+        setResult(value);
+        setSheet("result");
+        if (value.won) setProfile((current) => ({ ...current, progress: completeMission(current.progress, value) }));
+        if (profileRef.current.preferences.vibration && navigator.vibrate) navigator.vibrate(value.won ? [70, 60, 70] : 130);
+      }
+    });
+    return () => {
+      runtime.current?.destroy();
+      runtime.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    setStorageError(!saveProfile(profile));
+    document.documentElement.style.fontSize = `${profile.preferences.fontSize * 16}px`;
+    document.documentElement.style.setProperty("--button-scale", String(profile.preferences.buttonScale));
+    document.documentElement.lang = profile.preferences.language;
+    void i18n.changeLanguage(profile.preferences.language);
+    document.title = `${i18n.t("app.title")}: ${i18n.t("app.subtitle")}`;
+    setAudioPreferences(profile.preferences);
+  }, [profile]);
+
+  useEffect(() => {
+    const visibility = () => { if (document.hidden) pause(); };
+    const blur = () => pause();
+    const online = () => setSyncRetry((value) => value + 1);
+    document.addEventListener("visibilitychange", visibility);
+    window.addEventListener("blur", blur);
+    window.addEventListener("online", online);
+    let remove: (() => void) | undefined;
+    if (Capacitor.isNativePlatform()) void NativeApp.addListener("appStateChange", (state) => {
+      if (!state.isActive) pause();
+    }).then((listener) => { remove = () => { void listener.remove(); }; });
+    return () => {
+      document.removeEventListener("visibilitychange", visibility);
+      window.removeEventListener("blur", blur);
+      window.removeEventListener("online", online);
+      remove?.();
+    };
+  }, [pause]);
+
+  useEffect(() => {
+    const account = profile.account;
+    if (!account) { setSync("local"); setLoadedAccount(""); return; }
+    let alive = true;
+    setSync("syncing");
+    void api.progress(account.token).then((remote) => {
+      if (!alive || profileRef.current.account?.token !== account.token) return;
+      setProfile((current) => ({ ...current, progress: mergeProgress(current.progress, remote) }));
+      setLoadedAccount(account.token);
+    }).catch(() => {
+      if (alive && profileRef.current.account?.token === account.token) setSync("offline");
+    });
+    return () => { alive = false; };
+  }, [profile.account?.token, syncRetry]);
+
+  useEffect(() => {
+    const account = profile.account;
+    if (!account || loadedAccount !== account.token || busy) return;
+    let alive = true;
+    const timer = setTimeout(() => {
+      setSync("syncing");
+      void api.sync(account.token, profile.progress).then((remote) => {
+        if (!alive || profileRef.current.account?.token !== account.token) return;
+        setProfile((current) => {
+          const progress = mergeProgress(current.progress, remote);
+          return JSON.stringify(progress) === JSON.stringify(current.progress) ? current : { ...current, progress };
+        });
+        setSync("synced");
+      }).catch(() => {
+        if (alive && profileRef.current.account?.token === account.token) setSync("offline");
+      });
+    }, 900);
+    return () => { alive = false; clearTimeout(timer); };
+  }, [profile.progress, profile.account?.token, loadedAccount, syncRetry, busy]);
+
+  const preferences = (change: Partial<Preferences>) => {
+    setProfile((current) => ({ ...current, preferences: { ...current.preferences, ...change } }));
+  };
+  const start = (id: number) => {
+    const next = missionById(id);
+    const current = profileRef.current;
+    if (!next || !isUnlocked(current.progress, id, current.preferences.difficulty)) return;
+    input.release();
+    setMission(next);
+    setSnapshot(null);
+    setSheet(null);
+    setResult(null);
+    setScreen("playing");
+    void unlockAudio().catch(() => undefined);
+    runtime.current?.start(next, current.preferences.difficulty);
+    (document.activeElement as HTMLElement | null)?.blur();
+  };
+  const nextMission = MISSIONS.find((entry) => isUnlocked(profile.progress, entry.id, profile.preferences.difficulty) && !profile.progress[String(entry.id)]?.[profile.preferences.difficulty]?.stars) || MISSIONS[MISSIONS.length - 1];
+  const menu = () => {
+    input.release();
+    setScreen("menu");
+    setSheet(null);
+    runtime.current?.menu(worldById(nextMission.world)?.id || 1);
+  };
+  const enter = () => {
+    void unlockAudio().then(() => playSound("roar")).catch(() => undefined);
+    menu();
+  };
+  const openSheet = (value: Sheet) => { setMessage(""); setSheet(value); };
+  const closeSheet = () => {
+    if (busy || sheet === "delete") { if (!busy) setSheet("profile"); return; }
+    if (screen === "playing" && sheet === "result") { menu(); return; }
+    if (screen === "playing") runtime.current?.pause(false);
+    setSheet(null);
+  };
+  const accountAction = async (action: () => Promise<Account>) => {
+    if (busy) return;
+    setBusy(true);
+    setMessage("");
+    try {
+      const account = await action();
+      setProfile((current) => ({ ...current, account }));
+    } catch (error) {
+      const code = error instanceof Error ? error.message : "";
+      setMessage(code === "ALIAS_ALREADY_EXISTS" ? "error.taken" : code === "TOKEN_INVALID" ? "error.token" : "error.generic");
+    } finally { setBusy(false); }
+  };
+  const register = (alias: string) => {
+    const clean = alias.trim();
+    if (!/^[A-Za-z0-9_.-]{3,20}$/.test(clean)) { setMessage("error.alias"); return; }
+    void accountAction(async () => {
+      if (!await api.available(clean)) throw new Error("ALIAS_ALREADY_EXISTS");
+      return api.register(clean);
+    });
+  };
+  const restore = (token: string) => {
+    if (!/^[a-f0-9]{64}$/.test(token.trim())) { setMessage("error.token"); return; }
+    void accountAction(() => api.restore(token.trim()));
+  };
+  const backup = () => {
+    if (!profile.account) return;
+    const blob = new Blob([profile.account.token], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `dino-rewind-${profile.account.alias}.txt`;
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const checkpoint = () => {
+    if (!runtime.current?.resumeCheckpoint()) return;
+    setSheet(null);
+    setResult(null);
+  };
+  const selectPower = (requested?: TemporalPower) => {
+    const powers = mission.powers ?? [mission.power];
+    const current = snapshot?.power ?? mission.power;
+    const next = requested ?? powers[(powers.indexOf(current) + 1) % powers.length];
+    if (!powers.includes(next)) return;
+    runtime.current?.command({ type: "selectPower", value: next });
+  };
+  const deleteAccount = async () => {
+    if (busy) return;
+    setBusy(true);
+    setMessage("");
+    const account = profileRef.current.account;
+    try {
+      if (account) await api.delete(account.token);
+      setProfile((current) => ({ ...current, account: null, progress: {} }));
+      setSheet("profile");
+      setMessage(account ? "profile.deleted" : "profile.cleared");
+    } catch { setMessage("error.generic"); }
+    finally { setBusy(false); }
+  };
+
+  return {
+    profile, screen, sheet, mission, snapshot, result, sync, busy, message, storageError, nextMission,
+    metrics: campaignMetrics(profile.progress, profile.preferences.difficulty),
+    input, attachRuntime, preferences, start, menu, enter, pause, openSheet, closeSheet,
+    register, restore, backup, deleteAccount, checkpoint, selectPower, retrySync: () => setSyncRetry((value) => value + 1)
+  };
+}
+
+export type DinoPresenter = ReturnType<typeof useDinoPresenter>;

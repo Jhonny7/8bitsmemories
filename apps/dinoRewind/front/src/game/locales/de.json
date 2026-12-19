@@ -1,0 +1,523 @@
+{
+  "worlds": {
+    "w1": {
+      "name": "Kambrium",
+      "era": "Paläozoikum",
+      "age": "539–485 Mio. Jahre"
+    },
+    "w2": {
+      "name": "Ordovizium",
+      "era": "Paläozoikum",
+      "age": "485–444 Mio. Jahre"
+    },
+    "w3": {
+      "name": "Silur",
+      "era": "Paläozoikum",
+      "age": "444–419 Mio. Jahre"
+    },
+    "w4": {
+      "name": "Devon",
+      "era": "Paläozoikum",
+      "age": "419–359 Mio. Jahre"
+    },
+    "w5": {
+      "name": "Karbon",
+      "era": "Paläozoikum",
+      "age": "359–299 Mio. Jahre"
+    },
+    "w6": {
+      "name": "Perm",
+      "era": "Paläozoikum",
+      "age": "299–252 Mio. Jahre"
+    },
+    "w7": {
+      "name": "Trias",
+      "era": "Mesozoikum",
+      "age": "252–201 Mio. Jahre"
+    },
+    "w8": {
+      "name": "Jura",
+      "era": "Mesozoikum",
+      "age": "201–145 Mio. Jahre"
+    },
+    "w9": {
+      "name": "Unterkreide",
+      "era": "Mesozoikum",
+      "age": "145–100.5 Mio. Jahre"
+    },
+    "w10": {
+      "name": "Oberkreide",
+      "era": "Mesozoikum",
+      "age": "100.5–66 Mio. Jahre"
+    },
+    "w11": {
+      "name": "Paläogen",
+      "era": "Känozoikum",
+      "age": "66–23 Mio. Jahre"
+    },
+    "w12": {
+      "name": "Neogen",
+      "era": "Känozoikum",
+      "age": "23–2.58 Mio. Jahre"
+    },
+    "w13": {
+      "name": "Quartär",
+      "era": "Känozoikum",
+      "age": "2.58 Mio. Jahre–0"
+    }
+  },
+  "missions": {
+    "m1": {
+      "name": "Der blaue Riss",
+      "objective": "Lerne die Bewegung und durchquere das Portal."
+    },
+    "m2": {
+      "name": "Meer der Trilobiten",
+      "objective": "Sammle Fossilien zwischen Gezeitentümpeln."
+    },
+    "m3": {
+      "name": "Gegenströmung",
+      "objective": "Schwimme gegen Strömungen und wechsle die Route."
+    },
+    "m4": {
+      "name": "Blasenriff",
+      "objective": "Nutze die Zeitblase zum Atmen."
+    },
+    "m5": {
+      "name": "Muschelhöhle",
+      "objective": "Aktiviere zwei Meeresmechanismen."
+    },
+    "m6": {
+      "name": "Die große Flut",
+      "objective": "Entkomme einer Welle und einstürzenden Plattformen."
+    },
+    "m7": {
+      "name": "Anomalocaris",
+      "objective": "Weiche den Anstürmen aus und aktiviere den Kern."
+    },
+    "m8": {
+      "name": "Unter dem Urmeer",
+      "objective": "Springe zwischen versunkenen Vorsprüngen."
+    },
+    "m9": {
+      "name": "Spiralen der Tiefe",
+      "objective": "Meide Kopffüßer und sammle Fossilien."
+    },
+    "m10": {
+      "name": "Sandsturm am Meeresgrund",
+      "objective": "Durchquere das Gebiet bei schlechter Sicht."
+    },
+    "m11": {
+      "name": "Kreuzende Kanäle",
+      "objective": "Wechsle zwischen Strömungen in zwei Richtungen."
+    },
+    "m12": {
+      "name": "Das verlorene Riff",
+      "objective": "Finde drei Schalter."
+    },
+    "m13": {
+      "name": "Vereisung",
+      "objective": "Fliehe vor dem sinkenden Meeresspiegel."
+    },
+    "m14": {
+      "name": "Riesiger Kopffüßer",
+      "objective": "Lenke seinen Ansturm auf Hindernisse."
+    },
+    "m15": {
+      "name": "Das erste Ufer",
+      "objective": "Wechsle zwischen Land- und Wasserabschnitten."
+    },
+    "m16": {
+      "name": "Die zerklüftete Küste",
+      "objective": "Springe über abbrechende Felsen."
+    },
+    "m17": {
+      "name": "Klauen im Nebel",
+      "objective": "Weiche Seeskorpionen in Flussmündungen aus."
+    },
+    "m18": {
+      "name": "Der kleine Garten",
+      "objective": "Durchquere die frühe Landvegetation."
+    },
+    "m19": {
+      "name": "Tunnel an der Flussmündung",
+      "objective": "Finde bei wechselnden Gezeiten deinen Weg."
+    },
+    "m20": {
+      "name": "Flucht an der Küste",
+      "objective": "Laufe, bevor das Wasser steigt."
+    },
+    "m21": {
+      "name": "Pterygotus",
+      "objective": "Weiche seinen Scheren aus und nutze Lücken."
+    },
+    "m22": {
+      "name": "Die Welt der Fische",
+      "objective": "Durchquere ein Felsenriff."
+    },
+    "m23": {
+      "name": "Kiefer aus Stein",
+      "objective": "Meide Panzerfische."
+    },
+    "m24": {
+      "name": "Uralter Kanal",
+      "objective": "Verbinde Sprünge mit Schwimmabschnitten."
+    },
+    "m25": {
+      "name": "Fossil im Riss",
+      "objective": "Wähle eine Abkürzung oder drei Fossilien."
+    },
+    "m26": {
+      "name": "Fester Boden",
+      "objective": "Verlasse einen Tümpel und erreiche das Flussufer."
+    },
+    "m27": {
+      "name": "Letzte Strömung",
+      "objective": "Entkomme einer Überschwemmung."
+    },
+    "m28": {
+      "name": "Dunkleosteus",
+      "objective": "Überstehe Anstürme und aktiviere das Portal."
+    },
+    "m29": {
+      "name": "Riesenwälder",
+      "objective": "Lerne, Lianen und Baumstämme zu nutzen."
+    },
+    "m30": {
+      "name": "Wurzelsumpf",
+      "objective": "Springe, ohne zu versinken."
+    },
+    "m31": {
+      "name": "Urtümliche Flügel",
+      "objective": "Weiche riesigen Insekten aus."
+    },
+    "m32": {
+      "name": "Treibende Stämme",
+      "objective": "Balanciere über das Wasser."
+    },
+    "m33": {
+      "name": "Sporenregen",
+      "objective": "Erkenne Plattformen bei schlechter Sicht."
+    },
+    "m34": {
+      "name": "Uhr zwischen Farnen",
+      "objective": "Kombiniere Schalter und Uhren."
+    },
+    "m35": {
+      "name": "Der stürzende Wald",
+      "objective": "Entkomme einer Folge von Einstürzen."
+    },
+    "m36": {
+      "name": "Arthropleura",
+      "objective": "Überwinde ihre Segmente und wechsle die Route."
+    },
+    "m37": {
+      "name": "Brennendes Pangäa",
+      "objective": "Durchquere den heißen, trockenen Boden."
+    },
+    "m38": {
+      "name": "Rote Schlucht",
+      "objective": "Nutze dein Lauftempo für weite Sprünge."
+    },
+    "m39": {
+      "name": "Zuflucht der Synapsiden",
+      "objective": "Meide Erdhöhlen und Raubtiere."
+    },
+    "m40": {
+      "name": "Der Salzdamm",
+      "objective": "Bediene unter Druck die Schleusen."
+    },
+    "m41": {
+      "name": "Trockener Sturm",
+      "objective": "Finde Schutz und folge den Zeichen."
+    },
+    "m42": {
+      "name": "Vulkanische Verwerfung",
+      "objective": "Kämpfe dich durch Gas und heißes Gestein."
+    },
+    "m43": {
+      "name": "Das große Sterben",
+      "objective": "Entkomme dem Zusammenbruch der Umwelt."
+    },
+    "m44": {
+      "name": "Inostrancevia",
+      "objective": "Locke Angriffe hervor und mache den Weg zum Kern frei."
+    },
+    "m45": {
+      "name": "Pangäa erwacht",
+      "objective": "Durchquere Dünen und Flussebenen."
+    },
+    "m46": {
+      "name": "Neue Spuren",
+      "objective": "Deute die Spuren früher Lebewesen."
+    },
+    "m47": {
+      "name": "Gnadenlose Sonne",
+      "objective": "Plane Routen ohne Schatten."
+    },
+    "m48": {
+      "name": "Saisonaler Fluss",
+      "objective": "Aktiviere eine Brücke vor der Flut."
+    },
+    "m49": {
+      "name": "Schatten eines Archosauriers",
+      "objective": "Meide Raubtiere hinter Kurven."
+    },
+    "m50": {
+      "name": "Lavariss",
+      "objective": "Verbinde Laufen mit hohen Sprüngen."
+    },
+    "m51": {
+      "name": "Die letzte Dürre",
+      "objective": "Fliehe von instabilen Plattformen."
+    },
+    "m52": {
+      "name": "Postosuchus",
+      "objective": "Erkenne seine Bissangriffe und gewinne Abstand."
+    },
+    "m53": {
+      "name": "Wald der Giganten",
+      "objective": "Durchquere Nadelwälder und Sauropodenspuren."
+    },
+    "m54": {
+      "name": "Schwänze auf dem Pfad",
+      "objective": "Weiche großen Pflanzenfressern aus, ohne sie anzugreifen."
+    },
+    "m55": {
+      "name": "Farnbrücke",
+      "objective": "Sammle drei Fossilien zwischen Plattformen."
+    },
+    "m56": {
+      "name": "Nebelfall",
+      "objective": "Steuere deine Sprünge durch fallendes Wasser."
+    },
+    "m57": {
+      "name": "Echoschlucht",
+      "objective": "Erkenne die Geräusche, die vor Gefahr warnen."
+    },
+    "m58": {
+      "name": "Pfad des Jägers",
+      "objective": "Nutze Kräfte während einer Verfolgung."
+    },
+    "m59": {
+      "name": "Das verlorene Nest",
+      "objective": "Löse die Rätsel der Druckschalter."
+    },
+    "m60": {
+      "name": "Allosaurus",
+      "objective": "Meide Bisse, Klauen und Anstürme."
+    },
+    "m61": {
+      "name": "Uralter Frühling",
+      "objective": "Ziehe durch Vegetation und an Flussufern entlang."
+    },
+    "m62": {
+      "name": "Fliehende Herde",
+      "objective": "Überquere bewegliche Plattformen."
+    },
+    "m63": {
+      "name": "Tückischer Schlamm",
+      "objective": "Hole abseits des weichen Bodens Schwung."
+    },
+    "m64": {
+      "name": "Flinke Klauen",
+      "objective": "Weiche den Angriffen eines Dromaeosauriers aus."
+    },
+    "m65": {
+      "name": "Gekreuzte Fossilien",
+      "objective": "Finde einen Weg durch eine riskante Route."
+    },
+    "m66": {
+      "name": "Zerbrochene Brücke",
+      "objective": "Verlangsame die Zeit, um hinüberzugelangen."
+    },
+    "m67": {
+      "name": "Hinterhalt am Ufer",
+      "objective": "Verbinde auf der Flucht mehrere Sprünge."
+    },
+    "m68": {
+      "name": "Utahraptor",
+      "objective": "Meide Sprünge und zweistufige Angriffe."
+    },
+    "m69": {
+      "name": "Zurück zu Hause",
+      "objective": "Erkenne die Region aus dem Prolog wieder."
+    },
+    "m70": {
+      "name": "Ebene der Hörner",
+      "objective": "Durchquere eine Herde, ohne sie zu verletzen."
+    },
+    "m71": {
+      "name": "Flussdelta",
+      "objective": "Meide Schlamm und treibende Hindernisse."
+    },
+    "m72": {
+      "name": "Unruhiger Himmel",
+      "objective": "Die Uhr verstärkt das Gefühl der Gefahr."
+    },
+    "m73": {
+      "name": "Der erste Fels",
+      "objective": "Entkomme den Trümmern der Katastrophe."
+    },
+    "m74": {
+      "name": "Zerstörter Unterschlupf",
+      "objective": "Mache den Zugang zum nächsten Portal frei."
+    },
+    "m75": {
+      "name": "Flucht vor dem Aussterben",
+      "objective": "Rase durch eine einstürzende Landschaft."
+    },
+    "m76": {
+      "name": "Tyrannosaurus rex",
+      "objective": "Überstehe das Brüllen und öffne den Riss."
+    },
+    "m77": {
+      "name": "Nach dem Staub",
+      "objective": "Erkunde eine Welt ohne Nichtvogeldinosaurier."
+    },
+    "m78": {
+      "name": "Wiedergeborener Wald",
+      "objective": "Springe über Äste und nassen Boden."
+    },
+    "m79": {
+      "name": "Kleine Spuren",
+      "objective": "Meide frühe Säugetiere."
+    },
+    "m80": {
+      "name": "Der stille See",
+      "objective": "Überquere kleine Inseln und Kanäle."
+    },
+    "m81": {
+      "name": "Revierverteidiger",
+      "objective": "Weiche Anstürmen aus, ohne das Nest zu beschädigen."
+    },
+    "m82": {
+      "name": "Regenbänder",
+      "objective": "Nutze das Wetter zur Routenplanung."
+    },
+    "m83": {
+      "name": "Das Gedächtnis der Welt",
+      "objective": "Aktiviere drei Fragmente des Steins."
+    },
+    "m84": {
+      "name": "Gastornis",
+      "objective": "Weiche seiner Revierverteidigung aus."
+    },
+    "m85": {
+      "name": "Weite Grasländer",
+      "objective": "Laufe und verbinde weite Sprünge."
+    },
+    "m86": {
+      "name": "Der Fluss aus Staub",
+      "objective": "Meide Erosion und abbrechende Vorsprünge."
+    },
+    "m87": {
+      "name": "Säugetierspuren",
+      "objective": "Kreuze die Pfade der heimischen Tiere."
+    },
+    "m88": {
+      "name": "Ebene des Feuers",
+      "objective": "Finde sichere Durchgänge, bevor sie sich schließen."
+    },
+    "m89": {
+      "name": "Schnabel im Schatten",
+      "objective": "Weiche lauernden Bodenvögeln aus."
+    },
+    "m90": {
+      "name": "Windschlucht",
+      "objective": "Nutze Strömungen und präzise Sprünge."
+    },
+    "m91": {
+      "name": "Der unvollständige Stein",
+      "objective": "Sammle optionale Fragmente."
+    },
+    "m92": {
+      "name": "Kelenken",
+      "objective": "Erkenne seine Lauf- und Schnabelangriffe."
+    },
+    "m93": {
+      "name": "Der große Frost",
+      "objective": "Lerne, auf Eis zu bremsen."
+    },
+    "m94": {
+      "name": "Mammutschritte",
+      "objective": "Meide Risse und Tiere in Bewegung."
+    },
+    "m95": {
+      "name": "Frosthöhle",
+      "objective": "Löse die Rätsel der vereisten Schalter."
+    },
+    "m96": {
+      "name": "Lawine",
+      "objective": "Laufe, während der Schnee fällt."
+    },
+    "m97": {
+      "name": "Die letzte Zuflucht",
+      "objective": "Wähle die Fossilienroute oder einen sicheren Ausgang."
+    },
+    "m98": {
+      "name": "Tor der Zeitalter",
+      "objective": "Kombiniere freigeschaltete Fähigkeiten."
+    },
+    "m99": {
+      "name": "Smilodon",
+      "objective": "Meide Hinterhalte aus der Deckung."
+    },
+    "m100": {
+      "name": "Die letzte Sekunde",
+      "objective": "Schließe die Anomalie und überlebe die letzte Flucht."
+    }
+  },
+  "species": {
+    "trilobite": "Trilobita",
+    "opabinia": "Opabinia",
+    "anomalocaris": "Anomalocaris",
+    "orthoceratida": "Orthoceratida",
+    "orthocone": "Orthoceratida",
+    "eurypterid": "Eurypterida",
+    "pterygotus": "Pterygotus",
+    "cladoselache": "Cladoselache",
+    "dunkleosteus": "Dunkleosteus",
+    "meganeura": "Meganeura",
+    "arthropleura": "Arthropleura",
+    "scutosaurus": "Scutosaurus",
+    "inostrancevia": "Inostrancevia",
+    "coelophysis": "Coelophysis",
+    "placerias": "Placerias",
+    "postosuchus": "Postosuchus",
+    "ceratosaurus": "Ceratosaurus",
+    "stegosaurus": "Stegosaurus",
+    "diplodocus": "Diplodocus",
+    "allosaurus": "Allosaurus",
+    "gastonia": "Gastonia",
+    "iguanacolossus": "Iguanacolossus",
+    "utahraptor": "Utahraptor",
+    "triceratops": "Triceratops",
+    "ankylosaurus": "Ankylosaurus",
+    "trex": "Tyrannosaurus rex",
+    "propalaeotherium": "Propalaeotherium",
+    "lophiodon": "Lophiodon",
+    "gastornis": "Gastornis",
+    "astrapotherium": "Astrapotherium",
+    "miotypotherium": "Miotypotherium",
+    "kelenken": "Kelenken",
+    "mammuthus": "Mammuthus",
+    "bison": "Bison antiquus",
+    "smilodon": "Smilodon"
+  },
+  "story": {
+    "w1": "In den kambrischen Meeren Laurentias glüht das erste Fragment des Chrono-Kerns zwischen fremden Schwimmern. Sammle Hinweise im Burgess-Schiefer und ziehe weiter.",
+    "w2": "Das Ordovizium öffnet sich zu einem weiten Ozean. Geradschalige Kopffüßer treiben über dir, während die Spur zum nächsten Fragment führt.",
+    "w3": "Silurische Riffe bergen skorpionähnliche Eurypteriden. Das Fragment ist nah, doch die Flut dreht sich.",
+    "w4": "Gepanzerte Fische beherrschen die devonischen Gewässer. Überquere Untiefen und Felsbänke, bevor die Strömung sich schließt.",
+    "w5": "Karbonwälder türmen sich über Riesentausendfüßern. Die Luft summt von Flügeln, und das Fragment wartet hinter dem kohlehellen Grat.",
+    "w6": "Das Perm wird rau. Gorgonopsier lauern in trockenen Ebenen unter unruhigem Himmel. Finde das Kernstück und zieh weiter.",
+    "w7": "Triassische Flüsse schneiden durch rote Erde. Pseudosuchier patrouillieren die Ufer, während die Spur zum nächsten Treffpunkt führt.",
+    "w8": "Im Jura lassen Langhalsriesen den Boden beben. Das Fragment liegt im Schatten der großen Jäger; achte auf ihre Warnungen.",
+    "w9": "Farnige Ebenen der frühen Kreide verbergen schnelle Räuber. Das nächste Fragment leuchtet nahe den alten Flusslandschaften Utahs.",
+    "w10": "Der Himmel der späten Kreide verdunkelt sich. Tyrannosaurier und Triceratops teilen das Land, während der Puls des Chrono-Kerns stärker wird.",
+    "w11": "Nach dem großen Aussterben gehören die Wälder des Paläogens Vögeln und frühen Säugern. Das Fragment ruht, wo neues Leben Wurzeln schlägt.",
+    "w12": "Grasländer des Neogens reichen bis zum Horizont. Terrorvögel und wachsende Herden bewachen den Weg zum nächsten Kern.",
+    "w13": "Im Pleistozän bestimmen Eis und Säbelzähne die letzte Etappe. Birg das letzte Fragment und trage die Erinnerung des Lebens heim."
+  }
+}

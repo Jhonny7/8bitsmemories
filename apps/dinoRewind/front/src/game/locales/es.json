@@ -1,0 +1,523 @@
+{
+  "worlds": {
+    "w1": {
+      "name": "Cámbrico",
+      "era": "Paleozoico",
+      "age": "539–485 Ma"
+    },
+    "w2": {
+      "name": "Ordovícico",
+      "era": "Paleozoico",
+      "age": "485–444 Ma"
+    },
+    "w3": {
+      "name": "Silúrico",
+      "era": "Paleozoico",
+      "age": "444–419 Ma"
+    },
+    "w4": {
+      "name": "Devónico",
+      "era": "Paleozoico",
+      "age": "419–359 Ma"
+    },
+    "w5": {
+      "name": "Carbonífero",
+      "era": "Paleozoico",
+      "age": "359–299 Ma"
+    },
+    "w6": {
+      "name": "Pérmico",
+      "era": "Paleozoico",
+      "age": "299–252 Ma"
+    },
+    "w7": {
+      "name": "Triásico",
+      "era": "Mesozoico",
+      "age": "252–201 Ma"
+    },
+    "w8": {
+      "name": "Jurásico",
+      "era": "Mesozoico",
+      "age": "201–145 Ma"
+    },
+    "w9": {
+      "name": "Cretácico temprano",
+      "era": "Mesozoico",
+      "age": "145–100.5 Ma"
+    },
+    "w10": {
+      "name": "Cretácico tardío",
+      "era": "Mesozoico",
+      "age": "100.5–66 Ma"
+    },
+    "w11": {
+      "name": "Paleógeno",
+      "era": "Cenozoico",
+      "age": "66–23 Ma"
+    },
+    "w12": {
+      "name": "Neógeno",
+      "era": "Cenozoico",
+      "age": "23–2.58 Ma"
+    },
+    "w13": {
+      "name": "Cuaternario",
+      "era": "Cenozoico",
+      "age": "2.58 Ma–0"
+    }
+  },
+  "missions": {
+    "m1": {
+      "name": "La grieta azul",
+      "objective": "Aprende a moverte y atraviesa el portal."
+    },
+    "m2": {
+      "name": "Mar de trilobites",
+      "objective": "Recoge fósiles entre pozas."
+    },
+    "m3": {
+      "name": "Corriente inversa",
+      "objective": "Nada contra corrientes y cambia de ruta."
+    },
+    "m4": {
+      "name": "Arrecife de burbujas",
+      "objective": "Usa la burbuja temporal para respirar."
+    },
+    "m5": {
+      "name": "Caverna de caparazones",
+      "objective": "Activa dos mecanismos marinos."
+    },
+    "m6": {
+      "name": "La gran marea",
+      "objective": "Escapa de una ola y plataformas que ceden."
+    },
+    "m7": {
+      "name": "Anomalocaris",
+      "objective": "Esquiva embestidas; activa el núcleo."
+    },
+    "m8": {
+      "name": "Bajo el mar antiguo",
+      "objective": "Salta entre cornisas sumergidas."
+    },
+    "m9": {
+      "name": "Espirales profundas",
+      "objective": "Evita cefalópodos y recoge fósiles."
+    },
+    "m10": {
+      "name": "Tormenta de arena marina",
+      "objective": "Cruza con visibilidad reducida."
+    },
+    "m11": {
+      "name": "Canales cruzados",
+      "objective": "Alterna corrientes de dos direcciones."
+    },
+    "m12": {
+      "name": "El arrecife perdido",
+      "objective": "Encuentra tres interruptores."
+    },
+    "m13": {
+      "name": "Glaciación",
+      "objective": "Huye de la caída del nivel marino."
+    },
+    "m14": {
+      "name": "Cefalópodo gigante",
+      "objective": "Desvía su embestida hacia obstáculos."
+    },
+    "m15": {
+      "name": "La primera orilla",
+      "objective": "Alterna zonas terrestres y agua."
+    },
+    "m16": {
+      "name": "El litoral fracturado",
+      "objective": "Salta por rocas que se desprenden."
+    },
+    "m17": {
+      "name": "Pinzas en la niebla",
+      "objective": "Esquiva euriptéridos en estuarios."
+    },
+    "m18": {
+      "name": "El jardín diminuto",
+      "objective": "Cruza vegetación terrestre temprana."
+    },
+    "m19": {
+      "name": "Túnel del estuario",
+      "objective": "Resuelve una ruta de marea variable."
+    },
+    "m20": {
+      "name": "Fuga de la costa",
+      "objective": "Corre antes de que el agua suba."
+    },
+    "m21": {
+      "name": "Pterygotus",
+      "objective": "Esquiva pinzas y aprovecha aperturas."
+    },
+    "m22": {
+      "name": "El mundo de los peces",
+      "objective": "Cruza un arrecife rocoso."
+    },
+    "m23": {
+      "name": "Mandíbulas de piedra",
+      "objective": "Evita peces acorazados."
+    },
+    "m24": {
+      "name": "Cauce ancestral",
+      "objective": "Combina saltos y tramos de nado."
+    },
+    "m25": {
+      "name": "Fósil en la grieta",
+      "objective": "Escoge una ruta corta o tres fósiles."
+    },
+    "m26": {
+      "name": "Tierra firme",
+      "objective": "Sal de una charca hacia la ribera."
+    },
+    "m27": {
+      "name": "Corriente final",
+      "objective": "Escapa de una inundación."
+    },
+    "m28": {
+      "name": "Dunkleosteus",
+      "objective": "Sobrevive cargas y activa el portal."
+    },
+    "m29": {
+      "name": "Bosques gigantes",
+      "objective": "Aprende a usar lianas y troncos."
+    },
+    "m30": {
+      "name": "Pantano de raíces",
+      "objective": "Salta evitando hundirte."
+    },
+    "m31": {
+      "name": "Alas primitivas",
+      "objective": "Esquiva insectos de gran tamaño."
+    },
+    "m32": {
+      "name": "Troncos flotantes",
+      "objective": "Equilibra el paso sobre agua."
+    },
+    "m33": {
+      "name": "Lluvia de esporas",
+      "objective": "Lee plataformas con visibilidad baja."
+    },
+    "m34": {
+      "name": "Reloj entre helechos",
+      "objective": "Combina interruptores y relojes."
+    },
+    "m35": {
+      "name": "El bosque que cae",
+      "objective": "Escapa de derrumbes encadenados."
+    },
+    "m36": {
+      "name": "Arthropleura",
+      "objective": "Supera sus segmentos y rutas alternas."
+    },
+    "m37": {
+      "name": "Pangea ardiente",
+      "objective": "Cruza el suelo seco y caliente."
+    },
+    "m38": {
+      "name": "Cañón rojo",
+      "objective": "Usa carrera para saltos largos."
+    },
+    "m39": {
+      "name": "Refugio de sinápsidos",
+      "objective": "Evita madrigueras y depredadores."
+    },
+    "m40": {
+      "name": "La presa de sal",
+      "objective": "Resuelve compuertas bajo presión."
+    },
+    "m41": {
+      "name": "Tormenta seca",
+      "objective": "Busca refugio y sigue las señales."
+    },
+    "m42": {
+      "name": "Falla volcánica",
+      "objective": "Avanza entre gases y roca caliente."
+    },
+    "m43": {
+      "name": "El gran morir",
+      "objective": "Escapa del colapso ambiental."
+    },
+    "m44": {
+      "name": "Inostrancevia",
+      "objective": "Provoca ataques y abre paso al núcleo."
+    },
+    "m45": {
+      "name": "Pangea despierta",
+      "objective": "Cruza dunas y llanuras de ríos."
+    },
+    "m46": {
+      "name": "Huellas nuevas",
+      "objective": "Identifica señales de criaturas tempranas."
+    },
+    "m47": {
+      "name": "Sol implacable",
+      "objective": "Administra trayectos sin sombra."
+    },
+    "m48": {
+      "name": "Río estacional",
+      "objective": "Activa un puente antes de la crecida."
+    },
+    "m49": {
+      "name": "Sombra de arcosaurio",
+      "objective": "Evita depredadores en curvas."
+    },
+    "m50": {
+      "name": "Grieta de lava",
+      "objective": "Combina carrera con salto alto."
+    },
+    "m51": {
+      "name": "La última sequía",
+      "objective": "Huye de plataformas inestables."
+    },
+    "m52": {
+      "name": "Postosuchus",
+      "objective": "Lee mordidas y gana distancia."
+    },
+    "m53": {
+      "name": "Bosque de gigantes",
+      "objective": "Cruza coníferas y huellas de saurópodos."
+    },
+    "m54": {
+      "name": "Colas del camino",
+      "objective": "Esquiva grandes herbívoros sin atacarlos."
+    },
+    "m55": {
+      "name": "Puente de helechos",
+      "objective": "Recoge tres fósiles entre plataformas."
+    },
+    "m56": {
+      "name": "Cascada de niebla",
+      "objective": "Controla saltos con agua descendente."
+    },
+    "m57": {
+      "name": "Cañón de ecos",
+      "objective": "Distingue señales sonoras de peligro."
+    },
+    "m58": {
+      "name": "Rastro del cazador",
+      "objective": "Usa poderes en una persecución."
+    },
+    "m59": {
+      "name": "El nido perdido",
+      "objective": "Resuelve interruptores con peso."
+    },
+    "m60": {
+      "name": "Allosaurus",
+      "objective": "Evita mordida, zarpazo y carrera."
+    },
+    "m61": {
+      "name": "Primavera antigua",
+      "objective": "Avanza entre vegetación y riberas."
+    },
+    "m62": {
+      "name": "Manada en fuga",
+      "objective": "Atraviesa plataformas móviles."
+    },
+    "m63": {
+      "name": "Lodo traicionero",
+      "objective": "Gana impulso fuera del suelo blando."
+    },
+    "m64": {
+      "name": "Garras veloces",
+      "objective": "Esquiva ataques de un dromeosáurido."
+    },
+    "m65": {
+      "name": "Fósiles cruzados",
+      "objective": "Resuelve una ruta de alto riesgo."
+    },
+    "m66": {
+      "name": "Puente quebrado",
+      "objective": "Usa ralentización para cruzar."
+    },
+    "m67": {
+      "name": "Emboscada en la ribera",
+      "objective": "Encadena saltos durante la huida."
+    },
+    "m68": {
+      "name": "Utahraptor",
+      "objective": "Evita saltos y ataques en dos fases."
+    },
+    "m69": {
+      "name": "De vuelta a casa",
+      "objective": "Reconoce la región del prólogo."
+    },
+    "m70": {
+      "name": "Llanura de cuernos",
+      "objective": "Cruza una manada sin dañarla."
+    },
+    "m71": {
+      "name": "Río del delta",
+      "objective": "Evita barro y obstáculos flotantes."
+    },
+    "m72": {
+      "name": "Cielo inquieto",
+      "objective": "El reloj acelera la sensación de peligro."
+    },
+    "m73": {
+      "name": "La primera roca",
+      "objective": "Escapa de fragmentos de la catástrofe."
+    },
+    "m74": {
+      "name": "Refugio en ruinas",
+      "objective": "Libera el acceso al siguiente portal."
+    },
+    "m75": {
+      "name": "Carrera de la extinción",
+      "objective": "Corre por un escenario que colapsa."
+    },
+    "m76": {
+      "name": "Tyrannosaurus rex",
+      "objective": "Sobrevive al rugido y abre la grieta."
+    },
+    "m77": {
+      "name": "Después del polvo",
+      "objective": "Explora un mundo sin dinosaurios no avianos."
+    },
+    "m78": {
+      "name": "Bosque renacido",
+      "objective": "Salta por ramas y zonas húmedas."
+    },
+    "m79": {
+      "name": "Huellas pequeñas",
+      "objective": "Evita mamíferos tempranos."
+    },
+    "m80": {
+      "name": "El lago silencioso",
+      "objective": "Cruza islotes y canales."
+    },
+    "m81": {
+      "name": "Ave territorial",
+      "objective": "Esquiva embestidas sin dañar el nido."
+    },
+    "m82": {
+      "name": "Franjas de lluvia",
+      "objective": "Usa el clima para planificar la ruta."
+    },
+    "m83": {
+      "name": "La memoria del mundo",
+      "objective": "Activa tres fragmentos de la piedra."
+    },
+    "m84": {
+      "name": "Gastornis",
+      "objective": "Esquiva su defensa territorial."
+    },
+    "m85": {
+      "name": "Pastizales abiertos",
+      "objective": "Corre y encadena saltos largos."
+    },
+    "m86": {
+      "name": "El río de polvo",
+      "objective": "Evita erosión y repisas que caen."
+    },
+    "m87": {
+      "name": "Huellas de mamíferos",
+      "objective": "Cruza rutas de animales locales."
+    },
+    "m88": {
+      "name": "Llanura en llamas",
+      "objective": "Encuentra pasos seguros antes del cierre."
+    },
+    "m89": {
+      "name": "Pico entre sombras",
+      "objective": "Esquiva acechos de aves terrestres."
+    },
+    "m90": {
+      "name": "Cañón del viento",
+      "objective": "Aprovecha corrientes y saltos precisos."
+    },
+    "m91": {
+      "name": "La piedra incompleta",
+      "objective": "Recoge fragmentos opcionales."
+    },
+    "m92": {
+      "name": "Kelenken",
+      "objective": "Lee sus carreras y ataques del pico."
+    },
+    "m93": {
+      "name": "La gran helada",
+      "objective": "Aprende a frenar en el hielo."
+    },
+    "m94": {
+      "name": "Pasos de mamut",
+      "objective": "Evita grietas y animales en movimiento."
+    },
+    "m95": {
+      "name": "Cueva de escarcha",
+      "objective": "Resuelve interruptores helados."
+    },
+    "m96": {
+      "name": "Avalancha",
+      "objective": "Corre mientras cae la nieve."
+    },
+    "m97": {
+      "name": "Último refugio",
+      "objective": "Elige ruta de fósiles o salida segura."
+    },
+    "m98": {
+      "name": "Puerta de las eras",
+      "objective": "Combina habilidades desbloqueadas."
+    },
+    "m99": {
+      "name": "Smilodon",
+      "objective": "Evita emboscadas desde cobertura."
+    },
+    "m100": {
+      "name": "El último segundo",
+      "objective": "Cierra la anomalía y supera la fuga final."
+    }
+  },
+  "species": {
+    "trilobite": "Trilobita",
+    "opabinia": "Opabinia",
+    "anomalocaris": "Anomalocaris",
+    "orthoceratida": "Orthoceratida",
+    "orthocone": "Orthoceratida",
+    "eurypterid": "Eurypterida",
+    "pterygotus": "Pterygotus",
+    "cladoselache": "Cladoselache",
+    "dunkleosteus": "Dunkleosteus",
+    "meganeura": "Meganeura",
+    "arthropleura": "Arthropleura",
+    "scutosaurus": "Scutosaurus",
+    "inostrancevia": "Inostrancevia",
+    "coelophysis": "Coelophysis",
+    "placerias": "Placerias",
+    "postosuchus": "Postosuchus",
+    "ceratosaurus": "Ceratosaurus",
+    "stegosaurus": "Stegosaurus",
+    "diplodocus": "Diplodocus",
+    "allosaurus": "Allosaurus",
+    "gastonia": "Gastonia",
+    "iguanacolossus": "Iguanacolossus",
+    "utahraptor": "Utahraptor",
+    "triceratops": "Triceratops",
+    "ankylosaurus": "Ankylosaurus",
+    "trex": "Tyrannosaurus rex",
+    "propalaeotherium": "Propalaeotherium",
+    "lophiodon": "Lophiodon",
+    "gastornis": "Gastornis",
+    "astrapotherium": "Astrapotherium",
+    "miotypotherium": "Miotypotherium",
+    "kelenken": "Kelenken",
+    "mammuthus": "Mammuthus",
+    "bison": "Bison antiquus",
+    "smilodon": "Smilodon"
+  },
+  "story": {
+    "w1": "En los mares cámbricos de Laurentia, el primer fragmento del Núcleo Crono brilla entre nadadores extraños. Reúne pistas en Burgess Shale y sigue adelante.",
+    "w2": "El Ordovícico se abre a un océano inmenso. Cefalópodos de concha recta flotan arriba mientras el rastro lleva al siguiente fragmento.",
+    "w3": "Los arrecifes silúricos cobijan a euriptéridos parecidos a escorpiones. El fragmento está cerca, pero la marea cambia.",
+    "w4": "Peces acorazados dominan las aguas devónicas. Cruza los bajíos y las repisas rocosas para recuperar el fragmento antes de que cierre la corriente.",
+    "w5": "Los bosques carboníferos se alzan sobre milpiés gigantes. El aire zumba con alas y el fragmento espera tras la cresta iluminada por el carbón.",
+    "w6": "El Pérmico se vuelve duro. Gorgonopsios acechan en las llanuras secas bajo un cielo inquieto. Encuentra la pieza del núcleo y sigue.",
+    "w7": "Ríos triásicos cortan la tierra roja. Pseudosuquios patrullan las orillas mientras el rastro baja hacia el siguiente encuentro.",
+    "w8": "En el Jurásico, gigantes de cuello largo hacen temblar el suelo. El fragmento yace a la sombra de los grandes depredadores; atiende sus avisos.",
+    "w9": "Las llanuras de helechos del Cretácico temprano esconden raptores veloces. El siguiente fragmento brilla cerca de las antiguas llanuras de Utah.",
+    "w10": "El cielo del Cretácico tardío se oscurece. Tiranosaurios y triceratops comparten la tierra mientras el pulso del Núcleo Crono se fortalece.",
+    "w11": "Tras la gran extinción, los bosques del Paleógeno pertenecen a aves y primeros mamíferos. El fragmento descansa donde arraiga nueva vida.",
+    "w12": "Las praderas del Neógeno se extienden hasta el horizonte. Aves del terror y rebaños crecientes custodian el camino al siguiente núcleo.",
+    "w13": "En el Pleistoceno, el hielo y los dientes de sable marcan el último tramo. Recupera el fragmento final y lleva a casa la memoria de la vida."
+  }
+}

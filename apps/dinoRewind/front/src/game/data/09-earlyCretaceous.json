@@ -1,0 +1,2187 @@
+[
+  {
+    "id": 61,
+    "world": 9,
+    "worldKey": "earlyCretaceous",
+    "missionNumber": 1,
+    "nameKey": "missions.m61.name",
+    "objectiveKey": "missions.m61.objective",
+    "design": "garden@180+630 > pools@810+660 > shelf@1470+700",
+    "region": "Yellow Cat, Cedar Mountain, Utah",
+    "ageMa": 125,
+    "timeLimit": 105,
+    "timeCap": 130,
+    "medalTime": 60,
+    "width": 2590,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2525,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 293,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 476,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 621,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 865,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 1032,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 1198,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 1365,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1515,
+        "y": 208,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1597,
+        "y": 176,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1679,
+        "y": 144,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 1770,
+        "y": 144,
+        "w": 340,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p12",
+        "x": 2060,
+        "y": 184,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p13",
+        "x": 0,
+        "y": 240,
+        "w": 558,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p14",
+        "x": 634,
+        "y": 240,
+        "w": 961,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p15",
+        "x": 2045,
+        "y": 240,
+        "w": 545,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1272,
+        "y": 226,
+        "species": "gastonia",
+        "kind": "jumper",
+        "patrol": 55,
+        "speed": 35,
+        "period": 3.3,
+        "harmless": false
+      }
+    ],
+    "hazards": [],
+    "waters": [
+      {
+        "x": 810,
+        "y": 166,
+        "w": 660,
+        "h": 74,
+        "currentX": 8,
+        "currentY": 0
+      }
+    ],
+    "airPockets": [
+      {
+        "x": 850,
+        "y": 88,
+        "w": 120,
+        "h": 76
+      },
+      {
+        "x": 1310,
+        "y": 88,
+        "w": 110,
+        "h": 76
+      }
+    ],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 536,
+        "y": 156
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1077,
+        "y": 158
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1830,
+        "y": 126
+      },
+      {
+        "id": "c4",
+        "x": 554,
+        "y": 154,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2310,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1243,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "dash"
+  },
+  {
+    "id": 62,
+    "world": 9,
+    "worldKey": "earlyCretaceous",
+    "missionNumber": 2,
+    "nameKey": "missions.m62.name",
+    "objectiveKey": "missions.m62.objective",
+    "design": "moving@180+740 > herd@920+600 > moving@1520+650",
+    "region": "Yellow Cat, Cedar Mountain, Utah",
+    "ageMa": 125,
+    "timeLimit": 107,
+    "timeCap": 132,
+    "medalTime": 62,
+    "width": 2590,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2525,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 235,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 353,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "moving",
+        "surface": "rock",
+        "motion": {
+          "axis": "y",
+          "distance": 12,
+          "period": 3.8,
+          "phase": 0.6
+        }
+      },
+      {
+        "id": "p3",
+        "x": 471,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 589,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "moving",
+        "surface": "rock",
+        "motion": {
+          "axis": "y",
+          "distance": 12,
+          "period": 4.4,
+          "phase": 1.7999999999999998
+        }
+      },
+      {
+        "id": "p5",
+        "x": 707,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 825,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "moving",
+        "surface": "rock",
+        "motion": {
+          "axis": "y",
+          "distance": 12,
+          "period": 5.0,
+          "phase": 3.0
+        }
+      },
+      {
+        "id": "p7",
+        "x": 980,
+        "y": 204,
+        "w": 130,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1130,
+        "y": 204,
+        "w": 130,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1280,
+        "y": 204,
+        "w": 130,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1575,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 1700,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "moving",
+        "surface": "rock",
+        "motion": {
+          "axis": "y",
+          "distance": 12,
+          "period": 3.8,
+          "phase": 0.6
+        }
+      },
+      {
+        "id": "p12",
+        "x": 1825,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p13",
+        "x": 1950,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "moving",
+        "surface": "rock",
+        "motion": {
+          "axis": "y",
+          "distance": 12,
+          "period": 4.4,
+          "phase": 1.7999999999999998
+        }
+      },
+      {
+        "id": "p14",
+        "x": 2075,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p15",
+        "x": 0,
+        "y": 240,
+        "w": 260,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p16",
+        "x": 850,
+        "y": 240,
+        "w": 750,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p17",
+        "x": 2100,
+        "y": 240,
+        "w": 490,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1070,
+        "y": 226,
+        "species": "iguanacolossus",
+        "kind": "walker",
+        "patrol": 50,
+        "speed": 22,
+        "period": 3.3,
+        "harmless": true
+      },
+      {
+        "id": "e2",
+        "x": 1217,
+        "y": 226,
+        "species": "iguanacolossus",
+        "kind": "walker",
+        "patrol": 50,
+        "speed": 22,
+        "period": 3.6999999999999997,
+        "harmless": true
+      },
+      {
+        "id": "e3",
+        "x": 1363,
+        "y": 226,
+        "species": "iguanacolossus",
+        "kind": "walker",
+        "patrol": 50,
+        "speed": 22,
+        "period": 4.1,
+        "harmless": true
+      }
+    ],
+    "hazards": [],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 634,
+        "y": 204
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1185,
+        "y": 186
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1870,
+        "y": 172
+      },
+      {
+        "id": "c4",
+        "x": 652,
+        "y": 202,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2310,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1243,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "dash"
+  },
+  {
+    "id": 63,
+    "world": 9,
+    "worldKey": "earlyCretaceous",
+    "missionNumber": 3,
+    "nameKey": "missions.m63.name",
+    "objectiveKey": "missions.m63.objective",
+    "design": "mud@180+690 > ridge@870+620 > mud@1490+690",
+    "region": "Yellow Cat, Cedar Mountain, Utah",
+    "ageMa": 125,
+    "timeLimit": 109,
+    "timeCap": 134,
+    "medalTime": 64,
+    "width": 2600,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2535,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 304,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "p2",
+        "x": 504,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "p3",
+        "x": 663,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "p4",
+        "x": 905,
+        "y": 208,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "p5",
+        "x": 1025,
+        "y": 176,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "p6",
+        "x": 1145,
+        "y": 144,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "p7",
+        "x": 1265,
+        "y": 176,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "p8",
+        "x": 1385,
+        "y": 208,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "p9",
+        "x": 1614,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "p10",
+        "x": 1814,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "p11",
+        "x": 1973,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "p12",
+        "x": 0,
+        "y": 240,
+        "w": 594,
+        "h": 30,
+        "kind": "solid",
+        "surface": "mud"
+      },
+      {
+        "id": "p13",
+        "x": 670,
+        "y": 240,
+        "w": 325,
+        "h": 30,
+        "kind": "solid",
+        "surface": "mud"
+      },
+      {
+        "id": "p14",
+        "x": 1365,
+        "y": 240,
+        "w": 539,
+        "h": 30,
+        "kind": "solid",
+        "surface": "mud"
+      },
+      {
+        "id": "p15",
+        "x": 1980,
+        "y": 240,
+        "w": 620,
+        "h": 30,
+        "kind": "solid",
+        "surface": "mud"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1304,
+        "y": 226,
+        "species": "gastonia",
+        "kind": "jumper",
+        "patrol": 55,
+        "speed": 35,
+        "period": 3.3,
+        "harmless": false
+      }
+    ],
+    "hazards": [],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 564,
+        "y": 156
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1185,
+        "y": 126
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1874,
+        "y": 156
+      },
+      {
+        "id": "c4",
+        "x": 582,
+        "y": 154,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2320,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1395,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "dash"
+  },
+  {
+    "id": 64,
+    "world": 9,
+    "worldKey": "earlyCretaceous",
+    "missionNumber": 4,
+    "nameKey": "missions.m64.name",
+    "objectiveKey": "missions.m64.objective",
+    "design": "burrows@180+610 > ridge@790+740 > arch@1530+680",
+    "region": "Yellow Cat, Cedar Mountain, Utah",
+    "ageMa": 125,
+    "timeLimit": 111,
+    "timeCap": 136,
+    "medalTime": 66,
+    "width": 2630,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2565,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 240,
+        "y": 142,
+        "w": 201,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 540,
+        "y": 92,
+        "w": 171,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 381,
+        "y": 208,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 463,
+        "y": 176,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 545,
+        "y": 144,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 825,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 975,
+        "y": 176,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1125,
+        "y": 144,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1275,
+        "y": 176,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1425,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 1590,
+        "y": 142,
+        "w": 224,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p12",
+        "x": 1931,
+        "y": 92,
+        "w": 190,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p13",
+        "x": 1754,
+        "y": 208,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p14",
+        "x": 1836,
+        "y": 176,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p15",
+        "x": 1918,
+        "y": 144,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p16",
+        "x": 0,
+        "y": 240,
+        "w": 915,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p17",
+        "x": 1405,
+        "y": 240,
+        "w": 1225,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 619,
+        "y": 226,
+        "species": "utahraptor",
+        "kind": "ambusher",
+        "patrol": 45,
+        "speed": 40,
+        "period": 3.3,
+        "harmless": false
+      },
+      {
+        "id": "e2",
+        "x": 1308,
+        "y": 226,
+        "species": "gastonia",
+        "kind": "jumper",
+        "patrol": 55,
+        "speed": 35,
+        "period": 3.6999999999999997,
+        "harmless": false
+      }
+    ],
+    "hazards": [
+      {
+        "id": "h1",
+        "x": 705,
+        "y": 230,
+        "w": 26,
+        "h": 10,
+        "kind": "spikes",
+        "period": 1,
+        "phase": 0
+      }
+    ],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 590,
+        "y": 126
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1165,
+        "y": 126
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1963,
+        "y": 126
+      },
+      {
+        "id": "c4",
+        "x": 608,
+        "y": 124,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2350,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1435,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "dash"
+  },
+  {
+    "id": 65,
+    "world": 9,
+    "worldKey": "earlyCretaceous",
+    "missionNumber": 5,
+    "nameKey": "missions.m65.name",
+    "objectiveKey": "missions.m65.objective",
+    "design": "ridge@180+650 > gap@830+730 > shelf@1560+680",
+    "region": "Yellow Cat, Cedar Mountain, Utah",
+    "ageMa": 125,
+    "timeLimit": 113,
+    "timeCap": 138,
+    "medalTime": 68,
+    "width": 2660,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2595,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 215,
+        "y": 208,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 342,
+        "y": 176,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 470,
+        "y": 144,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 598,
+        "y": 176,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 725,
+        "y": 208,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 885,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 1001,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1117,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1233,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1349,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 1465,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p12",
+        "x": 1605,
+        "y": 208,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p13",
+        "x": 1687,
+        "y": 176,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p14",
+        "x": 1769,
+        "y": 144,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p15",
+        "x": 1860,
+        "y": 144,
+        "w": 320,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p16",
+        "x": 2130,
+        "y": 184,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p17",
+        "x": 0,
+        "y": 240,
+        "w": 305,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p18",
+        "x": 705,
+        "y": 240,
+        "w": 205,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p19",
+        "x": 1490,
+        "y": 240,
+        "w": 195,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p20",
+        "x": 2115,
+        "y": 240,
+        "w": 545,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1341,
+        "y": 226,
+        "species": "gastonia",
+        "kind": "jumper",
+        "patrol": 55,
+        "speed": 35,
+        "period": 3.3,
+        "harmless": false
+      }
+    ],
+    "hazards": [],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 510,
+        "y": 126
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1278,
+        "y": 204
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1920,
+        "y": 126
+      },
+      {
+        "id": "c4",
+        "x": 528,
+        "y": 124,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2380,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1520,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "dash"
+  },
+  {
+    "id": 66,
+    "world": 9,
+    "worldKey": "earlyCretaceous",
+    "missionNumber": 6,
+    "nameKey": "missions.m66.name",
+    "objectiveKey": "missions.m66.objective",
+    "design": "moving@180+680 > crumble@860+720 > bridge@1580+640",
+    "region": "Yellow Cat, Cedar Mountain, Utah",
+    "ageMa": 125,
+    "timeLimit": 115,
+    "timeCap": 140,
+    "medalTime": 70,
+    "width": 2640,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2575,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 235,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 368,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "moving",
+        "surface": "rock",
+        "motion": {
+          "axis": "y",
+          "distance": 12,
+          "period": 3.8,
+          "phase": 0.6
+        }
+      },
+      {
+        "id": "p3",
+        "x": 500,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 632,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "moving",
+        "surface": "rock",
+        "motion": {
+          "axis": "y",
+          "distance": 12,
+          "period": 4.4,
+          "phase": 1.7999999999999998
+        }
+      },
+      {
+        "id": "p5",
+        "x": 765,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 915,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "p7",
+        "x": 1029,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "p8",
+        "x": 1143,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "p9",
+        "x": 1257,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "p10",
+        "x": 1371,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "p11",
+        "x": 1485,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "p12",
+        "x": 1635,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "p13",
+        "x": 2125,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "p14",
+        "x": 0,
+        "y": 240,
+        "w": 260,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p15",
+        "x": 790,
+        "y": 240,
+        "w": 150,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p16",
+        "x": 1510,
+        "y": 240,
+        "w": 150,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p17",
+        "x": 2150,
+        "y": 240,
+        "w": 490,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1364,
+        "y": 226,
+        "species": "gastonia",
+        "kind": "jumper",
+        "patrol": 55,
+        "speed": 35,
+        "period": 3.3,
+        "harmless": false
+      }
+    ],
+    "hazards": [],
+    "waters": [
+      {
+        "x": 1660,
+        "y": 195,
+        "w": 490,
+        "h": 45,
+        "currentX": 10,
+        "currentY": 0
+      }
+    ],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 545,
+        "y": 172
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1302,
+        "y": 204
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1685,
+        "y": 204
+      },
+      {
+        "id": "c4",
+        "x": 563,
+        "y": 170,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2360,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      },
+      {
+        "id": "c7",
+        "x": 1690,
+        "y": 215,
+        "kind": "clock10"
+      }
+    ],
+    "switches": [
+      {
+        "id": "s1",
+        "x": 1592,
+        "y": 214,
+        "w": 26,
+        "h": 26,
+        "kind": "touch"
+      }
+    ],
+    "mechanisms": [
+      {
+        "id": "b1",
+        "x": 1660,
+        "y": 236,
+        "w": 490,
+        "h": 10,
+        "kind": "bridge",
+        "switchIds": [
+          "s1"
+        ]
+      }
+    ],
+    "checkpoints": [
+      {
+        "x": 1540,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "dash"
+  },
+  {
+    "id": 67,
+    "world": 9,
+    "worldKey": "earlyCretaceous",
+    "missionNumber": 7,
+    "nameKey": "missions.m67.name",
+    "objectiveKey": "missions.m67.objective",
+    "design": "pools@180+680 > gap@860+700 > burrows@1560+670",
+    "region": "Yellow Cat, Cedar Mountain, Utah",
+    "ageMa": 125,
+    "timeLimit": 90,
+    "timeCap": 115,
+    "medalTime": 45,
+    "width": 2650,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2585,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 235,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 408,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 582,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 755,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 915,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 1025,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 1135,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1245,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1355,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1465,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 1620,
+        "y": 142,
+        "w": 221,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p12",
+        "x": 1955,
+        "y": 92,
+        "w": 188,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p13",
+        "x": 1781,
+        "y": 208,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p14",
+        "x": 1863,
+        "y": 176,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p15",
+        "x": 1945,
+        "y": 144,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p16",
+        "x": 0,
+        "y": 240,
+        "w": 940,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p17",
+        "x": 1490,
+        "y": 240,
+        "w": 1160,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1350,
+        "y": 226,
+        "species": "gastonia",
+        "kind": "jumper",
+        "patrol": 55,
+        "speed": 35,
+        "period": 3.3,
+        "harmless": false
+      },
+      {
+        "id": "e2",
+        "x": 2042,
+        "y": 226,
+        "species": "utahraptor",
+        "kind": "ambusher",
+        "patrol": 45,
+        "speed": 40,
+        "period": 3.6999999999999997,
+        "harmless": false
+      }
+    ],
+    "hazards": [
+      {
+        "id": "h1",
+        "x": 2145,
+        "y": 230,
+        "w": 26,
+        "h": 10,
+        "kind": "spikes",
+        "period": 1,
+        "phase": 0
+      }
+    ],
+    "waters": [
+      {
+        "x": 180,
+        "y": 166,
+        "w": 680,
+        "h": 74,
+        "currentX": 8,
+        "currentY": 0
+      }
+    ],
+    "airPockets": [
+      {
+        "x": 220,
+        "y": 88,
+        "w": 120,
+        "h": 76
+      },
+      {
+        "x": 700,
+        "y": 88,
+        "w": 110,
+        "h": 76
+      }
+    ],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 453,
+        "y": 158
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1290,
+        "y": 204
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1990,
+        "y": 126
+      },
+      {
+        "id": "c4",
+        "x": 471,
+        "y": 156,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2370,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1520,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": {
+      "kind": "wave",
+      "speed": 72,
+      "startDelay": 6
+    },
+    "waterLevel": null,
+    "power": "dash"
+  },
+  {
+    "id": 68,
+    "world": 9,
+    "worldKey": "earlyCretaceous",
+    "missionNumber": 8,
+    "nameKey": "missions.m68.name",
+    "objectiveKey": "missions.m68.objective",
+    "design": "steps@180+640 > moving@820+690",
+    "region": "Yellow Cat, Cedar Mountain, Utah",
+    "ageMa": 125,
+    "timeLimit": 100,
+    "timeCap": 125,
+    "medalTime": 25,
+    "width": 1850,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 1785,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 215,
+        "y": 204,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 340,
+        "y": 168,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 465,
+        "y": 132,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 590,
+        "y": 168,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 715,
+        "y": 204,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 875,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 1010,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "moving",
+        "surface": "rock",
+        "motion": {
+          "axis": "y",
+          "distance": 12,
+          "period": 3.8,
+          "phase": 0.6
+        }
+      },
+      {
+        "id": "p8",
+        "x": 1145,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1280,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "moving",
+        "surface": "rock",
+        "motion": {
+          "axis": "y",
+          "distance": 12,
+          "period": 4.4,
+          "phase": 1.7999999999999998
+        }
+      },
+      {
+        "id": "p10",
+        "x": 1415,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 0,
+        "y": 240,
+        "w": 305,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p12",
+        "x": 695,
+        "y": 240,
+        "w": 205,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p13",
+        "x": 1440,
+        "y": 240,
+        "w": 410,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p14",
+        "x": 399,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [],
+    "hazards": [],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 505,
+        "y": 114
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1190,
+        "y": 172
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1710,
+        "y": 218
+      },
+      {
+        "id": "c4",
+        "x": 523,
+        "y": 112,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 1570,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [
+      {
+        "id": "s1",
+        "x": 444,
+        "y": 196,
+        "w": 26,
+        "h": 26,
+        "kind": "touch"
+      },
+      {
+        "id": "s2",
+        "x": 888,
+        "y": 196,
+        "w": 26,
+        "h": 26,
+        "kind": "attack"
+      },
+      {
+        "id": "s3",
+        "x": 1314,
+        "y": 196,
+        "w": 26,
+        "h": 26,
+        "kind": "pressure"
+      }
+    ],
+    "mechanisms": [
+      {
+        "id": "coreGate",
+        "x": 1690,
+        "y": 162,
+        "w": 22,
+        "h": 78,
+        "kind": "gate",
+        "switchIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "checkpoints": [],
+    "boss": {
+      "kind": "utahraptor",
+      "x": 1430,
+      "y": 214,
+      "health": 6,
+      "arenaStart": 160,
+      "arenaEnd": 1670,
+      "period": 4.08,
+      "switchIds": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "dash"
+  }
+]

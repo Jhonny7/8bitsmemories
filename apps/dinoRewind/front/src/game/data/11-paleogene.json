@@ -1,0 +1,2117 @@
+[
+  {
+    "id": 77,
+    "world": 11,
+    "worldKey": "paleogene",
+    "missionNumber": 1,
+    "nameKey": "missions.m77.name",
+    "objectiveKey": "missions.m77.objective",
+    "design": "silt@180+600 > garden@780+700 > tracks@1480+680",
+    "region": "Geiseltal, central Europe",
+    "ageMa": 47,
+    "timeLimit": 109,
+    "timeCap": 134,
+    "medalTime": 64,
+    "width": 2580,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2515,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 288,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 462,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 600,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 906,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 1109,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 1270,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 1602,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1800,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1956,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 0,
+        "y": 240,
+        "w": 540,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 616,
+        "y": 240,
+        "w": 584,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p12",
+        "x": 1276,
+        "y": 240,
+        "w": 612,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p13",
+        "x": 1964,
+        "y": 240,
+        "w": 616,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1270,
+        "y": 226,
+        "species": "propalaeotherium",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 37,
+        "period": 3.3,
+        "harmless": false
+      },
+      {
+        "id": "e2",
+        "x": 1997,
+        "y": 226,
+        "species": "lophiodon",
+        "kind": "walker",
+        "patrol": 65,
+        "speed": 18,
+        "period": 3.6999999999999997,
+        "harmless": true
+      }
+    ],
+    "hazards": [
+      {
+        "id": "h1",
+        "x": 612,
+        "y": 202,
+        "w": 42,
+        "h": 38,
+        "kind": "gas",
+        "period": 4.8,
+        "phase": 1.4
+      }
+    ],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 522,
+        "y": 156
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1169,
+        "y": 156
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1860,
+        "y": 156
+      },
+      {
+        "id": "c4",
+        "x": 540,
+        "y": 154,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2300,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1170,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "mist",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "slow"
+  },
+  {
+    "id": 78,
+    "world": 11,
+    "worldKey": "paleogene",
+    "missionNumber": 2,
+    "nameKey": "missions.m78.name",
+    "objectiveKey": "missions.m78.objective",
+    "design": "canopy@180+710 > pools@890+650 > roots@1540+680",
+    "region": "Geiseltal, central Europe",
+    "ageMa": 47,
+    "timeLimit": 111,
+    "timeCap": 136,
+    "medalTime": 66,
+    "width": 2640,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2575,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 200,
+        "y": 208,
+        "w": 92,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "p2",
+        "x": 298,
+        "y": 176,
+        "w": 92,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "p3",
+        "x": 397,
+        "y": 144,
+        "w": 92,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "p4",
+        "x": 495,
+        "y": 112,
+        "w": 92,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "p5",
+        "x": 593,
+        "y": 144,
+        "w": 92,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "p6",
+        "x": 692,
+        "y": 176,
+        "w": 92,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "p7",
+        "x": 945,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1108,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1272,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1435,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 1560,
+        "y": 208,
+        "w": 92,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p12",
+        "x": 1653,
+        "y": 176,
+        "w": 92,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p13",
+        "x": 1747,
+        "y": 144,
+        "w": 92,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p14",
+        "x": 1840,
+        "y": 112,
+        "w": 92,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p15",
+        "x": 1933,
+        "y": 144,
+        "w": 92,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p16",
+        "x": 2027,
+        "y": 176,
+        "w": 92,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p17",
+        "x": 0,
+        "y": 240,
+        "w": 305,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p18",
+        "x": 765,
+        "y": 240,
+        "w": 900,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p19",
+        "x": 2095,
+        "y": 240,
+        "w": 545,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1345,
+        "y": 226,
+        "species": "propalaeotherium",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 37,
+        "period": 3.3,
+        "harmless": false
+      }
+    ],
+    "hazards": [],
+    "waters": [
+      {
+        "x": 890,
+        "y": 166,
+        "w": 650,
+        "h": 74,
+        "currentX": 8,
+        "currentY": 0
+      }
+    ],
+    "airPockets": [
+      {
+        "x": 930,
+        "y": 88,
+        "w": 120,
+        "h": 76
+      },
+      {
+        "x": 1380,
+        "y": 88,
+        "w": 110,
+        "h": 76
+      }
+    ],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 535,
+        "y": 94
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1153,
+        "y": 158
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1880,
+        "y": 94
+      },
+      {
+        "id": "c4",
+        "x": 553,
+        "y": 92,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2360,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1267,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "slow"
+  },
+  {
+    "id": 79,
+    "world": 11,
+    "worldKey": "paleogene",
+    "missionNumber": 3,
+    "nameKey": "missions.m79.name",
+    "objectiveKey": "missions.m79.objective",
+    "design": "burrows@180+650 > tracks@830+700 > shelf@1530+660",
+    "region": "Geiseltal, central Europe",
+    "ageMa": 47,
+    "timeLimit": 113,
+    "timeCap": 138,
+    "medalTime": 68,
+    "width": 2610,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2545,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 240,
+        "y": 142,
+        "w": 214,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 564,
+        "y": 92,
+        "w": 182,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 394,
+        "y": 208,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 476,
+        "y": 176,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 558,
+        "y": 144,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 956,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 1159,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1320,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1575,
+        "y": 208,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1657,
+        "y": 176,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 1739,
+        "y": 144,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p12",
+        "x": 1830,
+        "y": 144,
+        "w": 300,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p13",
+        "x": 2080,
+        "y": 184,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p14",
+        "x": 0,
+        "y": 240,
+        "w": 1250,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p15",
+        "x": 1326,
+        "y": 240,
+        "w": 329,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p16",
+        "x": 2065,
+        "y": 240,
+        "w": 545,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 648,
+        "y": 226,
+        "species": "gastornis",
+        "kind": "ambusher",
+        "patrol": 45,
+        "speed": 40,
+        "period": 3.3,
+        "harmless": false
+      },
+      {
+        "id": "e2",
+        "x": 1362,
+        "y": 226,
+        "species": "lophiodon",
+        "kind": "walker",
+        "patrol": 65,
+        "speed": 18,
+        "period": 3.6999999999999997,
+        "harmless": true
+      }
+    ],
+    "hazards": [
+      {
+        "id": "h1",
+        "x": 745,
+        "y": 230,
+        "w": 26,
+        "h": 10,
+        "kind": "spikes",
+        "period": 1,
+        "phase": 0
+      }
+    ],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 603,
+        "y": 126
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1219,
+        "y": 156
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1890,
+        "y": 126
+      },
+      {
+        "id": "c4",
+        "x": 621,
+        "y": 124,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2330,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1356,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "slow"
+  },
+  {
+    "id": 80,
+    "world": 11,
+    "worldKey": "paleogene",
+    "missionNumber": 4,
+    "nameKey": "missions.m80.name",
+    "objectiveKey": "missions.m80.objective",
+    "design": "islands@180+740 > channelR@920+620 > logs@1540+720",
+    "region": "Geiseltal, central Europe",
+    "ageMa": 47,
+    "timeLimit": 115,
+    "timeCap": 140,
+    "medalTime": 70,
+    "width": 2680,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2615,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 235,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 353,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 471,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 589,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 707,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 825,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 975,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1128,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1282,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1435,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 1595,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "p12",
+        "x": 1709,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "moving",
+        "surface": "wood",
+        "motion": {
+          "axis": "y",
+          "distance": 12,
+          "period": 3.8,
+          "phase": 0.6
+        }
+      },
+      {
+        "id": "p13",
+        "x": 1823,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "p14",
+        "x": 1937,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "moving",
+        "surface": "wood",
+        "motion": {
+          "axis": "y",
+          "distance": 12,
+          "period": 4.4,
+          "phase": 1.7999999999999998
+        }
+      },
+      {
+        "id": "p15",
+        "x": 2051,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "p16",
+        "x": 2165,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "moving",
+        "surface": "wood",
+        "motion": {
+          "axis": "y",
+          "distance": 12,
+          "period": 5.0,
+          "phase": 3.0
+        }
+      },
+      {
+        "id": "p17",
+        "x": 0,
+        "y": 240,
+        "w": 260,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p18",
+        "x": 850,
+        "y": 240,
+        "w": 770,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p19",
+        "x": 2190,
+        "y": 240,
+        "w": 490,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1354,
+        "y": 226,
+        "species": "propalaeotherium",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 37,
+        "period": 3.3,
+        "harmless": false
+      }
+    ],
+    "hazards": [],
+    "waters": [
+      {
+        "x": 260,
+        "y": 195,
+        "w": 590,
+        "h": 45,
+        "currentX": 10,
+        "currentY": 0
+      },
+      {
+        "x": 920,
+        "y": 166,
+        "w": 620,
+        "h": 74,
+        "currentX": 38,
+        "currentY": 0
+      },
+      {
+        "x": 1620,
+        "y": 195,
+        "w": 570,
+        "h": 45,
+        "currentX": 10,
+        "currentY": 0
+      }
+    ],
+    "airPockets": [
+      {
+        "x": 960,
+        "y": 88,
+        "w": 120,
+        "h": 76
+      },
+      {
+        "x": 1380,
+        "y": 88,
+        "w": 110,
+        "h": 76
+      }
+    ],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 634,
+        "y": 204
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1173,
+        "y": 158
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1982,
+        "y": 204
+      },
+      {
+        "id": "c4",
+        "x": 652,
+        "y": 202,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2400,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1286,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "rain",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "slow"
+  },
+  {
+    "id": 81,
+    "world": 11,
+    "worldKey": "paleogene",
+    "missionNumber": 5,
+    "nameKey": "missions.m81.name",
+    "objectiveKey": "missions.m81.objective",
+    "design": "nest@180+730 > arch@910+640 > garden@1550+680",
+    "region": "Geiseltal, central Europe",
+    "ageMa": 47,
+    "timeLimit": 117,
+    "timeCap": 142,
+    "medalTime": 72,
+    "width": 2650,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2585,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 240,
+        "y": 142,
+        "w": 241,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 611,
+        "y": 92,
+        "w": 204,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 421,
+        "y": 208,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 503,
+        "y": 176,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 585,
+        "y": 144,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 970,
+        "y": 142,
+        "w": 211,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 1288,
+        "y": 92,
+        "w": 179,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1121,
+        "y": 208,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1203,
+        "y": 176,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1285,
+        "y": 144,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 1672,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p12",
+        "x": 1870,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p13",
+        "x": 2026,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p14",
+        "x": 0,
+        "y": 240,
+        "w": 1958,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p15",
+        "x": 2034,
+        "y": 240,
+        "w": 616,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 676,
+        "y": 226,
+        "species": "gastornis",
+        "kind": "charger",
+        "patrol": 90,
+        "speed": 38,
+        "period": 3.3,
+        "harmless": false
+      },
+      {
+        "id": "e2",
+        "x": 1358,
+        "y": 226,
+        "species": "propalaeotherium",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 37,
+        "period": 3.6999999999999997,
+        "harmless": false
+      }
+    ],
+    "hazards": [],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 630,
+        "y": 126
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1330,
+        "y": 126
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1930,
+        "y": 156
+      },
+      {
+        "id": "c4",
+        "x": 648,
+        "y": 124,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2370,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1272,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "rain",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "slow"
+  },
+  {
+    "id": 82,
+    "world": 11,
+    "worldKey": "paleogene",
+    "missionNumber": 6,
+    "nameKey": "missions.m82.name",
+    "objectiveKey": "missions.m82.objective",
+    "design": "waterfall@180+690 > shade@870+650 > mud@1520+730",
+    "region": "Geiseltal, central Europe",
+    "ageMa": 47,
+    "timeLimit": 119,
+    "timeCap": 144,
+    "medalTime": 74,
+    "width": 2670,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2605,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 235,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 412,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 588,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 765,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 987,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 1176,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 1325,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 935,
+        "y": 146,
+        "w": 182,
+        "h": 16,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1266,
+        "y": 145,
+        "w": 156,
+        "h": 16,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1651,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "p11",
+        "x": 1863,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "p12",
+        "x": 2031,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "p13",
+        "x": 0,
+        "y": 240,
+        "w": 1260,
+        "h": 30,
+        "kind": "solid",
+        "surface": "mud"
+      },
+      {
+        "id": "p14",
+        "x": 1336,
+        "y": 240,
+        "w": 622,
+        "h": 30,
+        "kind": "solid",
+        "surface": "mud"
+      },
+      {
+        "id": "p15",
+        "x": 2034,
+        "y": 240,
+        "w": 636,
+        "h": 30,
+        "kind": "solid",
+        "surface": "mud"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1325,
+        "y": 226,
+        "species": "propalaeotherium",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 37,
+        "period": 3.3,
+        "harmless": false
+      }
+    ],
+    "hazards": [],
+    "waters": [
+      {
+        "x": 180,
+        "y": 166,
+        "w": 690,
+        "h": 74,
+        "currentX": 8,
+        "currentY": 35
+      }
+    ],
+    "airPockets": [
+      {
+        "x": 220,
+        "y": 88,
+        "w": 120,
+        "h": 76
+      },
+      {
+        "x": 710,
+        "y": 88,
+        "w": 110,
+        "h": 76
+      }
+    ],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 457,
+        "y": 158
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1236,
+        "y": 156
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1923,
+        "y": 156
+      },
+      {
+        "id": "c4",
+        "x": 475,
+        "y": 156,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2390,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [],
+    "mechanisms": [],
+    "checkpoints": [
+      {
+        "x": 1366,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "rain",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "slow"
+  },
+  {
+    "id": 83,
+    "world": 11,
+    "worldKey": "paleogene",
+    "missionNumber": 7,
+    "nameKey": "missions.m83.name",
+    "objectiveKey": "missions.m83.objective",
+    "design": "locks3@180+860 > shelf@1040+640 > canopy@1680+600",
+    "region": "Geiseltal, central Europe",
+    "ageMa": 47,
+    "timeLimit": 121,
+    "timeCap": 146,
+    "medalTime": 76,
+    "width": 2700,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 2635,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 438,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 260,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 473,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 687,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 1085,
+        "y": 208,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 1167,
+        "y": 176,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 1249,
+        "y": 144,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1340,
+        "y": 144,
+        "w": 280,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1570,
+        "y": 184,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1700,
+        "y": 208,
+        "w": 92,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "p11",
+        "x": 1780,
+        "y": 176,
+        "w": 92,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "p12",
+        "x": 1860,
+        "y": 144,
+        "w": 92,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "p13",
+        "x": 1940,
+        "y": 112,
+        "w": 92,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "p14",
+        "x": 2020,
+        "y": 144,
+        "w": 92,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "p15",
+        "x": 2100,
+        "y": 176,
+        "w": 92,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "p16",
+        "x": 0,
+        "y": 240,
+        "w": 1165,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p17",
+        "x": 1555,
+        "y": 240,
+        "w": 250,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p18",
+        "x": 2155,
+        "y": 240,
+        "w": 545,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "e1",
+        "x": 1488,
+        "y": 226,
+        "species": "propalaeotherium",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 37,
+        "period": 3.3,
+        "harmless": false
+      }
+    ],
+    "hazards": [],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 518,
+        "y": 158
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1400,
+        "y": 126
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1980,
+        "y": 94
+      },
+      {
+        "id": "c4",
+        "x": 536,
+        "y": 156,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 2420,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [
+      {
+        "id": "s1",
+        "x": 235,
+        "y": 214,
+        "w": 26,
+        "h": 26,
+        "kind": "touch"
+      },
+      {
+        "id": "s2",
+        "x": 462,
+        "y": 182,
+        "w": 26,
+        "h": 26,
+        "kind": "pressure"
+      },
+      {
+        "id": "s3",
+        "x": 688,
+        "y": 214,
+        "w": 26,
+        "h": 26,
+        "kind": "attack"
+      }
+    ],
+    "mechanisms": [
+      {
+        "id": "g1",
+        "x": 970,
+        "y": 174,
+        "w": 24,
+        "h": 66,
+        "kind": "gate",
+        "switchIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "checkpoints": [
+      {
+        "x": 1585,
+        "y": 228
+      }
+    ],
+    "boss": null,
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "slow"
+  },
+  {
+    "id": 84,
+    "world": 11,
+    "worldKey": "paleogene",
+    "missionNumber": 8,
+    "nameKey": "missions.m84.name",
+    "objectiveKey": "missions.m84.objective",
+    "design": "nest@180+720 > arch@900+650",
+    "region": "Geiseltal, central Europe",
+    "ageMa": 47,
+    "timeLimit": 100,
+    "timeCap": 125,
+    "medalTime": 25,
+    "width": 1890,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 1825,
+      "y": 220
+    },
+    "platforms": [
+      {
+        "id": "p1",
+        "x": 240,
+        "y": 142,
+        "w": 238,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p2",
+        "x": 605,
+        "y": 92,
+        "w": 202,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p3",
+        "x": 418,
+        "y": 208,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p4",
+        "x": 500,
+        "y": 176,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p5",
+        "x": 582,
+        "y": 144,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p6",
+        "x": 960,
+        "y": 142,
+        "w": 214,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p7",
+        "x": 1284,
+        "y": 92,
+        "w": 182,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "p8",
+        "x": 1114,
+        "y": 208,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p9",
+        "x": 1196,
+        "y": 176,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p10",
+        "x": 1278,
+        "y": 144,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "p11",
+        "x": 0,
+        "y": 240,
+        "w": 1890,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [],
+    "hazards": [],
+    "waters": [],
+    "airPockets": [],
+    "collectibles": [
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 627,
+        "y": 126
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 1323,
+        "y": 126
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 1750,
+        "y": 218
+      },
+      {
+        "id": "c4",
+        "x": 645,
+        "y": 124,
+        "kind": "clock5"
+      },
+      {
+        "id": "c5",
+        "x": 1610,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      }
+    ],
+    "switches": [
+      {
+        "id": "s1",
+        "x": 454,
+        "y": 182,
+        "w": 26,
+        "h": 26,
+        "kind": "touch"
+      },
+      {
+        "id": "s2",
+        "x": 907,
+        "y": 214,
+        "w": 26,
+        "h": 26,
+        "kind": "attack"
+      },
+      {
+        "id": "s3",
+        "x": 1342,
+        "y": 118,
+        "w": 26,
+        "h": 26,
+        "kind": "pressure"
+      }
+    ],
+    "mechanisms": [
+      {
+        "id": "coreGate",
+        "x": 1730,
+        "y": 162,
+        "w": 22,
+        "h": 78,
+        "kind": "gate",
+        "switchIds": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "checkpoints": [],
+    "boss": {
+      "kind": "gastornis",
+      "x": 1470,
+      "y": 214,
+      "health": 6,
+      "arenaStart": 160,
+      "arenaEnd": 1710,
+      "period": 3.92,
+      "switchIds": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "weather": "clear",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "slow"
+  }
+]
