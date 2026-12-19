@@ -1,0 +1,41 @@
+{
+  "app": {
+    "kicker": "您的健康空间",
+    "title": "Doctor Tiempo",
+    "description": "初始结构已准备好，可以逐步构建健康应用体验。"
+  },
+  "api": {
+    "title": "后端连接",
+    "loading": "正在检查连接…",
+    "available": "API 已连接。",
+    "unavailable": "无法连接到 API。"
+  },
+  "ads": {
+    "slotLabel": "广告位",
+    "slotDescription": "选定广告服务后，可以在此接入。"
+  },
+  "common": { "cancel": "取消" },
+  "profile": {
+    "open": "偏好设置",
+    "title": "偏好设置",
+    "language": "语言",
+    "fontSize": "文字大小",
+    "fontSmall": "小",
+    "fontMedium": "中",
+    "fontLarge": "大",
+    "deleteAccount": "删除账户",
+    "deleteConfirm": "确定要删除账户吗？此操作无法撤销。",
+    "deleteLoading": "正在处理请求…",
+    "deleteUnavailable": "集成账户系统后即可删除账户。",
+    "deleteSuccess": "账户已成功删除。"
+  },
+  "languages": {
+    "es": "西班牙语",
+    "en": "英语",
+    "pt": "葡萄牙语",
+    "de": "德语",
+    "ja": "日语",
+    "zh": "中文",
+    "hi": "印地语"
+  }
+}

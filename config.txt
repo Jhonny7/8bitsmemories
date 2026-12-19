@@ -1,0 +1,2266 @@
+server {
+    listen 80;
+    listen [::]:80;
+    server_name ar-sa.com.mx www.ar-sa.com.mx;
+
+    root /var/www/html/ar-sa.com.mx;
+    index index.html index.htm;
+
+    location = /api-delivery {
+        return 301 /api-delivery/;
+    }
+
+    location ^~ /api-delivery/uploads/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pideFacil/backend/public/uploads/;
+        add_header Access-Control-Allow-Origin $uploads_cors_origin always;
+        add_header Access-Control-Allow-Credentials "true" always;
+        add_header Access-Control-Allow-Methods "GET, OPTIONS" always;
+        add_header Access-Control-Allow-Headers "Authorization, Content-Type, X-Requested-With, Origin, Accept, Range, Cache-Control, Pragma" always;
+        add_header Access-Control-Max-Age 86400 always;
+        add_header Vary "Origin" always;
+        add_header Cache-Control $uploads_cache_control always;
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+        try_files $uri $uri/ =404;
+    }
+
+    location ^~ /uploads/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pideFacil/backend/public/uploads/;
+        add_header Access-Control-Allow-Origin $uploads_cors_origin always;
+        add_header Access-Control-Allow-Credentials "true" always;
+        add_header Access-Control-Allow-Methods "GET, OPTIONS" always;
+        add_header Access-Control-Allow-Headers "Authorization, Content-Type, X-Requested-With, Origin, Accept, Range, Cache-Control, Pragma" always;
+        add_header Access-Control-Max-Age 86400 always;
+        add_header Vary "Origin" always;
+        add_header Cache-Control $uploads_cache_control always;
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+        try_files $uri $uri/ =404;
+    }
+
+    location ^~ /api-delivery/ {
+        client_max_body_size 16m;
+        rewrite ^/api-delivery(/.*)$ $1 break;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pideFacil/backend/public/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_param DOCUMENT_URI /index.php;
+        fastcgi_param REQUEST_URI $uri$is_args$args;
+        fastcgi_param PATH_INFO $uri;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~ ^/api-delivery/.+\.php$ {
+        return 404;
+    }
+
+    # === API RIDES (Sube-T) ===
+    location = /api-rides {
+        return 301 /api-rides/;
+    }
+
+    location ^~ /api-rides/uploads/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pideFacil/backend/public/uploads/;
+        add_header Access-Control-Allow-Origin $uploads_cors_origin always;
+        add_header Access-Control-Allow-Credentials "true" always;
+        add_header Access-Control-Allow-Methods "GET, OPTIONS" always;
+        add_header Access-Control-Allow-Headers "Authorization, Content-Type, X-Requested-With, Origin, Accept, Range, Cache-Control, Pragma" always;
+        add_header Access-Control-Max-Age 86400 always;
+        add_header Vary "Origin" always;
+        add_header Cache-Control $uploads_cache_control always;
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+        try_files $uri $uri/ =404;
+    }
+
+    location ^~ /api-rides/ {
+        client_max_body_size 16m;
+        rewrite ^/api-rides(/.*)$ $1 break;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/html/ar-sa.com.mx/delivery-aldama/apps/subeFacil/backend/public/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_param DOCUMENT_URI /index.php;
+        fastcgi_param REQUEST_URI $uri$is_args$args;
+        fastcgi_param PATH_INFO $uri;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~ ^/api-rides/.+\.php$ {
+        return 404;
+    }
+
+    # === API TRIBUFI ===
+    location = /api-tribufi {
+        return 301 /api-tribufi/;
+    }
+
+    location ^~ /api-tribufi/uploads/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pideFacil/backend/public/uploads/;
+        add_header Access-Control-Allow-Origin $uploads_cors_origin always;
+        add_header Access-Control-Allow-Credentials "true" always;
+        add_header Access-Control-Allow-Methods "GET, OPTIONS" always;
+        add_header Access-Control-Allow-Headers "Authorization, Content-Type, X-Requested-With, Origin, Accept, Range, Cache-Control, Pragma" always;
+        add_header Access-Control-Max-Age 86400 always;
+        add_header Vary "Origin" always;
+        add_header Cache-Control $uploads_cache_control always;
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+        try_files $uri $uri/ =404;
+    }
+
+    location ^~ /api-tribufi/ {
+        client_max_body_size 16m;
+        rewrite ^/api-tribufi(/.*)$ $1 break;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/html/ar-sa.com.mx/delivery-aldama/apps/tribufi/backend/public/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_param DOCUMENT_URI /index.php;
+        fastcgi_param REQUEST_URI $uri$is_args$args;
+        fastcgi_param PATH_INFO $uri;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~ ^/api-tribufi/.+\.php$ {
+        return 404;
+    }
+
+     # === API RUN ===
+    location = /api-run {
+        return 301 /api-run/;
+    }
+
+    location ^~ /api-run/uploads/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pideFacil/backend/public/uploads/;
+        add_header Access-Control-Allow-Origin $uploads_cors_origin always;
+        add_header Access-Control-Allow-Credentials "true" always;
+        add_header Access-Control-Allow-Methods "GET, OPTIONS" always;
+        add_header Access-Control-Allow-Headers "Authorization, Content-Type, X-Requested-With, Origin, Accept, Range, Cache-Control, Pragma" always;
+        add_header Access-Control-Max-Age 86400 always;
+        add_header Vary "Origin" always;
+        add_header Cache-Control $uploads_cache_control always;
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+        try_files $uri $uri/ =404;
+    }
+
+    location ^~ /api-run/ {
+        client_max_body_size 16m;
+        rewrite ^/api-run(/.*)$ $1 break;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/html/ar-sa.com.mx/delivery-aldama/apps/runExp/backend/public/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_param DOCUMENT_URI /index.php;
+        fastcgi_param REQUEST_URI $uri$is_args$args;
+        fastcgi_param PATH_INFO $uri;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~ ^/api-run/.+\.php$ {
+        return 404;
+    }
+
+    location /track/ {
+        try_files /track.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /cards/eliminar/ {
+        try_files /cards-eliminar-cuenta.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /cards/privacidad/ {
+        try_files /cards-privacidad.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /descarga-pide-facil/ {
+        try_files /download.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /descarga-cobra-facil {
+        try_files /publicidad.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /descarga-sube-facil {
+        try_files /download3.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /descarga-run-exp {
+        return 301 /descarga-run-exp/;
+    }
+
+    location /descarga-run-exp/ {
+        try_files /download4.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /descarga-cards-studio/ {
+        try_files /download5.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /descarga-cobra-facil/ {
+        try_files /publicidad.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /descarga-tribufi {
+        return 301 /descarga-tribufi/;
+    }
+
+    location /descarga-tribufi/ {
+        try_files /publicidadTribu.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    # === COBRA FACIL ===
+    location = /publicidad.html {
+        root /var/www/html/ar-sa.com.mx;
+        try_files $uri =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /publicidadTribu.html {
+        root /var/www/html/ar-sa.com.mx;
+        try_files $uri =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    # === CHECA FACIL PUBLIC SITE ===
+    location = /checa-facil {
+        return 301 /checa-facil/;
+    }
+
+    location = /checa-facil/ {
+        return 301 /checa-facil/publicidad.html;
+    }
+
+    location = /checa-facil/publicidad.html {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/checaFacil/front-release/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location ^~ /checa-facil/assets/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/checaFacil/front-release/assets/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location ^~ /checa-facil/icons/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/checaFacil/front-release/icons/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location ^~ /cobra-facil/resources/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/cobraFacil/resources/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location ^~ /cobra-facil/assets/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/cobraFacil/front/public/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location ^~ /tribufi/assets/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/tribufi/front/public/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location ^~ /tribufi/promo/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/tribufi/front/public/promo/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location /cobra-facil/eliminar {
+        try_files /cobra-facil-eliminar-cuenta.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /cobra-facil/privacidad {
+        try_files /cobra-facil-privacidad.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    # === TRIBUFI ===
+    location /tribufi/eliminar {
+        try_files /tribufi-eliminar-cuenta.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /tribufi/privacidad {
+        try_files /tribufi-privacidad.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+    
+    location = /child-safety-standards {
+        return 301 /child-safety-standards/;
+    }
+
+    location /child-safety-standards/ {
+        try_files /child-safety-standards.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    # === API CARDS ===
+    location = /api-cards {
+        return 301 /api-cards/;
+    }
+
+    location ^~ /api-cards/misc/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/cardsStudio/backend/public/misc/;
+        add_header Access-Control-Allow-Origin $uploads_cors_origin always;
+        add_header Access-Control-Allow-Credentials "true" always;
+        add_header Access-Control-Allow-Methods "GET, OPTIONS" always;
+        add_header Access-Control-Allow-Headers "Authorization, Content-Type, X-Requested-With, Origin, Accept" always;
+        add_header Access-Control-Max-Age 86400 always;
+        add_header Vary "Origin" always;
+        add_header Cache-Control $uploads_cache_control always;
+        if ($request_method = OPTIONS) { return 204; }
+        try_files $uri $uri/ =404;
+    }
+
+    location ^~ /api-cards/uploads/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pideFacil/backend/public/uploads/;
+        add_header Access-Control-Allow-Origin $uploads_cors_origin always;
+        add_header Access-Control-Allow-Credentials "true" always;
+        add_header Access-Control-Allow-Methods "GET, OPTIONS" always;
+        add_header Access-Control-Allow-Headers "Authorization, Content-Type, X-Requested-With, Origin, Accept" always;
+        add_header Access-Control-Max-Age 86400 always;
+        add_header Vary "Origin" always;
+        add_header Cache-Control $uploads_cache_control always;
+        if ($request_method = OPTIONS) { return 204; }
+        try_files $uri $uri/ =404;
+    }
+
+    location ^~ /api-cards/ {
+        client_max_body_size 16m;
+        rewrite ^/api-cards(/.*)$ $1 break;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/html/ar-sa.com.mx/delivery-aldama/apps/cardsStudio/backend/public/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_param DOCUMENT_URI /index.php;
+        fastcgi_param REQUEST_URI $uri$is_args$args;
+        fastcgi_param PATH_INFO $uri;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~ ^/api-cards/.+\.php$ {
+        return 404;
+    }
+
+    # === API COBRA ===
+    location = /api-cobra {
+        return 301 /api-cobra/;
+    }
+
+    location ^~ /api-cobra/uploads/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pideFacil/backend/public/uploads/;
+        add_header Access-Control-Allow-Origin $uploads_cors_origin always;
+        add_header Access-Control-Allow-Credentials "true" always;
+        add_header Access-Control-Allow-Methods "GET, OPTIONS" always;
+        add_header Access-Control-Allow-Headers "Authorization, Content-Type, X-Requested-With, Origin, Accept, Range, Cache-Control, Pragma" always;
+        add_header Access-Control-Max-Age 86400 always;
+        add_header Vary "Origin" always;
+        add_header Cache-Control $uploads_cache_control always;
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+        try_files $uri $uri/ =404;
+    }
+
+    location ^~ /api-cobra/ {
+        client_max_body_size 16m;
+        rewrite ^/api-cobra(/.*)$ $1 break;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/html/ar-sa.com.mx/delivery-aldama/apps/cobraFacil/backend/public/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_param DOCUMENT_URI /index.php;
+        fastcgi_param REQUEST_URI $uri$is_args$args;
+        fastcgi_param PATH_INFO $uri;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~ ^/api-cobra/.+\.php$ {
+        return 404;
+    }
+
+    # === API SCRIPTURA ===
+    location = /api-scriptura {
+        return 301 /api-scriptura/;
+    }
+
+    location ^~ /api-scriptura/ {
+        client_max_body_size 16m;
+        fastcgi_read_timeout 600s;
+        fastcgi_send_timeout 600s;
+        rewrite ^/api-scriptura(/.*)$ $1 break;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/html/ar-sa.com.mx/delivery-aldama/apps/scriptura/backend/public/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_param DOCUMENT_URI /index.php;
+        fastcgi_param REQUEST_URI $uri$is_args$args;
+        fastcgi_param PATH_INFO $uri;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~ ^/api-scriptura/.+\.php$ {
+        return 404;
+    }
+
+    location /digital/ {
+        try_files /digital.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /lo-necesito/ {
+        try_files /lo-necesito.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /card/ {
+        try_files /card.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /.well-known/apple-app-site-association {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/cardsStudio/backend/public/.well-known/apple-app-site-association;
+        default_type application/json;
+    }
+
+    location = /.well-known/assetlinks.json {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/cardsStudio/backend/public/.well-known/assetlinks.json;
+        default_type application/json;
+    }
+
+    location / {
+        # Landing Angular compilada. Las rutas legacy conservan el root del servidor.
+        root /var/www/html/ar-sa.com.mx/arsa-site/dist/arsa-landing/browser;
+        try_files $uri $uri/ /index.html;
+    }
+
+    location /conquien/eliminar {
+        try_files /conquien-eliminar-cuenta.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /conquien/privacidad {
+        try_files /conquien-privacidad.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /scriptura/eliminar {
+        try_files /scriptura-eliminar-cuenta.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /scriptura/privacidad {
+        try_files /scriptura-privacidad.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /menu-facil/eliminar {
+        try_files /menu-facil-eliminar-cuenta.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /menu-facil/privacidad {
+        try_files /menu-facil-privacidad.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+    
+    location /scriptura/donaciones {
+        try_files /donaciones.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+    
+    location /admin/tribufi {
+        try_files /tribufi.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /barajall {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/barajAll/barajall.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    # === BARAJALL ===
+    location = /api-barajall {
+        return 301 /api-barajall/;
+    }
+
+    location ^~ /api-barajall/ {
+        client_max_body_size 16m;
+        rewrite ^/api-barajall(/.*)$ /api$1 break;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/html/ar-sa.com.mx/delivery-aldama/apps/barajAll/backend/public/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_param DOCUMENT_URI /index.php;
+        fastcgi_param REQUEST_URI $uri$is_args$args;
+        fastcgi_param PATH_INFO $uri;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~ ^/api-barajall/.+\.php$ {
+        return 404;
+    }
+
+    location = /barajall/publicidad {
+        return 301 /barajall/publicidad.html;
+    }
+
+    location = /barajall/publicidad.html {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/barajAll/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location ^~ /barajall/assets/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/barajAll/front/public/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    # === API CONVOY ===
+    location = /api-convoy {
+        return 301 /api-convoy/;
+    }
+
+    location ^~ /api-convoy/ {
+        proxy_pass http://127.0.0.1:8098;
+        proxy_http_version 1.1;
+        rewrite ^/api-convoy(/.*)$ /api$1 break;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+    }
+
+    # === CONVOY SOCKET.IO ===
+    location ^~ /socket.io/ {
+        proxy_pass http://127.0.0.1:8098;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+    }
+
+    # === CONVOY INVITATIONS / APP LINKS ===
+    location ^~ /convoy/clubs/ {
+        error_page 404 =200 /convoy-invite.html;
+        return 404;
+    }
+
+    location = /convoy-invite.html {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/convoy/front/public/convoy-invite.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    # === API SCOUTY ===
+    location = /api-scouty {
+        return 301 /api-scouty/;
+    }
+
+    location ^~ /api-scouty/ {
+        proxy_pass http://127.0.0.1:8100;
+        proxy_http_version 1.1;
+        rewrite ^/api-scouty(/.*)$ /api$1 break;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+    }
+
+    # === SCOUTY SOCKET.IO ===
+    location = /socket-scouty.io {
+        return 301 /socket-scouty.io/;
+    }
+
+    location ^~ /socket-scouty.io/ {
+        proxy_pass http://127.0.0.1:8100;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+    }
+
+    # === CONVOY PUBLIC SITE ===
+    location = /convoy/publicidad {
+        return 301 /convoy/publicidad.html;
+    }
+
+    location = /convoy/publicidad.html {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/convoy/front/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location ^~ /convoy/promo/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/convoy/front/public/assets/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+    
+    location ^~ /scouty-assets/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/scouty/backend/public/bioclip/;
+        add_header Access-Control-Allow-Origin "*" always;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+    }
+
+    # === SCOUTY PUBLIC SITE ===
+    location = /scouty {
+        return 301 /scouty/publicidad.html;
+    }
+
+    location = /scouty/publicidad.html {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/scouty/front/public/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location ~ "^/scouty/join/[A-Fa-f0-9]{10}/?$" {
+        error_page 404 =200 /scouty/publicidad.html;
+        return 404;
+    }
+
+    location ~ "^/scouty/join/[A-Fa-f0-9]{10}/(logo\.png|walkie[123]\.png|capt[12]\.png|walkie\.mp3)$" {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/scouty/front/public/$1;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location ~ ^/scouty/join/(logo\.png|walkie[123]\.png|capt[12]\.png|walkie\.mp3)$ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/scouty/front/public/$1;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+
+    location ^~ /scouty/i18n/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/scouty/front/public/i18n/;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /scouty/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/scouty/front/public/;
+        index publicidad.html;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+
+    # === PICTAZO PUBLIC SITE AND WEB GAME ===
+    location = /pictazo {
+        return 301 /pictazo/publicidad;
+    }
+
+    location = /pictazo/publicidad {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pictazo/front/public/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /pictazo/publicidad.html {
+        return 301 /pictazo/publicidad;
+    }
+
+    location = /pictazo/ {
+        root /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pictazo/front/dist-web;
+        try_files /index.html =404;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /pictazo/manifest.webmanifest {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pictazo/front/dist-web/manifest.webmanifest;
+        default_type application/manifest+json;
+        add_header Cache-Control "no-cache";
+    }
+
+    location = /pictazo/sw.js {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pictazo/front/dist-web/sw.js;
+        default_type application/javascript;
+        add_header Cache-Control "no-cache";
+    }
+
+    location ^~ /pictazo/captures/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pictazo/front/artifacts/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location ^~ /pictazo/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pictazo/front/dist-web/;
+        index index.html;
+        try_files $uri $uri/ /pictazo/index.html;
+        add_header Cache-Control "no-cache";
+    }
+
+    # === API PICTAZO ===
+    location = /api-pictazo {
+        return 301 /api-pictazo/;
+    }
+
+    location ^~ /api-pictazo/ {
+        proxy_pass http://127.0.0.1:8102;
+        proxy_http_version 1.1;
+        rewrite ^/api-pictazo(/.*)$ /api$1 break;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+    }
+
+    # === PICTAZO SOCKET.IO ===
+    location = /socket-pictazo.io {
+        return 301 /socket-pictazo.io/;
+    }
+
+    location ^~ /socket-pictazo.io/ {
+        proxy_pass http://127.0.0.1:8102;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+    }
+
+    # === WISHMATCH PUBLIC SITE AND ADMOB AUTHORIZED SELLERS ===
+    location = /app-ads.txt {
+        return 302 /wishmatch/app-ads.txt;
+    }
+
+    location = /wishmatch {
+        return 301 /wishmatch/publicidad.html;
+    }
+
+    location = /wishmatch/ {
+        return 301 /wishmatch/publicidad.html;
+    }
+
+    location = /wishmatch/publicidad {
+        return 301 /wishmatch/publicidad.html;
+    }
+
+    location = /wishmatch/publicidad.html {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/wishMatch/front/public/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /wishmatch/app-ads.txt {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/wishMatch/front/public/app-ads.txt;
+        default_type text/plain;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location ^~ /wishmatch/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/wishMatch/front/public/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    # === API WISHMATCH ===
+    location = /api-wishmatch {
+        return 301 /api-wishmatch/;
+    }
+
+    location ^~ /api-wishmatch/ {
+        client_max_body_size 16m;
+        rewrite ^/api-wishmatch(/.*)$ $1 break;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/html/ar-sa.com.mx/delivery-aldama/apps/wishMatch/backend/public/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_param DOCUMENT_URI /index.php;
+        fastcgi_param REQUEST_URI $uri$is_args$args;
+        fastcgi_param PATH_INFO $uri;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~ ^/api-wishmatch/.+\.php$ {
+        return 404;
+    }
+
+
+    # === PEERUSH PUBLIC SITE ===
+    location = /peerush {
+        return 301 /peerush/publicidad;
+    }
+
+    location = /peerush/ {
+        return 301 /peerush/publicidad;
+    }
+
+    location = /peerush/publicidad {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/peeRush/front/public/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /peerush/publicidad.html {
+        return 301 /peerush/publicidad;
+    }
+
+    location = /peerush/jugar {
+        return 301 /peerush/jugar/;
+    }
+
+    location = /peerush/jugar/ {
+        root /var/www/html/ar-sa.com.mx/delivery-aldama/apps/peeRush/front/dist;
+        try_files /index.html =404;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /peerush/jugar/manifest.webmanifest {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/peeRush/front/dist/manifest.webmanifest;
+        default_type application/manifest+json;
+        add_header Cache-Control "no-cache";
+    }
+
+    location ^~ /peerush/jugar/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/peeRush/front/dist/;
+        index index.html;
+        add_header Cache-Control "no-cache";
+    }
+
+    location ^~ /peerush/assets/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/peeRush/front/public/assets/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location ^~ /peerush/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/peeRush/front/public/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+
+    # === API PEERUSH ===
+    location = /api-peerush {
+        return 301 /api-peerush/;
+    }
+
+    location ^~ /api-peerush/ {
+        proxy_pass http://127.0.0.1:8112;
+        proxy_http_version 1.1;
+        rewrite ^/api-peerush(/.*)$ $1 break;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+        proxy_send_timeout 60s;
+    }
+
+    # === ALDAMA FIGHTER PUBLIC SITE AND PWA ===
+    location = /aldama-fighter {
+        return 302 /aldama-fighter/publicidad;
+    }
+
+    location = /aldama-fighter/ {
+        return 302 /aldama-fighter/publicidad;
+    }
+
+    location = /aldama-fighter/publicidad.html {
+        return 301 /aldama-fighter/publicidad;
+    }
+
+    location = /aldama-fighter/publicidad {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/aldamaFigther/aldama-street-brawl/public/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /aldama-fighter/informacion {
+        return 302 /aldama-fighter/publicidad#info;
+    }
+
+    location = /aldama-fighter/privacidad {
+        return 302 /aldama-fighter/publicidad#privacy;
+    }
+
+    location = /aldama-fighter/eliminar {
+        return 302 /aldama-fighter/publicidad#delete;
+    }
+
+    location = /aldama-fighter/site.js {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/aldamaFigther/aldama-street-brawl/public/site.js;
+        default_type application/javascript;
+    }
+
+    location = /aldama-fighter/site.css {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/aldamaFigther/aldama-street-brawl/public/site.css;
+        default_type text/css;
+    }
+
+    location = /aldama-fighter/favicon.svg {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/aldamaFigther/aldama-street-brawl/public/favicon.svg;
+        default_type image/svg+xml;
+    }
+
+    location = /aldama-fighter/icon-192.png {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/aldamaFigther/aldama-street-brawl/public/icon-192.png;
+        default_type image/png;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location ^~ /aldama-fighter/locales/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/aldamaFigther/aldama-street-brawl/public/locales/;
+    }
+
+    location ^~ /aldama-fighter/media/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/aldamaFigther/aldama-street-brawl/public/media/;
+    }
+
+    location = /aldama-fighter/jugar {
+        return 301 /aldama-fighter/jugar/;
+    }
+
+    location = /aldama-fighter/jugar/ {
+        root /var/www/html/ar-sa.com.mx/delivery-aldama/apps/aldamaFigther/dist-web;
+        try_files /index.html =404;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /aldama-fighter/jugar/manifest.webmanifest {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/aldamaFigther/dist-web/manifest.webmanifest;
+        default_type application/manifest+json;
+        add_header Cache-Control "no-cache";
+    }
+
+    location = /aldama-fighter/jugar/sw.js {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/aldamaFigther/dist-web/sw.js;
+        default_type application/javascript;
+        add_header Service-Worker-Allowed "/aldama-fighter/jugar/";
+        add_header Cache-Control "no-cache";
+    }
+
+    location ^~ /aldama-fighter/jugar/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/aldamaFigther/dist-web/;
+        index index.html;
+        try_files $uri $uri/ =404;
+        add_header Cache-Control "no-cache";
+    }
+
+    # === ALDAMA FIGHTER API AND SOCKET.IO ===
+    location = /api-aldama-fighter {
+        return 301 /api-aldama-fighter/;
+    }
+
+    location ^~ /api-aldama-fighter/ {
+        proxy_pass http://127.0.0.1:8124/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+        proxy_buffering off;
+    }
+
+    # === MR. OH LIMPIA PUBLIC SITE, WEB GAME AND API ===
+    location = /mr-oh-limpia {
+        return 301 /mr-oh-limpia/publicidad.html;
+    }
+
+    location = /mr-oh-limpia/publicidad {
+        return 301 /mr-oh-limpia/publicidad.html;
+    }
+
+    location = /mr-oh-limpia/publicidad.html {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/mrOhLimpia/front/dist/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /mr-oh-limpia/ {
+        root /var/www/html/ar-sa.com.mx/delivery-aldama/apps/mrOhLimpia/front/dist;
+        try_files /index.html =404;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /mr-oh-limpia/manifest.webmanifest {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/mrOhLimpia/front/dist/manifest.webmanifest;
+        default_type application/manifest+json;
+        add_header Cache-Control "no-cache";
+    }
+
+    location = /mr-oh-limpia/sw.js {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/mrOhLimpia/front/dist/sw.js;
+        default_type application/javascript;
+        add_header Service-Worker-Allowed "/mr-oh-limpia/";
+        add_header Cache-Control "no-cache";
+    }
+
+    location ^~ /mr-oh-limpia/captures/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/mrOhLimpia/front/artifacts/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location ^~ /mr-oh-limpia/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/mrOhLimpia/front/dist/;
+        try_files $uri $uri/ /mr-oh-limpia/index.html;
+        add_header Cache-Control "no-cache";
+    }
+
+    location = /api-mrohlimpia {
+        return 301 /api-mrohlimpia/;
+    }
+
+    location ^~ /api-mrohlimpia/ {
+        proxy_pass http://127.0.0.1:8113;
+        proxy_http_version 1.1;
+        rewrite ^/api-mrohlimpia(/.*)$ /api$1 break;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+        proxy_send_timeout 60s;
+    }
+
+    # === HAMMER RUSH PUBLIC SITE ===
+    location = /hammer-rush {
+        return 301 /hammer-rush/publicidad;
+    }
+
+    location = /hammer-rush/ {
+        return 301 /hammer-rush/publicidad;
+    }
+
+    location = /hammer-rush/publicidad {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/hammerRush/front/public/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /hammer-rush/publicidad.html {
+        return 301 /hammer-rush/publicidad;
+    }
+
+    location ^~ /hammer-rush/captures/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/hammerRush/front/artifacts/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location = /hammer-rush/jugar {
+        return 301 /hammer-rush/jugar/;
+    }
+
+    location = /hammer-rush/jugar/ {
+        root /var/www/html/ar-sa.com.mx/delivery-aldama/apps/hammerRush/front/dist;
+        try_files /index.html =404;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location ^~ /hammer-rush/jugar/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/hammerRush/front/dist/;
+        try_files $uri $uri/ /hammer-rush/jugar/index.html;
+        add_header Cache-Control "no-cache";
+    }
+
+    # === HAMMER RUSH API ===
+    location = /api-hammer-rush {
+        return 301 /api-hammer-rush/;
+    }
+
+    location ^~ /api-hammer-rush/ {
+        rewrite ^/api-hammer-rush(/.*)$ $1 break;
+        proxy_pass http://127.0.0.1:8103;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+        proxy_send_timeout 60s;
+    }
+
+    # === HAMMER RUSH SOCKET.IO ===
+    location = /socket-hammer-rush.io {
+        return 301 /socket-hammer-rush.io/;
+    }
+
+    location ^~ /socket-hammer-rush.io/ {
+        proxy_pass http://127.0.0.1:8103;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+    }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name ar-sa.com.mx www.ar-sa.com.mx;
+
+    root /var/www/html/ar-sa.com.mx;
+    index index.html index.htm;
+
+    # SSL for ar-sa.com.mx
+    ssl_certificate /etc/letsencrypt/live/ar-sa.com.mx/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/ar-sa.com.mx/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers 'ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384';
+    ssl_prefer_server_ciphers off;
+
+    add_header Strict-Transport-Security "max-age=63072000" always;
+
+    # === CHECA FACIL PUBLIC SITE ===
+    location = /checa-facil {
+        return 301 /checa-facil/;
+    }
+
+    location = /checa-facil/ {
+        return 301 /checa-facil/publicidad.html;
+    }
+
+    location = /checa-facil/publicidad.html {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/checaFacil/front-release/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location ^~ /checa-facil/assets/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/checaFacil/front-release/assets/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location ^~ /checa-facil/icons/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/checaFacil/front-release/icons/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location = /api-delivery {
+        return 301 /api-delivery/;
+    }
+
+    location ^~ /api-delivery/uploads/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pideFacil/backend/public/uploads/;
+        add_header Access-Control-Allow-Origin $uploads_cors_origin always;
+        add_header Access-Control-Allow-Credentials "true" always;
+        add_header Access-Control-Allow-Methods "GET, OPTIONS" always;
+        add_header Access-Control-Allow-Headers "Authorization, Content-Type, X-Requested-With, Origin, Accept, Range, Cache-Control, Pragma" always;
+        add_header Access-Control-Max-Age 86400 always;
+        add_header Vary "Origin" always;
+        add_header Cache-Control $uploads_cache_control always;
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+        try_files $uri $uri/ =404;
+    }
+
+    location ^~ /uploads/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pideFacil/backend/public/uploads/;
+        add_header Access-Control-Allow-Origin $uploads_cors_origin always;
+        add_header Access-Control-Allow-Credentials "true" always;
+        add_header Access-Control-Allow-Methods "GET, OPTIONS" always;
+        add_header Access-Control-Allow-Headers "Authorization, Content-Type, X-Requested-With, Origin, Accept, Range, Cache-Control, Pragma" always;
+        add_header Access-Control-Max-Age 86400 always;
+        add_header Vary "Origin" always;
+        add_header Cache-Control $uploads_cache_control always;
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+        try_files $uri $uri/ =404;
+    }
+
+    location ^~ /api-delivery/ {
+        client_max_body_size 16m;
+        rewrite ^/api-delivery(/.*)$ $1 break;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pideFacil/backend/public/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_param DOCUMENT_URI /index.php;
+        fastcgi_param REQUEST_URI $uri$is_args$args;
+        fastcgi_param PATH_INFO $uri;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~ ^/api-delivery/.+\.php$ {
+        return 404;
+    }
+
+    # === API RIDES (Sube-T) ===
+    location = /api-rides {
+        return 301 /api-rides/;
+    }
+
+    location ^~ /api-rides/uploads/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pideFacil/backend/public/uploads/;
+        add_header Access-Control-Allow-Origin $uploads_cors_origin always;
+        add_header Access-Control-Allow-Credentials "true" always;
+        add_header Access-Control-Allow-Methods "GET, OPTIONS" always;
+        add_header Access-Control-Allow-Headers "Authorization, Content-Type, X-Requested-With, Origin, Accept, Range, Cache-Control, Pragma" always;
+        add_header Access-Control-Max-Age 86400 always;
+        add_header Vary "Origin" always;
+        add_header Cache-Control $uploads_cache_control always;
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+        try_files $uri $uri/ =404;
+    }
+
+    location ^~ /api-rides/ {
+        client_max_body_size 16m;
+        rewrite ^/api-rides(/.*)$ $1 break;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/html/ar-sa.com.mx/delivery-aldama/apps/subeFacil/backend/public/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_param DOCUMENT_URI /index.php;
+        fastcgi_param REQUEST_URI $uri$is_args$args;
+        fastcgi_param PATH_INFO $uri;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~ ^/api-rides/.+\.php$ {
+        return 404;
+    }
+
+    location = /api-tribufi {
+        return 301 /api-tribufi/;
+    }
+
+    location ^~ /api-tribufi/uploads/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pideFacil/backend/public/uploads/;
+        add_header Access-Control-Allow-Origin $uploads_cors_origin always;
+        add_header Access-Control-Allow-Credentials "true" always;
+        add_header Access-Control-Allow-Methods "GET, OPTIONS" always;
+        add_header Access-Control-Allow-Headers "Authorization, Content-Type, X-Requested-With, Origin, Accept, Range, Cache-Control, Pragma" always;
+        add_header Access-Control-Max-Age 86400 always;
+        add_header Vary "Origin" always;
+        add_header Cache-Control $uploads_cache_control always;
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+        try_files $uri $uri/ =404;
+    }
+
+    location ^~ /api-tribufi/ {
+        client_max_body_size 16m;
+        rewrite ^/api-tribufi(/.*)$ $1 break;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/html/ar-sa.com.mx/delivery-aldama/apps/tribufi/backend/public/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_param DOCUMENT_URI /index.php;
+        fastcgi_param REQUEST_URI $uri$is_args$args;
+        fastcgi_param PATH_INFO $uri;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~ ^/api-tribufi/.+\.php$ {
+        return 404;
+    }
+
+     # === API RUN ===
+    location = /api-run {
+        return 301 /api-run/;
+    }
+
+    location ^~ /api-run/uploads/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pideFacil/backend/public/uploads/;
+        add_header Access-Control-Allow-Origin $uploads_cors_origin always;
+        add_header Access-Control-Allow-Credentials "true" always;
+        add_header Access-Control-Allow-Methods "GET, OPTIONS" always;
+        add_header Access-Control-Allow-Headers "Authorization, Content-Type, X-Requested-With, Origin, Accept, Range, Cache-Control, Pragma" always;
+        add_header Access-Control-Max-Age 86400 always;
+        add_header Vary "Origin" always;
+        add_header Cache-Control $uploads_cache_control always;
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+        try_files $uri $uri/ =404;
+    }
+
+    location ^~ /api-run/ {
+        client_max_body_size 16m;
+        rewrite ^/api-run(/.*)$ $1 break;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/html/ar-sa.com.mx/delivery-aldama/apps/runExp/backend/public/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_param DOCUMENT_URI /index.php;
+        fastcgi_param REQUEST_URI $uri$is_args$args;
+        fastcgi_param PATH_INFO $uri;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~ ^/api-run/.+\.php$ {
+        return 404;
+    }
+
+    location /track/ {
+        try_files /track.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /cards/eliminar {
+        try_files /cards-eliminar-cuenta.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /cards/privacidad {
+        try_files /cards-privacidad.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /descarga-pide-facil/ {
+        try_files /download.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /descarga-cobra-facil {
+        try_files /publicidad.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /descarga-sube-facil {
+        try_files /download3.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /descarga-run-exp {
+        return 301 /descarga-run-exp/;
+    }
+
+    location /descarga-run-exp/ {
+        try_files /download4.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /descarga-cards-studio/ {
+        try_files /download5.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /descarga-cobra-facil/ {
+        try_files /publicidad.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /descarga-tribufi {
+        return 301 /descarga-tribufi/;
+    }
+
+    location /descarga-tribufi/ {
+        try_files /publicidadTribu.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    # === COBRA FACIL ===
+    location = /publicidad.html {
+        root /var/www/html/ar-sa.com.mx;
+        try_files $uri =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /publicidadTribu.html {
+        root /var/www/html/ar-sa.com.mx;
+        try_files $uri =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location ^~ /cobra-facil/resources/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/cobraFacil/resources/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location ^~ /cobra-facil/assets/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/cobraFacil/front/public/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location ^~ /tribufi/assets/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/tribufi/front/public/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location ^~ /tribufi/promo/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/tribufi/front/public/promo/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location /cobra-facil/eliminar {
+        try_files /cobra-facil-eliminar-cuenta.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /cobra-facil/privacidad {
+        try_files /cobra-facil-privacidad.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    # === TRIBUFI ===
+    location /tribufi/eliminar {
+        try_files /tribufi-eliminar-cuenta.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /tribufi/privacidad {
+        try_files /tribufi-privacidad.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /child-safety-standards {
+        return 301 /child-safety-standards/;
+    }
+
+    location /child-safety-standards/ {
+        try_files /child-safety-standards.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    # === API CARDS ===
+    location = /api-cards {
+        return 301 /api-cards/;
+    }
+
+    location ^~ /api-cards/misc/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/cardsStudio/backend/public/misc/;
+        add_header Access-Control-Allow-Origin $uploads_cors_origin always;
+        add_header Access-Control-Allow-Credentials "true" always;
+        add_header Access-Control-Allow-Methods "GET, OPTIONS" always;
+        add_header Access-Control-Allow-Headers "Authorization, Content-Type, X-Requested-With, Origin, Accept" always;
+        add_header Access-Control-Max-Age 86400 always;
+        add_header Vary "Origin" always;
+        add_header Cache-Control $uploads_cache_control always;
+        if ($request_method = OPTIONS) { return 204; }
+        try_files $uri $uri/ =404;
+    }
+
+    location ^~ /api-cards/uploads/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pideFacil/backend/public/uploads/;
+        add_header Access-Control-Allow-Origin $uploads_cors_origin always;
+        add_header Access-Control-Allow-Credentials "true" always;
+        add_header Access-Control-Allow-Methods "GET, OPTIONS" always;
+        add_header Access-Control-Allow-Headers "Authorization, Content-Type, X-Requested-With, Origin, Accept" always;
+        add_header Access-Control-Max-Age 86400 always;
+        add_header Vary "Origin" always;
+        add_header Cache-Control $uploads_cache_control always;
+        if ($request_method = OPTIONS) { return 204; }
+        try_files $uri $uri/ =404;
+    }
+
+    location ^~ /api-cards/ {
+        client_max_body_size 16m;
+        rewrite ^/api-cards(/.*)$ $1 break;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/html/ar-sa.com.mx/delivery-aldama/apps/cardsStudio/backend/public/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_param DOCUMENT_URI /index.php;
+        fastcgi_param REQUEST_URI $uri$is_args$args;
+        fastcgi_param PATH_INFO $uri;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~ ^/api-cards/.+\.php$ {
+        return 404;
+    }
+
+    # === API COBRA ===
+    location = /api-cobra {
+        return 301 /api-cobra/;
+    }
+
+    location ^~ /api-cobra/uploads/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pideFacil/backend/public/uploads/;
+        add_header Access-Control-Allow-Origin $uploads_cors_origin always;
+        add_header Access-Control-Allow-Credentials "true" always;
+        add_header Access-Control-Allow-Methods "GET, OPTIONS" always;
+        add_header Access-Control-Allow-Headers "Authorization, Content-Type, X-Requested-With, Origin, Accept, Range, Cache-Control, Pragma" always;
+        add_header Access-Control-Max-Age 86400 always;
+        add_header Vary "Origin" always;
+        add_header Cache-Control $uploads_cache_control always;
+        if ($request_method = OPTIONS) {
+            return 204;
+        }
+        try_files $uri $uri/ =404;
+    }
+
+    location ^~ /api-cobra/ {
+        client_max_body_size 16m;
+        rewrite ^/api-cobra(/.*)$ $1 break;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/html/ar-sa.com.mx/delivery-aldama/apps/cobraFacil/backend/public/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_param DOCUMENT_URI /index.php;
+        fastcgi_param REQUEST_URI $uri$is_args$args;
+        fastcgi_param PATH_INFO $uri;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~ ^/api-cobra/.+\.php$ {
+        return 404;
+    }
+
+    # === API SCRIPTURA ===
+    location = /api-scriptura {
+        return 301 /api-scriptura/;
+    }
+
+    location ^~ /api-scriptura/ {
+        client_max_body_size 16m;
+        fastcgi_read_timeout 600s;
+        fastcgi_send_timeout 600s;
+        rewrite ^/api-scriptura(/.*)$ $1 break;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/html/ar-sa.com.mx/delivery-aldama/apps/scriptura/backend/public/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_param DOCUMENT_URI /index.php;
+        fastcgi_param REQUEST_URI $uri$is_args$args;
+        fastcgi_param PATH_INFO $uri;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~ ^/api-scriptura/.+\.php$ {
+        return 404;
+    }
+
+    location /digital/ {
+        try_files /digital.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /lo-necesito/ {
+        try_files /lo-necesito.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /card/ {
+        try_files /card.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /cdn/ {
+        root /var/www/html/olamsys.com;
+        autoindex on;
+    }
+
+    location = /.well-known/apple-app-site-association {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/cardsStudio/backend/public/.well-known/apple-app-site-association;
+        default_type application/json;
+    }
+
+    location = /.well-known/assetlinks.json {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/cardsStudio/backend/public/.well-known/assetlinks.json;
+        default_type application/json;
+    }
+
+    location / {
+        # Landing Angular compilada. Las rutas legacy conservan el root del servidor.
+        root /var/www/html/ar-sa.com.mx/arsa-site/dist/arsa-landing/browser;
+        try_files $uri $uri/ /index.html;
+    }
+
+    location /conquien/eliminar {
+        try_files /conquien-eliminar-cuenta.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /conquien/privacidad {
+        try_files /conquien-privacidad.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /scriptura/eliminar {
+        try_files /scriptura-eliminar-cuenta.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /scriptura/privacidad {
+        try_files /scriptura-privacidad.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /menu-facil/eliminar {
+        try_files /menu-facil-eliminar-cuenta.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /menu-facil/privacidad {
+        try_files /menu-facil-privacidad.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /scriptura/donaciones {
+        try_files /donaciones.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location /admin/tribufi {
+        try_files /tribufi.html =404;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /barajall {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/barajAll/barajall.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    # === BARAJALL ===
+    location = /api-barajall {
+        return 301 /api-barajall/;
+    }
+
+    location ^~ /api-barajall/ {
+        client_max_body_size 16m;
+        rewrite ^/api-barajall(/.*)$ /api$1 break;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/html/ar-sa.com.mx/delivery-aldama/apps/barajAll/backend/public/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_param DOCUMENT_URI /index.php;
+        fastcgi_param REQUEST_URI $uri$is_args$args;
+        fastcgi_param PATH_INFO $uri;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~ ^/api-barajall/.+\.php$ {
+        return 404;
+    }
+
+    location = /barajall/publicidad {
+        return 301 /barajall/publicidad.html;
+    }
+
+    location = /barajall/publicidad.html {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/barajAll/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location ^~ /barajall/assets/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/barajAll/front/public/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    # === API CONVOY ===
+    location = /api-convoy {
+        return 301 /api-convoy/;
+    }
+
+    location ^~ /api-convoy/ {
+        proxy_pass http://127.0.0.1:8098;
+        proxy_http_version 1.1;
+        rewrite ^/api-convoy(/.*)$ /api$1 break;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+    }
+
+    # === CONVOY SOCKET.IO ===
+    location ^~ /socket.io/ {
+        proxy_pass http://127.0.0.1:8098;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+    }
+
+    # === CONVOY INVITATIONS / APP LINKS ===
+    location ^~ /convoy/clubs/ {
+        error_page 404 =200 /convoy-invite.html;
+        return 404;
+    }
+
+    location = /convoy-invite.html {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/convoy/front/public/convoy-invite.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    # === API SCOUTY ===
+    location = /api-scouty {
+        return 301 /api-scouty/;
+    }
+
+    location ^~ /api-scouty/ {
+        proxy_pass http://127.0.0.1:8100;
+        proxy_http_version 1.1;
+        rewrite ^/api-scouty(/.*)$ /api$1 break;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+    }
+
+    # === SCOUTY SOCKET.IO ===
+    location = /socket-scouty.io {
+        return 301 /socket-scouty.io/;
+    }
+
+    location ^~ /socket-scouty.io/ {
+        proxy_pass http://127.0.0.1:8100;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+    }
+
+    # === CONVOY PUBLIC SITE ===
+    location = /convoy/publicidad {
+        return 301 /convoy/publicidad.html;
+    }
+
+    location = /convoy/publicidad.html {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/convoy/front/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location ^~ /convoy/promo/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/convoy/front/public/assets/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location ^~ /scouty-assets/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/scouty/backend/public/bioclip/;
+        add_header Access-Control-Allow-Origin "*" always;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+    }
+
+    # === SCOUTY PUBLIC SITE ===
+    location = /scouty {
+       return 301 /scouty/publicidad.html;
+    }
+
+    location = /scouty/publicidad.html {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/scouty/front/public/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location ~ "^/scouty/join/[A-Fa-f0-9]{10}/?$" {
+        error_page 404 =200 /scouty/publicidad.html;
+        return 404;
+    }
+
+    location ~ "^/scouty/join/[A-Fa-f0-9]{10}/(logo\.png|walkie[123]\.png|capt[12]\.png|walkie\.mp3)$" {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/scouty/front/public/$1;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location ~ ^/scouty/join/(logo\.png|walkie[123]\.png|capt[12]\.png|walkie\.mp3)$ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/scouty/front/public/$1;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location /scouty/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/scouty/front/public/;
+        index publicidad.html;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+
+    # === PICTAZO PUBLIC SITE AND WEB GAME ===
+    location = /pictazo {
+        return 301 /pictazo/publicidad;
+    }
+
+    location = /pictazo/publicidad {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pictazo/front/public/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /pictazo/publicidad.html {
+        return 301 /pictazo/publicidad;
+    }
+
+    location = /pictazo/ {
+        root /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pictazo/front/dist-web;
+        try_files /index.html =404;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /pictazo/manifest.webmanifest {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pictazo/front/dist-web/manifest.webmanifest;
+        default_type application/manifest+json;
+        add_header Cache-Control "no-cache";
+    }
+
+    location = /pictazo/sw.js {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pictazo/front/dist-web/sw.js;
+        default_type application/javascript;
+        add_header Cache-Control "no-cache";
+    }
+
+    location ^~ /pictazo/captures/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pictazo/front/artifacts/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location ^~ /pictazo/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/pictazo/front/dist-web/;
+        index index.html;
+        try_files $uri $uri/ /pictazo/index.html;
+        add_header Cache-Control "no-cache";
+    }
+
+    # === API PICTAZO ===
+    location = /api-pictazo {
+        return 301 /api-pictazo/;
+    }
+
+    location ^~ /api-pictazo/ {
+        proxy_pass http://127.0.0.1:8102;
+        proxy_http_version 1.1;
+        rewrite ^/api-pictazo(/.*)$ /api$1 break;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+    }
+
+    # === PICTAZO SOCKET.IO ===
+    location = /socket-pictazo.io {
+        return 301 /socket-pictazo.io/;
+    }
+
+    location ^~ /socket-pictazo.io/ {
+        proxy_pass http://127.0.0.1:8102;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+    }
+
+
+    location ^~ /scouty/i18n/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/scouty/front/public/i18n/;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    # === WISHMATCH PUBLIC SITE AND ADMOB AUTHORIZED SELLERS ===
+    location = /app-ads.txt {
+        return 302 /wishmatch/app-ads.txt;
+    }
+
+    location = /wishmatch {
+        return 301 /wishmatch/publicidad.html;
+    }
+
+    location = /wishmatch/ {
+        return 301 /wishmatch/publicidad.html;
+    }
+
+    location = /wishmatch/publicidad {
+        return 301 /wishmatch/publicidad.html;
+    }
+
+    location = /wishmatch/publicidad.html {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/wishMatch/front/public/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /wishmatch/app-ads.txt {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/wishMatch/front/public/app-ads.txt;
+        default_type text/plain;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location ^~ /wishmatch/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/wishMatch/front/public/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    # === API WISHMATCH ===
+    location = /api-wishmatch {
+        return 301 /api-wishmatch/;
+    }
+
+    location ^~ /api-wishmatch/ {
+        client_max_body_size 16m;
+        rewrite ^/api-wishmatch(/.*)$ $1 break;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/html/ar-sa.com.mx/delivery-aldama/apps/wishMatch/backend/public/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_param DOCUMENT_URI /index.php;
+        fastcgi_param REQUEST_URI $uri$is_args$args;
+        fastcgi_param PATH_INFO $uri;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~ ^/api-wishmatch/.+\.php$ {
+        return 404;
+    }
+
+
+    # === PEERUSH PUBLIC SITE ===
+    location = /peerush {
+        return 301 /peerush/publicidad;
+    }
+
+    location = /peerush/ {
+        return 301 /peerush/publicidad;
+    }
+
+    location = /peerush/publicidad {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/peeRush/front/public/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /peerush/publicidad.html {
+        return 301 /peerush/publicidad;
+    }
+
+    location = /peerush/jugar {
+        return 301 /peerush/jugar/;
+    }
+
+    location = /peerush/jugar/ {
+        root /var/www/html/ar-sa.com.mx/delivery-aldama/apps/peeRush/front/dist;
+        try_files /index.html =404;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /peerush/jugar/manifest.webmanifest {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/peeRush/front/dist/manifest.webmanifest;
+        default_type application/manifest+json;
+        add_header Cache-Control "no-cache";
+    }
+
+    location ^~ /peerush/jugar/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/peeRush/front/dist/;
+        index index.html;
+        add_header Cache-Control "no-cache";
+    }
+
+    location ^~ /peerush/assets/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/peeRush/front/public/assets/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location ^~ /peerush/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/peeRush/front/public/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+
+    # === API PEERUSH ===
+    location = /api-peerush {
+        return 301 /api-peerush/;
+    }
+
+    location ^~ /api-peerush/ {
+        proxy_pass http://127.0.0.1:8112;
+        proxy_http_version 1.1;
+        rewrite ^/api-peerush(/.*)$ $1 break;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+        proxy_send_timeout 60s;
+    }
+
+    # === ALDAMA FIGHTER PUBLIC SITE AND PWA ===
+    location = /aldama-fighter {
+        return 302 /aldama-fighter/publicidad;
+    }
+
+    location = /aldama-fighter/ {
+        return 302 /aldama-fighter/publicidad;
+    }
+
+    location = /aldama-fighter/publicidad.html {
+        return 301 /aldama-fighter/publicidad;
+    }
+
+    location = /aldama-fighter/publicidad {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/aldamaFigther/aldama-street-brawl/public/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /aldama-fighter/informacion {
+        return 302 /aldama-fighter/publicidad#info;
+    }
+
+    location = /aldama-fighter/privacidad {
+        return 302 /aldama-fighter/publicidad#privacy;
+    }
+
+    location = /aldama-fighter/eliminar {
+        return 302 /aldama-fighter/publicidad#delete;
+    }
+
+    location = /aldama-fighter/site.js {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/aldamaFigther/aldama-street-brawl/public/site.js;
+        default_type application/javascript;
+    }
+
+    location = /aldama-fighter/site.css {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/aldamaFigther/aldama-street-brawl/public/site.css;
+        default_type text/css;
+    }
+
+    location = /aldama-fighter/favicon.svg {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/aldamaFigther/aldama-street-brawl/public/favicon.svg;
+        default_type image/svg+xml;
+    }
+
+    location = /aldama-fighter/icon-192.png {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/aldamaFigther/aldama-street-brawl/public/icon-192.png;
+        default_type image/png;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location ^~ /aldama-fighter/locales/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/aldamaFigther/aldama-street-brawl/public/locales/;
+    }
+
+    location ^~ /aldama-fighter/media/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/aldamaFigther/aldama-street-brawl/public/media/;
+    }
+
+    location = /aldama-fighter/jugar {
+        return 301 /aldama-fighter/jugar/;
+    }
+
+    location = /aldama-fighter/jugar/ {
+        root /var/www/html/ar-sa.com.mx/delivery-aldama/apps/aldamaFigther/dist-web;
+        try_files /index.html =404;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /aldama-fighter/jugar/manifest.webmanifest {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/aldamaFigther/dist-web/manifest.webmanifest;
+        default_type application/manifest+json;
+        add_header Cache-Control "no-cache";
+    }
+
+    location = /aldama-fighter/jugar/sw.js {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/aldamaFigther/dist-web/sw.js;
+        default_type application/javascript;
+        add_header Service-Worker-Allowed "/aldama-fighter/jugar/";
+        add_header Cache-Control "no-cache";
+    }
+
+    location ^~ /aldama-fighter/jugar/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/aldamaFigther/dist-web/;
+        index index.html;
+        try_files $uri $uri/ =404;
+        add_header Cache-Control "no-cache";
+    }
+
+    # === ALDAMA FIGHTER API AND SOCKET.IO ===
+    location = /api-aldama-fighter {
+        return 301 /api-aldama-fighter/;
+    }
+
+    location ^~ /api-aldama-fighter/ {
+        proxy_pass http://127.0.0.1:8124/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+        proxy_buffering off;
+    }
+
+    # === MR. OH LIMPIA PUBLIC SITE, WEB GAME AND API ===
+    location = /mr-oh-limpia {
+        return 301 /mr-oh-limpia/publicidad.html;
+    }
+
+    location = /mr-oh-limpia/publicidad {
+        return 301 /mr-oh-limpia/publicidad.html;
+    }
+
+    location = /mr-oh-limpia/publicidad.html {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/mrOhLimpia/front/dist/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /mr-oh-limpia/ {
+        root /var/www/html/ar-sa.com.mx/delivery-aldama/apps/mrOhLimpia/front/dist;
+        try_files /index.html =404;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /mr-oh-limpia/manifest.webmanifest {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/mrOhLimpia/front/dist/manifest.webmanifest;
+        default_type application/manifest+json;
+        add_header Cache-Control "no-cache";
+    }
+
+    location = /mr-oh-limpia/sw.js {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/mrOhLimpia/front/dist/sw.js;
+        default_type application/javascript;
+        add_header Service-Worker-Allowed "/mr-oh-limpia/";
+        add_header Cache-Control "no-cache";
+    }
+
+    location ^~ /mr-oh-limpia/captures/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/mrOhLimpia/front/artifacts/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location ^~ /mr-oh-limpia/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/mrOhLimpia/front/dist/;
+        try_files $uri $uri/ /mr-oh-limpia/index.html;
+        add_header Cache-Control "no-cache";
+    }
+
+    location = /api-mrohlimpia {
+        return 301 /api-mrohlimpia/;
+    }
+
+    location ^~ /api-mrohlimpia/ {
+        proxy_pass http://127.0.0.1:8113;
+        proxy_http_version 1.1;
+        rewrite ^/api-mrohlimpia(/.*)$ /api$1 break;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+        proxy_send_timeout 60s;
+    }
+
+    # === HAMMER RUSH PUBLIC SITE ===
+    location = /hammer-rush {
+        return 301 /hammer-rush/publicidad;
+    }
+
+    location = /hammer-rush/ {
+        return 301 /hammer-rush/publicidad;
+    }
+
+    location = /hammer-rush/publicidad {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/hammerRush/front/public/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /hammer-rush/publicidad.html {
+        return 301 /hammer-rush/publicidad;
+    }
+
+    location ^~ /hammer-rush/captures/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/hammerRush/front/artifacts/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location = /hammer-rush/jugar {
+        return 301 /hammer-rush/jugar/;
+    }
+
+    location = /hammer-rush/jugar/ {
+        root /var/www/html/ar-sa.com.mx/delivery-aldama/apps/hammerRush/front/dist;
+        try_files /index.html =404;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location ^~ /hammer-rush/jugar/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/hammerRush/front/dist/;
+        try_files $uri $uri/ /hammer-rush/jugar/index.html;
+        add_header Cache-Control "no-cache";
+    }
+
+    # === HAMMER RUSH API ===
+    location = /api-hammer-rush {
+        return 301 /api-hammer-rush/;
+    }
+
+    location ^~ /api-hammer-rush/ {
+        rewrite ^/api-hammer-rush(/.*)$ $1 break;
+        proxy_pass http://127.0.0.1:8103;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+        proxy_send_timeout 60s;
+    }
+
+    # === HAMMER RUSH SOCKET.IO ===
+    location = /socket-hammer-rush.io {
+        return 301 /socket-hammer-rush.io/;
+    } 
+
+    location ^~ /socket-hammer-rush.io/ {
+        proxy_pass http://127.0.0.1:8103;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+    }
+} 
+   
+   

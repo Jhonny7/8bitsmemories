@@ -1,0 +1,105 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+android
+web/runrunrun/android-wear/.gradle/
+web/runrunrun/android-wear/app/build/
+web/runrunrun/android-wear/local.properties
+ios
+release
+dist
+dist-ssr
+# PeeRush publica su build web de producción mediante Nginx.
+!apps/peeRush/front/dist/
+!apps/peeRush/front/dist/**
+
+# HammerRush versiona el build web que Nginx publica.
+!apps/hammerRush/front/dist/
+!apps/hammerRush/front/dist/**
+
+# Aldama Fighter versiona el build web que publica en Nginx.
+!apps/aldamaFigther/aldama-street-brawl/dist-web/
+!apps/aldamaFigther/aldama-street-brawl/dist-web/**
+!apps/aldamaFigther/dist-web/
+!apps/aldamaFigther/dist-web/**
+
+# Pictazo versiona su build web independiente para publicarlo en Nginx.
+!apps/pictazo/front/dist-web/
+!apps/pictazo/front/dist-web/**
+
+# Mr. Oh Limpia versiona su build web de producción publicado en Nginx.
+!apps/mrohlimpia/front/dist/
+!apps/mrohlimpia/front/dist/**
+!apps/mrOhLimpia/front/dist/
+!apps/mrOhLimpia/front/dist/**
+*.local
+
+# TribuFi mantiene plugins nativos propios; sus proyectos Android/iOS deben
+# quedar versionados. Los artefactos generados se filtran en sus .gitignore.
+!web/tribuFi/android/
+!web/tribuFi/android/**
+!web/tribuFi/ios/
+!web/tribuFi/ios/**
+
+# Conquien incluye transporte BLE nativo propio para Android e iOS.
+!apps/conquien/front/android/
+!apps/conquien/front/android/**
+!apps/conquien/front/ios/
+!apps/conquien/front/ios/**
+
+# ArSaX incluye sus plataformas nativas Capacitor para distribuir el branding.
+!apps/arsax/front/android/
+!apps/arsax/front/android/**
+!apps/arsax/front/ios/
+!apps/arsax/front/ios/**
+
+# BarajAll tiene proyectos nativos Capacitor que deben conservarse/versionarse.
+!apps/barajAll/front/android/
+!apps/barajAll/front/android/**
+!apps/barajAll/front/ios/
+!apps/barajAll/front/ios/**
+
+# CorreBarrio también mantiene sus proyectos nativos Capacitor.
+!apps/runTown/front/android/
+!apps/runTown/front/android/**
+!apps/runTown/front/ios/
+!apps/runTown/front/ios/**
+
+# Convoy incluye sus proyectos nativos Capacitor para configuración de sensores y auth.
+!apps/convoy/front/android/
+!apps/convoy/front/android/**
+!apps/convoy/front/ios/
+!apps/convoy/front/ios/**
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.env
+.env.*
+!.env.example
+*.p8
+.pnpm-store
+.pnpm-store/*
+
+# Runtime data lives on the VPS and must not be tracked with application code.
+/apps/pideFacil/backend/public/uploads/
+/apps/pideFacil/backend/public/uploads2/
+/VPSPostgres/backups/
+/VPSPostgres/backup.mail.conf
+/apps/checaFacil/backend/ChecaFacil
+/apps/checaFacil/backend/release
+/apps/checaFacil/front-release

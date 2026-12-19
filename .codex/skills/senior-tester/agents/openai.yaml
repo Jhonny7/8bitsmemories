@@ -1,0 +1,7 @@
+interface:
+  display_name: "Senior Tester"
+  short_description: "Review MVP architecture, UX, inputs, and regression risks."
+  default_prompt: "Use $senior-tester to test this app and report evidence-based findings."
+
+policy:
+  allow_implicit_invocation: true

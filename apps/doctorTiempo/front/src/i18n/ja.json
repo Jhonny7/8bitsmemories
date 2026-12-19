@@ -1,0 +1,41 @@
+{
+  "app": {
+    "kicker": "あなたの健康スペース",
+    "title": "Doctor Tiempo",
+    "description": "健康アプリの体験を少しずつ作るための初期構成が整いました。"
+  },
+  "api": {
+    "title": "バックエンド接続",
+    "loading": "接続を確認しています…",
+    "available": "APIを利用できます。",
+    "unavailable": "APIに接続できませんでした。"
+  },
+  "ads": {
+    "slotLabel": "広告スペース",
+    "slotDescription": "広告サービスを選んだ後、ここに接続できます。"
+  },
+  "common": { "cancel": "キャンセル" },
+  "profile": {
+    "open": "設定",
+    "title": "設定",
+    "language": "言語",
+    "fontSize": "文字サイズ",
+    "fontSmall": "小",
+    "fontMedium": "中",
+    "fontLarge": "大",
+    "deleteAccount": "アカウントを削除",
+    "deleteConfirm": "アカウントを削除しますか？この操作は取り消せません。",
+    "deleteLoading": "リクエストを処理しています…",
+    "deleteUnavailable": "アカウント機能の追加後に削除できるようになります。",
+    "deleteSuccess": "アカウントを削除しました。"
+  },
+  "languages": {
+    "es": "スペイン語",
+    "en": "英語",
+    "pt": "ポルトガル語",
+    "de": "ドイツ語",
+    "ja": "日本語",
+    "zh": "中国語",
+    "hi": "ヒンディー語"
+  }
+}

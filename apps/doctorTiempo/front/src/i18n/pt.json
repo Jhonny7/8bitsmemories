@@ -1,0 +1,41 @@
+{
+  "app": {
+    "kicker": "Seu espaço de saúde",
+    "title": "Doctor Tiempo",
+    "description": "A estrutura inicial está pronta para construir a experiência de saúde passo a passo."
+  },
+  "api": {
+    "title": "Conexão com o backend",
+    "loading": "Verificando conexão…",
+    "available": "A API está disponível.",
+    "unavailable": "Não foi possível conectar à API."
+  },
+  "ads": {
+    "slotLabel": "Espaço para publicidade",
+    "slotDescription": "O provedor de anúncios poderá ser conectado aqui quando for escolhido."
+  },
+  "common": { "cancel": "Cancelar" },
+  "profile": {
+    "open": "Preferências",
+    "title": "Preferências",
+    "language": "Idioma",
+    "fontSize": "Tamanho do texto",
+    "fontSmall": "Pequeno",
+    "fontMedium": "Médio",
+    "fontLarge": "Grande",
+    "deleteAccount": "Excluir conta",
+    "deleteConfirm": "Confirma que deseja excluir sua conta? Esta ação não pode ser desfeita.",
+    "deleteLoading": "Processando solicitação…",
+    "deleteUnavailable": "A exclusão estará disponível quando o sistema de contas for integrado.",
+    "deleteSuccess": "A conta foi excluída com sucesso."
+  },
+  "languages": {
+    "es": "Espanhol",
+    "en": "Inglês",
+    "pt": "Português",
+    "de": "Alemão",
+    "ja": "Japonês",
+    "zh": "Chinês",
+    "hi": "Hindi"
+  }
+}

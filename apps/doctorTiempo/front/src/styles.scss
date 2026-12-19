@@ -1,0 +1,179 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: calc(16px * var(--font-scale, 1));
+  color: #182b32;
+  background: #f4f7f9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.page-shell {
+  width: min(100% - 32px, 760px);
+  margin: 0 auto;
+  padding: max(48px, env(safe-area-inset-top)) 0 max(32px, env(safe-area-inset-bottom));
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.page-header h1 {
+  margin: 0;
+  color: #174b4a;
+  font-size: clamp(2rem, 8vw, 3rem);
+  letter-spacing: -0.05em;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #176b65;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.page-description {
+  max-width: 460px;
+  margin: 12px 0 0;
+  color: #5d6d73;
+  line-height: 1.6;
+}
+
+.status-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 42px;
+  padding: 22px;
+  border: 1px solid #dce6e8;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 12px 36px rgb(23 65 73 / 6%);
+}
+
+.status-card h2,
+.status-card p {
+  margin: 0;
+}
+
+.status-card h2 {
+  font-size: 1rem;
+}
+
+.status-card p {
+  margin-top: 5px;
+  color: #63747a;
+}
+
+.status-indicator {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #98a6aa;
+}
+
+.status-available {
+  background: #20916f;
+}
+
+.status-unavailable {
+  background: #c75448;
+}
+
+.status-loading {
+  background: #dc9c30;
+}
+
+.ad-slot {
+  display: grid;
+  min-height: 96px;
+  place-content: center;
+  margin-top: 28px;
+  padding: 16px;
+  border: 1px dashed #bdcccf;
+  border-radius: 12px;
+  color: #63747a;
+  text-align: center;
+}
+
+.ad-slot span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ad-slot p {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+}
+
+.profile-drawer {
+  padding-bottom: env(safe-area-inset-bottom);
+  border-radius: 20px 20px 0 0;
+}
+
+.drawer-handle {
+  width: 38px;
+  height: 4px;
+  margin: 12px auto 0;
+  border-radius: 4px;
+  background: #c4d0d3;
+}
+
+.profile-panel {
+  width: min(100%, 560px);
+  margin: 0 auto;
+  padding: 20px 24px 32px;
+}
+
+.profile-panel h2 {
+  margin: 0 0 12px;
+}
+
+.profile-confirmation p,
+.profile-result {
+  color: #5d6d73;
+  line-height: 1.6;
+}
+
+.profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+@media (max-width: 520px) {
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .page-header > button {
+    align-self: flex-start;
+  }
+}

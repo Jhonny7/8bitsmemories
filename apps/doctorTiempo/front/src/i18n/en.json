@@ -1,0 +1,43 @@
+{
+  "app": {
+    "kicker": "Your health space",
+    "title": "Doctor Tiempo",
+    "description": "The starter structure is ready to build the health experience one step at a time."
+  },
+  "api": {
+    "title": "Backend connection",
+    "loading": "Checking connection…",
+    "available": "The API is available.",
+    "unavailable": "Could not connect to the API."
+  },
+  "ads": {
+    "slotLabel": "Advertising space",
+    "slotDescription": "An ad provider can be connected here once selected."
+  },
+  "common": {
+    "cancel": "Cancel"
+  },
+  "profile": {
+    "open": "Preferences",
+    "title": "Preferences",
+    "language": "Language",
+    "fontSize": "Text size",
+    "fontSmall": "Small",
+    "fontMedium": "Medium",
+    "fontLarge": "Large",
+    "deleteAccount": "Delete account",
+    "deleteConfirm": "Are you sure you want to delete your account? This action cannot be undone.",
+    "deleteLoading": "Processing request…",
+    "deleteUnavailable": "Account removal will be available when the account system is integrated.",
+    "deleteSuccess": "The account was deleted successfully."
+  },
+  "languages": {
+    "es": "Spanish",
+    "en": "English",
+    "pt": "Portuguese",
+    "de": "German",
+    "ja": "Japanese",
+    "zh": "Chinese",
+    "hi": "Hindi"
+  }
+}

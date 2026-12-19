@@ -1,0 +1,41 @@
+{
+  "app": {
+    "kicker": "Dein Gesundheitsbereich",
+    "title": "Doctor Tiempo",
+    "description": "Die Grundstruktur ist bereit, um die Gesundheitsanwendung Schritt für Schritt aufzubauen."
+  },
+  "api": {
+    "title": "Backend-Verbindung",
+    "loading": "Verbindung wird geprüft…",
+    "available": "Die API ist verfügbar.",
+    "unavailable": "Keine Verbindung zur API möglich."
+  },
+  "ads": {
+    "slotLabel": "Werbefläche",
+    "slotDescription": "Ein Werbeanbieter kann hier eingebunden werden, sobald er feststeht."
+  },
+  "common": { "cancel": "Abbrechen" },
+  "profile": {
+    "open": "Einstellungen",
+    "title": "Einstellungen",
+    "language": "Sprache",
+    "fontSize": "Textgröße",
+    "fontSmall": "Klein",
+    "fontMedium": "Mittel",
+    "fontLarge": "Groß",
+    "deleteAccount": "Konto löschen",
+    "deleteConfirm": "Möchtest du dein Konto wirklich löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.",
+    "deleteLoading": "Anfrage wird verarbeitet…",
+    "deleteUnavailable": "Das Löschen ist verfügbar, sobald das Kontosystem integriert ist.",
+    "deleteSuccess": "Das Konto wurde erfolgreich gelöscht."
+  },
+  "languages": {
+    "es": "Spanisch",
+    "en": "Englisch",
+    "pt": "Portugiesisch",
+    "de": "Deutsch",
+    "ja": "Japanisch",
+    "zh": "Chinesisch",
+    "hi": "Hindi"
+  }
+}

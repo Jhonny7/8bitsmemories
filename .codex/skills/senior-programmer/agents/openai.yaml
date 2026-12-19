@@ -1,0 +1,7 @@
+interface:
+  display_name: "Senior Programmer"
+  short_description: "Implement features with MVP structure and human-readable code."
+  default_prompt: "Use $senior-programmer to implement this change following the repository architecture and MVP."
+
+policy:
+  allow_implicit_invocation: true
