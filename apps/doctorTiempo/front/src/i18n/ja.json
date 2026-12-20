@@ -1,41 +1,266 @@
 {
   "app": {
-    "kicker": "あなたの健康スペース",
-    "title": "Doctor Tiempo",
-    "description": "健康アプリの体験を少しずつ作るための初期構成が整いました。"
+    "title": "Ocho Bits Memories",
+    "subtitle": "影と霧の中の探索と時間のパラドックス。"
   },
-  "api": {
-    "title": "バックエンド接続",
-    "loading": "接続を確認しています…",
-    "available": "APIを利用できます。",
-    "unavailable": "APIに接続できませんでした。"
+  "common": {
+    "loading": "読み込み中…",
+    "cancel": "キャンセル",
+    "confirm": "確認",
+    "back": "戻る",
+    "close": "閉じる",
+    "retry": "再試行",
+    "exit": "終了",
+    "accept": "受け入れる",
+    "decline": "断る",
+    "continue": "続ける"
   },
-  "ads": {
-    "slotLabel": "広告スペース",
-    "slotDescription": "広告サービスを選んだ後、ここに接続できます。"
+  "menu": {
+    "newGame": "ニューゲーム",
+    "continue": "続ける",
+    "settings": "設定",
+    "album": "異常のアルバム",
+    "continueLocked": "続けるにはプロローグを完了してください。",
+    "test": "テスト"
   },
-  "common": { "cancel": "キャンセル" },
-  "profile": {
-    "open": "設定",
+  "prologue": {
+    "title": "不明な年",
+    "line1": "不明な年。未来は一度に崩れたのではなく、尽きたのだ。",
+    "line2": "封じ込め失敗。コアは砕け、五つの時代が変質した。",
+    "directive": "歴史を正しに来たのではない。お前のものを取り戻しに来たのだ。"
+  },
+  "world": {
+    "1": {
+      "name": "最後のシフト"
+    },
+    "2": {
+      "name": "閉ざされた記録庫"
+    },
+    "3": {
+      "name": "信号塔"
+    },
+    "4": {
+      "name": "静かな廃墟"
+    },
+    "5": {
+      "name": "塹壕の残響"
+    }
+  },
+  "mission": {
+    "label": "ミッション {{number}}",
+    "act": "第{{act}}幕 / {{total}}",
+    "checkpoint": "チェックポイントを保存",
+    "completed": "ミッション完了",
+    "exitHint": "回収地点へ向かえ",
+    "talkHint": "影に話しかけろ",
+    "pushHint": "箱を印の区域へ押せ",
+    "extractHint": "アーティファクトを回収せよ",
+    "errandActive": "依頼進行中",
+    "errandComplete": "依頼完了",
+    "errandExpired": "シフトが終わった",
+    "artifactRecovered": "アーティファクト回収",
+    "locked": "ロック中",
+    "start": "ミッション開始"
+  },
+  "map": {
+    "title": "時間線",
+    "subtitle": "時代とミッションを選べ",
+    "artifacts": "アーティファクト {{count}} / 3",
+    "closed": "時代は閉じた",
+    "open": "時代は開いている",
+    "enter": "時代へ入る",
+    "settings": "設定",
+    "album": "異常のアルバム"
+  },
+  "hud": {
+    "mission": "ミッション {{world}}-{{mission}}",
+    "act": "第{{act}}幕 / 3",
+    "focus": {
+      "green": "緑信号",
+      "amber": "琥珀信号",
+      "red": "赤信号"
+    },
+    "haptics": "振動: {{mode}}",
+    "errandTimer": "シフト {{seconds}}秒",
+    "controls": {
+      "move": "移動",
+      "focus": "焦点",
+      "interact": "調べる",
+      "run": "走る",
+      "pause": "一時停止"
+    },
+    "focusLabel": "バックパック焦点",
+    "artifact": {
+      "label": "アーティファクト",
+      "state": {
+        "undiscovered": "未発見",
+        "tracked": "追跡中",
+        "quest_active": "依頼進行中",
+        "recovered": "回収済み"
+      }
+    }
+  },
+  "quest": {
+    "npc": {
+      "offer": "交代が終わる前に依頼を完了しろ。",
+      "accept": "依頼を受ける",
+      "decline": "断る",
+      "active": "依頼進行中",
+      "complete": "依頼完了",
+      "role": {
+        "courier": "配達員",
+        "operator": "操作員",
+        "technician": "技師",
+        "radioOperator": "無線員",
+        "liaison": "連絡員"
+      }
+    }
+  },
+  "minigame": {
+    "waves": {
+      "title": "波形同調",
+      "instructions": "目印が琥珀帯を横切ったら調べるを押せ。"
+    },
+    "ring": {
+      "title": "輪の鼓動",
+      "instructions": "輪が目標に合ったら調べるを押せ。"
+    },
+    "relay": {
+      "title": "中継経路",
+      "instructions": "方向の順番を繰り返せ。"
+    },
+    "phase": {
+      "title": "位相切断",
+      "instructions": "二つの位相が重なったら調べるを押せ。"
+    },
+    "blind": {
+      "title": "盲の残響",
+      "instructions": "鼓動の順番を繰り返せ。"
+    },
+    "success": "ミニゲーム完了",
+    "fail": "信号を失った。もう一度試せ。",
+    "progress": "{{current}} / {{total}}"
+  },
+  "album": {
+    "title": "異常のアルバム",
+    "subtitle": "回収したアーティファクトと時代の結末",
+    "empty": "まだ回収したアーティファクトはない。",
+    "entry": "回収済み",
+    "closureTitle": "時代の結末",
+    "locked": "三つのアーティファクトを回収すると結末が解放される。",
+    "world1": {
+      "closure": "亀裂は外から来たのではない。回路を安定させた時に開いたのだ。"
+    },
+    "world2": {
+      "closure": "記録庫は自ら閉じたのではない。記録を同期した時に閉じたのだ。"
+    },
+    "world3": {
+      "closure": "塔は自ら送信したのではない。お前の調整に応えたのだ。"
+    },
+    "world4": {
+      "closure": "廃墟は静かに倒れたのではない。羅針盤を合わせた時に崩れたのだ。"
+    },
+    "world5": {
+      "closure": "塹壕は自ら響いたのではない。お前の信号を繰り返したのだ。"
+    }
+  },
+  "settings": {
     "title": "設定",
     "language": "言語",
     "fontSize": "文字サイズ",
     "fontSmall": "小",
     "fontMedium": "中",
     "fontLarge": "大",
-    "deleteAccount": "アカウントを削除",
+    "deleteAccount": "アカウント削除",
     "deleteConfirm": "アカウントを削除しますか？この操作は取り消せません。",
-    "deleteLoading": "リクエストを処理しています…",
-    "deleteUnavailable": "アカウント機能の追加後に削除できるようになります。",
-    "deleteSuccess": "アカウントを削除しました。"
+    "deleteLoading": "処理中…",
+    "deleteUnavailable": "アカウント削除はアカウント連携後に利用できます。",
+    "deleteSuccess": "アカウントを削除しました。",
+    "close": "閉じる",
+    "haptics": {
+      "label": "振動",
+      "battery": "バッテリー節約のため振動を弱めるか切る。",
+      "mode": {
+        "off": "オフ",
+        "low": "弱",
+        "normal": "標準"
+      }
+    }
   },
   "languages": {
-    "es": "スペイン語",
-    "en": "英語",
-    "pt": "ポルトガル語",
-    "de": "ドイツ語",
+    "es": "Español",
+    "en": "English",
+    "pt": "Português",
+    "fr": "Français",
+    "de": "Deutsch",
+    "it": "Italiano",
     "ja": "日本語",
-    "zh": "中国語",
-    "hi": "ヒンディー語"
+    "zh": "中文",
+    "hi": "हिन्दी"
+  },
+  "artifact": {
+    "w1_shift_clock": {
+      "name": "シフト時計"
+    },
+    "w1_radio_battery": {
+      "name": "無線バッテリー"
+    },
+    "w1_barrier_key": {
+      "name": "障壁の鍵"
+    },
+    "w2_archive_seal": {
+      "name": "記録庫の封蝋"
+    },
+    "w2_server_fan": {
+      "name": "サーバー扇風機"
+    },
+    "w2_tape_reel": {
+      "name": "テープリール"
+    },
+    "w3_tower_relay": {
+      "name": "塔の中継器"
+    },
+    "w3_core_lens": {
+      "name": "コアレンズ"
+    },
+    "w3_signal_tape": {
+      "name": "信号テープ"
+    },
+    "w4_ruin_compass": {
+      "name": "廃墟の羅針盤"
+    },
+    "w4_field_lamp": {
+      "name": "野営ランプ"
+    },
+    "w4_cipher_wheel": {
+      "name": "暗号輪"
+    },
+    "w5_trench_horn": {
+      "name": "塹壕の角笛"
+    },
+    "w5_wire_cutter": {
+      "name": "鉄条網切断器"
+    },
+    "w5_ledger_stamp": {
+      "name": "記録印"
+    }
+  },
+  "errand": {
+    "title": "影の依頼",
+    "accept": "依頼を受ける",
+    "decline": "断る",
+    "cost": "依頼には道徳とパラドックスの代償がある。"
+  },
+  "test": {
+    "title": "テストゾーン",
+    "instructions": "左右で移動、上でジャンプ、NPC の近くでインタラクトを押します。",
+    "jump": "ジャンプ",
+    "interact": "インタラクト",
+    "back": "メニューに戻る",
+    "npcName": "アレリー医師",
+    "npcNear": "NPC と話すにはインタラクトを押してください",
+    "npcDialogue": "NPC：準備完了。ジャンプを試して木箱を押してみてください。",
+    "npcFar": "NPC に近づいてインタラクトしてください",
+    "hint": "木箱を押してプラットフォームをジャンプしよう"
   }
 }

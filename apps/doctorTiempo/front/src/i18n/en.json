@@ -1,43 +1,266 @@
 {
   "app": {
-    "kicker": "Your health space",
-    "title": "Doctor Tiempo",
-    "description": "The starter structure is ready to build the health experience one step at a time."
-  },
-  "api": {
-    "title": "Backend connection",
-    "loading": "Checking connection…",
-    "available": "The API is available.",
-    "unavailable": "Could not connect to the API."
-  },
-  "ads": {
-    "slotLabel": "Advertising space",
-    "slotDescription": "An ad provider can be connected here once selected."
+    "title": "Ocho Bits Memories",
+    "subtitle": "Exploration and temporal paradoxes in silhouette and fog."
   },
   "common": {
-    "cancel": "Cancel"
+    "loading": "Loading…",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "back": "Back",
+    "close": "Close",
+    "retry": "Retry",
+    "exit": "Exit",
+    "accept": "Accept",
+    "decline": "Decline",
+    "continue": "Continue"
   },
-  "profile": {
-    "open": "Preferences",
-    "title": "Preferences",
+  "menu": {
+    "newGame": "New Game",
+    "continue": "Continue",
+    "settings": "Settings",
+    "album": "Anomaly Album",
+    "continueLocked": "Complete the prologue to continue.",
+    "test": "Test"
+  },
+  "prologue": {
+    "title": "Unknown year",
+    "line1": "Unknown year. The future didn't fall at once; it wore out.",
+    "line2": "Containment failure. Core fractured. Five eras altered.",
+    "directive": "You aren't here to fix history. You're here to take what's yours."
+  },
+  "world": {
+    "1": {
+      "name": "The Last Shift"
+    },
+    "2": {
+      "name": "The Closed Archive"
+    },
+    "3": {
+      "name": "The Signal Towers"
+    },
+    "4": {
+      "name": "The Silent Ruins"
+    },
+    "5": {
+      "name": "The Trench Echo"
+    }
+  },
+  "mission": {
+    "label": "Mission {{number}}",
+    "act": "Act {{act}} / {{total}}",
+    "checkpoint": "Checkpoint saved",
+    "completed": "Mission complete",
+    "exitHint": "Reach the extraction point",
+    "talkHint": "Talk to the silhouette",
+    "pushHint": "Push the crates into the marked zones",
+    "extractHint": "Extract the artifact",
+    "errandActive": "Errand active",
+    "errandComplete": "Errand complete",
+    "errandExpired": "The shift ended",
+    "artifactRecovered": "Artifact recovered",
+    "locked": "Locked",
+    "start": "Start mission"
+  },
+  "map": {
+    "title": "Timeline",
+    "subtitle": "Choose an era and a mission",
+    "artifacts": "Artifacts {{count}} / 3",
+    "closed": "Era closed",
+    "open": "Era open",
+    "enter": "Enter era",
+    "settings": "Settings",
+    "album": "Anomaly Album"
+  },
+  "hud": {
+    "mission": "Mission {{world}}-{{mission}}",
+    "act": "Act {{act}} / 3",
+    "focus": {
+      "green": "Green signal",
+      "amber": "Amber signal",
+      "red": "Red signal"
+    },
+    "haptics": "Haptics: {{mode}}",
+    "errandTimer": "Shift {{seconds}}s",
+    "controls": {
+      "move": "Move",
+      "focus": "Focus",
+      "interact": "Interact",
+      "run": "Run",
+      "pause": "Pause"
+    },
+    "focusLabel": "Backpack focus",
+    "artifact": {
+      "label": "Artifact",
+      "state": {
+        "undiscovered": "Undiscovered",
+        "tracked": "Tracked",
+        "quest_active": "Errand active",
+        "recovered": "Recovered"
+      }
+    }
+  },
+  "quest": {
+    "npc": {
+      "offer": "Complete the errand before the shift ends.",
+      "accept": "Accept errand",
+      "decline": "Decline",
+      "active": "Errand active",
+      "complete": "Errand complete",
+      "role": {
+        "courier": "Courier",
+        "operator": "Operator",
+        "technician": "Technician",
+        "radioOperator": "Radio operator",
+        "liaison": "Liaison"
+      }
+    }
+  },
+  "minigame": {
+    "waves": {
+      "title": "Wave Tuning",
+      "instructions": "Press interact when the marker crosses the amber band."
+    },
+    "ring": {
+      "title": "Pulse in the Ring",
+      "instructions": "Press interact when the ring meets the target."
+    },
+    "relay": {
+      "title": "Relay Route",
+      "instructions": "Repeat the direction sequence."
+    },
+    "phase": {
+      "title": "Phase Cut",
+      "instructions": "Press interact when both phases overlap."
+    },
+    "blind": {
+      "title": "Blind Echo",
+      "instructions": "Repeat the pulse sequence."
+    },
+    "success": "Minigame complete",
+    "fail": "Signal lost. Try again.",
+    "progress": "{{current}} / {{total}}"
+  },
+  "album": {
+    "title": "Anomaly Album",
+    "subtitle": "Recovered artifacts and era closures",
+    "empty": "No artifacts recovered yet.",
+    "entry": "Recovered",
+    "closureTitle": "Era closure",
+    "locked": "Recover the three artifacts to unlock the closure.",
+    "world1": {
+      "closure": "The breach didn't come from outside; it opened as you stabilized the circuit."
+    },
+    "world2": {
+      "closure": "The archive did not seal itself; it closed when you synchronized the records."
+    },
+    "world3": {
+      "closure": "The towers did not transmit on their own; they answered your calibration."
+    },
+    "world4": {
+      "closure": "The ruins did not fall in silence; they collapsed when you aligned the compass."
+    },
+    "world5": {
+      "closure": "The trench did not echo by itself; it repeated your signal."
+    }
+  },
+  "settings": {
+    "title": "Settings",
     "language": "Language",
     "fontSize": "Text size",
     "fontSmall": "Small",
     "fontMedium": "Medium",
     "fontLarge": "Large",
     "deleteAccount": "Delete account",
-    "deleteConfirm": "Are you sure you want to delete your account? This action cannot be undone.",
+    "deleteConfirm": "Confirm account deletion? This action cannot be undone.",
     "deleteLoading": "Processing request…",
-    "deleteUnavailable": "Account removal will be available when the account system is integrated.",
-    "deleteSuccess": "The account was deleted successfully."
+    "deleteUnavailable": "Account deletion will be available when accounts are integrated.",
+    "deleteSuccess": "Account deleted.",
+    "close": "Close",
+    "haptics": {
+      "label": "Haptics",
+      "battery": "Reduce or disable haptics to save battery.",
+      "mode": {
+        "off": "Off",
+        "low": "Low",
+        "normal": "Normal"
+      }
+    }
   },
   "languages": {
-    "es": "Spanish",
+    "es": "Español",
     "en": "English",
-    "pt": "Portuguese",
-    "de": "German",
-    "ja": "Japanese",
-    "zh": "Chinese",
-    "hi": "Hindi"
+    "pt": "Português",
+    "fr": "Français",
+    "de": "Deutsch",
+    "it": "Italiano",
+    "ja": "日本語",
+    "zh": "中文",
+    "hi": "हिन्दी"
+  },
+  "artifact": {
+    "w1_shift_clock": {
+      "name": "Shift Clock"
+    },
+    "w1_radio_battery": {
+      "name": "Radio Battery"
+    },
+    "w1_barrier_key": {
+      "name": "Barrier Key"
+    },
+    "w2_archive_seal": {
+      "name": "Archive Seal"
+    },
+    "w2_server_fan": {
+      "name": "Server Fan"
+    },
+    "w2_tape_reel": {
+      "name": "Tape Reel"
+    },
+    "w3_tower_relay": {
+      "name": "Tower Relay"
+    },
+    "w3_core_lens": {
+      "name": "Core Lens"
+    },
+    "w3_signal_tape": {
+      "name": "Signal Tape"
+    },
+    "w4_ruin_compass": {
+      "name": "Ruin Compass"
+    },
+    "w4_field_lamp": {
+      "name": "Field Lamp"
+    },
+    "w4_cipher_wheel": {
+      "name": "Cipher Wheel"
+    },
+    "w5_trench_horn": {
+      "name": "Trench Horn"
+    },
+    "w5_wire_cutter": {
+      "name": "Wire Cutter"
+    },
+    "w5_ledger_stamp": {
+      "name": "Ledger Stamp"
+    }
+  },
+  "errand": {
+    "title": "Silhouette errand",
+    "accept": "Accept errand",
+    "decline": "Decline",
+    "cost": "The errand carries a moral and paradox cost."
+  },
+  "test": {
+    "title": "Test zone",
+    "instructions": "Move left and right, jump with up and press interact next to the NPC.",
+    "jump": "Jump",
+    "interact": "Interact",
+    "back": "Back to menu",
+    "npcName": "Dr. Alely",
+    "npcNear": "Press interact to talk to the NPC",
+    "npcDialogue": "NPC: All set. Test the jumps and push the wooden crate.",
+    "npcFar": "Get closer to the NPC to interact",
+    "hint": "Push the wooden crate and jump across the platforms"
   }
 }

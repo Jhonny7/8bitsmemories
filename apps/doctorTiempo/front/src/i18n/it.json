@@ -1,0 +1,266 @@
+{
+  "app": {
+    "title": "Ocho Bits Memories",
+    "subtitle": "Esplorazione e paradossi temporali tra sagome e nebbia."
+  },
+  "common": {
+    "loading": "Caricamento…",
+    "cancel": "Annulla",
+    "confirm": "Conferma",
+    "back": "Indietro",
+    "close": "Chiudi",
+    "retry": "Riprova",
+    "exit": "Esci",
+    "accept": "Accetta",
+    "decline": "Rifiuta",
+    "continue": "Continua"
+  },
+  "menu": {
+    "newGame": "Nuova partita",
+    "continue": "Continua",
+    "settings": "Impostazioni",
+    "album": "Album delle anomalie",
+    "continueLocked": "Completa il prologo per continuare.",
+    "test": "Test"
+  },
+  "prologue": {
+    "title": "Anno sconosciuto",
+    "line1": "Anno sconosciuto. Il futuro non è crollato di colpo; si è esaurito.",
+    "line2": "Fallimento di contenimento. Nucleo frantumato. Cinque epoche alterate.",
+    "directive": "Non sei qui per correggere la storia. Sei qui per riprenderti ciò che è tuo."
+  },
+  "world": {
+    "1": {
+      "name": "L'ultimo turno"
+    },
+    "2": {
+      "name": "L'archivio chiuso"
+    },
+    "3": {
+      "name": "Le torri del segnale"
+    },
+    "4": {
+      "name": "Le rovine silenziose"
+    },
+    "5": {
+      "name": "L'eco della trincea"
+    }
+  },
+  "mission": {
+    "label": "Missione {{number}}",
+    "act": "Atto {{act}} / {{total}}",
+    "checkpoint": "Checkpoint salvato",
+    "completed": "Missione completata",
+    "exitHint": "Raggiungi il punto di estrazione",
+    "talkHint": "Parla con la sagoma",
+    "pushHint": "Spingi le casse nelle zone segnate",
+    "extractHint": "Estrai l'artefatto",
+    "errandActive": "Incarico attivo",
+    "errandComplete": "Incarico completato",
+    "errandExpired": "Il turno è finito",
+    "artifactRecovered": "Artefatto recuperato",
+    "locked": "Bloccata",
+    "start": "Inizia missione"
+  },
+  "map": {
+    "title": "Linea temporale",
+    "subtitle": "Scegli un'epoca e una missione",
+    "artifacts": "Artefatti {{count}} / 3",
+    "closed": "Epoca chiusa",
+    "open": "Epoca aperta",
+    "enter": "Entra nell'epoca",
+    "settings": "Impostazioni",
+    "album": "Album delle anomalie"
+  },
+  "hud": {
+    "mission": "Missione {{world}}-{{mission}}",
+    "act": "Atto {{act}} / 3",
+    "focus": {
+      "green": "Segnale verde",
+      "amber": "Segnale ambra",
+      "red": "Segnale rosso"
+    },
+    "haptics": "Vibrazione: {{mode}}",
+    "errandTimer": "Turno {{seconds}}s",
+    "controls": {
+      "move": "Muovi",
+      "focus": "Fuoco",
+      "interact": "Interagisci",
+      "run": "Corri",
+      "pause": "Pausa"
+    },
+    "focusLabel": "Fuoco zaino",
+    "artifact": {
+      "label": "Artefatto",
+      "state": {
+        "undiscovered": "Sconosciuto",
+        "tracked": "Tracciato",
+        "quest_active": "Incarico attivo",
+        "recovered": "Recuperato"
+      }
+    }
+  },
+  "quest": {
+    "npc": {
+      "offer": "Completa l'incarico prima della fine del turno.",
+      "accept": "Accetta incarico",
+      "decline": "Rifiuta",
+      "active": "Incarico attivo",
+      "complete": "Incarico completato",
+      "role": {
+        "courier": "Corriere",
+        "operator": "Operatore",
+        "technician": "Tecnico",
+        "radioOperator": "Radiooperatore",
+        "liaison": "Collegamento"
+      }
+    }
+  },
+  "minigame": {
+    "waves": {
+      "title": "Sintonia delle Onde",
+      "instructions": "Premi interagisci quando il marcatore attraversa la banda ambra."
+    },
+    "ring": {
+      "title": "Pulso nel Cerchio",
+      "instructions": "Premi interagisci quando l'anello raggiunge il bersaglio."
+    },
+    "relay": {
+      "title": "Percorso di Staffetta",
+      "instructions": "Ripeti la sequenza di direzioni."
+    },
+    "phase": {
+      "title": "Taglio di Fasi",
+      "instructions": "Premi interagisci quando le due fasi si sovrappongono."
+    },
+    "blind": {
+      "title": "Eco Cieco",
+      "instructions": "Ripeti la sequenza di impulsi."
+    },
+    "success": "Minigioco completato",
+    "fail": "Segnale perso. Riprova.",
+    "progress": "{{current}} / {{total}}"
+  },
+  "album": {
+    "title": "Album delle anomalie",
+    "subtitle": "Artefatti recuperati e chiusure d'epoca",
+    "empty": "Nessun artefatto recuperato.",
+    "entry": "Recuperato",
+    "closureTitle": "Chiusura dell'epoca",
+    "locked": "Recupera i tre artefatti per sbloccare la chiusura.",
+    "world1": {
+      "closure": "La breccia non è venuta da fuori; si è aperta stabilizzando il circuito."
+    },
+    "world2": {
+      "closure": "L'archivio non si è sigillato da solo; si è chiuso quando hai sincronizzato i registri."
+    },
+    "world3": {
+      "closure": "Le torri non hanno trasmesso da sole; hanno risposto alla tua calibrazione."
+    },
+    "world4": {
+      "closure": "Le rovine non sono cadute in silenzio; sono crollate quando hai allineato la bussola."
+    },
+    "world5": {
+      "closure": "La trincea non ha echeggiato da sola; ha ripetuto il tuo segnale."
+    }
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "language": "Lingua",
+    "fontSize": "Dimensione testo",
+    "fontSmall": "Piccolo",
+    "fontMedium": "Medio",
+    "fontLarge": "Grande",
+    "deleteAccount": "Elimina account",
+    "deleteConfirm": "Confermi l'eliminazione dell'account? L'azione è irreversibile.",
+    "deleteLoading": "Elaborazione richiesta…",
+    "deleteUnavailable": "L'eliminazione sarà disponibile quando gli account saranno integrati.",
+    "deleteSuccess": "Account eliminato.",
+    "close": "Chiudi",
+    "haptics": {
+      "label": "Vibrazione",
+      "battery": "Riduci o disattiva la vibrazione per risparmiare batteria.",
+      "mode": {
+        "off": "Spenta",
+        "low": "Bassa",
+        "normal": "Normale"
+      }
+    }
+  },
+  "languages": {
+    "es": "Español",
+    "en": "English",
+    "pt": "Português",
+    "fr": "Français",
+    "de": "Deutsch",
+    "it": "Italiano",
+    "ja": "日本語",
+    "zh": "中文",
+    "hi": "हिन्दी"
+  },
+  "artifact": {
+    "w1_shift_clock": {
+      "name": "Orologio di turno"
+    },
+    "w1_radio_battery": {
+      "name": "Batteria radio"
+    },
+    "w1_barrier_key": {
+      "name": "Chiave di sbarramento"
+    },
+    "w2_archive_seal": {
+      "name": "Sigillo d'archivio"
+    },
+    "w2_server_fan": {
+      "name": "Ventola server"
+    },
+    "w2_tape_reel": {
+      "name": "Bobina a nastro"
+    },
+    "w3_tower_relay": {
+      "name": "Relè di torre"
+    },
+    "w3_core_lens": {
+      "name": "Lente del nucleo"
+    },
+    "w3_signal_tape": {
+      "name": "Nastro di segnale"
+    },
+    "w4_ruin_compass": {
+      "name": "Bussola delle rovine"
+    },
+    "w4_field_lamp": {
+      "name": "Lampada da campo"
+    },
+    "w4_cipher_wheel": {
+      "name": "Ruota cifrante"
+    },
+    "w5_trench_horn": {
+      "name": "Corno di trincea"
+    },
+    "w5_wire_cutter": {
+      "name": "Tronchesina"
+    },
+    "w5_ledger_stamp": {
+      "name": "Timbro di registro"
+    }
+  },
+  "errand": {
+    "title": "Incarico della sagoma",
+    "accept": "Accetta incarico",
+    "decline": "Rifiuta",
+    "cost": "L'incarico ha un costo morale e di paradosso."
+  },
+  "test": {
+    "title": "Zona di test",
+    "instructions": "Muoviti con sinistra e destra, salta con su e premi interagisci vicino all'NPC.",
+    "jump": "Salta",
+    "interact": "Interagisci",
+    "back": "Torna al menu",
+    "npcName": "Dott.ssa Alely",
+    "npcNear": "Premi interagisci per parlare con l'NPC",
+    "npcDialogue": "NPC: Tutto pronto. Prova i salti e spingi la cassa di legno.",
+    "npcFar": "Avvicinati all'NPC per interagire",
+    "hint": "Spingi la cassa di legno e salta tra le piattaforme"
+  }
+}

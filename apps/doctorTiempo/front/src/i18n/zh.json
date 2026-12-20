@@ -1,41 +1,266 @@
 {
   "app": {
-    "kicker": "您的健康空间",
-    "title": "Doctor Tiempo",
-    "description": "初始结构已准备好，可以逐步构建健康应用体验。"
+    "title": "Ocho Bits Memories",
+    "subtitle": "剪影与迷雾中的探索与时间悖论。"
   },
-  "api": {
-    "title": "后端连接",
-    "loading": "正在检查连接…",
-    "available": "API 已连接。",
-    "unavailable": "无法连接到 API。"
+  "common": {
+    "loading": "加载中…",
+    "cancel": "取消",
+    "confirm": "确认",
+    "back": "返回",
+    "close": "关闭",
+    "retry": "重试",
+    "exit": "退出",
+    "accept": "接受",
+    "decline": "拒绝",
+    "continue": "继续"
   },
-  "ads": {
-    "slotLabel": "广告位",
-    "slotDescription": "选定广告服务后，可以在此接入。"
+  "menu": {
+    "newGame": "新游戏",
+    "continue": "继续",
+    "settings": "设置",
+    "album": "异常图鉴",
+    "continueLocked": "完成序章后即可继续。",
+    "test": "测试"
   },
-  "common": { "cancel": "取消" },
-  "profile": {
-    "open": "偏好设置",
-    "title": "偏好设置",
+  "prologue": {
+    "title": "未知年份",
+    "line1": "未知年份。未来不是骤然崩塌，而是耗尽了自己。",
+    "line2": "收容失效。核心碎裂。五个时代被改变。",
+    "directive": "你来这里不是为了修正历史，而是为了取回属于你的东西。"
+  },
+  "world": {
+    "1": {
+      "name": "最后一班"
+    },
+    "2": {
+      "name": "封闭档案室"
+    },
+    "3": {
+      "name": "信号塔"
+    },
+    "4": {
+      "name": "寂静废墟"
+    },
+    "5": {
+      "name": "战壕回声"
+    }
+  },
+  "mission": {
+    "label": "任务 {{number}}",
+    "act": "第 {{act}} 幕 / {{total}}",
+    "checkpoint": "检查点已保存",
+    "completed": "任务完成",
+    "exitHint": "抵达撤离点",
+    "talkHint": "与剪影交谈",
+    "pushHint": "把箱子推入标记区域",
+    "extractHint": "提取器物",
+    "errandActive": "委托进行中",
+    "errandComplete": "委托完成",
+    "errandExpired": "班次结束",
+    "artifactRecovered": "器物已回收",
+    "locked": "已锁定",
+    "start": "开始任务"
+  },
+  "map": {
+    "title": "时间线",
+    "subtitle": "选择时代与任务",
+    "artifacts": "器物 {{count}} / 3",
+    "closed": "时代已闭合",
+    "open": "时代已开启",
+    "enter": "进入时代",
+    "settings": "设置",
+    "album": "异常图鉴"
+  },
+  "hud": {
+    "mission": "任务 {{world}}-{{mission}}",
+    "act": "第 {{act}} 幕 / 3",
+    "focus": {
+      "green": "绿色信号",
+      "amber": "琥珀信号",
+      "red": "红色信号"
+    },
+    "haptics": "震动：{{mode}}",
+    "errandTimer": "班次 {{seconds}}秒",
+    "controls": {
+      "move": "移动",
+      "focus": "聚焦",
+      "interact": "互动",
+      "run": "奔跑",
+      "pause": "暂停"
+    },
+    "focusLabel": "背包聚焦",
+    "artifact": {
+      "label": "器物",
+      "state": {
+        "undiscovered": "未发现",
+        "tracked": "追踪中",
+        "quest_active": "委托进行中",
+        "recovered": "已回收"
+      }
+    }
+  },
+  "quest": {
+    "npc": {
+      "offer": "在班次结束前完成委托。",
+      "accept": "接受委托",
+      "decline": "拒绝",
+      "active": "委托进行中",
+      "complete": "委托完成",
+      "role": {
+        "courier": "配送员",
+        "operator": "操作员",
+        "technician": "技师",
+        "radioOperator": "无线电员",
+        "liaison": "联络员"
+      }
+    }
+  },
+  "minigame": {
+    "waves": {
+      "title": "波形调谐",
+      "instructions": "标记越过琥珀带时按互动。"
+    },
+    "ring": {
+      "title": "环中脉冲",
+      "instructions": "圆环到达目标时按互动。"
+    },
+    "relay": {
+      "title": "接力路线",
+      "instructions": "重复方向顺序。"
+    },
+    "phase": {
+      "title": "相位切割",
+      "instructions": "两个相位重叠时按互动。"
+    },
+    "blind": {
+      "title": "盲回响",
+      "instructions": "重复脉冲顺序。"
+    },
+    "success": "小游戏完成",
+    "fail": "信号丢失，请重试。",
+    "progress": "{{current}} / {{total}}"
+  },
+  "album": {
+    "title": "异常图鉴",
+    "subtitle": "已回收器物与时代闭合",
+    "empty": "尚未回收任何器物。",
+    "entry": "已回收",
+    "closureTitle": "时代闭合",
+    "locked": "回收三件器物以解锁闭合记录。",
+    "world1": {
+      "closure": "裂缝并非来自外部，而是在你稳定回路时打开的。"
+    },
+    "world2": {
+      "closure": "档案室并非自行封闭，而是在你同步记录时闭合的。"
+    },
+    "world3": {
+      "closure": "信号塔并非自行发射，而是回应了你的校准。"
+    },
+    "world4": {
+      "closure": "废墟并非无声倒塌，而是在你对齐罗盘时崩塌的。"
+    },
+    "world5": {
+      "closure": "战壕并非自行回响，而是重复了你的信号。"
+    }
+  },
+  "settings": {
+    "title": "设置",
     "language": "语言",
     "fontSize": "文字大小",
     "fontSmall": "小",
     "fontMedium": "中",
     "fontLarge": "大",
     "deleteAccount": "删除账户",
-    "deleteConfirm": "确定要删除账户吗？此操作无法撤销。",
+    "deleteConfirm": "确认删除账户？此操作无法撤销。",
     "deleteLoading": "正在处理请求…",
-    "deleteUnavailable": "集成账户系统后即可删除账户。",
-    "deleteSuccess": "账户已成功删除。"
+    "deleteUnavailable": "账户系统接入后才能删除账户。",
+    "deleteSuccess": "账户已删除。",
+    "close": "关闭",
+    "haptics": {
+      "label": "震动",
+      "battery": "降低或关闭震动以节省电量。",
+      "mode": {
+        "off": "关闭",
+        "low": "低",
+        "normal": "正常"
+      }
+    }
   },
   "languages": {
-    "es": "西班牙语",
-    "en": "英语",
-    "pt": "葡萄牙语",
-    "de": "德语",
-    "ja": "日语",
+    "es": "Español",
+    "en": "English",
+    "pt": "Português",
+    "fr": "Français",
+    "de": "Deutsch",
+    "it": "Italiano",
+    "ja": "日本語",
     "zh": "中文",
-    "hi": "印地语"
+    "hi": "हिन्दी"
+  },
+  "artifact": {
+    "w1_shift_clock": {
+      "name": "班次时钟"
+    },
+    "w1_radio_battery": {
+      "name": "无线电电池"
+    },
+    "w1_barrier_key": {
+      "name": "路障钥匙"
+    },
+    "w2_archive_seal": {
+      "name": "档案封印"
+    },
+    "w2_server_fan": {
+      "name": "服务器风扇"
+    },
+    "w2_tape_reel": {
+      "name": "磁带卷"
+    },
+    "w3_tower_relay": {
+      "name": "塔中继器"
+    },
+    "w3_core_lens": {
+      "name": "核心镜片"
+    },
+    "w3_signal_tape": {
+      "name": "信号磁带"
+    },
+    "w4_ruin_compass": {
+      "name": "废墟罗盘"
+    },
+    "w4_field_lamp": {
+      "name": "野战灯"
+    },
+    "w4_cipher_wheel": {
+      "name": "密码轮"
+    },
+    "w5_trench_horn": {
+      "name": "战壕号角"
+    },
+    "w5_wire_cutter": {
+      "name": "剪线钳"
+    },
+    "w5_ledger_stamp": {
+      "name": "登记印章"
+    }
+  },
+  "errand": {
+    "title": "剪影委托",
+    "accept": "接受委托",
+    "decline": "拒绝",
+    "cost": "委托带有道德与悖论代价。"
+  },
+  "test": {
+    "title": "测试区",
+    "instructions": "用左右移动，用上跳跃，在 NPC 旁按交互。",
+    "jump": "跳跃",
+    "interact": "交互",
+    "back": "返回菜单",
+    "npcName": "Alely 医生",
+    "npcNear": "按交互与 NPC 交谈",
+    "npcDialogue": "NPC：准备好了。试试跳跃并推动木箱。",
+    "npcFar": "靠近 NPC 后进行交互",
+    "hint": "推动木箱并在平台间跳跃"
   }
 }
