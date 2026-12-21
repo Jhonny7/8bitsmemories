@@ -2,7 +2,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
   appId: "mx.com.ochobitsmemories.doctor.tiempo",
-  appName: "Doctor Tiempo",
+  appName: "Ocho Bits Memories",
   webDir: "dist",
   server: {
     androidScheme: "https",
@@ -14,7 +14,7 @@ const config: CapacitorConfig = {
     },
     SplashScreen: {
       launchAutoHide: true,
-      backgroundColor: "#f4f7f9",
+      backgroundColor: "#070c12",
       androidScaleType: "CENTER_INSIDE",
       showSpinner: false,
       splashFullScreen: true,

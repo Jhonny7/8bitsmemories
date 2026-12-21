@@ -1,5 +1,5 @@
-import { HomeView } from "./views/HomeView";
+import { GameShellView } from "./views/GameShellView";
 
 export default function App() {
-  return <HomeView />;
+  return <GameShellView />;
 }

@@ -1,22 +1,170 @@
 {
   "app": {
-    "kicker": "Dein Gesundheitsbereich",
-    "title": "Doctor Tiempo",
-    "description": "Die Grundstruktur ist bereit, um die Gesundheitsanwendung Schritt für Schritt aufzubauen."
+    "title": "Ocho Bits Memories",
+    "subtitle": "Erkundung und Zeitparadoxien in Silhouette und Nebel."
   },
-  "api": {
-    "title": "Backend-Verbindung",
-    "loading": "Verbindung wird geprüft…",
-    "available": "Die API ist verfügbar.",
-    "unavailable": "Keine Verbindung zur API möglich."
+  "common": {
+    "loading": "Wird geladen…",
+    "cancel": "Abbrechen",
+    "confirm": "Bestätigen",
+    "back": "Zurück",
+    "close": "Schließen",
+    "retry": "Erneut versuchen",
+    "exit": "Beenden",
+    "accept": "Annehmen",
+    "decline": "Ablehnen",
+    "continue": "Weiter"
   },
-  "ads": {
-    "slotLabel": "Werbefläche",
-    "slotDescription": "Ein Werbeanbieter kann hier eingebunden werden, sobald er feststeht."
+  "menu": {
+    "newGame": "Neues Spiel",
+    "continue": "Weiter",
+    "settings": "Einstellungen",
+    "album": "Anomalienalbum",
+    "continueLocked": "Schließe den Prolog ab, um fortzufahren.",
+    "test": "Test"
   },
-  "common": { "cancel": "Abbrechen" },
-  "profile": {
-    "open": "Einstellungen",
+  "prologue": {
+    "title": "Unbekanntes Jahr",
+    "line1": "Unbekanntes Jahr. Die Zukunft fiel nicht auf einmal; sie verbrauchte sich.",
+    "line2": "Eindämmungsfehler. Kern zerbrochen. Fünf Epochen verändert.",
+    "directive": "Du bist nicht hier, um Geschichte zu korrigieren. Du holst, was dir gehört."
+  },
+  "world": {
+    "1": {
+      "name": "Die letzte Schicht"
+    },
+    "2": {
+      "name": "Das geschlossene Archiv"
+    },
+    "3": {
+      "name": "Die Signaltürme"
+    },
+    "4": {
+      "name": "Die stillen Ruinen"
+    },
+    "5": {
+      "name": "Das Grabenecho"
+    }
+  },
+  "mission": {
+    "label": "Mission {{number}}",
+    "act": "Akt {{act}} / {{total}}",
+    "checkpoint": "Kontrollpunkt gespeichert",
+    "completed": "Mission abgeschlossen",
+    "exitHint": "Erreiche den Extraktionspunkt",
+    "talkHint": "Sprich mit der Silhouette",
+    "pushHint": "Schiebe die Kisten in die markierten Zonen",
+    "extractHint": "Extrahiere das Artefakt",
+    "errandActive": "Auftrag aktiv",
+    "errandComplete": "Auftrag abgeschlossen",
+    "errandExpired": "Die Schicht ist vorbei",
+    "artifactRecovered": "Artefakt geborgen",
+    "locked": "Gesperrt",
+    "start": "Mission starten"
+  },
+  "map": {
+    "title": "Zeitlinie",
+    "subtitle": "Wähle eine Epoche und eine Mission",
+    "artifacts": "Artefakte {{count}} / 3",
+    "closed": "Epoche geschlossen",
+    "open": "Epoche offen",
+    "enter": "Epoche betreten",
+    "settings": "Einstellungen",
+    "album": "Anomalienalbum"
+  },
+  "hud": {
+    "mission": "Mission {{world}}-{{mission}}",
+    "act": "Akt {{act}} / 3",
+    "focus": {
+      "green": "Grünes Signal",
+      "amber": "Bernstein-Signal",
+      "red": "Rotes Signal"
+    },
+    "haptics": "Vibration: {{mode}}",
+    "errandTimer": "Schicht {{seconds}}s",
+    "controls": {
+      "move": "Bewegen",
+      "focus": "Fokus",
+      "interact": "Interagieren",
+      "run": "Rennen",
+      "pause": "Pause"
+    },
+    "focusLabel": "Rucksackfokus",
+    "artifact": {
+      "label": "Artefakt",
+      "state": {
+        "undiscovered": "Unentdeckt",
+        "tracked": "Verfolgt",
+        "quest_active": "Auftrag aktiv",
+        "recovered": "Geborgen"
+      }
+    }
+  },
+  "quest": {
+    "npc": {
+      "offer": "Erledige den Auftrag vor Schichtende.",
+      "accept": "Auftrag annehmen",
+      "decline": "Ablehnen",
+      "active": "Auftrag aktiv",
+      "complete": "Auftrag abgeschlossen",
+      "role": {
+        "courier": "Bote",
+        "operator": "Operator",
+        "technician": "Techniker",
+        "radioOperator": "Funker",
+        "liaison": "Verbindung"
+      }
+    }
+  },
+  "minigame": {
+    "waves": {
+      "title": "Wellenabstimmung",
+      "instructions": "Drücke Interagieren, wenn die Markierung das Bernsteinband kreuzt."
+    },
+    "ring": {
+      "title": "Puls im Ring",
+      "instructions": "Drücke Interagieren, wenn der Ring das Ziel erreicht."
+    },
+    "relay": {
+      "title": "Staffelroute",
+      "instructions": "Wiederhole die Richtungsfolge."
+    },
+    "phase": {
+      "title": "Phasenschnitt",
+      "instructions": "Drücke Interagieren, wenn beide Phasen überlappen."
+    },
+    "blind": {
+      "title": "Blindes Echo",
+      "instructions": "Wiederhole die Pulsfolge."
+    },
+    "success": "Minispiel abgeschlossen",
+    "fail": "Signal verloren. Versuche es erneut.",
+    "progress": "{{current}} / {{total}}"
+  },
+  "album": {
+    "title": "Anomalienalbum",
+    "subtitle": "Geborgene Artefakte und Epochenabschlüsse",
+    "empty": "Noch keine Artefakte geborgen.",
+    "entry": "Geborgen",
+    "closureTitle": "Epochenabschluss",
+    "locked": "Berg die drei Artefakte, um den Abschluss freizuschalten.",
+    "world1": {
+      "closure": "Der Riss kam nicht von außen; er öffnete sich beim Stabilisieren."
+    },
+    "world2": {
+      "closure": "Das Archiv versiegelte sich nicht selbst; es schloss sich, als du die Akten synchronisiertest."
+    },
+    "world3": {
+      "closure": "Die Türme sendeten nicht von allein; sie antworteten auf deine Kalibrierung."
+    },
+    "world4": {
+      "closure": "Die Ruinen fielen nicht schweigend; sie stürzten ein, als du den Kompass ausrichtetest."
+    },
+    "world5": {
+      "closure": "Der Graben hallte nicht von selbst; er wiederholte dein Signal."
+    }
+  },
+  "settings": {
     "title": "Einstellungen",
     "language": "Sprache",
     "fontSize": "Textgröße",
@@ -24,18 +172,95 @@
     "fontMedium": "Mittel",
     "fontLarge": "Groß",
     "deleteAccount": "Konto löschen",
-    "deleteConfirm": "Möchtest du dein Konto wirklich löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.",
+    "deleteConfirm": "Kontolöschung bestätigen? Dies kann nicht rückgängig gemacht werden.",
     "deleteLoading": "Anfrage wird verarbeitet…",
-    "deleteUnavailable": "Das Löschen ist verfügbar, sobald das Kontosystem integriert ist.",
-    "deleteSuccess": "Das Konto wurde erfolgreich gelöscht."
+    "deleteUnavailable": "Die Kontolöschung ist verfügbar, sobald Konten integriert sind.",
+    "deleteSuccess": "Konto gelöscht.",
+    "close": "Schließen",
+    "haptics": {
+      "label": "Vibration",
+      "battery": "Vibration reduzieren oder aus, um Akku zu sparen.",
+      "mode": {
+        "off": "Aus",
+        "low": "Niedrig",
+        "normal": "Normal"
+      }
+    }
   },
   "languages": {
-    "es": "Spanisch",
-    "en": "Englisch",
-    "pt": "Portugiesisch",
+    "es": "Español",
+    "en": "English",
+    "pt": "Português",
+    "fr": "Français",
     "de": "Deutsch",
-    "ja": "Japanisch",
-    "zh": "Chinesisch",
-    "hi": "Hindi"
+    "it": "Italiano",
+    "ja": "日本語",
+    "zh": "中文",
+    "hi": "हिन्दी"
+  },
+  "artifact": {
+    "w1_shift_clock": {
+      "name": "Schichtuhr"
+    },
+    "w1_radio_battery": {
+      "name": "Funkbatterie"
+    },
+    "w1_barrier_key": {
+      "name": "Sperrenschlüssel"
+    },
+    "w2_archive_seal": {
+      "name": "Archivsiegel"
+    },
+    "w2_server_fan": {
+      "name": "Serverlüfter"
+    },
+    "w2_tape_reel": {
+      "name": "Bandspule"
+    },
+    "w3_tower_relay": {
+      "name": "Turmrelais"
+    },
+    "w3_core_lens": {
+      "name": "Kernlinse"
+    },
+    "w3_signal_tape": {
+      "name": "Signalband"
+    },
+    "w4_ruin_compass": {
+      "name": "Ruinenkompass"
+    },
+    "w4_field_lamp": {
+      "name": "Feldlampe"
+    },
+    "w4_cipher_wheel": {
+      "name": "Chiffrenrad"
+    },
+    "w5_trench_horn": {
+      "name": "Grabenhorn"
+    },
+    "w5_wire_cutter": {
+      "name": "Drahtschneider"
+    },
+    "w5_ledger_stamp": {
+      "name": "Registerstempel"
+    }
+  },
+  "errand": {
+    "title": "Silhouettenauftrag",
+    "accept": "Auftrag annehmen",
+    "decline": "Ablehnen",
+    "cost": "Der Auftrag hat moralische und paradoxe Kosten."
+  },
+  "test": {
+    "title": "Testbereich",
+    "instructions": "Bewege dich mit links und rechts, springe mit oben und drücke interagieren neben dem NPC.",
+    "jump": "Springen",
+    "interact": "Interagieren",
+    "back": "Zurück zum Menü",
+    "npcName": "Dr. Alely",
+    "npcNear": "Drücke interagieren, um mit dem NPC zu sprechen",
+    "npcDialogue": "NPC: Alles bereit. Teste die Sprünge und schiebe die Holzkiste.",
+    "npcFar": "Nähere dich dem NPC, um zu interagieren",
+    "hint": "Schiebe die Holzkiste und springe über die Plattformen"
   }
 }

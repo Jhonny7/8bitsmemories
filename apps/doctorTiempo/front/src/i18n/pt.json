@@ -1,22 +1,170 @@
 {
   "app": {
-    "kicker": "Seu espaço de saúde",
-    "title": "Doctor Tiempo",
-    "description": "A estrutura inicial está pronta para construir a experiência de saúde passo a passo."
+    "title": "Ocho Bits Memories",
+    "subtitle": "Exploração e paradoxos temporais em silhueta e névoa."
   },
-  "api": {
-    "title": "Conexão com o backend",
-    "loading": "Verificando conexão…",
-    "available": "A API está disponível.",
-    "unavailable": "Não foi possível conectar à API."
+  "common": {
+    "loading": "Carregando…",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "back": "Voltar",
+    "close": "Fechar",
+    "retry": "Tentar de novo",
+    "exit": "Sair",
+    "accept": "Aceitar",
+    "decline": "Recusar",
+    "continue": "Continuar"
   },
-  "ads": {
-    "slotLabel": "Espaço para publicidade",
-    "slotDescription": "O provedor de anúncios poderá ser conectado aqui quando for escolhido."
+  "menu": {
+    "newGame": "Novo jogo",
+    "continue": "Continuar",
+    "settings": "Preferências",
+    "album": "Álbum de anomalias",
+    "continueLocked": "Conclua o prólogo para continuar.",
+    "test": "Teste"
   },
-  "common": { "cancel": "Cancelar" },
-  "profile": {
-    "open": "Preferências",
+  "prologue": {
+    "title": "Ano desconhecido",
+    "line1": "Ano desconhecido. O futuro não caiu de uma vez; esgotou-se.",
+    "line2": "Falha de contenção. Núcleo fragmentado. Cinco eras alteradas.",
+    "directive": "Você não veio corrigir a história. Veio buscar o que é seu."
+  },
+  "world": {
+    "1": {
+      "name": "O último turno"
+    },
+    "2": {
+      "name": "O arquivo fechado"
+    },
+    "3": {
+      "name": "As torres de sinal"
+    },
+    "4": {
+      "name": "As ruínas silenciosas"
+    },
+    "5": {
+      "name": "O eco da trincheira"
+    }
+  },
+  "mission": {
+    "label": "Missão {{number}}",
+    "act": "Ato {{act}} / {{total}}",
+    "checkpoint": "Ponto de controle salvo",
+    "completed": "Missão concluída",
+    "exitHint": "Chegue ao ponto de extração",
+    "talkHint": "Fale com a silhueta",
+    "pushHint": "Empurre as caixas para as zonas marcadas",
+    "extractHint": "Extraia o artefato",
+    "errandActive": "Encargo ativo",
+    "errandComplete": "Encargo concluído",
+    "errandExpired": "O turno terminou",
+    "artifactRecovered": "Artefato recuperado",
+    "locked": "Bloqueada",
+    "start": "Iniciar missão"
+  },
+  "map": {
+    "title": "Linha do tempo",
+    "subtitle": "Escolha uma era e uma missão",
+    "artifacts": "Artefatos {{count}} / 3",
+    "closed": "Era fechada",
+    "open": "Era aberta",
+    "enter": "Entrar na era",
+    "settings": "Preferências",
+    "album": "Álbum de anomalias"
+  },
+  "hud": {
+    "mission": "Missão {{world}}-{{mission}}",
+    "act": "Ato {{act}} / 3",
+    "focus": {
+      "green": "Sinal verde",
+      "amber": "Sinal âmbar",
+      "red": "Sinal vermelho"
+    },
+    "haptics": "Vibração: {{mode}}",
+    "errandTimer": "Turno {{seconds}}s",
+    "controls": {
+      "move": "Mover",
+      "focus": "Foco",
+      "interact": "Interagir",
+      "run": "Correr",
+      "pause": "Pausa"
+    },
+    "focusLabel": "Foco da mochila",
+    "artifact": {
+      "label": "Artefato",
+      "state": {
+        "undiscovered": "Não descoberto",
+        "tracked": "Rastreado",
+        "quest_active": "Encargo ativo",
+        "recovered": "Recuperado"
+      }
+    }
+  },
+  "quest": {
+    "npc": {
+      "offer": "Conclua o encargo antes do fim do turno.",
+      "accept": "Aceitar encargo",
+      "decline": "Recusar",
+      "active": "Encargo ativo",
+      "complete": "Encargo concluído",
+      "role": {
+        "courier": "Entregador",
+        "operator": "Operador",
+        "technician": "Técnico",
+        "radioOperator": "Radiooperador",
+        "liaison": "Ligação"
+      }
+    }
+  },
+  "minigame": {
+    "waves": {
+      "title": "Sintonia de Ondas",
+      "instructions": "Pressione interagir quando o marcador cruzar a faixa âmbar."
+    },
+    "ring": {
+      "title": "Pulso no Cerco",
+      "instructions": "Pressione interagir quando o anel atingir o alvo."
+    },
+    "relay": {
+      "title": "Rota de Revezamento",
+      "instructions": "Repita a sequência de direções."
+    },
+    "phase": {
+      "title": "Corte de Fases",
+      "instructions": "Pressione interagir quando as duas fases se sobrepuserem."
+    },
+    "blind": {
+      "title": "Eco Cego",
+      "instructions": "Repita a sequência de pulsos."
+    },
+    "success": "Minijogo concluído",
+    "fail": "Sinal perdido. Tente novamente.",
+    "progress": "{{current}} / {{total}}"
+  },
+  "album": {
+    "title": "Álbum de anomalias",
+    "subtitle": "Artefatos recuperados e fechamentos de era",
+    "empty": "Nenhum artefato recuperado ainda.",
+    "entry": "Recuperado",
+    "closureTitle": "Fechamento da era",
+    "locked": "Recupere os três artefatos para desbloquear o fechamento.",
+    "world1": {
+      "closure": "A falha não veio de fora; abriu-se ao estabilizar o circuito."
+    },
+    "world2": {
+      "closure": "O arquivo não se selou sozinho; fechou-se quando você sincronizou os registros."
+    },
+    "world3": {
+      "closure": "As torres não transmitiram sozinhas; responderam à sua calibração."
+    },
+    "world4": {
+      "closure": "As ruínas não caíram em silêncio; desabaram quando você alinhou a bússola."
+    },
+    "world5": {
+      "closure": "A trincheira não ecoou sozinha; repetiu o seu sinal."
+    }
+  },
+  "settings": {
     "title": "Preferências",
     "language": "Idioma",
     "fontSize": "Tamanho do texto",
@@ -24,18 +172,95 @@
     "fontMedium": "Médio",
     "fontLarge": "Grande",
     "deleteAccount": "Excluir conta",
-    "deleteConfirm": "Confirma que deseja excluir sua conta? Esta ação não pode ser desfeita.",
+    "deleteConfirm": "Confirma a exclusão da conta? Esta ação não pode ser desfeita.",
     "deleteLoading": "Processando solicitação…",
     "deleteUnavailable": "A exclusão estará disponível quando o sistema de contas for integrado.",
-    "deleteSuccess": "A conta foi excluída com sucesso."
+    "deleteSuccess": "Conta excluída.",
+    "close": "Fechar",
+    "haptics": {
+      "label": "Vibração",
+      "battery": "Reduza ou desative a vibração para economizar bateria.",
+      "mode": {
+        "off": "Desligada",
+        "low": "Baixa",
+        "normal": "Normal"
+      }
+    }
   },
   "languages": {
-    "es": "Espanhol",
-    "en": "Inglês",
+    "es": "Español",
+    "en": "English",
     "pt": "Português",
-    "de": "Alemão",
-    "ja": "Japonês",
-    "zh": "Chinês",
-    "hi": "Hindi"
+    "fr": "Français",
+    "de": "Deutsch",
+    "it": "Italiano",
+    "ja": "日本語",
+    "zh": "中文",
+    "hi": "हिन्दी"
+  },
+  "artifact": {
+    "w1_shift_clock": {
+      "name": "Relógio de turno"
+    },
+    "w1_radio_battery": {
+      "name": "Bateria de rádio"
+    },
+    "w1_barrier_key": {
+      "name": "Chave de barreira"
+    },
+    "w2_archive_seal": {
+      "name": "Selo de arquivo"
+    },
+    "w2_server_fan": {
+      "name": "Ventilador de servidor"
+    },
+    "w2_tape_reel": {
+      "name": "Bobina de fita"
+    },
+    "w3_tower_relay": {
+      "name": "Relé de torre"
+    },
+    "w3_core_lens": {
+      "name": "Lente de núcleo"
+    },
+    "w3_signal_tape": {
+      "name": "Fita de sinal"
+    },
+    "w4_ruin_compass": {
+      "name": "Bússola de ruínas"
+    },
+    "w4_field_lamp": {
+      "name": "Lanterna de campo"
+    },
+    "w4_cipher_wheel": {
+      "name": "Roda de cifra"
+    },
+    "w5_trench_horn": {
+      "name": "Buzina de trincheira"
+    },
+    "w5_wire_cutter": {
+      "name": "Corta-arame"
+    },
+    "w5_ledger_stamp": {
+      "name": "Carimbo de registro"
+    }
+  },
+  "errand": {
+    "title": "Encargo da silhueta",
+    "accept": "Aceitar encargo",
+    "decline": "Recusar",
+    "cost": "O encargo tem um custo moral e de paradoxo."
+  },
+  "test": {
+    "title": "Zona de teste",
+    "instructions": "Mova para a esquerda e direita, salte com cima e pressione interagir perto do NPC.",
+    "jump": "Saltar",
+    "interact": "Interagir",
+    "back": "Voltar ao menu",
+    "npcName": "Dra. Alely",
+    "npcNear": "Pressione interagir para falar com o NPC",
+    "npcDialogue": "NPC: Tudo pronto. Teste os saltos e empurre a caixa de madeira.",
+    "npcFar": "Aproxime-se do NPC para interagir",
+    "hint": "Empurre a caixa de madeira e salte entre as plataformas"
   }
 }

@@ -1,0 +1,266 @@
+{
+  "app": {
+    "title": "Ocho Bits Memories",
+    "subtitle": "Exploration et paradoxes temporels en silhouette et brouillard."
+  },
+  "common": {
+    "loading": "Chargement…",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "back": "Retour",
+    "close": "Fermer",
+    "retry": "Réessayer",
+    "exit": "Quitter",
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "continue": "Continuer"
+  },
+  "menu": {
+    "newGame": "Nouvelle partie",
+    "continue": "Continuer",
+    "settings": "Paramètres",
+    "album": "Album des anomalies",
+    "continueLocked": "Terminez le prologue pour continuer.",
+    "test": "Test"
+  },
+  "prologue": {
+    "title": "Année inconnue",
+    "line1": "Année inconnue. L'avenir ne s'est pas effondré d'un coup ; il s'est épuisé.",
+    "line2": "Rupture de confinement. Noyau fracturé. Cinq époques altérées.",
+    "directive": "Tu n'es pas là pour corriger l'histoire. Tu viens reprendre ce qui est à toi."
+  },
+  "world": {
+    "1": {
+      "name": "Le dernier tour"
+    },
+    "2": {
+      "name": "Les archives closes"
+    },
+    "3": {
+      "name": "Les tours du signal"
+    },
+    "4": {
+      "name": "Les ruines silencieuses"
+    },
+    "5": {
+      "name": "L'écho des tranchées"
+    }
+  },
+  "mission": {
+    "label": "Mission {{number}}",
+    "act": "Acte {{act}} / {{total}}",
+    "checkpoint": "Point de contrôle enregistré",
+    "completed": "Mission terminée",
+    "exitHint": "Atteignez le point d'extraction",
+    "talkHint": "Parlez à la silhouette",
+    "pushHint": "Poussez les caisses dans les zones marquées",
+    "extractHint": "Extrayez l'artefact",
+    "errandActive": "Mission active",
+    "errandComplete": "Mission terminée",
+    "errandExpired": "Le tour est terminé",
+    "artifactRecovered": "Artefact récupéré",
+    "locked": "Verrouillée",
+    "start": "Commencer la mission"
+  },
+  "map": {
+    "title": "Chronologie",
+    "subtitle": "Choisissez une époque et une mission",
+    "artifacts": "Artefacts {{count}} / 3",
+    "closed": "Époque close",
+    "open": "Époque ouverte",
+    "enter": "Entrer dans l'époque",
+    "settings": "Paramètres",
+    "album": "Album des anomalies"
+  },
+  "hud": {
+    "mission": "Mission {{world}}-{{mission}}",
+    "act": "Acte {{act}} / 3",
+    "focus": {
+      "green": "Signal vert",
+      "amber": "Signal ambre",
+      "red": "Signal rouge"
+    },
+    "haptics": "Vibrations : {{mode}}",
+    "errandTimer": "Tour {{seconds}}s",
+    "controls": {
+      "move": "Déplacer",
+      "focus": "Foyer",
+      "interact": "Interagir",
+      "run": "Courir",
+      "pause": "Pause"
+    },
+    "focusLabel": "Foyer du sac",
+    "artifact": {
+      "label": "Artefact",
+      "state": {
+        "undiscovered": "Non découvert",
+        "tracked": "Pisté",
+        "quest_active": "Mission active",
+        "recovered": "Récupéré"
+      }
+    }
+  },
+  "quest": {
+    "npc": {
+      "offer": "Termine la mission avant la fin du tour.",
+      "accept": "Accepter la mission",
+      "decline": "Refuser",
+      "active": "Mission active",
+      "complete": "Mission terminée",
+      "role": {
+        "courier": "Coursier",
+        "operator": "Opérateur",
+        "technician": "Technicien",
+        "radioOperator": "Radio-opérateur",
+        "liaison": "Liaison"
+      }
+    }
+  },
+  "minigame": {
+    "waves": {
+      "title": "Syntonie des Ondes",
+      "instructions": "Appuyez sur interagir quand le marqueur traverse la bande ambre."
+    },
+    "ring": {
+      "title": "Pouls du Cercle",
+      "instructions": "Appuyez sur interagir quand l'anneau atteint la cible."
+    },
+    "relay": {
+      "title": "Route de Relais",
+      "instructions": "Répétez la séquence de directions."
+    },
+    "phase": {
+      "title": "Coupe de Phases",
+      "instructions": "Appuyez sur interagir quand les deux phases se chevauchent."
+    },
+    "blind": {
+      "title": "Écho Aveugle",
+      "instructions": "Répétez la séquence de pulsations."
+    },
+    "success": "Mini-jeu terminé",
+    "fail": "Signal perdu. Réessayez.",
+    "progress": "{{current}} / {{total}}"
+  },
+  "album": {
+    "title": "Album des anomalies",
+    "subtitle": "Artefacts récupérés et clôtures d'époque",
+    "empty": "Aucun artefact récupéré pour l'instant.",
+    "entry": "Récupéré",
+    "closureTitle": "Clôture de l'époque",
+    "locked": "Récupérez les trois artefacts pour débloquer la clôture.",
+    "world1": {
+      "closure": "La brèche n'est pas venue de l'extérieur ; elle s'est ouverte en stabilisant le circuit."
+    },
+    "world2": {
+      "closure": "L'archive ne s'est pas scellée seule ; elle s'est fermée quand vous avez synchronisé les registres."
+    },
+    "world3": {
+      "closure": "Les tours n'ont pas émis seules ; elles ont répondu à votre calibration."
+    },
+    "world4": {
+      "closure": "Les ruines ne sont pas tombées en silence ; elles se sont effondrées quand vous avez aligné la boussole."
+    },
+    "world5": {
+      "closure": "La tranchée n'a pas résonné seule ; elle a répété votre signal."
+    }
+  },
+  "settings": {
+    "title": "Paramètres",
+    "language": "Langue",
+    "fontSize": "Taille du texte",
+    "fontSmall": "Petite",
+    "fontMedium": "Moyenne",
+    "fontLarge": "Grande",
+    "deleteAccount": "Supprimer le compte",
+    "deleteConfirm": "Confirmer la suppression du compte ? Cette action est irréversible.",
+    "deleteLoading": "Traitement de la demande…",
+    "deleteUnavailable": "La suppression sera disponible lorsque les comptes seront intégrés.",
+    "deleteSuccess": "Compte supprimé.",
+    "close": "Fermer",
+    "haptics": {
+      "label": "Vibrations",
+      "battery": "Réduire ou couper les vibrations pour économiser la batterie.",
+      "mode": {
+        "off": "Désactivées",
+        "low": "Faibles",
+        "normal": "Normales"
+      }
+    }
+  },
+  "languages": {
+    "es": "Español",
+    "en": "English",
+    "pt": "Português",
+    "fr": "Français",
+    "de": "Deutsch",
+    "it": "Italiano",
+    "ja": "日本語",
+    "zh": "中文",
+    "hi": "हिन्दी"
+  },
+  "artifact": {
+    "w1_shift_clock": {
+      "name": "Horloge de tour"
+    },
+    "w1_radio_battery": {
+      "name": "Batterie radio"
+    },
+    "w1_barrier_key": {
+      "name": "Clé de barrière"
+    },
+    "w2_archive_seal": {
+      "name": "Sceau d'archive"
+    },
+    "w2_server_fan": {
+      "name": "Ventilateur serveur"
+    },
+    "w2_tape_reel": {
+      "name": "Bobine de bande"
+    },
+    "w3_tower_relay": {
+      "name": "Relais de tour"
+    },
+    "w3_core_lens": {
+      "name": "Lentille de noyau"
+    },
+    "w3_signal_tape": {
+      "name": "Bande de signal"
+    },
+    "w4_ruin_compass": {
+      "name": "Boussole des ruines"
+    },
+    "w4_field_lamp": {
+      "name": "Lampe de campagne"
+    },
+    "w4_cipher_wheel": {
+      "name": "Roue de chiffrement"
+    },
+    "w5_trench_horn": {
+      "name": "Corne de tranchée"
+    },
+    "w5_wire_cutter": {
+      "name": "Coupe-fil"
+    },
+    "w5_ledger_stamp": {
+      "name": "Tampon de registre"
+    }
+  },
+  "errand": {
+    "title": "Mission de la silhouette",
+    "accept": "Accepter la mission",
+    "decline": "Refuser",
+    "cost": "La mission comporte un coût moral et paradoxal."
+  },
+  "test": {
+    "title": "Zone de test",
+    "instructions": "Déplacez-vous avec gauche et droite, sautez avec haut et appuyez sur interagir près du PNJ.",
+    "jump": "Sauter",
+    "interact": "Interagir",
+    "back": "Retour au menu",
+    "npcName": "Dre Alely",
+    "npcNear": "Appuyez sur interagir pour parler au PNJ",
+    "npcDialogue": "PNJ : Tout est prêt. Testez les sauts et poussez la caisse en bois.",
+    "npcFar": "Approchez-vous du PNJ pour interagir",
+    "hint": "Poussez la caisse en bois et sautez entre les plateformes"
+  }
+}
