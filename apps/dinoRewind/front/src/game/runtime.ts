@@ -119,6 +119,7 @@ export function createGameRuntime(host: HTMLElement, options: RuntimeOptions): G
     private textureKey = "";
     private hudTime = 0;
     private settled = false;
+    private enemyWorldKey = "";
     private enemySheetKeys = new Map<string, string>();
 
     constructor() {
@@ -126,6 +127,7 @@ export function createGameRuntime(host: HTMLElement, options: RuntimeOptions): G
     }
 
     init(data: { mission: Mission }): void {
+      this.enemyWorldKey = data.mission.worldKey;
       this.enemySheetKeys = new Map(
         enemySpeciesForWorld(data.mission.world).map((species) => [species, `enemy-sheet-${data.mission.worldKey}-${species}`]),
       );
@@ -133,10 +135,10 @@ export function createGameRuntime(host: HTMLElement, options: RuntimeOptions): G
 
     preload(): void {
       if (!this.textures.exists("world-backgrounds")) this.load.image("world-backgrounds", asset("art/world-backgrounds.png"));
-      if (!this.textures.exists("chrono-player")) this.load.image("chrono-player", asset("art/dino.png"));
+      if (!this.textures.exists("chrono-player")) this.load.image("chrono-player", asset("art/dino-frames.png"));
       if (!this.textures.exists("creature-atlas")) this.load.image("creature-atlas", asset("art/creature-atlas.png"));
       for (const [species, key] of this.enemySheetKeys) {
-        if (!this.textures.exists(key)) this.load.image(key, asset(`assets/enemies/${this.simulation?.mission.worldKey ?? ""}/${species}.png`));
+        if (!this.textures.exists(key)) this.load.image(key, asset(`assets/enemies/${this.enemyWorldKey}/${species}.png`));
       }
     }
 

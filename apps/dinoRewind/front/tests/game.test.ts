@@ -2,7 +2,7 @@ import "./catalog.test";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { MISSIONS } from "../src/game/catalog";
-import { dinoFrameForPose, enemySpriteMotion } from "../src/game/pixelArt";
+import { dinoFrameForPose, enemyAnimationFrame, enemySpriteMotion } from "../src/game/pixelArt";
 import { Simulation, intersects } from "../src/game/simulation";
 import type { Mission } from "../src/game/types";
 
@@ -40,13 +40,22 @@ test("Chrono pose animations stay inside the six-column sprite sheet and advance
   for (const pose of ["idle", "walk", "run", "jump", "swim", "attack", "hurt", "dead"]) {
     const firstFrame = dinoFrameForPose(pose, 0);
     const laterFrame = dinoFrameForPose(pose, 1.1);
-    assert.ok(firstFrame >= 0 && firstFrame < 36);
-    assert.ok(laterFrame >= 0 && laterFrame < 36);
+    assert.ok(firstFrame >= 0 && firstFrame < 30);
+    assert.ok(laterFrame >= 0 && laterFrame < 30);
     assert.notEqual(firstFrame, laterFrame, `${pose} should animate over time`);
   }
   assert.equal(dinoFrameForPose("walk", 0), 6);
   assert.equal(dinoFrameForPose("run", 0), 12);
-  assert.equal(dinoFrameForPose("attack", 0), 30);
+  assert.equal(dinoFrameForPose("attack", 0), 18);
+  assert.equal(dinoFrameForPose("jump", 0), 24);
+});
+
+test("enemy animation advances through four real frames and respects reduced motion", () => {
+  for (const kind of ["walker", "swimmer", "flyer", "charger", "jumper", "ambusher"] as const) {
+    const observedFrames = new Set(Array.from({ length: 80 }, (_, index) => enemyAnimationFrame(kind, index / 40, 23, false)));
+    assert.deepEqual([...observedFrames].sort(), [0, 1, 2, 3], `${kind} should advance through all sprite frames`);
+    assert.equal(enemyAnimationFrame(kind, 0.4, 23, true), 0);
+  }
 });
 
 test("enemy sprite motion changes by animation time for each behavior", () => {

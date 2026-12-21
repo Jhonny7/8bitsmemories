@@ -574,7 +574,7 @@ export class PixelArt {
       const bounds = this.spriteBounds(enemySheet, `enemy-${worldId}-${species}`, frame, 4, 1);
       const h = enemy.kind === "swimmer" ? 24 : enemy.kind === "flyer" ? 29 : 30;
       const w = bounds.w / bounds.h * h;
-      c.drawImage(this.enemySheet, bounds.x, bounds.y, bounds.w, bounds.h, -w / 2, -h / 2, w, h);
+      c.drawImage(enemySheet, bounds.x, bounds.y, bounds.w, bounds.h, -w / 2, -h / 2, w, h);
       if (enemy.warning) {
         c.fillStyle = "#ffe6a0";
         c.fillRect(-1, -h / 2 - 12, 2, 6);

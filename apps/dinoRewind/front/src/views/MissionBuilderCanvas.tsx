@@ -1,5 +1,4 @@
 import { useRef, type PointerEvent } from "react";
-import { enemySpeciesForWorld } from "../game/catalog";
 import type { Mission } from "../game/types";
 
 export type BuilderTool = "select" | "platform" | "checkpoint" | "enemy";
@@ -119,15 +118,14 @@ export function MissionBuilderCanvas({
       <circle cx={point.x} cy={point.y} r="8" fill="transparent" />
     </g>)}
     {mission.enemies.map((enemy) => {
-      const frame = enemySpeciesForWorld(mission.world).indexOf(enemy.species);
       return <g
         key={enemy.id}
         className="maker-stage-enemy"
         onPointerDown={(event) => beginDrag(event, { type: "enemy", id: enemy.id })}
       >
-        {frame >= 0 && <svg x={enemy.x - 15} y={enemy.y - 17} width="30" height="30" viewBox={`${frame % 4} ${Math.floor(frame / 4)} 1 1`} aria-hidden="true">
-          <image href={`${import.meta.env.BASE_URL}assets/enemies/${mission.worldKey}/spritesheet.png`} x="0" y="0" width="4" height="4" preserveAspectRatio="xMidYMid meet" />
-        </svg>}
+        <svg x={enemy.x - 15} y={enemy.y - 17} width="30" height="30" viewBox="0 0 320 128" aria-hidden="true">
+          <image href={`${import.meta.env.BASE_URL}assets/enemies/${mission.worldKey}/${enemy.species}.png`} x="0" y="0" width="1280" height="128" preserveAspectRatio="xMidYMid meet" />
+        </svg>
       </g>;
     })}
     {mission.collectibles.map((item) => <circle key={item.id} cx={item.x} cy={item.y} r="3" fill="#e6d288" />)}

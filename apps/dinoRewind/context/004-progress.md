@@ -74,7 +74,7 @@ No se ejecutaron pruebas unitarias, compilaciones nativas, pruebas en dispositiv
 
 - Maker aparece directamente en la navegación. El escenario desplazable permite colocar plataformas/checkpoints y arrastrar plataformas, checkpoints, inicio y meta; conserva guardado local, exportación JSON y prueba de misión.
 - Chrono sigue usando su hoja original `front/public/art/dino.png`; no se sustituyó por el personaje de referencia. La simulación expone las poses de agacharse y mirar arriba; agacharse reduce la velocidad de movimiento en suelo.
-- Cada una de las 16 misiones tiene diez especies distintas compatibles con su época y un spritesheet transparente organizado en `front/public/assets/enemies/<worldKey>/spritesheet.png`. Maker permite añadir/mover enemigos, elegir especie y comportamiento, y configurar proyectiles de rama, burbuja o fósil.
+- La primera versión de sprites tenía diez retratos por época en `front/public/assets/enemies/<worldKey>/spritesheet.png`; en la continuación esos atlas legados se preservaron bajo `front/artifacts/sprites/legacy-enemy-atlases/` y el runtime pasó a cargar sheets animados por especie.
 - Controles táctiles: joystick de 8 direcciones para desplazamiento, subida/bajada, agacharse y mirar arriba; botones separados para salto, ataque y poder.
 - `front npm run build`: correcto tras estos cambios. No se ejecutó la suite unitaria.
 
@@ -87,3 +87,13 @@ No se ejecutaron pruebas unitarias, compilaciones nativas, pruebas en dispositiv
 - Pruebas enfocadas de sprites, poses, patrulla y disparo: 3 correctas, 0 fallidas.
 - `front npm test`: 29 correctas y 2 fallidas. Las fallas están en expectativas previas de métricas/progreso de campaña (`completion awards stars...` y `cloud and local progress merge...`); no corresponden a sprites, movimiento o combate.
 - No se realizó una pasada visual interactiva en navegador/dispositivo en esta verificación.
+
+## Continuación de spritesheets animados
+
+- Se conserva el original `front/public/art/dino.png`. Su contenido visible tiene 30 componentes de Chrono que desbordan los límites de filas regulares; se normalizaron en `front/public/art/dino-frames.png`, una cuadrícula transparente de 6×5 con los cuadros completos alineados por los pies. `pixelArt.ts` usa ciclos de espera, caminar, correr, ataque y salto dentro de esos 30 cuadros; agacharse y mirar arriba ajustan la pose con el mismo arte.
+- Cada una de las 16 épocas tiene un atlas fuente conservado en `front/artifacts/sprites/enemy-atlases/<worldKey>.png` y diez PNG individuales en `front/public/assets/enemies/<worldKey>/<species>.png`. Cada PNG individual contiene cuatro cuadros de movimiento horizontal con transparencia real. Las hojas se separaron de los atlases y se quitó el fondo claro conectado al borde; las filas del personaje principal se aislaron para no dejar fragmentos de la especie vecina.
+- `runtime.ts` carga las diez hojas del periodo y `pixelArt.ts` anima sus cuatro cuadros en ciclo según tipo de enemigo. Se mantiene el desplazamiento y ataque de la simulación.
+- Validación de recursos: 16 atlas maestros transparentes, 160 hojas individuales de 4 cuadros y atlas normalizado de Chrono (1152×720); se compararon cuadros adyacentes y se comprobó transparencia en los extremos.
+- `npm run build`: correcto.
+- `npm test`: 30 pruebas correctas y 2 fallidas en métricas/progreso de campaña (`completion awards stars...` y `cloud and local progress merge...`), las mismas fallas previas no relacionadas con sprites.
+- No se realizó una pasada interactiva en navegador o dispositivo. Falta confirmar en partida el encuadre visual a tamaño real y el ritmo de los ciclos.

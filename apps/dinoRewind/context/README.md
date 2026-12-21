@@ -5,7 +5,7 @@ Punto de entrada para personas y agentes. Campaña de 16 misiones JSON largas en
 - `front/src/game/`: contrato, catálogo validado, simulación determinista y escenas Phaser.
 - `front/src/models/`, `services/`, `presenters/`, `context/`, `views/`: contratos, persistencia/API, coordinación, estado compartido y vistas React, incluido el editor visual Maker.
 - `front/src/game/data/`: 16 archivos de misiones largas con coordenadas completas y catálogo de mundos.
-- `front/public/assets/enemies/<worldKey>/spritesheet.png`: spritesheets de enemigos separados por época y ordenados según el catálogo histórico.
+- `front/public/assets/enemies/<worldKey>/<species>.png`: hoja transparente de cuatro cuadros animados por especie. Los atlas maestros quedan en `front/artifacts/sprites/enemy-atlases/` como fuentes de edición y no se copian al build web.
 - `front/src/i18n/` y `front/src/game/locales/`: siete idiomas, con fallback inglés.
 - `front/android/` y `front/ios/`: proyectos Capacitor sincronizados.
 - `backend/`: NestJS/PostgreSQL, alias, progreso y catálogo.
