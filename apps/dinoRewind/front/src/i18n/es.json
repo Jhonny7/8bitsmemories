@@ -5,20 +5,21 @@
     "eyebrow": "Un viaje por el tiempo profundo",
     "start": "PULSA PARA EMPEZAR",
     "loading": "Preparando la máquina del tiempo…",
-    "chapter": "CAPÍTULO {{number}} / 13",
+    "chapter": "CAPÍTULO {{number}} / 16",
     "guest": "Viajero del tiempo",
     "back": "Volver",
     "close": "Cerrar",
     "cancel": "Cancelar",
     "confirm": "Confirmar",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "missions": "16 misiones · 16 épocas"
   },
   "menu": {
     "title": "Tu próxima aventura",
     "subtitle": "Un pequeño dinosaurio. 541 millones de años por descubrir.",
     "continue": "Continuar viaje",
     "campaign": "Campaña",
-    "missions": "100 misiones · 13 mundos",
+    "missions": "16 misiones · 16 mundos",
     "museum": "Fósilario",
     "collection": "Descubre la vida antigua",
     "settings": "Ajustes",
@@ -41,9 +42,22 @@
     "keeps": "Tus récords se conservan al volver a jugar.",
     "best": "Récord: {{seconds}} s",
     "acts": {
-      "1": { "title": "Acto I · Paleozoico", "subtitle": "La vida conquista el mar y luego la tierra." },
-      "2": { "title": "Acto II · Mesozoico", "subtitle": "La era de los dinosaurios y los grandes reptiles." },
-      "3": { "title": "Acto III · Cenozoico", "subtitle": "Los mamíferos heredan un mundo cambiante." }
+      "1": {
+        "title": "Acto I · Paleozoico",
+        "subtitle": "La vida conquista el mar y luego la tierra."
+      },
+      "2": {
+        "title": "Acto II · Mesozoico",
+        "subtitle": "La era de los dinosaurios y los grandes reptiles."
+      },
+      "3": {
+        "title": "Acto III · Cenozoico",
+        "subtitle": "Los mamíferos heredan un mundo cambiante."
+      },
+      "4": {
+        "title": "El mundo reciente",
+        "subtitle": "El último viaje de Chrono"
+      }
     }
   },
   "museum": {
@@ -56,65 +70,79 @@
     "dietLabel": "Dieta",
     "traitsLabel": "Rasgos",
     "location": {
-      "1": "Esquistos de Burgess, Canadá",
-      "2": "Depósitos del mar Báltico",
-      "3": "Escocia y Nueva York",
-      "4": "Esquistos de Cleveland, Ohio",
-      "5": "Bosques de carbón de Europa",
-      "6": "Rusia y Sudáfrica",
-      "7": "Suroeste de EE. UU.",
-      "8": "Oeste de EE. UU. y Portugal",
-      "9": "Utah, EE. UU.",
-      "10": "Oeste de Norteamérica",
-      "11": "Europa",
-      "12": "Patagonia, Argentina",
-      "13": "Norteamérica y Sudamérica"
+      "1": "Edad de los fósiles de Ediacara",
+      "2": "Esquistos de Burgess, Canadá",
+      "3": "Depósitos del mar Báltico",
+      "4": "Escocia y Nueva York",
+      "5": "Esquistos de Cleveland, Ohio",
+      "6": "Bosques de carbón de Europa",
+      "7": "Rusia y Sudáfrica",
+      "8": "Suroeste de EE. UU.",
+      "9": "Oeste de EE. UU. y Portugal",
+      "10": "Utah, EE. UU.",
+      "11": "Edad de los fósiles de Ediacara",
+      "12": "Oeste de Norteamérica",
+      "13": "Europa",
+      "14": "Patagonia, Argentina",
+      "15": "Norteamérica y Sudamérica",
+      "16": "Edad de los fósiles de Ediacara"
     },
     "diet": {
-      "1": "Carnívoro",
+      "1": "Sin dieta asignada",
       "2": "Carnívoro",
       "3": "Carnívoro",
       "4": "Carnívoro",
-      "5": "Herbívoro",
-      "6": "Carnívoro",
+      "5": "Carnívoro",
+      "6": "Herbívoro",
       "7": "Carnívoro",
       "8": "Carnívoro",
       "9": "Carnívoro",
       "10": "Carnívoro",
-      "11": "Herbívoro",
+      "11": "Sin dieta asignada",
       "12": "Carnívoro",
-      "13": "Carnívoro"
+      "13": "Herbívoro",
+      "14": "Carnívoro",
+      "15": "Carnívoro",
+      "16": "Sin dieta asignada"
     },
     "traits": {
-      "1": "Ojos grandes y apéndices frontales prensiles",
-      "2": "Concha recta con cámaras",
-      "3": "Artrópodo acuático blindado con pinzas",
-      "4": "Armadura ósea y placas cortantes en la mandíbula",
-      "5": "Pariente gigante de los milpiés",
-      "6": "Colmillos en forma de sable",
-      "7": "Pariente terrestre de los cocodrilos",
-      "8": "Gran terópodo de tres dedos",
-      "9": "Cuerpo emplumado y garra curvada alzada",
-      "10": "Mandíbula enorme y brazos diminutos",
-      "11": "Gran ave no voladora de pico robusto",
-      "12": "Ave no voladora alta de pico ganchudo",
-      "13": "Largos caninos de sable y patas delanteras poderosas"
+      "1": "Fauna pendiente de revisión",
+      "2": "Ojos grandes y apéndices frontales prensiles",
+      "3": "Concha recta con cámaras",
+      "4": "Artrópodo acuático blindado con pinzas",
+      "5": "Armadura ósea y placas cortantes en la mandíbula",
+      "6": "Pariente gigante de los milpiés",
+      "7": "Colmillos en forma de sable",
+      "8": "Pariente terrestre de los cocodrilos",
+      "9": "Gran terópodo de tres dedos",
+      "10": "Cuerpo emplumado y garra curvada alzada",
+      "11": "Fauna pendiente de revisión",
+      "12": "Mandíbula enorme y brazos diminutos",
+      "13": "Gran ave no voladora de pico robusto",
+      "14": "Ave no voladora alta de pico ganchudo",
+      "15": "Largos caninos de sable y patas delanteras poderosas",
+      "16": "Fauna pendiente de revisión"
     },
     "facts": {
-      "1": "Anomalocaris fue un radiodonto nadador de los mares cámbricos. Sus apéndices frontales y grandes ojos ayudaban a encontrar alimento; no era un dinosaurio.",
-      "2": "Los cefalópodos ortocónicos tenían conchas rectas divididas en cámaras. Muchos cazaban en mares ordovícicos, mucho antes de los dinosaurios.",
-      "3": "Pterygotus fue un euriptérido, un artrópodo acuático extinto. Sus apéndices prensiles no eran la cola venenosa de un escorpión.",
-      "4": "Dunkleosteus fue un pez placodermo acorazado del Devónico tardío. Placas óseas afiladas formaban los bordes cortantes de sus mandíbulas.",
-      "5": "Arthropleura fue un pariente gigante de los milpiés. Habitó ambientes del Carbonífero y Pérmico temprano; no era un insecto.",
-      "6": "Inostrancevia fue un gorgonopsio de colmillos largos del Pérmico tardío. Pertenecía al linaje de los mamíferos, no al de los dinosaurios.",
-      "7": "Postosuchus fue un pseudosuquio terrestre del Triásico tardío. Era pariente del linaje de los cocodrilos, no un dinosaurio.",
-      "8": "Allosaurus fue un gran terópodo del Jurásico tardío. Sus fósiles aparecen en el oeste de Norteamérica y en Portugal.",
-      "9": "Utahraptor fue un gran dromeosaurio emplumado del Cretácico temprano de Utah. Su segundo dedo elevado tenía una garra curvada.",
-      "10": "Tyrannosaurus rex vivió al oeste de Norteamérica al final del Cretácico. Los dinosaurios no avianos desaparecieron hace unos 66 millones de años.",
-      "11": "Gastornis fue un ave grande no voladora del Paleógeno. Su pico y los análisis de isótopos apoyan una dieta principalmente vegetal.",
-      "12": "Kelenken fue un gran fororrácido no volador de la Patagonia miocena. Se conoce por un esqueleto parcial; muchos aspectos de su vida siguen siendo inciertos.",
-      "13": "Smilodon fue un felino de dientes de sable de América. No era un tigre; su linaje se extinguió cerca del final del Pleistoceno."
-    }
+      "1": "Este escenario explorable no tiene un espécimen principal.",
+      "2": "Anomalocaris fue un radiodonto nadador de los mares cámbricos. Sus apéndices frontales y grandes ojos ayudaban a encontrar alimento; no era un dinosaurio.",
+      "3": "Los cefalópodos ortocónicos tenían conchas rectas divididas en cámaras. Muchos cazaban en mares ordovícicos, mucho antes de los dinosaurios.",
+      "4": "Pterygotus fue un euriptérido, un artrópodo acuático extinto. Sus apéndices prensiles no eran la cola venenosa de un escorpión.",
+      "5": "Dunkleosteus fue un pez placodermo acorazado del Devónico tardío. Placas óseas afiladas formaban los bordes cortantes de sus mandíbulas.",
+      "6": "Arthropleura fue un pariente gigante de los milpiés. Habitó ambientes del Carbonífero y Pérmico temprano; no era un insecto.",
+      "7": "Inostrancevia fue un gorgonopsio de colmillos largos del Pérmico tardío. Pertenecía al linaje de los mamíferos, no al de los dinosaurios.",
+      "8": "Postosuchus fue un pseudosuquio terrestre del Triásico tardío. Era pariente del linaje de los cocodrilos, no un dinosaurio.",
+      "9": "Allosaurus fue un gran terópodo del Jurásico tardío. Sus fósiles aparecen en el oeste de Norteamérica y en Portugal.",
+      "10": "Utahraptor fue un gran dromeosaurio emplumado del Cretácico temprano de Utah. Su segundo dedo elevado tenía una garra curvada.",
+      "11": "Este escenario explorable no tiene un espécimen principal.",
+      "12": "Tyrannosaurus rex vivió al oeste de Norteamérica al final del Cretácico. Los dinosaurios no avianos desaparecieron hace unos 66 millones de años.",
+      "13": "Gastornis fue un ave grande no voladora del Paleógeno. Su pico y los análisis de isótopos apoyan una dieta principalmente vegetal.",
+      "14": "Kelenken fue un gran fororrácido no volador de la Patagonia miocena. Se conoce por un esqueleto parcial; muchos aspectos de su vida siguen siendo inciertos.",
+      "15": "Smilodon fue un felino de dientes de sable de América. No era un tigre; su linaje se extinguió cerca del final del Pleistoceno.",
+      "16": "Este escenario explorable no tiene un espécimen principal."
+    },
+    "noGuardian": "Sin guardián",
+    "noGuardianDescription": "Esta época explorable no tiene jefe asignado."
   },
   "settings": {
     "language": "Idioma",
@@ -202,7 +230,7 @@
     }
   },
   "help": {
-    "story": "Un meteorito rompió el Núcleo Chrono. Guía a Chrono por 13 periodos, reúne fósiles, recupera los núcleos y vuelve a casa.",
+    "story": "Un meteorito rompió el Núcleo Chrono. Guía a Chrono por 16 épocas, reúne fósiles, recupera los núcleos y vuelve a casa.",
     "keys": "Mover: flechas / WASD · Saltar: Espacio / K · Atacar: J / B · Poder: L · Pausa: Escape",
     "rules": "Llega al portal antes de que se acabe el tiempo. Usa arriba y abajo para nadar. Reúne relojes para ganar tiempo, fósiles para tu colección y energía para el poder equipado.",
     "combat": "Ataca sin dirección para una mordida corta y fuerte; muévete al atacar para un coletazo amplio. Rompe cajas y rocas en tu camino.",
@@ -222,5 +250,51 @@
     "ja": "日本語",
     "zh": "中文",
     "hi": "हिन्दी"
+  },
+  "maker": {
+    "title": "Modo maker",
+    "open": "Abrir modo maker",
+    "intro": "Edita una época, alarga el recorrido, coloca plataformas y checkpoints. Los borradores se guardan solo en este dispositivo.",
+    "epoch": "Época",
+    "duration": "Tiempo de misión",
+    "length": "Longitud del recorrido",
+    "checkpoints": "Checkpoints",
+    "platforms": "Plataformas",
+    "x": "Posición X",
+    "y": "Posición Y",
+    "width": "Ancho",
+    "height": "Alto",
+    "kind": "Tipo",
+    "surface": "Superficie",
+    "addCheckpoint": "Añadir checkpoint",
+    "removeCheckpoint": "Eliminar checkpoint {{number}}",
+    "addPlatform": "Añadir plataforma",
+    "removePlatform": "Eliminar plataforma {{number}}",
+    "save": "Guardar borrador",
+    "export": "Exportar JSON",
+    "test": "Probar misión",
+    "saved": "Borrador guardado en este dispositivo.",
+    "saveError": "No se pudo guardar el borrador.",
+    "testMode": "Prueba maker",
+    "checkpointHere": "Checkpoint aquí",
+    "nextCheckpoint": "Siguiente checkpoint",
+    "return": "Volver al maker",
+    "platformKinds": {
+      "solid": "Sólida",
+      "oneWay": "De un sentido",
+      "moving": "Móvil",
+      "crumble": "Desmoronable"
+    },
+    "surfaces": {
+      "rock": "Roca",
+      "sand": "Arena",
+      "wood": "Madera",
+      "mud": "Barro",
+      "ice": "Hielo",
+      "hot": "Caliente"
+    },
+    "seconds": "segundos",
+    "pixels": "píxeles",
+    "checkpointError": "El checkpoint debe quedar sobre una plataforma estable y separado de los demás."
   }
 }

@@ -1,0 +1,98 @@
+# Frontend Dino Rewind
+
+## Stack y estructura
+
+React 19, Vite 6, TypeScript estricto, Phaser 4, Material UI 7, i18next, SCSS y Capacitor 7. La app se monta desde `src/main.tsx` y `src/App.tsx` dentro de un contenedor seguro para navegador y WebView.
+
+```text
+src/
+├── game/          types, data, catalog, simulation, runtime, bridge, pixelArt, locales
+├── models/        campaignMetrics, profile, missionMaker
+├── services/      api, storage, audio
+├── presenters/    useDinoPresenter, useGameInput
+├── context/       GameContext
+├── views/         MenuView, GameView, DrawerViews, MakerView
+├── components/    CanvasHost, GameDrawer, GameIcon, TouchControls
+├── i18n/          es, en, pt, de, ja, zh, hi
+└── styles.scss    estilos globales y responsive
+```
+
+No se usa `lucide-react`; los iconos pasan por `GameIcon` de la librería común.
+
+## Separación de responsabilidades
+
+- **Modelo**: `game/types.ts` define contratos de datos, comandos y snapshots. `models/` calcula métricas de campaña y preferencias.
+- **Catálogo y simulación**: `game/data` contiene las misiones; `game/catalog.ts` valida y resuelve desbloqueos/progreso; `simulation.ts` concentra física, combate, peligros, mecanismos, jefes, oxígeno, poderes y checkpoints sin depender del DOM.
+- **Render**: `pixelArt.ts` y `runtime.ts` usan Phaser/canvas únicamente para dibujar snapshots y enviar comandos.
+- **Servicios**: `storage.ts` guarda perfil/progreso local, `api.ts` habla con el backend NestJS y `audio.ts` reproduce sonidos a partir de eventos.
+- **Presenters**: `useDinoPresenter` coordina sesión, campaña, checkpoint, selección de poder y sincronización; `useGameInput` unifica teclado y táctil.
+- **Vistas**: `MenuView`, `GameView` y `DrawerViews` presentan y delegan acciones a los presenters.
+
+## Simulación y gameplay
+
+- Paso fijo determinista de 1/60 s con acumulador; el render puede variar sin alterar resultados.
+- Movimiento con aceleración, fricción por superficie (roca, hielo, barro), salto con altura variable, buffer de salto y natación con corriente y oxígeno.
+- Salud según dificultad: Aventura 4, Clásica 3, Experta 2. El daño tiene invulnerabilidad temporal y el escudo absorbe un golpe.
+- Combate: sin dirección horizontal se ejecuta mordida frontal corta; con dirección se ejecuta coletazo amplio. El área se calcula en `attackBox()` y afecta a enemigos, jefes y rompibles.
+- Rompibles (`breakables`): bloquean como sólidos hasta que el área de ataque los destruye; emiten sonido `break`.
+- Interruptores `pressure`: se activan al ser pisados por el jugador o al ser intersectados por un bloque `movable`. Los bloques se empujan al colisionar.
+- Jefes: vida, arena, periodicidad, patrones por `boss.kind` y barra en HUD. Los interruptores del jefe permiten una ruta no violenta y el núcleo se acredita al vencer.
+- Checkpoints: al perder por salud/fallo conservando tiempo se puede reintentar desde el último checkpoint, restaurando salud máxima y estado del jugador.
+- Poderes temporales: `bubble`, `slow`, `dash` y otros definidos por misión. Si hay varios, el HUD permite seleccionar uno antes de usar; `selectPower` no cambia durante un poder activo.
+- Final secreto: se desbloquea con al menos 13 núcleos perfectos y 300 fósiles.
+
+## Presentación y navegación
+
+- Inicio simple con título, descripción y acción principal; sin bloques promocionales tipo hero-card.
+- Campaña de 16 misiones en 16 épocas, agrupada en 4 actos con títulos, descripciones, récords por dificultad y progreso.
+- Museo con tarjetas por espécimen: especie, ubicación, dieta, rasgos y dato.
+- Resultado muestra estrellas, mejor marca, reintento de checkpoint cuando aplica y final secreto.
+- HUD con vida máxima, energía, oxígeno, poder actual, selector de poder, tiempo, fósiles y barra de jefe.
+- Todos los modales, hojas de detalle y overlays interactivos usan `SwipeableDrawer` de Material UI anclado abajo. No hay modales centrados propios.
+- Modo Maker accesible desde Ajustes: edita tiempo, longitud, plataformas y checkpoints; guarda borradores locales, exporta JSON y prueba la misión. Durante la prueba permite colocar checkpoints en suelo y saltar al siguiente.
+- Controles táctiles visibles en dispositivos móviles y teclado en escritorio.
+
+## Internacionalización
+
+Siete idiomas completos: español (`es`), inglés (`en`), portugués (`pt`), alemán (`de`), japonés (`ja`), chino (`zh`) e hindi (`hi`). El idioma inicial se detecta del dispositivo/navegador y usa inglés como fallback. La preferencia se persiste. Todos los textos visibles, nombres de mundos/misiones/especies, mensajes, errores y ayudas viven en `src/i18n/*.json` y `src/game/locales/*.json`; el código solo referencia claves.
+
+El perfil permite cambiar idioma, ajustar tamaño de fuente global persistente y eliminar cuenta con confirmación, carga, error y resultado.
+
+## Persistencia y API
+
+- Almacenamiento local para perfil, preferencias y progreso; el juego completo es jugable sin red.
+- Registro opcional por alias: `POST /api/auth/register` devuelve token; se guarda localmente y nunca se registra en logs.
+- Sincronización de progreso con `PUT/GET /api/campaign/progress`, combinando máximos y unión de fósiles.
+- Borrado de cuenta llama `DELETE /api/auth/account`, elimina progreso local y evita resincronizar la identidad eliminada.
+- `VITE_API_URL` configura la URL del backend; si no existe, el modo local sigue disponible.
+
+## Capacitor y móvil
+
+- `capacitor.config.ts` define appId, nombre, `webDir: dist`, color de fondo y plugins SplashScreen, Keyboard y StatusBar.
+- Flujos nativos generados en `android/` e `ios/`; tras cambios web ejecutar `npm run build` y `npx cap sync`.
+- Para autenticación con proveedores externos móviles se debe usar `signInWithPopup`, nunca `signInWithRedirect` en iOS/Safari. El cliente actual usa alias propio y no depende de redirecciones OAuth.
+- `styles.scss` cubre orientación horizontal, alturas pequeñas, safe areas y controles táctiles.
+
+## Comandos y pruebas
+
+Desde `front/`:
+
+```bash
+npm run dev
+npm test
+npm run build
+npx cap sync
+```
+
+- `npm test`: La suite existente cubre catálogo, paridad i18n de los siete idiomas, métricas de campaña, simulación, checkpoints, combate, poderes y datos de misión. La campaña actual contiene 16 misiones; las expectativas de campaña de la suite se ajustaron a 16 misiones, pero no se ejecutó en esta ronda.
+- `npm run build`: TypeScript estricto (`tsc -b`) + Vite de producción.
+- Las dependencias se instalan localmente con npm desde `package.json`, `vendor/common-lib-1.1.74.tgz` y `package-lock.json`; no usar enlaces simbólicos a otras aplicaciones.
+- En desarrollo, `main.tsx` desregistra service workers heredados y borra Cache Storage al iniciar para evitar que un `sw.js` antiguo de otra app compartiendo `localhost:5173` intercepte la app; tras el primer inicio, recargar una vez.
+- `tests/browser.mjs` es un smoke CDP opcional que requiere servidor Vite y Chrome con puerto de depuración; no está enlazado a `npm test`.
+
+## Pendientes manuales
+
+- Pruebas en dispositivos físicos y emuladores, orientación, rendimiento, audio y safe areas.
+- Generar recursos definitivos de icono/splash en `resources/` y firmar builds de tienda.
+- Pruebas humanas de duración real de las misiones, balance, medallas, jefes y accesibilidad; revisión visual final.
+- Configurar `VITE_API_URL`, HTTPS y CORS del backend en el entorno de despliegue.

@@ -82,23 +82,22 @@ function reachablePlatforms(mission: Mission): { platforms: Rect[]; reached: Set
   return { platforms, reached };
 }
 
-test("catalog has the exact hundred-mission, thirteen-world distribution and guardians", () => {
+test("catalog has one long mission for each of sixteen chronological worlds", () => {
   assert.deepEqual(validateMissionCatalog(MISSIONS), []);
-  assert.equal(MISSIONS.length, 100);
-  assert.equal(WORLDS.length, 13);
-  assert.deepEqual(WORLDS.map((world) => world.count), [7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8]);
+  assert.equal(MISSIONS.length, 16);
+  assert.equal(WORLDS.length, 16);
+  assert.deepEqual(WORLDS.map((world) => world.count), Array(16).fill(1));
   assert.deepEqual(MISSIONS.filter((mission) => mission.boss).map((mission) => mission.id),
-    [7, 14, 21, 28, 36, 44, 52, 60, 68, 76, 84, 92, 99]);
+    [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15]);
   for (const world of WORLDS) {
     const missions = MISSIONS.filter((mission) => mission.world === world.id);
     assert.equal(missions.length, world.count);
     assert.equal(missions[0].id, world.firstMission);
-    assert.equal(missions.find((mission) => mission.boss)?.boss?.kind, world.boss);
+    assert.equal(missions.find((mission) => mission.boss)?.boss?.kind ?? null, world.boss);
   }
-  assert.equal(missionById(100)?.boss, null);
-  assert.equal(missionById(100)?.chase?.kind, "collapse");
-  for (const id of [-1, 0, 1.5, 101, Number.NaN]) assert.equal(missionById(id), undefined);
-  for (const id of [-1, 0, 1.5, 14, Number.NaN]) assert.equal(worldById(id), undefined);
+  assert.equal(missionById(16)?.boss, null);
+  for (const id of [-1, 0, 1.5, 17, Number.NaN]) assert.equal(missionById(id), undefined);
+  for (const id of [-1, 0, 1.5, 17, Number.NaN]) assert.equal(worldById(id), undefined);
 });
 
 test("catalog rejects malformed geometry, missing shapes, fauna, clocks and mechanism references", () => {
@@ -163,11 +162,11 @@ test("all three fossils, switches, portals and checkpoints have statically reach
 
 test("missions use distinct spatial compositions, compulsory traversal and all major environments", () => {
   const geometry = MISSIONS.map((mission) => JSON.stringify(mission.platforms.map(({ x, y, w, h, kind }) => ({ x, y, w, h, kind }))));
-  assert.equal(new Set(geometry).size, 100);
-  assert.equal(new Set(MISSIONS.map((mission) => mission.design)).size, 100);
+  assert.equal(new Set(geometry).size, 16);
+  assert.equal(new Set(MISSIONS.map((mission) => mission.design)).size, 16);
   const withFloorGaps = MISSIONS.filter((mission) => !mission.platforms.some((platform) =>
     platform.y === 240 && platform.x === 0 && platform.w === mission.width));
-  assert.ok(withFloorGaps.length >= 85);
+  assert.equal(withFloorGaps.length, 16);
   for (const kind of ["moving", "crumble"]) {
     assert.ok(MISSIONS.some((mission) => mission.platforms.some((platform) => platform.kind === kind)));
   }
@@ -178,11 +177,10 @@ test("missions use distinct spatial compositions, compulsory traversal and all m
   for (const kind of ["spikes", "gas", "falling", "lava", "geyser"]) {
     assert.ok(MISSIONS.some((mission) => mission.hazards.some((hazard) => hazard.kind === kind)));
   }
-  const fernBridge = missionById(55)!;
-  assert.equal(fernBridge.timeLimit, 90);
-  assert.equal(fernBridge.medalTime, 20);
-  assert.ok(fernBridge.design.includes("predator-shortcut"));
-  assert.ok(fernBridge.collectibles.some((entry) => entry.kind === "clock5" && entry.y < 180));
+  for (const mission of MISSIONS) {
+    assert.ok(mission.timeLimit >= 300);
+    assert.ok(mission.checkpoints.length >= 2);
+  }
 });
 
 test("Spanish and English resolve every world, mission and native species key", () => {
@@ -195,30 +193,30 @@ test("Spanish and English resolve every world, mission and native species key", 
     for (const world of WORLDS) {
       const entry = locale.worlds[`w${world.id}` as keyof typeof locale.worlds];
       assert.ok(entry?.name && entry?.era && entry?.age);
-      assert.ok(locale.species[world.boss as keyof typeof locale.species]);
+      if (world.boss) assert.ok(locale.species[world.boss as keyof typeof locale.species]);
     }
   }
-  assert.equal(spanish.missions.m1.name, "La grieta azul");
-  assert.equal(spanish.missions.m100.name, "El último segundo");
+  assert.equal(spanish.missions.m1.name, "El último mundo de Avalon");
+  assert.equal(spanish.missions.m16.name, "Un mundo reciente");
 });
 
 test("completion awards stars from the winning attempt and keeps difficulty records independent", () => {
   const initial: CampaignProgress = {};
   const first = completeMission(initial, result({ fossils: ["f1", "f1", "invalid"], stars: 3 }));
   assert.deepEqual(initial, {});
-  assert.equal(first["1"].classic?.stars, 2);
-  assert.deepEqual(first["1"].classic?.fossils, ["f1"]);
-  assert.equal(first["1"].expert, undefined);
+  assert.equal(first["101"].classic?.stars, 1);
+  assert.deepEqual(first["101"].classic?.fossils, ["f1"]);
+  assert.equal(first["101"].expert, undefined);
   assert.equal(isUnlocked(first, 2, "classic"), true);
   assert.equal(isUnlocked(first, 2, "expert"), false);
   assert.equal(isUnlocked(first, 101, "classic"), false);
   const second = completeMission(first, result({ remainingMs: 10000, fossils: ["f2", "f3"] }));
-  assert.equal(second["1"].classic?.stars, 2);
-  assert.deepEqual(second["1"].classic?.fossils, ["f1", "f2", "f3"]);
-  assert.equal(second["1"].classic?.bestRemainingMs, 40000);
-  const third = completeMission(second, result({ fossils: ["f1", "f2", "f3"] }));
-  assert.equal(third["1"].classic?.stars, 3);
-  assert.equal(third["1"].classic?.core, false);
+  assert.equal(second["101"].classic?.stars, 2);
+  assert.deepEqual(second["101"].classic?.fossils, ["f1", "f2", "f3"]);
+  assert.equal(second["101"].classic?.bestRemainingMs, 40000);
+  const third = completeMission(second, result({ fossils: ["f1", "f2", "f3"], remainingMs: 60000 }));
+  assert.equal(third["101"].classic?.stars, 3);
+  assert.equal(third["101"].classic?.core, false);
 });
 
 test("losses, exhausted clocks and invalid identities cannot complete a mission", () => {
@@ -229,10 +227,10 @@ test("losses, exhausted clocks and invalid identities cannot complete a mission"
     { missionId: 7 }, { remainingMs: 0.5 },
   ]) assert.equal(completeMission(initial, result(overrides)), initial);
   const boss = completeMission(initial, result({ missionId: 7, core: true }));
-  assert.equal(boss["7"].classic?.core, true);
+  assert.equal(boss["107"].classic?.core, true);
   assert.equal(isUnlocked(boss, 8, "classic"), true);
   const fakeCore = completeMission(initial, result({ missionId: 1, core: true }));
-  assert.equal(fakeCore["1"].classic?.core, false);
+  assert.equal(fakeCore["101"].classic?.core, false);
 });
 
 test("cloud and local progress merge by maxima and collection union without mutating either source", () => {
@@ -243,9 +241,9 @@ test("cloud and local progress merge by maxima and collection union without muta
   const merged = mergeProgress(a, b);
   assert.deepEqual(merged, mergeProgress(b, a));
   assert.deepEqual(merged, mergeProgress(merged, merged));
-  assert.equal(merged["1"].classic?.stars, 2);
-  assert.equal(merged["1"].classic?.bestRemainingMs, 40000);
-  assert.deepEqual(merged["1"].classic?.fossils, ["f1", "f2", "f3"]);
+  assert.equal(merged["101"].classic?.stars, 2);
+  assert.equal(merged["101"].classic?.bestRemainingMs, 40000);
+  assert.deepEqual(merged["101"].classic?.fossils, ["f1", "f2", "f3"]);
   assert.deepEqual(a, aBefore);
   assert.deepEqual(b, bBefore);
 });
@@ -262,7 +260,7 @@ test("all seven languages share the full UI and story key set", () => {
   const baseUi = flatten(uiEnglish).sort();
   for (const locale of gameLocales) {
     assert.deepEqual(flatten(locale).sort(), baseGame);
-    for (let id = 1; id <= 13; id++) assert.ok((locale.story as Record<string, string>)[`w${id}`], `story w${id}`);
+    for (let id = 1; id <= 16; id++) assert.ok((locale.story as Record<string, string>)[`w${id}`], `story w${id}`);
   }
   for (const locale of uiLocales) assert.deepEqual(flatten(locale).sort(), baseUi);
   for (const key of [
@@ -270,7 +268,7 @@ test("all seven languages share the full UI and story key set", () => {
     "result.ending", "result.secret", "result.best", "result.checkpoint",
     "campaign.best", "campaign.acts.1.title", "campaign.acts.3.subtitle",
     "museum.speciesLabel", "museum.locationLabel", "museum.dietLabel", "museum.traitsLabel",
-    "museum.location.13", "museum.diet.11", "museum.traits.13",
+    "museum.location.16", "museum.diet.11", "museum.traits.13",
     "help.combat", "help.assist",
   ]) assert.ok(flatten(uiEnglish).includes(key), key);
   for (const world of WORLDS) {
@@ -282,9 +280,9 @@ test("all seven languages share the full UI and story key set", () => {
 
 test("campaign metrics count perfect cores separately from recovered cores", () => {
   const progress: CampaignProgress = {
-    "1": { classic: { stars: 3, bestRemainingMs: 40000, fossils: ["f1", "f2", "f3"], core: true } },
-    "2": { classic: { stars: 2, bestRemainingMs: 30000, fossils: ["f1", "f2"], core: true } },
-    "3": { classic: { stars: 1, bestRemainingMs: 20000, fossils: [], core: false } },
+    "101": { classic: { stars: 3, bestRemainingMs: 40000, fossils: ["f1", "f2", "f3"], core: true } },
+    "102": { classic: { stars: 2, bestRemainingMs: 30000, fossils: ["f1", "f2"], core: true } },
+    "103": { classic: { stars: 1, bestRemainingMs: 20000, fossils: [], core: false } },
   };
   assert.deepEqual(campaignMetrics(progress, "classic"), { completed: 3, stars: 6, fossils: 5, cores: 2, perfectCores: 1 });
   assert.deepEqual(campaignMetrics(progress, "expert"), { completed: 0, stars: 0, fossils: 0, cores: 0, perfectCores: 0 });

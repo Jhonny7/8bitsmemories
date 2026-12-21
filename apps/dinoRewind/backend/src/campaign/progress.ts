@@ -20,13 +20,13 @@ function invalid(): never {
 }
 
 export function validateProgress(value: unknown): CampaignProgress {
-  if (!isRecord(value) || Object.keys(value).length > 100) {
+  if (!isRecord(value) || Object.keys(value).length > 116) {
     return invalid();
   }
 
   const campaign: CampaignProgress = {};
   for (const [missionId, modes] of Object.entries(value)) {
-    if (!/^(?:[1-9]|[1-9][0-9]|100)$/.test(missionId) || !isRecord(modes)) {
+    if (!/^(?:[1-9]|[1-9][0-9]|100|10[1-9]|11[0-6])$/.test(missionId) || !isRecord(modes)) {
       return invalid();
     }
 

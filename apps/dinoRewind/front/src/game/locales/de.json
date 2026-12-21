@@ -1,135 +1,150 @@
 {
   "worlds": {
     "w1": {
-      "name": "Kambrium",
-      "era": "Paläozoikum",
-      "age": "539–485 Mio. Jahre"
+      "name": "Ediacarium",
+      "era": "Neoproterozoikum",
+      "age": "635–538 Ma"
     },
     "w2": {
-      "name": "Ordovizium",
+      "name": "Kambrium",
       "era": "Paläozoikum",
-      "age": "485–444 Mio. Jahre"
+      "age": "539–485 Ma"
     },
     "w3": {
-      "name": "Silur",
+      "name": "Ordovizium",
       "era": "Paläozoikum",
-      "age": "444–419 Mio. Jahre"
+      "age": "485–444 Ma"
     },
     "w4": {
-      "name": "Devon",
+      "name": "Silur",
       "era": "Paläozoikum",
-      "age": "419–359 Mio. Jahre"
+      "age": "444–419 Ma"
     },
     "w5": {
-      "name": "Karbon",
+      "name": "Devon",
       "era": "Paläozoikum",
-      "age": "359–299 Mio. Jahre"
+      "age": "419–359 Ma"
     },
     "w6": {
-      "name": "Perm",
+      "name": "Karbon",
       "era": "Paläozoikum",
-      "age": "299–252 Mio. Jahre"
+      "age": "359–299 Ma"
     },
     "w7": {
-      "name": "Trias",
-      "era": "Mesozoikum",
-      "age": "252–201 Mio. Jahre"
+      "name": "Perm",
+      "era": "Paläozoikum",
+      "age": "299–252 Ma"
     },
     "w8": {
-      "name": "Jura",
+      "name": "Trias",
       "era": "Mesozoikum",
-      "age": "201–145 Mio. Jahre"
+      "age": "252–201 Ma"
     },
     "w9": {
-      "name": "Unterkreide",
+      "name": "Jura",
       "era": "Mesozoikum",
-      "age": "145–100.5 Mio. Jahre"
+      "age": "201–145 Ma"
     },
     "w10": {
-      "name": "Oberkreide",
+      "name": "Unterkreide",
       "era": "Mesozoikum",
-      "age": "100.5–66 Mio. Jahre"
+      "age": "145–100.5 Ma"
     },
     "w11": {
-      "name": "Paläogen",
-      "era": "Känozoikum",
-      "age": "66–23 Mio. Jahre"
+      "name": "Mittlere Kreide",
+      "era": "Mesozoikum",
+      "age": "100.5–93.9 Ma"
     },
     "w12": {
-      "name": "Neogen",
-      "era": "Känozoikum",
-      "age": "23–2.58 Mio. Jahre"
+      "name": "Oberkreide",
+      "era": "Mesozoikum",
+      "age": "93.9–66 Ma"
     },
     "w13": {
-      "name": "Quartär",
+      "name": "Paläogen",
       "era": "Känozoikum",
-      "age": "2.58 Mio. Jahre–0"
+      "age": "66–23 Ma"
+    },
+    "w14": {
+      "name": "Neogen",
+      "era": "Känozoikum",
+      "age": "23–2.58 Ma"
+    },
+    "w15": {
+      "name": "Quartär",
+      "era": "Quartär",
+      "age": "2.58 Ma–11.7 ka (Pleistozän)"
+    },
+    "w16": {
+      "name": "Holozän",
+      "era": "Quartär",
+      "age": "11.7 ka–heute"
     }
   },
   "missions": {
     "m1": {
-      "name": "Der blaue Riss",
-      "objective": "Lerne die Bewegung und durchquere das Portal."
+      "name": "Die letzte Welt von Avalon",
+      "objective": "Erkunde das ediacarische Meer und öffne das Portal."
     },
     "m2": {
-      "name": "Meer der Trilobiten",
-      "objective": "Sammle Fossilien zwischen Gezeitentümpeln."
+      "name": "Die große Kambrische Reise",
+      "objective": "Durchquere die Riffe und aktiviere Anomalocaris’ Kern."
     },
     "m3": {
-      "name": "Gegenströmung",
-      "objective": "Schwimme gegen Strömungen und wechsle die Route."
+      "name": "Ordovizische Meere",
+      "objective": "Folge alten Strömungen und entkomme dem Kopffüßer."
     },
     "m4": {
-      "name": "Blasenriff",
-      "objective": "Nutze die Zeitblase zum Atmen."
+      "name": "Silurische Küste",
+      "objective": "Durchquere die Riffe und besiege Pterygotus."
     },
     "m5": {
-      "name": "Muschelhöhle",
-      "objective": "Aktiviere zwei Meeresmechanismen."
+      "name": "Devonische Flüsse",
+      "objective": "Überquere die Wasserläufe und aktiviere Dunkleosteus’ Kern."
     },
     "m6": {
-      "name": "Die große Flut",
-      "objective": "Entkomme einer Welle und einstürzenden Plattformen."
+      "name": "Kohlenwald",
+      "objective": "Durchquere die Wurzeln und besiege Arthropleura."
     },
     "m7": {
-      "name": "Anomalocaris",
-      "objective": "Weiche den Anstürmen aus und aktiviere den Kern."
+      "name": "Pangäa in Flammen",
+      "objective": "Überlebe die Hitze und entkomme Inostrancevia."
     },
     "m8": {
-      "name": "Unter dem Urmeer",
-      "objective": "Springe zwischen versunkenen Vorsprüngen."
+      "name": "Erste Dinosaurier",
+      "objective": "Durchquere die Triaswüste und besiege Postosuchus."
     },
     "m9": {
-      "name": "Spiralen der Tiefe",
-      "objective": "Meide Kopffüßer und sammle Fossilien."
+      "name": "Jurassische Riesen",
+      "objective": "Durchquere den Wald und stelle dich Allosaurus."
     },
     "m10": {
-      "name": "Sandsturm am Meeresgrund",
-      "objective": "Durchquere das Gebiet bei schlechter Sicht."
+      "name": "Unterkreide",
+      "objective": "Überquere die Ebenen und aktiviere Utahraptors Kern."
     },
     "m11": {
-      "name": "Kreuzende Kanäle",
-      "objective": "Wechsle zwischen Strömungen in zwei Richtungen."
+      "name": "Mittlere Kreide",
+      "objective": "Erkunde Iberia in der mittleren Kreidezeit."
     },
     "m12": {
-      "name": "Das verlorene Riff",
-      "objective": "Finde drei Schalter."
+      "name": "Oberkreide",
+      "objective": "Überlebe das Aussterben und besiege Tyrannosaurus."
     },
     "m13": {
-      "name": "Vereisung",
-      "objective": "Fliehe vor dem sinkenden Meeresspiegel."
+      "name": "Paläogene Welten",
+      "objective": "Durchquere Wälder und entkomme Gastornis."
     },
     "m14": {
-      "name": "Riesiger Kopffüßer",
-      "objective": "Lenke seinen Ansturm auf Hindernisse."
+      "name": "Neogene Welten",
+      "objective": "Folge Kelenken durch die Steppe."
     },
     "m15": {
-      "name": "Das erste Ufer",
-      "objective": "Wechsle zwischen Land- und Wasserabschnitten."
+      "name": "Die letzte Eiszeit",
+      "objective": "Durchquere das Pleistozän und stelle dich Smilodon."
     },
     "m16": {
-      "name": "Die zerklüftete Küste",
-      "objective": "Springe über abbrechende Felsen."
+      "name": "Eine junge Welt",
+      "objective": "Durchquere das Holozän und schließe den Zeitriss."
     },
     "m17": {
       "name": "Klauen im Nebel",
@@ -506,18 +521,21 @@
     "smilodon": "Smilodon"
   },
   "story": {
-    "w1": "In den kambrischen Meeren Laurentias glüht das erste Fragment des Chrono-Kerns zwischen fremden Schwimmern. Sammle Hinweise im Burgess-Schiefer und ziehe weiter.",
-    "w2": "Das Ordovizium öffnet sich zu einem weiten Ozean. Geradschalige Kopffüßer treiben über dir, während die Spur zum nächsten Fragment führt.",
-    "w3": "Silurische Riffe bergen skorpionähnliche Eurypteriden. Das Fragment ist nah, doch die Flut dreht sich.",
-    "w4": "Gepanzerte Fische beherrschen die devonischen Gewässer. Überquere Untiefen und Felsbänke, bevor die Strömung sich schließt.",
-    "w5": "Karbonwälder türmen sich über Riesentausendfüßern. Die Luft summt von Flügeln, und das Fragment wartet hinter dem kohlehellen Grat.",
-    "w6": "Das Perm wird rau. Gorgonopsier lauern in trockenen Ebenen unter unruhigem Himmel. Finde das Kernstück und zieh weiter.",
-    "w7": "Triassische Flüsse schneiden durch rote Erde. Pseudosuchier patrouillieren die Ufer, während die Spur zum nächsten Treffpunkt führt.",
-    "w8": "Im Jura lassen Langhalsriesen den Boden beben. Das Fragment liegt im Schatten der großen Jäger; achte auf ihre Warnungen.",
-    "w9": "Farnige Ebenen der frühen Kreide verbergen schnelle Räuber. Das nächste Fragment leuchtet nahe den alten Flusslandschaften Utahs.",
-    "w10": "Der Himmel der späten Kreide verdunkelt sich. Tyrannosaurier und Triceratops teilen das Land, während der Puls des Chrono-Kerns stärker wird.",
-    "w11": "Nach dem großen Aussterben gehören die Wälder des Paläogens Vögeln und frühen Säugern. Das Fragment ruht, wo neues Leben Wurzeln schlägt.",
-    "w12": "Grasländer des Neogens reichen bis zum Horizont. Terrorvögel und wachsende Herden bewachen den Weg zum nächsten Kern.",
-    "w13": "Im Pleistozän bestimmen Eis und Säbelzähne die letzte Etappe. Birg das letzte Fragment und trage die Erinnerung des Lebens heim."
+    "w1": "Die Ediacara-Hügel bewahren Spuren weichkörperiger Lebewesen. Finde das erste Fragment und öffne den Weg ins Kambrium.",
+    "w2": "Seltsame Schwimmer bevölkern das Meer von Burgess Shale. Sammle das Fragment zwischen den Riffen.",
+    "w3": "Ordovizische Strömungen führen zum nächsten Kern. Halte zwischen den Kopffüßern Kurs.",
+    "w4": "Silurische Riffe bieten Eurypteriden Schutz. Überquere die Küste und finde das Fragment.",
+    "w5": "Panzerfische beherrschen die devonischen Wasserwege. Bewege dich durch Kanäle und Felsvorsprünge.",
+    "w6": "Sumpfwälder und riesige Flügel prägen das Karbon. Folge der Spur durch die Wurzeln.",
+    "w7": "Pangäa trocknet aus, während Gorgonopsier jagen. Überquere die Ebenen zum Kern.",
+    "w8": "Triasflüsse schneiden durch rotes Land. Pseudosuchier patrouillieren am Ufer.",
+    "w9": "Langhalssaurier erschüttern den Jura. Durchquere den Wald bis zum Kern.",
+    "w10": "Farnebenen der Unterkreide verbergen flinke Raubsaurier.",
+    "w11": "Die mittlere Kreide Iberiens zeigt Küsten, Feuchtgebiete und neue Landschaften.",
+    "w12": "Der Himmel der Oberkreide verdunkelt sich. Finde das Fragment vor dem Einschlag.",
+    "w13": "Nach dem Aussterben breiten sich Riesen Vögel und Säugetiere in Paläogenwäldern aus.",
+    "w14": "Neogene Grasländer reichen bis zum Horizont. Folge der Spur durch die Steppe.",
+    "w15": "Eis bedeckt das Pleistozän, Säbelzahnkatzen lauern auf der letzten Strecke.",
+    "w16": "Bei Star Carr verändert das Holozän die Landschaft. Schließe den Zeitriss."
   }
 }

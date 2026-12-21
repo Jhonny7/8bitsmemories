@@ -3,7 +3,7 @@ import { Capacitor } from "@capacitor/core";
 import { App as NativeApp } from "@capacitor/app";
 import { createGameRuntime } from "../game/runtime";
 import type { GameRuntime } from "../game/bridge";
-import { completeMission, isUnlocked, mergeProgress, MISSIONS, missionById, worldById } from "../game/catalog";
+import { completeMission, isUnlocked, mergeProgress, MISSIONS, missionById, progressForMission, worldById } from "../game/catalog";
 import type { GameResult, GameSnapshot, Mission, TemporalPower } from "../game/types";
 import { type Account, type Preferences, type Screen, type Sheet, type SyncState } from "../models/profile";
 import { loadProfile, saveProfile } from "../services/storage";
@@ -27,6 +27,10 @@ export function useDinoPresenter() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [storageError, setStorageError] = useState(false);
+  const [makerTest, setMakerTest] = useState(false);
+  const [makerDraftMission, setMakerDraftMission] = useState<Mission | null>(null);
+  const makerTestRef = useRef(false);
+  makerTestRef.current = makerTest;
   const [syncRetry, setSyncRetry] = useState(0);
   const [loadedAccount, setLoadedAccount] = useState("");
   const latest = useRef({ screen, sheet });
@@ -56,7 +60,7 @@ export function useDinoPresenter() {
       onResult(value) {
         setResult(value);
         setSheet("result");
-        if (value.won) setProfile((current) => ({ ...current, progress: completeMission(current.progress, value) }));
+        if (value.won && !makerTestRef.current) setProfile((current) => ({ ...current, progress: completeMission(current.progress, value) }));
         if (profileRef.current.preferences.vibration && navigator.vibrate) navigator.vibrate(value.won ? [70, 60, 70] : 130);
       }
     });
@@ -142,14 +146,42 @@ export function useDinoPresenter() {
     setSnapshot(null);
     setSheet(null);
     setResult(null);
+    setMakerTest(false);
+    setMakerDraftMission(null);
     setScreen("playing");
     void unlockAudio().catch(() => undefined);
     runtime.current?.start(next, current.preferences.difficulty);
     (document.activeElement as HTMLElement | null)?.blur();
   };
-  const nextMission = MISSIONS.find((entry) => isUnlocked(profile.progress, entry.id, profile.preferences.difficulty) && !profile.progress[String(entry.id)]?.[profile.preferences.difficulty]?.stars) || MISSIONS[MISSIONS.length - 1];
+  const testMakerMission = (draftMission: Mission) => {
+    input.release();
+    setMission(draftMission);
+    setSnapshot(null);
+    setResult(null);
+    setMakerTest(true);
+    setMakerDraftMission(draftMission);
+    setSheet(null);
+    setScreen("playing");
+    void unlockAudio().catch(() => undefined);
+    runtime.current?.start(draftMission, profileRef.current.preferences.difficulty);
+    (document.activeElement as HTMLElement | null)?.blur();
+  };
+  const addMakerCheckpoint = () => runtime.current?.addCheckpointAtPlayer() ?? null;
+  const jumpMakerCheckpoint = () => runtime.current?.jumpToNextCheckpoint() ?? false;
+  const returnToMaker = () => {
+    if (!makerTest) return;
+    input.release();
+    runtime.current?.menu(mission.world);
+    setMakerTest(false);
+    setScreen("menu");
+    setResult(null);
+    setSheet("maker");
+  };
+  const nextMission = MISSIONS.find((entry) => isUnlocked(profile.progress, entry.id, profile.preferences.difficulty) && !progressForMission(profile.progress, entry.id)?.[profile.preferences.difficulty]?.stars) || MISSIONS[MISSIONS.length - 1];
   const menu = () => {
     input.release();
+    setMakerTest(false);
+    setMakerDraftMission(null);
     setScreen("menu");
     setSheet(null);
     runtime.current?.menu(worldById(nextMission.world)?.id || 1);
@@ -162,6 +194,7 @@ export function useDinoPresenter() {
   const closeSheet = () => {
     if (busy || sheet === "delete") { if (!busy) setSheet("profile"); return; }
     if (screen === "playing" && sheet === "result") { menu(); return; }
+    if (sheet === "maker") setMakerDraftMission(null);
     if (screen === "playing") runtime.current?.pause(false);
     setSheet(null);
   };
@@ -226,10 +259,11 @@ export function useDinoPresenter() {
   };
 
   return {
-    profile, screen, sheet, mission, snapshot, result, sync, busy, message, storageError, nextMission,
+    profile, screen, sheet, mission, snapshot, result, sync, busy, message, storageError, nextMission, makerTest, makerDraftMission,
     metrics: campaignMetrics(profile.progress, profile.preferences.difficulty),
     input, attachRuntime, preferences, start, menu, enter, pause, openSheet, closeSheet,
-    register, restore, backup, deleteAccount, checkpoint, selectPower, retrySync: () => setSyncRetry((value) => value + 1)
+    register, restore, backup, deleteAccount, checkpoint, selectPower, testMakerMission, addMakerCheckpoint, jumpMakerCheckpoint, returnToMaker,
+    retrySync: () => setSyncRetry((value) => value + 1)
   };
 }
 

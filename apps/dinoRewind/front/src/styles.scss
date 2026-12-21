@@ -1318,6 +1318,115 @@ h3 {
   margin-top: 24px;
 }
 
+.maker-view {
+  display: grid;
+  gap: 12px;
+}
+
+.maker-section {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.maker-section h3 {
+  margin: 0 0 14px;
+  color: #e3c67e;
+  font-size: 0.9rem;
+}
+
+.maker-coordinate-row,
+.maker-platform-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.maker-coordinate-row label,
+.maker-platform-grid label {
+  display: grid;
+  gap: 6px;
+  color: #cbd4c2;
+  font-size: 0.7rem;
+}
+
+.maker-coordinate-row input,
+.maker-platform-grid input,
+.maker-platform-grid select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  color: var(--cream);
+  background: #0b232c;
+  border: 1px solid #476255;
+  border-radius: 6px;
+}
+
+.maker-coordinate-row .button {
+  grid-column: 1 / -1;
+}
+
+.maker-checkpoint-list {
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+}
+
+.maker-checkpoint-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 42px;
+  border-top: 1px solid #28443e;
+  color: #d9e3d3;
+  font-size: 0.7rem;
+}
+
+.maker-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.maker-actions .button:last-child {
+  grid-column: 1 / -1;
+}
+
+.maker-test-tools {
+  position: fixed;
+  z-index: 5;
+  top: max(64px, env(safe-area-inset-top));
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  transform: translateX(-50%);
+  border: 1px solid #849b77;
+  border-radius: 8px;
+  background: #08242eeF;
+  color: #e3c67e;
+  pointer-events: auto;
+  white-space: nowrap;
+}
+
+.maker-test-tools span {
+  padding: 0 6px;
+  font-size: 0.65rem;
+}
+
+.maker-test-tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  padding: 4px 7px;
+  border: 1px solid #49695b;
+  border-radius: 5px;
+  color: #eff4df;
+  font-size: 0.58rem;
+}
+
 .compact-note {
   font-size: 0.7rem;
 }
@@ -1985,6 +2094,20 @@ h3 {
 }
 
 @media (max-width: 560px) {
+  .maker-test-tools {
+    top: max(58px, env(safe-area-inset-top));
+    max-width: calc(100vw - 16px);
+    overflow-x: auto;
+  }
+
+  .maker-test-tools span {
+    display: none;
+  }
+
+  .maker-test-tools button {
+    font-size: 0.52rem;
+  }
+
   .menu-screen {
     padding-inline: max(16px, env(safe-area-inset-left));
   }

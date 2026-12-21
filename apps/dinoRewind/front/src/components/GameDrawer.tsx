@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useGame } from "../context/GameContext";
 import { GameIcon } from "./GameIcon";
 import { CampaignView, MuseumView, SettingsView, ProfileView, HelpView, PauseView, ResultView, DeleteView } from "../views/DrawerViews";
+import { MakerView } from "../views/MakerView";
 
 export function GameDrawer() {
   const game = useGame();
@@ -10,7 +11,7 @@ export function GameDrawer() {
   const titles = {
     missions: "campaign.title", museum: "museum.title", settings: "menu.settings", profile: "menu.profile",
     help: "menu.help", pause: "game.paused", result: game.result?.won ? "result.win" : "result.lose",
-    delete: game.profile.account ? "profile.delete" : "profile.clear"
+    delete: game.profile.account ? "profile.delete" : "profile.clear", maker: "maker.title"
   };
   return <SwipeableDrawer
     anchor="bottom"
@@ -19,7 +20,7 @@ export function GameDrawer() {
     onOpen={() => undefined}
     disableSwipeToOpen
     disableDiscovery
-    PaperProps={{ className: `game-drawer ${game.sheet === "missions" || game.sheet === "museum" ? "drawer-wide" : ""}`, role: "dialog", "aria-modal": true, "aria-labelledby": "drawer-title" }}
+    PaperProps={{ className: `game-drawer ${game.sheet === "missions" || game.sheet === "museum" || game.sheet === "maker" ? "drawer-wide" : ""}`, role: "dialog", "aria-modal": true, "aria-labelledby": "drawer-title" }}
   >
     <div className="drawer-grip" />
     <header className="drawer-header">
@@ -35,6 +36,7 @@ export function GameDrawer() {
       {game.sheet === "pause" && <PauseView />}
       {game.sheet === "result" && <ResultView />}
       {game.sheet === "delete" && <DeleteView />}
+      {game.sheet === "maker" && <MakerView />}
     </div>
   </SwipeableDrawer>;
 }

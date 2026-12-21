@@ -3,7 +3,7 @@ import i18n from "../i18n";
 import { playSound, setMusicScene } from "../services/audio";
 import { WORLDS, worldById } from "./catalog";
 import type { GameRuntime, RuntimeOptions } from "./bridge";
-import type { Difficulty, GameCommand, Mission } from "./types";
+import type { Difficulty, GameCommand, Mission, Point } from "./types";
 import { PixelArt } from "./pixelArt";
 import { pixelWordmark } from "./pixelWordmark";
 import { Simulation } from "./simulation";
@@ -96,7 +96,7 @@ export function createGameRuntime(host: HTMLElement, options: RuntimeOptions): G
     }
 
     create(data: { world?: number }): void {
-      const world = Math.max(1, Math.min(13, data.world ?? 1));
+      const world = Math.max(1, Math.min(16, data.world ?? 1));
       this.cameras.main.setBackgroundColor(WORLDS[world - 1].palette.sky);
       const texture = this.textures.get("world-backgrounds");
       if (texture.key !== "__MISSING") {
@@ -245,6 +245,18 @@ export function createGameRuntime(host: HTMLElement, options: RuntimeOptions): G
     resumeCheckpoint() {
       const scene = game.scene.getScene("MissionScene") as MissionScene | null;
       return scene?.resumeFromCheckpoint() ?? false;
+    },
+    addCheckpointAtPlayer() {
+      const scene = game.scene.getScene("MissionScene") as MissionScene | null;
+      const point = scene?.simulation?.addCheckpointAtPlayer() ?? null;
+      if (point && scene?.simulation) options.onSnapshot(scene.simulation.snapshot());
+      return point;
+    },
+    jumpToNextCheckpoint() {
+      const scene = game.scene.getScene("MissionScene") as MissionScene | null;
+      const jumped = scene?.simulation?.jumpToNextCheckpoint() ?? false;
+      if (jumped && scene?.simulation) options.onSnapshot(scene.simulation.snapshot());
+      return jumped;
     },
     destroy() {
       setMusicScene("silent");

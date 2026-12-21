@@ -14,7 +14,7 @@ export type Preferences = {
 export type Account = { id: string; alias: string; token: string };
 export type SavedProfile = { version: 1; progress: CampaignProgress; preferences: Preferences; account: Account | null };
 export type Screen = "boot" | "title" | "menu" | "playing";
-export type Sheet = "missions" | "museum" | "settings" | "profile" | "help" | "pause" | "result" | "delete" | null;
+export type Sheet = "missions" | "museum" | "settings" | "profile" | "help" | "pause" | "result" | "delete" | "maker" | null;
 export type SyncState = "local" | "syncing" | "synced" | "offline";
 
 export function detectLanguage(): Language {
@@ -36,7 +36,7 @@ export function validateProgress(input: unknown): CampaignProgress {
   if (!input || typeof input !== "object" || Array.isArray(input)) return {};
   const result: CampaignProgress = {};
   for (const [id, record] of Object.entries(input)) {
-    if (!/^([1-9]|[1-9][0-9]|100)$/.test(id) || !record || typeof record !== "object") continue;
+    if (!/^(?:[1-9]|[1-9][0-9]|100|10[1-9]|11[0-6])$/.test(id) || !record || typeof record !== "object") continue;
     for (const difficulty of ["adventure", "classic", "expert"] as const) {
       const value = (record as Record<string, unknown>)[difficulty];
       if (!value || typeof value !== "object") continue;

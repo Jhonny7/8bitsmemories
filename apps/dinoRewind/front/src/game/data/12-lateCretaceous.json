@@ -1,0 +1,1786 @@
+[
+  {
+    "id": 12,
+    "world": 12,
+    "worldKey": "lateCretaceous",
+    "missionNumber": 1,
+    "nameKey": "missions.m12.name",
+    "objectiveKey": "missions.m12.objective",
+    "design": "beach@180+650 > tracks@830+680 > garden@1510+650 > herd@180+800 > ridge@980+610 > herd@1590+660 > mud@180+630 > logs@810+720 > channelR@1530+690 > fall@180+660 > ridge@840+650 > shade@1490+710 > fall@180+720 > crumble@900+610 > lava@1510+720 > locks3@180+790 > cave@970+610 > ridge@1580+650 > crumble@180+730 > fall@910+700 > gap@1610+670 > shade@180+640 > fall@820+700",
+    "region": "Hell Creek, Laramidia",
+    "ageMa": 66.1,
+    "timeLimit": 300,
+    "timeCap": 360,
+    "medalTime": 60,
+    "width": 20370,
+    "groundY": 240,
+    "playerStart": {
+      "x": 60,
+      "y": 228
+    },
+    "goal": {
+      "x": 20305,
+      "y": 220
+    },
+    "weather": "ash",
+    "wind": 0,
+    "chase": null,
+    "waterLevel": null,
+    "power": "dash",
+    "powers": null,
+    "platforms": [
+      {
+        "id": "s1-p1",
+        "x": 297,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s1-p2",
+        "x": 486,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s1-p3",
+        "x": 635,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s1-p4",
+        "x": 952,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s1-p5",
+        "x": 1150,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s1-p6",
+        "x": 1306,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s1-p7",
+        "x": 1627,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s1-p8",
+        "x": 1816,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s1-p9",
+        "x": 1965,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s1-p10",
+        "x": 0,
+        "y": 240,
+        "w": 1238,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s1-p11",
+        "x": 1314,
+        "y": 240,
+        "w": 586,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s1-p12",
+        "x": 1976,
+        "y": 240,
+        "w": 604,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s2-p1",
+        "x": 2820,
+        "y": 204,
+        "w": 130,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s2-p2",
+        "x": 3037,
+        "y": 204,
+        "w": 130,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s2-p3",
+        "x": 3253,
+        "y": 204,
+        "w": 130,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s2-p4",
+        "x": 3595,
+        "y": 208,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s2-p5",
+        "x": 3712,
+        "y": 176,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s2-p6",
+        "x": 3830,
+        "y": 144,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s2-p7",
+        "x": 3948,
+        "y": 176,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s2-p8",
+        "x": 4065,
+        "y": 208,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s2-p9",
+        "x": 4230,
+        "y": 204,
+        "w": 130,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s2-p10",
+        "x": 4400,
+        "y": 204,
+        "w": 130,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s2-p11",
+        "x": 4570,
+        "y": 204,
+        "w": 130,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s2-p12",
+        "x": 2580,
+        "y": 240,
+        "w": 1105,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s2-p13",
+        "x": 4045,
+        "y": 240,
+        "w": 1205,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s3-p1",
+        "x": 5543,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "s3-p2",
+        "x": 5726,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "s3-p3",
+        "x": 5871,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "s3-p4",
+        "x": 6115,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "s3-p5",
+        "x": 6229,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "moving",
+        "surface": "wood",
+        "motion": {
+          "axis": "y",
+          "distance": 12,
+          "period": 3.8,
+          "phase": 0.6
+        }
+      },
+      {
+        "id": "s3-p6",
+        "x": 6343,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "s3-p7",
+        "x": 6457,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "moving",
+        "surface": "wood",
+        "motion": {
+          "axis": "y",
+          "distance": 12,
+          "period": 4.4,
+          "phase": 1.7999999999999998
+        }
+      },
+      {
+        "id": "s3-p8",
+        "x": 6571,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "wood"
+      },
+      {
+        "id": "s3-p9",
+        "x": 6685,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "moving",
+        "surface": "wood",
+        "motion": {
+          "axis": "y",
+          "distance": 12,
+          "period": 5.0,
+          "phase": 3.0
+        }
+      },
+      {
+        "id": "s3-p10",
+        "x": 6835,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "s3-p11",
+        "x": 7012,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "s3-p12",
+        "x": 7188,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "s3-p13",
+        "x": 7365,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "mud"
+      },
+      {
+        "id": "s3-p14",
+        "x": 5250,
+        "y": 240,
+        "w": 558,
+        "h": 30,
+        "kind": "solid",
+        "surface": "mud"
+      },
+      {
+        "id": "s3-p15",
+        "x": 5884,
+        "y": 240,
+        "w": 256,
+        "h": 30,
+        "kind": "solid",
+        "surface": "mud"
+      },
+      {
+        "id": "s3-p16",
+        "x": 6710,
+        "y": 240,
+        "w": 1180,
+        "h": 30,
+        "kind": "solid",
+        "surface": "mud"
+      },
+      {
+        "id": "s4-p1",
+        "x": 8105,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s4-p2",
+        "x": 8238,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s4-p3",
+        "x": 8370,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s4-p4",
+        "x": 8502,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s4-p5",
+        "x": 8765,
+        "y": 208,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s4-p6",
+        "x": 8892,
+        "y": 176,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s4-p7",
+        "x": 9020,
+        "y": 144,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s4-p8",
+        "x": 9148,
+        "y": 176,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s4-p9",
+        "x": 9275,
+        "y": 208,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s4-p10",
+        "x": 9508,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s4-p11",
+        "x": 9714,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s4-p12",
+        "x": 9877,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s4-p13",
+        "x": 9451,
+        "y": 146,
+        "w": 199,
+        "h": 16,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s4-p14",
+        "x": 9813,
+        "y": 145,
+        "w": 170,
+        "h": 16,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s4-p15",
+        "x": 7890,
+        "y": 240,
+        "w": 965,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s4-p16",
+        "x": 9255,
+        "y": 240,
+        "w": 551,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s4-p17",
+        "x": 9882,
+        "y": 240,
+        "w": 628,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s5-p1",
+        "x": 10725,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s5-p2",
+        "x": 10872,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s5-p3",
+        "x": 11020,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s5-p4",
+        "x": 11168,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s5-p5",
+        "x": 11465,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "s5-p6",
+        "x": 11580,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "s5-p7",
+        "x": 11695,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "s5-p8",
+        "x": 11810,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "s5-p9",
+        "x": 11925,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "s5-p10",
+        "x": 12075,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s5-p11",
+        "x": 12189,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s5-p12",
+        "x": 12303,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s5-p13",
+        "x": 12417,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s5-p14",
+        "x": 12531,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s5-p15",
+        "x": 12645,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s5-p16",
+        "x": 10510,
+        "y": 240,
+        "w": 980,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s5-p17",
+        "x": 11950,
+        "y": 240,
+        "w": 150,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s5-p18",
+        "x": 12670,
+        "y": 240,
+        "w": 490,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s6-p1",
+        "x": 13574,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s6-p2",
+        "x": 13420,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s6-p3",
+        "x": 13610,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s6-p4",
+        "x": 13800,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s6-p5",
+        "x": 14190,
+        "y": 142,
+        "w": 201,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s6-p6",
+        "x": 14490,
+        "y": 92,
+        "w": 171,
+        "h": 18,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s6-p7",
+        "x": 14331,
+        "y": 208,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s6-p8",
+        "x": 14413,
+        "y": 176,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s6-p9",
+        "x": 14495,
+        "y": 144,
+        "w": 96,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s6-p10",
+        "x": 14775,
+        "y": 208,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s6-p11",
+        "x": 14902,
+        "y": 176,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s6-p12",
+        "x": 15030,
+        "y": 144,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s6-p13",
+        "x": 15158,
+        "y": 176,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s6-p14",
+        "x": 15285,
+        "y": 208,
+        "w": 90,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s6-p15",
+        "x": 13160,
+        "y": 240,
+        "w": 1705,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s6-p16",
+        "x": 15265,
+        "y": 240,
+        "w": 545,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s7-p1",
+        "x": 16045,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "s7-p2",
+        "x": 16161,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "s7-p3",
+        "x": 16277,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "s7-p4",
+        "x": 16393,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "s7-p5",
+        "x": 16509,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "s7-p6",
+        "x": 16625,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "crumble",
+        "surface": "rock",
+        "delay": 1.1
+      },
+      {
+        "id": "s7-p7",
+        "x": 16755,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s7-p8",
+        "x": 16898,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s7-p9",
+        "x": 17040,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s7-p10",
+        "x": 17182,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s7-p11",
+        "x": 17475,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s7-p12",
+        "x": 17605,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s7-p13",
+        "x": 17735,
+        "y": 190,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s7-p14",
+        "x": 17865,
+        "y": 222,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s7-p15",
+        "x": 17995,
+        "y": 206,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s7-p16",
+        "x": 15810,
+        "y": 240,
+        "w": 260,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s7-p17",
+        "x": 16650,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s7-p18",
+        "x": 18020,
+        "y": 240,
+        "w": 490,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s8-p1",
+        "x": 18805,
+        "y": 208,
+        "w": 110,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s8-p2",
+        "x": 18991,
+        "y": 174,
+        "w": 125,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s8-p3",
+        "x": 19138,
+        "y": 205,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s8-p4",
+        "x": 18754,
+        "y": 146,
+        "w": 179,
+        "h": 16,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s8-p5",
+        "x": 19080,
+        "y": 145,
+        "w": 154,
+        "h": 16,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s8-p6",
+        "x": 19365,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s8-p7",
+        "x": 19508,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s8-p8",
+        "x": 19650,
+        "y": 208,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s8-p9",
+        "x": 19792,
+        "y": 176,
+        "w": 100,
+        "h": 12,
+        "kind": "oneWay",
+        "surface": "rock"
+      },
+      {
+        "id": "s8-p10",
+        "x": 18510,
+        "y": 240,
+        "w": 564,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "s8-p11",
+        "x": 19150,
+        "y": 240,
+        "w": 1220,
+        "h": 30,
+        "kind": "solid",
+        "surface": "rock"
+      }
+    ],
+    "enemies": [
+      {
+        "id": "s1-e1",
+        "x": 1347,
+        "y": 226,
+        "species": "ankylosaurus",
+        "kind": "walker",
+        "patrol": 65,
+        "speed": 18,
+        "period": 3.3,
+        "harmless": true
+      },
+      {
+        "id": "s2-e1",
+        "x": 2910,
+        "y": 226,
+        "species": "ankylosaurus",
+        "kind": "walker",
+        "patrol": 50,
+        "speed": 22,
+        "period": 3.3,
+        "harmless": true
+      },
+      {
+        "id": "s2-e2",
+        "x": 3123,
+        "y": 226,
+        "species": "ankylosaurus",
+        "kind": "walker",
+        "patrol": 50,
+        "speed": 22,
+        "period": 3.6999999999999997,
+        "harmless": true
+      },
+      {
+        "id": "s2-e3",
+        "x": 3337,
+        "y": 226,
+        "species": "ankylosaurus",
+        "kind": "walker",
+        "patrol": 50,
+        "speed": 22,
+        "period": 4.1,
+        "harmless": true
+      },
+      {
+        "id": "s2-e4",
+        "x": 3987,
+        "y": 226,
+        "species": "triceratops",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 36,
+        "period": 3.3,
+        "harmless": false
+      },
+      {
+        "id": "s2-e5",
+        "x": 4320,
+        "y": 226,
+        "species": "ankylosaurus",
+        "kind": "walker",
+        "patrol": 50,
+        "speed": 22,
+        "period": 3.6999999999999997,
+        "harmless": true
+      },
+      {
+        "id": "s2-e6",
+        "x": 4487,
+        "y": 226,
+        "species": "ankylosaurus",
+        "kind": "walker",
+        "patrol": 50,
+        "speed": 22,
+        "period": 4.1,
+        "harmless": true
+      },
+      {
+        "id": "s2-e7",
+        "x": 4653,
+        "y": 226,
+        "species": "ankylosaurus",
+        "kind": "walker",
+        "patrol": 50,
+        "speed": 22,
+        "period": 3.3,
+        "harmless": true
+      },
+      {
+        "id": "s3-e1",
+        "x": 6564,
+        "y": 226,
+        "species": "triceratops",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 36,
+        "period": 3.3,
+        "harmless": false
+      },
+      {
+        "id": "s4-e1",
+        "x": 9185,
+        "y": 226,
+        "species": "triceratops",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 36,
+        "period": 3.3,
+        "harmless": false
+      },
+      {
+        "id": "s5-e1",
+        "x": 11837,
+        "y": 226,
+        "species": "triceratops",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 36,
+        "period": 3.3,
+        "harmless": false
+      },
+      {
+        "id": "s6-e1",
+        "x": 14557,
+        "y": 226,
+        "species": "triceratops",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 36,
+        "period": 3.3,
+        "harmless": false
+      },
+      {
+        "id": "s7-e1",
+        "x": 17210,
+        "y": 226,
+        "species": "triceratops",
+        "kind": "walker",
+        "patrol": 55,
+        "speed": 36,
+        "period": 3.3,
+        "harmless": false
+      }
+    ],
+    "hazards": [
+      {
+        "id": "s4-h1",
+        "x": 8210,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.1,
+        "phase": 0.0
+      },
+      {
+        "id": "s4-h2",
+        "x": 8357,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.5,
+        "phase": 0.8
+      },
+      {
+        "id": "s4-h3",
+        "x": 8503,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.8999999999999995,
+        "phase": 1.6
+      },
+      {
+        "id": "s5-h1",
+        "x": 10830,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.1,
+        "phase": 0.0
+      },
+      {
+        "id": "s5-h2",
+        "x": 10997,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.5,
+        "phase": 0.8
+      },
+      {
+        "id": "s5-h3",
+        "x": 11163,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.8999999999999995,
+        "phase": 1.6
+      },
+      {
+        "id": "s5-h4",
+        "x": 12100,
+        "y": 258,
+        "w": 570,
+        "h": 12,
+        "kind": "lava",
+        "period": 1,
+        "phase": 0
+      },
+      {
+        "id": "s7-h1",
+        "x": 16860,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.1,
+        "phase": 0.0
+      },
+      {
+        "id": "s7-h2",
+        "x": 17020,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.5,
+        "phase": 0.8
+      },
+      {
+        "id": "s7-h3",
+        "x": 17180,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.8999999999999995,
+        "phase": 1.6
+      },
+      {
+        "id": "s8-h1",
+        "x": 19470,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.1,
+        "phase": 0.0
+      },
+      {
+        "id": "s8-h2",
+        "x": 19630,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.5,
+        "phase": 0.8
+      },
+      {
+        "id": "s8-h3",
+        "x": 19790,
+        "y": 32,
+        "w": 26,
+        "h": 205,
+        "kind": "falling",
+        "period": 4.8999999999999995,
+        "phase": 1.6
+      }
+    ],
+    "waters": [
+      {
+        "x": 6140,
+        "y": 195,
+        "w": 570,
+        "h": 45,
+        "currentX": 10,
+        "currentY": 0
+      },
+      {
+        "x": 6780,
+        "y": 166,
+        "w": 690,
+        "h": 74,
+        "currentX": 38,
+        "currentY": 0
+      }
+    ],
+    "airPockets": [
+      {
+        "x": 6820,
+        "y": 88,
+        "w": 120,
+        "h": 76
+      },
+      {
+        "x": 7310,
+        "y": 88,
+        "w": 110,
+        "h": 76
+      }
+    ],
+    "collectibles": [
+      {
+        "id": "s1-c4",
+        "x": 564,
+        "y": 154,
+        "kind": "clock5"
+      },
+      {
+        "id": "s1-c5",
+        "x": 2300,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "s1-c6",
+        "x": 125,
+        "y": 215,
+        "kind": "shield"
+      },
+      {
+        "id": "s2-c4",
+        "x": 3110,
+        "y": 184,
+        "kind": "clock5"
+      },
+      {
+        "id": "s2-c5",
+        "x": 4970,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "s2-c6",
+        "x": 2705,
+        "y": 215,
+        "kind": "shield"
+      },
+      {
+        "id": "s3-c4",
+        "x": 5804,
+        "y": 154,
+        "kind": "clock5"
+      },
+      {
+        "id": "s3-c5",
+        "x": 7610,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "s3-c6",
+        "x": 5375,
+        "y": 215,
+        "kind": "shield"
+      },
+      {
+        "id": "s4-c4",
+        "x": 8300,
+        "y": 156,
+        "kind": "clock5"
+      },
+      {
+        "id": "s4-c5",
+        "x": 10230,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "s4-c6",
+        "x": 8015,
+        "y": 215,
+        "kind": "shield"
+      },
+      {
+        "id": "s5-c4",
+        "x": 10936,
+        "y": 156,
+        "kind": "clock5"
+      },
+      {
+        "id": "s5-c5",
+        "x": 12880,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "s5-c6",
+        "x": 10635,
+        "y": 215,
+        "kind": "shield"
+      },
+      {
+        "id": "s6-c4",
+        "x": 13673,
+        "y": 156,
+        "kind": "clock5"
+      },
+      {
+        "id": "s6-c5",
+        "x": 15530,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "s6-c6",
+        "x": 13285,
+        "y": 215,
+        "kind": "shield"
+      },
+      {
+        "id": "s7-c4",
+        "x": 16456,
+        "y": 202,
+        "kind": "clock5"
+      },
+      {
+        "id": "s7-c5",
+        "x": 18230,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "s7-c6",
+        "x": 15935,
+        "y": 215,
+        "kind": "shield"
+      },
+      {
+        "id": "s8-c4",
+        "x": 19069,
+        "y": 154,
+        "kind": "clock5"
+      },
+      {
+        "id": "s8-c5",
+        "x": 20090,
+        "y": 216,
+        "kind": "energy"
+      },
+      {
+        "id": "s8-c6",
+        "x": 18635,
+        "y": 215,
+        "kind": "shield"
+      },
+      {
+        "id": "f1",
+        "kind": "fossil",
+        "x": 4074,
+        "y": 228
+      },
+      {
+        "id": "f2",
+        "kind": "fossil",
+        "x": 10185,
+        "y": 228
+      },
+      {
+        "id": "f3",
+        "kind": "fossil",
+        "x": 16050,
+        "y": 228
+      }
+    ],
+    "switches": [
+      {
+        "id": "s6-s1",
+        "x": 13395,
+        "y": 214,
+        "w": 26,
+        "h": 26,
+        "kind": "touch"
+      },
+      {
+        "id": "s6-s2",
+        "x": 13598,
+        "y": 182,
+        "w": 26,
+        "h": 26,
+        "kind": "pressure"
+      },
+      {
+        "id": "s6-s3",
+        "x": 13802,
+        "y": 214,
+        "w": 26,
+        "h": 26,
+        "kind": "attack"
+      },
+      {
+        "id": "s8-s1",
+        "x": 18956,
+        "y": 214,
+        "w": 26,
+        "h": 26,
+        "kind": "touch"
+      },
+      {
+        "id": "s8-s2",
+        "x": 19403,
+        "y": 182,
+        "w": 26,
+        "h": 26,
+        "kind": "attack"
+      },
+      {
+        "id": "s8-s3",
+        "x": 19831,
+        "y": 150,
+        "w": 26,
+        "h": 26,
+        "kind": "pressure"
+      }
+    ],
+    "mechanisms": [
+      {
+        "id": "s6-g1",
+        "x": 14060,
+        "y": 174,
+        "w": 24,
+        "h": 66,
+        "kind": "gate",
+        "switchIds": [
+          "s6-s1",
+          "s6-s2",
+          "s6-s3"
+        ]
+      },
+      {
+        "id": "s8-coreGate",
+        "x": 20210,
+        "y": 162,
+        "w": 22,
+        "h": 78,
+        "kind": "gate",
+        "switchIds": [
+          "s8-s1",
+          "s8-s2",
+          "s8-s3"
+        ]
+      }
+    ],
+    "checkpoints": [
+      {
+        "x": 1344,
+        "y": 228
+      },
+      {
+        "x": 2640,
+        "y": 228
+      },
+      {
+        "x": 3655,
+        "y": 228
+      },
+      {
+        "x": 5310,
+        "y": 228
+      },
+      {
+        "x": 6110,
+        "y": 228
+      },
+      {
+        "x": 7950,
+        "y": 228
+      },
+      {
+        "x": 9285,
+        "y": 228
+      },
+      {
+        "x": 10570,
+        "y": 228
+      },
+      {
+        "x": 11980,
+        "y": 228
+      },
+      {
+        "x": 13220,
+        "y": 228
+      },
+      {
+        "x": 14432,
+        "y": 228
+      },
+      {
+        "x": 15870,
+        "y": 228
+      },
+      {
+        "x": 17106,
+        "y": 228
+      },
+      {
+        "x": 18570,
+        "y": 228
+      }
+    ],
+    "boss": {
+      "kind": "trex",
+      "x": 19950,
+      "y": 214,
+      "health": 6,
+      "arenaStart": 18670,
+      "arenaEnd": 20190,
+      "period": 4.0,
+      "switchIds": [
+        "s8-s1",
+        "s8-s2",
+        "s8-s3"
+      ]
+    },
+    "movables": [],
+    "breakables": [
+      {
+        "id": "s2-b1",
+        "kind": "rock",
+        "x": 2745,
+        "y": 216,
+        "w": 24,
+        "h": 24
+      }
+    ]
+  }
+]

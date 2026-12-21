@@ -1,0 +1,71 @@
+# Progreso Dino Rewind
+
+## Estado general
+
+Implementación del frontend web/Capacitor rediseñada a 16 misiones largas en 16 mundos, con simulación determinista, combate direccional, mecanismos, rompibles, bloques movibles, jefes, checkpoints, poderes, museo, campaña por actos, internacionalización completa y backend NestJS de identidad/progreso. Los proyectos nativos Android e iOS están generados y sincronizados.
+
+## Evidencia ejecutada (21 de diciembre de 2026)
+
+- `front npm test`: **28 pruebas, 28 correctas, 0 fallidas** con Vite 6.4.6 SSR y Node 22. Incluye catálogo de 100 misiones, 13 mundos, validación de datos opcionales y malformados, paridad de claves de los 7 idiomas de interfaz y juego, métricas de campaña con núcleos perfectos, determinismo, física, superficies, salto, checkpoints, combate con mordida/coletazo, rompibles, interruptores de presión, selección de poder, jefes, oxígeno y ejecución de las 100 misiones.
+- `front npm install --ignore-scripts`: dependencias instaladas localmente en `front/node_modules` desde `package.json`, `vendor/common-lib-1.1.74.tgz` y registro npm; se generó `package-lock.json` local. Se eliminaron enlaces simbólicos previos a `delivery_aldama` que provocaban 403 de Vite al servir `CommonLib.css` fuera de la raíz del proyecto.
+- `front npm run build`: correcto. `tsc -b` sin errores y Vite generó `dist/` (531 módulos).
+- Servidor Vite de comprobación en puerto alterno: `/` y `/node_modules/common-lib/build/CommonLib.css` respondieron HTTP 200.
+- `src/main.tsx`: en desarrollo desregistra service workers heredados y limpia Cache Storage al iniciar, evitando que un `sw.js` antiguo de otra app en `localhost:5173` intercepte peticiones.
+- `npx cap add android`: correcto; proyecto Android creado y assets copiados.
+- `npx cap add ios`: correcto; proyecto Xcode creado, assets copiados y dependencias CocoaPods actualizadas.
+- `npx cap sync`: correcto tras la compilación final.
+- JSON de misiones y locales parseados correctamente antes de las pruebas.
+- Backend: el validador de progreso ahora conserva IDs históricos 1–100 y acepta los IDs nuevos 101–116. No se conectó a base de datos.
+
+No se ejecutaron pruebas unitarias, compilaciones nativas, pruebas en dispositivos o partidas humanas; la duración real de cuatro a cinco minutos por misión no está verificada. Tampoco se conectó ni escribió PostgreSQL. No se ejecutaron comandos Git.
+
+## Cambios implementados en esta ronda
+
+- Contratos: `Breakable`, `Mission.breakables`, `Mission.movables`, `PlayerState.maxHealth`, `PlayerState.attackKind`, `GameSnapshot.difficulty` y sonido `break`.
+- Simulación: salud por dificultad, mordida/coletazo con `attackBox`, rompibles como bloqueadores destruibles, presión activada por jugador o bloque movible, patrones de jefe, checkpoint que restaura salud y estado, selección de poder.
+- Datos: rompibles añadidos a misiones 10, 34, 50, 55, 70, 90 y 100; bloques movibles a misiones 59 y 100.
+- Catálogo: validación condicional de `movables` y `breakables` opcionales, y validación completa de `powers` cuando existe.
+- Presentación: barra de jefe, medidores de energía/oxígeno, selector de poder, campaña en 3 actos, museo ampliado, resultado con récord/checkpoint/final secreto, ayudas en Aventura.
+- i18n: nuevas claves en los 7 idiomas y textos narrativos `story.w1..w13`.
+- Pruebas nuevas de i18n, métricas, salud, checkpoint, combate, rompibles, presión, poderes y validación de datos opcionales.
+- Documentación: creados `001-architecture.md`, `003-frontend.md` y este `004-progress.md`; actualizados README y trazabilidad de campaña.
+
+## Archivos principales tocados
+
+- `front/src/game/types.ts`, `catalog.ts`, `simulation.ts`, `pixelArt.ts`
+- `front/src/models/campaignMetrics.ts`
+- `front/src/services/audio.ts`
+- `front/src/presenters/useDinoPresenter.ts`
+- `front/src/views/GameView.tsx`, `DrawerViews.tsx`
+- `front/src/main.tsx` (limpieza de service workers legados en desarrollo)
+- `front/src/styles.scss`
+- `front/package-lock.json` (instalación local reproducible)
+- `front/src/i18n/{es,en,pt,de,ja,zh,hi}.json`
+- `front/src/game/locales/{es,en,pt,de,ja,zh,hi}.json`
+- `front/src/game/data/*.json` en las misiones indicadas
+- `front/tests/catalog.test.ts`, `front/tests/game.test.ts`
+- `front/android/`, `front/ios/` (generados por Capacitor)
+
+## Pendientes y riesgos
+
+- Sin compilación Gradle/Xcode ni firma de tienda; requiere SDK, certificados y credenciales externas.
+- Recursos visuales definitivos de icono/splash en `front/resources/` aún no definidos.
+- El balance de tiempos, medallas, jefes y dificultad necesita partidas humanas y ajuste de datos si corresponde.
+- Los desbloqueos cosméticos no tienen catálogo ni requisitos concretos en el GDD; las recompensas narrativas sí están implementadas. Confirmar con producto antes de añadirlos.
+- El backend no se ha probado contra PostgreSQL real; la concurrencia, sincronización entre dispositivos y despliegue requieren un entorno autorizado.
+- El smoke CSP/CDP `tests/browser.mjs` no se ejecutó en esta ronda; requiere servidor Vite y Chrome con depuración remota.
+
+## Próximos pasos
+
+1. Abrir `front/android` y `front/ios` en Android Studio/Xcode, ejecutar en simulador/dispositivo y corregir detalles visuales o nativos.
+2. Hacer una pasada humana de las 16 misiones, especialmente jefes, checkpoints y el final secreto.
+3. Preparar un entorno de staging con PostgreSQL y aplicar SQL solo tras autorización; probar registro, sincronización y eliminación de cuenta.
+4. Definir arte final de iconos/splash y firma de builds.
+
+## Cambio de estrategia de campaña y Maker
+
+- Campaña JSON consolidada a 16 misiones/épocas: se añadieron Ediacárico, Cretácico medio y Holoceno; cada misión agrupa las secciones previas de su mundo y tiene un reloj inicial de 300 s y múltiples checkpoints.
+- El progreso legado 1–100 se convierte en récords agrupados por mundo; la campaña nueva usa claves 101–116 para conservar las partidas remotas sin colisiones. El backend acepta ambas bandas de claves.
+- Maker local: borradores validados, control de longitud/reloj, edición de plataformas y checkpoints, exportación JSON, prueba sin afectar progreso y controles de checkpoint durante el juego.
+- Build actual: `npm run build` completó TypeScript y Vite.
+- Pendiente: partidas humanas para comprobar que cada recorrido dura al menos 4–5 minutos; la configuración del reloj es 300 s pero no demuestra ese tiempo de finalización. Ejecutar la suite ajustada a la campaña de 16 niveles.

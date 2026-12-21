@@ -163,6 +163,36 @@ export class Simulation {
     return true;
   }
 
+  addCheckpointAtPlayer(): Point | null {
+    if (this.phase !== "playing" || !this.player.grounded) return null;
+    const support = this.mission.platforms.find((platform) => platform.id === this.standingPlatform);
+    if (!support || (support.kind !== "solid" && support.kind !== "oneWay")) return null;
+    const point = {
+      x: Math.round(clamp(this.player.x, 40, this.mission.width - 40)),
+      y: Math.round(this.player.y),
+    };
+    if (this.mission.checkpoints.some((checkpoint) => Math.abs(checkpoint.x - point.x) < 48)) return null;
+    this.mission.checkpoints.push(point);
+    this.checkpoint = this.mission.checkpoints.length;
+    return point;
+  }
+
+  jumpToNextCheckpoint(): boolean {
+    if (this.phase !== "playing" || this.mission.checkpoints.length === 0) return false;
+    const index = this.checkpoint % this.mission.checkpoints.length;
+    const point = this.mission.checkpoints[index];
+    this.player.x = point.x;
+    this.player.y = point.y;
+    this.player.vx = 0;
+    this.player.vy = 0;
+    this.player.grounded = true;
+    this.player.pose = "idle";
+    this.standingPlatform = null;
+    this.checkpoint = index + 1;
+    this.clearInput();
+    return true;
+  }
+
   clearInput(): void {
     this.input = { axis: 0, vertical: 0, jump: false, attack: false, power: false };
     this.lastInput = { ...this.input };

@@ -5,20 +5,21 @@
     "eyebrow": "Uma viagem pelo tempo profundo",
     "start": "PRESSIONE PARA COMEÇAR",
     "loading": "Preparando a máquina do tempo…",
-    "chapter": "CAPÍTULO {{number}} / 13",
+    "chapter": "CAPÍTULO {{number}} / 16",
     "guest": "Viajante do tempo",
     "back": "Voltar",
     "close": "Fechar",
     "cancel": "Cancelar",
     "confirm": "Confirmar",
-    "retry": "Tentar novamente"
+    "retry": "Tentar novamente",
+    "missions": "16 missões · 16 épocas"
   },
   "menu": {
     "title": "Sua próxima aventura",
     "subtitle": "Um pequeno dinossauro. 541 milhões de anos para descobrir.",
     "continue": "Continuar jornada",
     "campaign": "Campanha",
-    "missions": "100 missões · 13 mundos",
+    "missions": "16 missões · 16 mundos",
     "museum": "Fossilário",
     "collection": "Descubra a vida antiga",
     "settings": "Configurações",
@@ -41,9 +42,22 @@
     "keeps": "Seus recordes são mantidos ao jogar novamente.",
     "best": "Recorde: {{seconds}} s",
     "acts": {
-      "1": { "title": "Ato I · Paleozoico", "subtitle": "A vida conquista o oceano e depois a terra." },
-      "2": { "title": "Ato II · Mesozoico", "subtitle": "A era dos dinossauros e dos grandes répteis." },
-      "3": { "title": "Ato III · Cenozoico", "subtitle": "Os mamíferos herdam um mundo em mudança." }
+      "1": {
+        "title": "Ato I · Paleozoico",
+        "subtitle": "A vida conquista o oceano e depois a terra."
+      },
+      "2": {
+        "title": "Ato II · Mesozoico",
+        "subtitle": "A era dos dinossauros e dos grandes répteis."
+      },
+      "3": {
+        "title": "Ato III · Cenozoico",
+        "subtitle": "Os mamíferos herdam um mundo em mudança."
+      },
+      "4": {
+        "title": "O Mundo Recente",
+        "subtitle": "A última jornada de Chrono"
+      }
     }
   },
   "museum": {
@@ -56,65 +70,79 @@
     "dietLabel": "Dieta",
     "traitsLabel": "Características",
     "location": {
-      "1": "Folhelhos de Burgess, Canadá",
-      "2": "Depósitos do mar Báltico",
-      "3": "Escócia e Nova York",
-      "4": "Folhelhos de Cleveland, Ohio",
-      "5": "Florestas de carvão da Europa",
-      "6": "Rússia e África do Sul",
-      "7": "Sudoeste dos EUA",
-      "8": "Oeste dos EUA e Portugal",
-      "9": "Utah, EUA",
-      "10": "Oeste da América do Norte",
-      "11": "Europa",
-      "12": "Patagônia, Argentina",
-      "13": "América do Norte e do Sul"
+      "1": "Depósitos fósseis de Ediacara",
+      "2": "Folhelhos de Burgess, Canadá",
+      "3": "Depósitos do mar Báltico",
+      "4": "Escócia e Nova York",
+      "5": "Folhelhos de Cleveland, Ohio",
+      "6": "Florestas de carvão da Europa",
+      "7": "Rússia e África do Sul",
+      "8": "Sudoeste dos EUA",
+      "9": "Oeste dos EUA e Portugal",
+      "10": "Utah, EUA",
+      "11": "Depósitos fósseis de Ediacara",
+      "12": "Oeste da América do Norte",
+      "13": "Europa",
+      "14": "Patagônia, Argentina",
+      "15": "América do Norte e do Sul",
+      "16": "Depósitos fósseis de Ediacara"
     },
     "diet": {
-      "1": "Carnívoro",
+      "1": "Sem dieta designada",
       "2": "Carnívoro",
       "3": "Carnívoro",
       "4": "Carnívoro",
-      "5": "Herbívoro",
-      "6": "Carnívoro",
+      "5": "Carnívoro",
+      "6": "Herbívoro",
       "7": "Carnívoro",
       "8": "Carnívoro",
       "9": "Carnívoro",
       "10": "Carnívoro",
-      "11": "Herbívoro",
+      "11": "Sem dieta designada",
       "12": "Carnívoro",
-      "13": "Carnívoro"
+      "13": "Herbívoro",
+      "14": "Carnívoro",
+      "15": "Carnívoro",
+      "16": "Sem dieta designada"
     },
     "traits": {
-      "1": "Olhos grandes e apêndices frontais preênseis",
-      "2": "Concha reta com câmaras",
-      "3": "Artrópode aquático blindado com pinças",
-      "4": "Armadura óssea e placas cortantes na mandíbula",
-      "5": "Parente gigante das centopeias",
-      "6": "Presas em forma de sabre",
-      "7": "Parente terrestre dos crocodilos",
-      "8": "Grande terópode de três dedos",
-      "9": "Corpo emplumado e garra curva erguida",
-      "10": "Mandíbula enorme e braços minúsculos",
-      "11": "Grande ave não voadora de bico robusto",
-      "12": "Ave não voadora alta de bico em gancho",
-      "13": "Longos caninos de sabre e membros anteriores poderosos"
+      "1": "Fauna pendente de revisão",
+      "2": "Olhos grandes e apêndices frontais preênseis",
+      "3": "Concha reta com câmaras",
+      "4": "Artrópode aquático blindado com pinças",
+      "5": "Armadura óssea e placas cortantes na mandíbula",
+      "6": "Parente gigante das centopeias",
+      "7": "Presas em forma de sabre",
+      "8": "Parente terrestre dos crocodilos",
+      "9": "Grande terópode de três dedos",
+      "10": "Corpo emplumado e garra curva erguida",
+      "11": "Fauna pendente de revisão",
+      "12": "Mandíbula enorme e braços minúsculos",
+      "13": "Grande ave não voadora de bico robusto",
+      "14": "Ave não voadora alta de bico em gancho",
+      "15": "Longos caninos de sabre e membros anteriores poderosos",
+      "16": "Fauna pendente de revisão"
     },
     "facts": {
-      "1": "Anomalocaris era um radiodonte nadador dos mares cambrianos. Seus apêndices frontais e grandes olhos ajudavam a achar alimento; não era um dinossauro.",
-      "2": "Cefalópodes ortocônicos tinham conchas retas com câmaras. Muitos caçavam nos mares ordovicianos, muito antes dos dinossauros.",
-      "3": "Pterygotus era um euriptérido, um artrópode aquático extinto. Seus apêndices de captura não eram a cauda venenosa de um escorpião.",
-      "4": "Dunkleosteus era um peixe placodermo do Devoniano tardio. Placas ósseas afiadas formavam as bordas cortantes de suas mandíbulas.",
-      "5": "Arthropleura era um parente gigante dos milípedes. Viveu no Carbonífero e início do Permiano; não era um inseto.",
-      "6": "Inostrancevia era um gorgonopsídeo de presas longas do Permiano tardio. Pertencia à linhagem dos mamíferos, não dos dinossauros.",
-      "7": "Postosuchus era um pseudosúquio terrestre do Triássico tardio, parente da linhagem dos crocodilos, não um dinossauro.",
-      "8": "Allosaurus era um grande terópode do Jurássico tardio. Seus fósseis ocorrem no oeste da América do Norte e em Portugal.",
-      "9": "Utahraptor era um grande dromeossauro emplumado do Cretáceo inicial de Utah. Seu segundo dedo elevado tinha uma garra curva.",
-      "10": "Tyrannosaurus rex viveu no oeste da América do Norte no fim do Cretáceo. Dinossauros não avianos desapareceram há cerca de 66 milhões de anos.",
-      "11": "Gastornis era uma grande ave não voadora do Paleógeno. Seu bico e análises isotópicas indicam uma dieta principalmente vegetal.",
-      "12": "Kelenken era um grande fororracídeo não voador da Patagônia miocena. Conhecido por um esqueleto parcial, muitos aspectos de sua vida são incertos.",
-      "13": "Smilodon era um felino de dentes de sabre das Américas. Não era um tigre; sua linhagem se extinguiu perto do fim do Pleistoceno."
-    }
+      "1": "Esta época explorável não tem espécime principal.",
+      "2": "Anomalocaris era um radiodonte nadador dos mares cambrianos. Seus apêndices frontais e grandes olhos ajudavam a achar alimento; não era um dinossauro.",
+      "3": "Cefalópodes ortocônicos tinham conchas retas com câmaras. Muitos caçavam nos mares ordovicianos, muito antes dos dinossauros.",
+      "4": "Pterygotus era um euriptérido, um artrópode aquático extinto. Seus apêndices de captura não eram a cauda venenosa de um escorpião.",
+      "5": "Dunkleosteus era um peixe placodermo do Devoniano tardio. Placas ósseas afiadas formavam as bordas cortantes de suas mandíbulas.",
+      "6": "Arthropleura era um parente gigante dos milípedes. Viveu no Carbonífero e início do Permiano; não era um inseto.",
+      "7": "Inostrancevia era um gorgonopsídeo de presas longas do Permiano tardio. Pertencia à linhagem dos mamíferos, não dos dinossauros.",
+      "8": "Postosuchus era um pseudosúquio terrestre do Triássico tardio, parente da linhagem dos crocodilos, não um dinossauro.",
+      "9": "Allosaurus era um grande terópode do Jurássico tardio. Seus fósseis ocorrem no oeste da América do Norte e em Portugal.",
+      "10": "Utahraptor era um grande dromeossauro emplumado do Cretáceo inicial de Utah. Seu segundo dedo elevado tinha uma garra curva.",
+      "11": "Esta época explorável não tem espécime principal.",
+      "12": "Tyrannosaurus rex viveu no oeste da América do Norte no fim do Cretáceo. Dinossauros não avianos desapareceram há cerca de 66 milhões de anos.",
+      "13": "Gastornis era uma grande ave não voadora do Paleógeno. Seu bico e análises isotópicas indicam uma dieta principalmente vegetal.",
+      "14": "Kelenken era um grande fororracídeo não voador da Patagônia miocena. Conhecido por um esqueleto parcial, muitos aspectos de sua vida são incertos.",
+      "15": "Smilodon era um felino de dentes de sabre das Américas. Não era um tigre; sua linhagem se extinguiu perto do fim do Pleistoceno.",
+      "16": "Esta época explorável não tem espécime principal."
+    },
+    "noGuardian": "Sem guardião",
+    "noGuardianDescription": "Esta época explorável não tem chefe designado."
   },
   "settings": {
     "language": "Idioma",
@@ -202,7 +230,7 @@
     }
   },
   "help": {
-    "story": "Um meteoro quebrou o Núcleo Chrono. Guie Chrono por 13 períodos, colete fósseis, recupere os núcleos e volte para casa.",
+    "story": "Um meteoro quebrou o Núcleo Chrono. Guie Chrono por 16 épocas, colete fósseis, recupere os núcleos e volte para casa.",
     "keys": "Mover: setas / WASD · Pular: Espaço / K · Atacar: J / B · Poder: L · Pausa: Escape",
     "rules": "Chegue ao portal antes que o tempo acabe. Use cima e baixo para nadar. Colete relógios, fósseis e energia para seu poder.",
     "combat": "Ataque sem direção para uma mordida curta e forte; mova-se ao atacar para um golpe amplo de cauda. Quebre caixas e rochas no caminho.",
@@ -222,5 +250,51 @@
     "ja": "日本語",
     "zh": "中文",
     "hi": "हिन्दी"
+  },
+  "maker": {
+    "title": "Modo maker",
+    "open": "Abrir modo maker",
+    "intro": "Edite uma época, amplie o percurso e coloque plataformas e checkpoints. Os rascunhos ficam neste dispositivo.",
+    "epoch": "Época",
+    "duration": "Tempo da missão",
+    "length": "Comprimento do percurso",
+    "checkpoints": "Checkpoints",
+    "platforms": "Plataformas",
+    "x": "Posição X",
+    "y": "Posição Y",
+    "width": "Largura",
+    "height": "Altura",
+    "kind": "Tipo",
+    "surface": "Superfície",
+    "addCheckpoint": "Adicionar checkpoint",
+    "removeCheckpoint": "Remover checkpoint {{number}}",
+    "addPlatform": "Adicionar plataforma",
+    "removePlatform": "Remover plataforma {{number}}",
+    "save": "Salvar rascunho",
+    "export": "Exportar JSON",
+    "test": "Testar missão",
+    "saved": "Rascunho salvo neste dispositivo.",
+    "saveError": "Não foi possível salvar o rascunho.",
+    "testMode": "Teste maker",
+    "checkpointHere": "Checkpoint aqui",
+    "nextCheckpoint": "Próximo checkpoint",
+    "return": "Voltar ao maker",
+    "platformKinds": {
+      "solid": "Sólida",
+      "oneWay": "Unidirecional",
+      "moving": "Móvel",
+      "crumble": "Quebradiça"
+    },
+    "surfaces": {
+      "rock": "Rocha",
+      "sand": "Areia",
+      "wood": "Madeira",
+      "mud": "Lama",
+      "ice": "Gelo",
+      "hot": "Quente"
+    },
+    "seconds": "segundos",
+    "pixels": "pixels",
+    "checkpointError": "Coloque o checkpoint em uma plataforma estável, longe dos outros."
   }
 }

@@ -1,135 +1,150 @@
 {
   "worlds": {
     "w1": {
+      "name": "Ediacarano",
+      "era": "Neoproterozoico",
+      "age": "635–538 Ma"
+    },
+    "w2": {
       "name": "Cambriano",
       "era": "Paleozoico",
       "age": "539–485 Ma"
     },
-    "w2": {
+    "w3": {
       "name": "Ordoviciano",
       "era": "Paleozoico",
       "age": "485–444 Ma"
     },
-    "w3": {
+    "w4": {
       "name": "Siluriano",
       "era": "Paleozoico",
       "age": "444–419 Ma"
     },
-    "w4": {
+    "w5": {
       "name": "Devoniano",
       "era": "Paleozoico",
       "age": "419–359 Ma"
     },
-    "w5": {
+    "w6": {
       "name": "Carbonífero",
       "era": "Paleozoico",
       "age": "359–299 Ma"
     },
-    "w6": {
+    "w7": {
       "name": "Permiano",
       "era": "Paleozoico",
       "age": "299–252 Ma"
     },
-    "w7": {
+    "w8": {
       "name": "Triássico",
       "era": "Mesozoico",
       "age": "252–201 Ma"
     },
-    "w8": {
+    "w9": {
       "name": "Jurássico",
       "era": "Mesozoico",
       "age": "201–145 Ma"
     },
-    "w9": {
-      "name": "Cretáceo Inferior",
+    "w10": {
+      "name": "Cretáceo inferior",
       "era": "Mesozoico",
       "age": "145–100.5 Ma"
     },
-    "w10": {
-      "name": "Cretáceo Superior",
-      "era": "Mesozoico",
-      "age": "100.5–66 Ma"
-    },
     "w11": {
+      "name": "Cretáceo médio",
+      "era": "Mesozoico",
+      "age": "100.5–93.9 Ma"
+    },
+    "w12": {
+      "name": "Cretáceo superior",
+      "era": "Mesozoico",
+      "age": "93.9–66 Ma"
+    },
+    "w13": {
       "name": "Paleógeno",
       "era": "Cenozoico",
       "age": "66–23 Ma"
     },
-    "w12": {
+    "w14": {
       "name": "Neógeno",
       "era": "Cenozoico",
       "age": "23–2.58 Ma"
     },
-    "w13": {
+    "w15": {
       "name": "Quaternário",
-      "era": "Cenozoico",
-      "age": "2.58 Ma–0"
+      "era": "Quaternário",
+      "age": "2.58 Ma–11.7 ka (Pleistoceno)"
+    },
+    "w16": {
+      "name": "Holoceno",
+      "era": "Quaternário",
+      "age": "11.7 ka–presente"
     }
   },
   "missions": {
     "m1": {
-      "name": "A Fenda Azul",
-      "objective": "Aprenda a se mover e atravesse o portal."
+      "name": "O Último Mundo de Avalon",
+      "objective": "Explore o mar ediacarano e abra o portal."
     },
     "m2": {
-      "name": "Mar de Trilobitas",
-      "objective": "Colete fósseis entre poças de maré."
+      "name": "A Grande Travessia Cambriana",
+      "objective": "Atravesse os recifes e ative o núcleo do Anomalocaris."
     },
     "m3": {
-      "name": "Corrente Contrária",
-      "objective": "Nade contra as correntes e mude de rota."
+      "name": "Mares do Ordoviciano",
+      "objective": "Siga correntes antigas e supere o cefalópode."
     },
     "m4": {
-      "name": "Recife de Bolhas",
-      "objective": "Use a bolha temporal para respirar."
+      "name": "Costa Siluriana",
+      "objective": "Atravesse os recifes e derrote Pterygotus."
     },
     "m5": {
-      "name": "Caverna de Conchas",
-      "objective": "Ative dois mecanismos marinhos."
+      "name": "Rios do Devoniano",
+      "objective": "Cruze os canais e ative o núcleo do Dunkleosteus."
     },
     "m6": {
-      "name": "A Grande Maré",
-      "objective": "Escape de uma onda e de plataformas que desmoronam."
+      "name": "Floresta de Carvão",
+      "objective": "Atravesse raízes e derrote Arthropleura."
     },
     "m7": {
-      "name": "Anomalocaris",
-      "objective": "Desvie das investidas e ative o núcleo."
+      "name": "Pangeia em Chamas",
+      "objective": "Sobreviva ao calor e supere Inostrancevia."
     },
     "m8": {
-      "name": "Sob o Mar Antigo",
-      "objective": "Salte entre saliências submersas."
+      "name": "Primeiros Dinossauros",
+      "objective": "Cruze o deserto triássico e derrote Postosuchus."
     },
     "m9": {
-      "name": "Espirais Profundas",
-      "objective": "Evite cefalópodes e colete fósseis."
+      "name": "Gigantes do Jurássico",
+      "objective": "Atravesse a floresta e enfrente Allosaurus."
     },
     "m10": {
-      "name": "Tempestade de Areia Submarina",
-      "objective": "Atravesse com visibilidade reduzida."
+      "name": "Cretáceo Inferior",
+      "objective": "Cruze as planícies e ative o núcleo do Utahraptor."
     },
     "m11": {
-      "name": "Canais Cruzados",
-      "objective": "Alterne entre correntes em duas direções."
+      "name": "Cretáceo Médio",
+      "objective": "Explore a Ibéria durante o Cretáceo médio."
     },
     "m12": {
-      "name": "O Recife Perdido",
-      "objective": "Encontre três interruptores."
+      "name": "Cretáceo Superior",
+      "objective": "Sobreviva à extinção e derrote o Tiranossauro."
     },
     "m13": {
-      "name": "Glaciação",
-      "objective": "Fuja da queda do nível do mar."
+      "name": "Mundos do Paleógeno",
+      "objective": "Atravesse florestas e supere Gastornis."
     },
     "m14": {
-      "name": "Cefalópode Gigante",
-      "objective": "Desvie a investida dele para os obstáculos."
+      "name": "Mundos do Neógeno",
+      "objective": "Siga o rastro de Kelenken pela estepe."
     },
     "m15": {
-      "name": "A Primeira Margem",
-      "objective": "Alterne entre trechos de terra e água."
+      "name": "A Última Era Glacial",
+      "objective": "Cruze o Pleistoceno e enfrente Smilodon."
     },
     "m16": {
-      "name": "A Costa Fraturada",
-      "objective": "Salte por rochas que se desprendem."
+      "name": "Um Mundo Recente",
+      "objective": "Atravesse o Holoceno e feche a fenda temporal."
     },
     "m17": {
       "name": "Garras na Névoa",
@@ -506,18 +521,21 @@
     "smilodon": "Smilodon"
   },
   "story": {
-    "w1": "Nos mares cambrianos da Laurentia, o primeiro fragmento do Núcleo Crono brilha entre nadadores estranhos. Reúna pistas em Burgess Shale e siga.",
-    "w2": "O Ordoviciano se abre para um oceano imenso. Cefalópodes de concha reta flutuam acima enquanto o rastro leva ao próximo fragmento.",
-    "w3": "Recifes silurianos abrigam euriptéridos parecidos com escorpiões. O fragmento está perto, mas a maré está virando.",
-    "w4": "Peixes blindados dominam as águas devonianas. Atravesse os baixios e as rochas para recuperar o fragmento antes que a corrente feche.",
-    "w5": "Florestas carboníferas se erguem sobre milípedes gigantes. O ar zumbia com asas e o fragmento espera além da crista iluminada pelo carvão.",
-    "w6": "O Permiano fica severo. Gorgonopsídeos espreitam nas planícies secas sob um céu inquieto. Encontre a peça do núcleo e avance.",
-    "w7": "Rios triássicos cortam a terra vermelha. Pseudossúquios patrulham as margens enquanto o rastro desce para o próximo encontro.",
-    "w8": "No Jurássico, gigantes de pescoço longo fazem o chão tremer. O fragmento está à sombra dos grandes predadores; observe seus avisos.",
-    "w9": "As planícies de samambaias do Cretáceo inicial escondem raptores velozes. O próximo fragmento brilha perto das antigas planícies de Utah.",
-    "w10": "O céu do Cretáceo tardio escurece. Tiranossauros e triceratops dividem a terra enquanto o pulso do Núcleo Crono cresce.",
-    "w11": "Depois da grande extinção, as florestas do Paleógeno pertencem a aves e primeiros mamíferos. O fragmento repousa onde a nova vida cria raízes.",
-    "w12": "As pradarias do Neógeno se estendem até o horizonte. Aves do terror e rebanhos crescentes guardam o caminho para o próximo núcleo.",
-    "w13": "No Pleistoceno, o gelo e os dentes de sabre marcam a última etapa. Recupere o fragmento final e leve para casa a memória da vida."
+    "w1": "As colinas de Ediacara preservam vestígios de vida de corpo mole. Encontre o primeiro fragmento e abra o caminho ao Cambriano.",
+    "w2": "Nadadores estranhos percorrem o mar de Burgess Shale. Reúna o fragmento entre os recifes.",
+    "w3": "Correntes ordovicianas levam ao próximo núcleo. Mantenha o rumo entre os cefalópodes.",
+    "w4": "Recifes silurianos abrigam euriptéridos. Atravesse a costa e recupere o fragmento.",
+    "w5": "Peixes encouraçados dominam os canais devonianos. Avance entre águas e cornijas.",
+    "w6": "Florestas pantanosas e asas gigantes cobrem o Carbonífero. Siga pelas raízes.",
+    "w7": "Pangeia seca enquanto gorgonopsídeos caçam. Atravesse as planícies e recupere o núcleo.",
+    "w8": "Rios triássicos cortam a terra vermelha. Pseudosúquios patrulham as margens.",
+    "w9": "Gigantes de pescoço longo estremecem o Jurássico. Atravesse a floresta até o núcleo.",
+    "w10": "Planícies de samambaias do Cretáceo inferior escondem raptores velozes.",
+    "w11": "A Ibéria do Cretáceo médio reúne costas, pântanos e paisagens em mudança.",
+    "w12": "O céu do Cretáceo superior escurece. Recupere o fragmento antes do impacto.",
+    "w13": "Após a extinção, aves gigantes e mamíferos ocupam as florestas paleógenas.",
+    "w14": "Pradarias neógenas se estendem até o horizonte. Siga a trilha pela estepe.",
+    "w15": "O gelo cobre o Pleistoceno e dentes-de-sabre espreitam o trecho final.",
+    "w16": "Em Star Carr, o Holoceno começa a transformar a paisagem. Feche a fenda temporal."
   }
 }

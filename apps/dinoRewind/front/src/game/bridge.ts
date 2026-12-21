@@ -1,4 +1,4 @@
-import type { Difficulty, GameCommand, GameResult, GameSnapshot, Mission } from "./types";
+import type { Difficulty, GameCommand, GameResult, GameSnapshot, Mission, Point } from "./types";
 
 export type RuntimeMode = "boot" | "title" | "menu" | "mission";
 export interface GameRuntime {
@@ -8,6 +8,8 @@ export interface GameRuntime {
   command(command: GameCommand): void;
   pause(paused: boolean): void;
   resumeCheckpoint(): boolean;
+  addCheckpointAtPlayer(): Point | null;
+  jumpToNextCheckpoint(): boolean;
   destroy(): void;
 }
 export interface RuntimeOptions {

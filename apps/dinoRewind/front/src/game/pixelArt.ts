@@ -163,7 +163,7 @@ export class PixelArt {
       c.fillRect(x - 1, y, 2, 8);
       c.fillRect(x - 4, y + 4, 8, 2);
     }
-    const goalX = Math.round(mission.goal.x + mission.goal.w / 2);
+    const goalX = Math.round(mission.goal.x);
     const goalY = Math.round(mission.goal.y - 30 + pulse);
     c.fillStyle = "#8ef5d0";
     c.fillRect(goalX - 1, goalY, 2, 10);

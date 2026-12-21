@@ -1,135 +1,150 @@
 {
   "worlds": {
     "w1": {
+      "name": "Ediacaran",
+      "era": "Neoproterozoic",
+      "age": "635–538 Ma"
+    },
+    "w2": {
       "name": "Cambrian",
       "era": "Paleozoic",
       "age": "539–485 Ma"
     },
-    "w2": {
+    "w3": {
       "name": "Ordovician",
       "era": "Paleozoic",
       "age": "485–444 Ma"
     },
-    "w3": {
+    "w4": {
       "name": "Silurian",
       "era": "Paleozoic",
       "age": "444–419 Ma"
     },
-    "w4": {
+    "w5": {
       "name": "Devonian",
       "era": "Paleozoic",
       "age": "419–359 Ma"
     },
-    "w5": {
+    "w6": {
       "name": "Carboniferous",
       "era": "Paleozoic",
       "age": "359–299 Ma"
     },
-    "w6": {
+    "w7": {
       "name": "Permian",
       "era": "Paleozoic",
       "age": "299–252 Ma"
     },
-    "w7": {
+    "w8": {
       "name": "Triassic",
       "era": "Mesozoic",
       "age": "252–201 Ma"
     },
-    "w8": {
+    "w9": {
       "name": "Jurassic",
       "era": "Mesozoic",
       "age": "201–145 Ma"
     },
-    "w9": {
+    "w10": {
       "name": "Early Cretaceous",
       "era": "Mesozoic",
       "age": "145–100.5 Ma"
     },
-    "w10": {
+    "w11": {
+      "name": "Middle Cretaceous",
+      "era": "Mesozoic",
+      "age": "100.5–93.9 Ma"
+    },
+    "w12": {
       "name": "Late Cretaceous",
       "era": "Mesozoic",
-      "age": "100.5–66 Ma"
+      "age": "93.9–66 Ma"
     },
-    "w11": {
+    "w13": {
       "name": "Paleogene",
       "era": "Cenozoic",
       "age": "66–23 Ma"
     },
-    "w12": {
+    "w14": {
       "name": "Neogene",
       "era": "Cenozoic",
       "age": "23–2.58 Ma"
     },
-    "w13": {
+    "w15": {
       "name": "Quaternary",
-      "era": "Cenozoic",
-      "age": "2.58 Ma–0"
+      "era": "Quaternary",
+      "age": "2.58 Ma–11.7 ka (Pleistocene)"
+    },
+    "w16": {
+      "name": "Holocene",
+      "era": "Quaternary",
+      "age": "11.7 ka–present"
     }
   },
   "missions": {
     "m1": {
-      "name": "The Blue Rift",
-      "objective": "Learn to move and cross the portal."
+      "name": "The Last World of Avalon",
+      "objective": "Explore the Ediacaran sea and open the portal."
     },
     "m2": {
-      "name": "Sea of Trilobites",
-      "objective": "Collect fossils between tidal pools."
+      "name": "The Great Cambrian Crossing",
+      "objective": "Cross the reefs and activate Anomalocaris’s core."
     },
     "m3": {
-      "name": "Reverse Current",
-      "objective": "Swim against currents and change routes."
+      "name": "Ordovician Seas",
+      "objective": "Follow ancient currents and outlast the cephalopod."
     },
     "m4": {
-      "name": "Bubble Reef",
-      "objective": "Use the time bubble to breathe."
+      "name": "Silurian Coast",
+      "objective": "Cross the reefs and defeat Pterygotus."
     },
     "m5": {
-      "name": "Cavern of Shells",
-      "objective": "Activate two marine mechanisms."
+      "name": "Devonian Rivers",
+      "objective": "Cross the channels and activate Dunkleosteus’s core."
     },
     "m6": {
-      "name": "The Great Tide",
-      "objective": "Escape a wave and crumbling platforms."
+      "name": "Coal Forest",
+      "objective": "Cross the roots and defeat Arthropleura."
     },
     "m7": {
-      "name": "Anomalocaris",
-      "objective": "Dodge charges and activate the core."
+      "name": "Pangaea Ablaze",
+      "objective": "Survive the heat and outlast Inostrancevia."
     },
     "m8": {
-      "name": "Beneath the Ancient Sea",
-      "objective": "Jump between submerged ledges."
+      "name": "First Dinosaurs",
+      "objective": "Cross the Triassic desert and defeat Postosuchus."
     },
     "m9": {
-      "name": "Deep Spirals",
-      "objective": "Avoid cephalopods and collect fossils."
+      "name": "Jurassic Giants",
+      "objective": "Cross the forest and face Allosaurus."
     },
     "m10": {
-      "name": "Seabed Sandstorm",
-      "objective": "Cross through reduced visibility."
+      "name": "Early Cretaceous",
+      "objective": "Cross the plains and activate Utahraptor’s core."
     },
     "m11": {
-      "name": "Crossing Channels",
-      "objective": "Alternate currents flowing in two directions."
+      "name": "Middle Cretaceous",
+      "objective": "Explore Iberia during the middle Cretaceous."
     },
     "m12": {
-      "name": "The Lost Reef",
-      "objective": "Find three switches."
+      "name": "Late Cretaceous",
+      "objective": "Survive the extinction and defeat Tyrannosaurus."
     },
     "m13": {
-      "name": "Glaciation",
-      "objective": "Flee the falling sea level."
+      "name": "Paleogene Worlds",
+      "objective": "Cross the forests and outlast Gastornis."
     },
     "m14": {
-      "name": "Giant Cephalopod",
-      "objective": "Divert its charge toward obstacles."
+      "name": "Neogene Worlds",
+      "objective": "Follow Kelenken across the open steppe."
     },
     "m15": {
-      "name": "The First Shore",
-      "objective": "Alternate land and water sections."
+      "name": "The Last Ice Age",
+      "objective": "Cross the Pleistocene and face Smilodon."
     },
     "m16": {
-      "name": "The Fractured Coast",
-      "objective": "Jump across rocks that break away."
+      "name": "A Recent World",
+      "objective": "Cross the Holocene and close the time rift."
     },
     "m17": {
       "name": "Claws in the Mist",
@@ -506,18 +521,21 @@
     "smilodon": "Smilodon"
   },
   "story": {
-    "w1": "In the Cambrian seas of Laurentia, the first shard of the Chrono Core glows among strange swimmers. Gather clues in the Burgess Shale and keep moving.",
-    "w2": "The Ordovician opens into a vast ocean. Straight-shelled cephalopods drift overhead while the trail leads toward the next core fragment.",
-    "w3": "Silurian reefs shelter scorpion-like eurypterids. The fragment is close, but the tide is turning.",
-    "w4": "Armored fish rule the Devonian waters. Cross the shallows and rocky shelves to recover the shard before the current closes in.",
-    "w5": "Carboniferous forests tower over giant millipedes. The air hums with wings, and the shard waits beyond the coal-lit ridge.",
-    "w6": "The Permian grows harsh. Gorgonopsians stalk the dry plains under a restless sky. Find the core piece and press on.",
-    "w7": "Triassic rivers cut through red earth. Pseudosuchians patrol the banks as the trail descends toward the next rendezvous.",
-    "w8": "In the Jurassic, long-necked giants shake the ground. The shard lies in the shadow of the great predators; watch their warnings.",
-    "w9": "Early Cretaceous fern plains hide swift raptors. The next fragment shines near Utah's ancient floodplains.",
-    "w10": "The Late Cretaceous sky darkens. Tyrannosaurs and triceratops share the land as the Chrono Core's pulse grows stronger.",
-    "w11": "After the great extinction, Paleogene forests belong to birds and early mammals. The shard rests where new life takes root.",
-    "w12": "Neogene grasslands stretch to the horizon. Terror birds and growing herds guard the path to the next core.",
-    "w13": "In the Pleistocene, ice and sabertooths shape the last leg of the journey. Recover the final shard and carry life's memory home."
+    "w1": "The Ediacara Hills preserve traces of soft-bodied life. Find the first fragment and open the path to the Cambrian.",
+    "w2": "Strange swimmers fill the Burgess Shale sea. Gather the fragment among the reefs.",
+    "w3": "Ordovician currents lead toward the next core. Hold your course among the cephalopods.",
+    "w4": "Silurian reefs shelter eurypterids. Cross the coast and recover the fragment.",
+    "w5": "Armored fish rule Devonian channels. Move through the waterways and ledges.",
+    "w6": "Swamp forests and giant wings fill the Carboniferous. Follow the trail through the roots.",
+    "w7": "Pangaea dries out as gorgonopsians hunt. Cross the plains to recover the core.",
+    "w8": "Triassic rivers cut through red earth. Pseudosuchians patrol the banks.",
+    "w9": "Long-necked giants shake the Jurassic. Cross the forest to reach the core.",
+    "w10": "Early Cretaceous fern plains hide swift raptors.",
+    "w11": "Middle Cretaceous Iberia brings coastlines, wetlands, and changing landscapes.",
+    "w12": "The Late Cretaceous sky darkens. Recover the fragment before impact.",
+    "w13": "After the extinction, giant birds and mammals spread through Paleogene forests.",
+    "w14": "Neogene grasslands stretch to the horizon. Follow the trail across the steppe.",
+    "w15": "Ice covers the Pleistocene as saber-toothed cats stalk the final stretch.",
+    "w16": "At Star Carr, the Holocene begins to reshape the landscape. Close the time rift."
   }
 }

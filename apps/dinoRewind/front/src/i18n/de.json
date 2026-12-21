@@ -5,20 +5,21 @@
     "eyebrow": "Eine Reise durch die Erdgeschichte",
     "start": "ZUM STARTEN DRÜCKEN",
     "loading": "Zeitmaschine wird gestartet…",
-    "chapter": "KAPITEL {{number}} / 13",
+    "chapter": "KAPITEL {{number}} / 16",
     "guest": "Zeitreisender",
     "back": "Zurück",
     "close": "Schließen",
     "cancel": "Abbrechen",
     "confirm": "Bestätigen",
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "missions": "16 Missionen · 16 Erdzeitalter"
   },
   "menu": {
     "title": "Dein nächstes Abenteuer",
     "subtitle": "Ein kleiner Dinosaurier. 541 Millionen Jahre zum Entdecken.",
     "continue": "Reise fortsetzen",
     "campaign": "Kampagne",
-    "missions": "100 Missionen · 13 Welten",
+    "missions": "16 Missionen · 16 Welten",
     "museum": "Fossiliensammlung",
     "collection": "Entdecke urzeitliches Leben",
     "settings": "Einstellungen",
@@ -41,9 +42,22 @@
     "keeps": "Deine Rekorde bleiben beim erneuten Spielen erhalten.",
     "best": "Bestzeit: {{seconds}} s",
     "acts": {
-      "1": { "title": "Akt I · Paläozoikum", "subtitle": "Das Leben erobert das Meer, dann das Land." },
-      "2": { "title": "Akt II · Mesozoikum", "subtitle": "Zeitalter der Dinosaurier und Riesensaurier." },
-      "3": { "title": "Akt III · Känozoikum", "subtitle": "Säugetiere erben eine sich wandelnde Welt." }
+      "1": {
+        "title": "Akt I · Paläozoikum",
+        "subtitle": "Das Leben erobert das Meer, dann das Land."
+      },
+      "2": {
+        "title": "Akt II · Mesozoikum",
+        "subtitle": "Zeitalter der Dinosaurier und Riesensaurier."
+      },
+      "3": {
+        "title": "Akt III · Känozoikum",
+        "subtitle": "Säugetiere erben eine sich wandelnde Welt."
+      },
+      "4": {
+        "title": "Die junge Welt",
+        "subtitle": "Chronos letzte Reise"
+      }
     }
   },
   "museum": {
@@ -56,65 +70,79 @@
     "dietLabel": "Ernährung",
     "traitsLabel": "Merkmale",
     "location": {
-      "1": "Burgess-Schiefer, Kanada",
-      "2": "Ablagerungen der Ostsee",
-      "3": "Schottland und New York",
-      "4": "Cleveland-Schiefer, Ohio",
-      "5": "Kohlewälder Europas",
-      "6": "Russland und Südafrika",
-      "7": "Südwesten der USA",
-      "8": "Westen der USA und Portugal",
-      "9": "Utah, USA",
-      "10": "Westen Nordamerikas",
-      "11": "Europa",
-      "12": "Patagonien, Argentinien",
-      "13": "Nord- und Südamerika"
+      "1": "Fossillager von Ediacara",
+      "2": "Burgess-Schiefer, Kanada",
+      "3": "Ablagerungen der Ostsee",
+      "4": "Schottland und New York",
+      "5": "Cleveland-Schiefer, Ohio",
+      "6": "Kohlewälder Europas",
+      "7": "Russland und Südafrika",
+      "8": "Südwesten der USA",
+      "9": "Westen der USA und Portugal",
+      "10": "Utah, USA",
+      "11": "Fossillager von Ediacara",
+      "12": "Westen Nordamerikas",
+      "13": "Europa",
+      "14": "Patagonien, Argentinien",
+      "15": "Nord- und Südamerika",
+      "16": "Fossillager von Ediacara"
     },
     "diet": {
-      "1": "Fleischfresser",
+      "1": "Keine Ernährung zugeordnet",
       "2": "Fleischfresser",
       "3": "Fleischfresser",
       "4": "Fleischfresser",
-      "5": "Pflanzenfresser",
-      "6": "Fleischfresser",
+      "5": "Fleischfresser",
+      "6": "Pflanzenfresser",
       "7": "Fleischfresser",
       "8": "Fleischfresser",
       "9": "Fleischfresser",
       "10": "Fleischfresser",
-      "11": "Pflanzenfresser",
+      "11": "Keine Ernährung zugeordnet",
       "12": "Fleischfresser",
-      "13": "Fleischfresser"
+      "13": "Pflanzenfresser",
+      "14": "Fleischfresser",
+      "15": "Fleischfresser",
+      "16": "Keine Ernährung zugeordnet"
     },
     "traits": {
-      "1": "Große Augen und greifende Frontalanhänge",
-      "2": "Gerades, gekammertes Gehäuse",
-      "3": "Gepanzerter Wassertier-Arthropode mit Scheren",
-      "4": "Knochenpanzer und klingenartige Kieferplatten",
-      "5": "Riesiger Tausendfüßer-Verwandter",
-      "6": "Säbelartige Eckzähne",
-      "7": "Landlebender Krokodil-Verwandter",
-      "8": "Großer dreifingriger Theropode",
-      "9": "Gefiederter Körper und erhobene Sichelkralle",
-      "10": "Massive Kiefer und winzige Arme",
-      "11": "Großer flugunfähiger Vogel mit kräftigem Schnabel",
-      "12": "Hoher flugunfähiger Vogel mit Hakenschnabel",
-      "13": "Lange Säbelzähne und kräftige Vorderbeine"
+      "1": "Fauna noch zu prüfen",
+      "2": "Große Augen und greifende Frontalanhänge",
+      "3": "Gerades, gekammertes Gehäuse",
+      "4": "Gepanzerter Wassertier-Arthropode mit Scheren",
+      "5": "Knochenpanzer und klingenartige Kieferplatten",
+      "6": "Riesiger Tausendfüßer-Verwandter",
+      "7": "Säbelartige Eckzähne",
+      "8": "Landlebender Krokodil-Verwandter",
+      "9": "Großer dreifingriger Theropode",
+      "10": "Gefiederter Körper und erhobene Sichelkralle",
+      "11": "Fauna noch zu prüfen",
+      "12": "Massive Kiefer und winzige Arme",
+      "13": "Großer flugunfähiger Vogel mit kräftigem Schnabel",
+      "14": "Hoher flugunfähiger Vogel mit Hakenschnabel",
+      "15": "Lange Säbelzähne und kräftige Vorderbeine",
+      "16": "Fauna noch zu prüfen"
     },
     "facts": {
-      "1": "Anomalocaris war ein schwimmender Radiodont der kambrischen Meere. Fangarme und große Augen halfen bei der Nahrungssuche. Er war kein Dinosaurier.",
-      "2": "Orthokone Kopffüßer trugen gerade, gekammerte Schalen. Viele jagten in ordovizischen Meeren, lange vor den Dinosauriern.",
-      "3": "Pterygotus war ein Eurypteride, ein ausgestorbener aquatischer Gliederfüßer. Seine Greifarme waren kein giftiger Skorpionschwanz.",
-      "4": "Dunkleosteus war ein gepanzerter Placoderm aus dem späten Devon. Scharfe Knochenplatten bildeten die Schneidkanten seiner Kiefer.",
-      "5": "Arthropleura war ein riesiger Verwandter der Tausendfüßer. Er lebte im Karbon und frühen Perm und war kein Insekt.",
-      "6": "Inostrancevia war ein Gorgonopsier mit langen Eckzähnen aus dem späten Perm. Er gehörte zur Säugetierlinie, nicht zu den Dinosauriern.",
-      "7": "Postosuchus war ein landlebender Pseudosuchier der späten Trias. Er gehörte zur Krokodillinie und war kein Dinosaurier.",
-      "8": "Allosaurus war ein großer Theropode des späten Jura. Fossilien sind aus dem westlichen Nordamerika und Portugal bekannt.",
-      "9": "Utahraptor war ein großer gefiederter Dromaeosaurier aus der frühen Kreide von Utah. Seine erhobene zweite Zehe trug eine gebogene Kralle.",
-      "10": "Tyrannosaurus rex lebte am Ende der Kreide im westlichen Nordamerika. Nichtvogel-Dinosaurier verschwanden vor etwa 66 Millionen Jahren.",
-      "11": "Gastornis war ein großer flugunfähiger Vogel des Paläogens. Schnabel und Isotopenanalysen sprechen für überwiegend pflanzliche Nahrung.",
-      "12": "Kelenken war ein großer flugunfähiger Phorusrhacide aus dem miozänen Patagonien. Nur ein Teilskelett ist bekannt, vieles bleibt ungewiss.",
-      "13": "Smilodon war eine Säbelzahnkatze aus Amerika. Er war kein Tiger; seine Linie starb gegen Ende des Pleistozäns aus."
-    }
+      "1": "Dieses erkundbare Erdzeitalter hat kein Leittier.",
+      "2": "Anomalocaris war ein schwimmender Radiodont der kambrischen Meere. Fangarme und große Augen halfen bei der Nahrungssuche. Er war kein Dinosaurier.",
+      "3": "Orthokone Kopffüßer trugen gerade, gekammerte Schalen. Viele jagten in ordovizischen Meeren, lange vor den Dinosauriern.",
+      "4": "Pterygotus war ein Eurypteride, ein ausgestorbener aquatischer Gliederfüßer. Seine Greifarme waren kein giftiger Skorpionschwanz.",
+      "5": "Dunkleosteus war ein gepanzerter Placoderm aus dem späten Devon. Scharfe Knochenplatten bildeten die Schneidkanten seiner Kiefer.",
+      "6": "Arthropleura war ein riesiger Verwandter der Tausendfüßer. Er lebte im Karbon und frühen Perm und war kein Insekt.",
+      "7": "Inostrancevia war ein Gorgonopsier mit langen Eckzähnen aus dem späten Perm. Er gehörte zur Säugetierlinie, nicht zu den Dinosauriern.",
+      "8": "Postosuchus war ein landlebender Pseudosuchier der späten Trias. Er gehörte zur Krokodillinie und war kein Dinosaurier.",
+      "9": "Allosaurus war ein großer Theropode des späten Jura. Fossilien sind aus dem westlichen Nordamerika und Portugal bekannt.",
+      "10": "Utahraptor war ein großer gefiederter Dromaeosaurier aus der frühen Kreide von Utah. Seine erhobene zweite Zehe trug eine gebogene Kralle.",
+      "11": "Dieses erkundbare Erdzeitalter hat kein Leittier.",
+      "12": "Tyrannosaurus rex lebte am Ende der Kreide im westlichen Nordamerika. Nichtvogel-Dinosaurier verschwanden vor etwa 66 Millionen Jahren.",
+      "13": "Gastornis war ein großer flugunfähiger Vogel des Paläogens. Schnabel und Isotopenanalysen sprechen für überwiegend pflanzliche Nahrung.",
+      "14": "Kelenken war ein großer flugunfähiger Phorusrhacide aus dem miozänen Patagonien. Nur ein Teilskelett ist bekannt, vieles bleibt ungewiss.",
+      "15": "Smilodon war eine Säbelzahnkatze aus Amerika. Er war kein Tiger; seine Linie starb gegen Ende des Pleistozäns aus.",
+      "16": "Dieses erkundbare Erdzeitalter hat kein Leittier."
+    },
+    "noGuardian": "Kein Wächter",
+    "noGuardianDescription": "Diesem erkundbaren Erdzeitalter ist kein Boss zugeordnet."
   },
   "settings": {
     "language": "Sprache",
@@ -202,7 +230,7 @@
     }
   },
   "help": {
-    "story": "Ein Meteorit zerbrach den Chrono-Kern. Führe Chrono durch 13 Epochen, sammle Fossilien und Kerne und kehre heim.",
+    "story": "Ein Meteorit zerbrach den Chrono-Kern. Führe Chrono durch 16 Erdzeitalter, sammle Fossilien und Kerne und kehre nach Hause zurück.",
     "keys": "Bewegen: Pfeile / WASD · Springen: Leertaste / K · Angriff: J / B · Kraft: L · Pause: Escape",
     "rules": "Erreiche das Portal rechtzeitig. Schwimme mit Hoch und Runter. Sammle Uhren für Zeit, Fossilien und Energie für deine Kraft.",
     "combat": "Angriff ohne Richtung löst einen kurzen, starken Biss aus; mit Bewegung einen breiten Schwanzschlag. Zerstöre Kisten und Felsen im Weg.",
@@ -222,5 +250,51 @@
     "ja": "日本語",
     "zh": "中文",
     "hi": "हिन्दी"
+  },
+  "maker": {
+    "title": "Maker-Modus",
+    "open": "Maker-Modus öffnen",
+    "intro": "Bearbeite ein Erdzeitalter, verlängere die Strecke und platziere Plattformen und Checkpoints. Entwürfe bleiben auf diesem Gerät.",
+    "epoch": "Erdzeitalter",
+    "duration": "Missionszeit",
+    "length": "Streckenlänge",
+    "checkpoints": "Checkpoints",
+    "platforms": "Plattformen",
+    "x": "X-Position",
+    "y": "Y-Position",
+    "width": "Breite",
+    "height": "Höhe",
+    "kind": "Typ",
+    "surface": "Oberfläche",
+    "addCheckpoint": "Checkpoint hinzufügen",
+    "removeCheckpoint": "Checkpoint {{number}} entfernen",
+    "addPlatform": "Plattform hinzufügen",
+    "removePlatform": "Plattform {{number}} entfernen",
+    "save": "Entwurf speichern",
+    "export": "JSON exportieren",
+    "test": "Mission testen",
+    "saved": "Entwurf auf diesem Gerät gespeichert.",
+    "saveError": "Entwurf konnte nicht gespeichert werden.",
+    "testMode": "Maker-Test",
+    "checkpointHere": "Checkpoint hier",
+    "nextCheckpoint": "Nächster Checkpoint",
+    "return": "Zurück zum Maker",
+    "platformKinds": {
+      "solid": "Fest",
+      "oneWay": "Einweg",
+      "moving": "Beweglich",
+      "crumble": "Zerbrechlich"
+    },
+    "surfaces": {
+      "rock": "Fels",
+      "sand": "Sand",
+      "wood": "Holz",
+      "mud": "Schlamm",
+      "ice": "Eis",
+      "hot": "Heiß"
+    },
+    "seconds": "Sekunden",
+    "pixels": "Pixel",
+    "checkpointError": "Platziere den Checkpoint auf einer stabilen Plattform mit Abstand zu anderen Checkpoints."
   }
 }

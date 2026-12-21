@@ -5,20 +5,21 @@
     "eyebrow": "A journey through deep time",
     "start": "PRESS START",
     "loading": "Winding the time machine…",
-    "chapter": "CHAPTER {{number}} / 13",
+    "chapter": "CHAPTER {{number}} / 16",
     "guest": "Time traveler",
     "back": "Back",
     "close": "Close",
     "cancel": "Cancel",
     "confirm": "Confirm",
-    "retry": "Try again"
+    "retry": "Try again",
+    "missions": "16 missions · 16 epochs"
   },
   "menu": {
     "title": "Your next adventure",
     "subtitle": "One small dinosaur. 541 million years to discover.",
     "continue": "Continue journey",
     "campaign": "Campaign",
-    "missions": "100 missions · 13 worlds",
+    "missions": "16 missions · 16 worlds",
     "museum": "Fossilarium",
     "collection": "Discover ancient life",
     "settings": "Settings",
@@ -41,9 +42,22 @@
     "keeps": "Your records are kept when replaying.",
     "best": "Best: {{seconds}} s",
     "acts": {
-      "1": { "title": "Act I · Paleozoic", "subtitle": "Life takes the ocean, then the land." },
-      "2": { "title": "Act II · Mesozoic", "subtitle": "Age of dinosaurs and giant reptiles." },
-      "3": { "title": "Act III · Cenozoic", "subtitle": "Mammals inherit a changing world." }
+      "1": {
+        "title": "Act I · Paleozoic",
+        "subtitle": "Life takes the ocean, then the land."
+      },
+      "2": {
+        "title": "Act II · Mesozoic",
+        "subtitle": "Age of dinosaurs and giant reptiles."
+      },
+      "3": {
+        "title": "Act III · Cenozoic",
+        "subtitle": "Mammals inherit a changing world."
+      },
+      "4": {
+        "title": "The Recent World",
+        "subtitle": "Chrono’s final journey"
+      }
     }
   },
   "museum": {
@@ -56,65 +70,79 @@
     "dietLabel": "Diet",
     "traitsLabel": "Traits",
     "location": {
-      "1": "Burgess Shale, Canada",
-      "2": "Baltic Sea deposits",
-      "3": "Scotland and New York",
-      "4": "Cleveland Shale, Ohio",
-      "5": "Coal forests of Europe",
-      "6": "Russia and South Africa",
-      "7": "Southwestern USA",
-      "8": "Western USA and Portugal",
-      "9": "Utah, USA",
-      "10": "Western North America",
-      "11": "Europe",
-      "12": "Patagonia, Argentina",
-      "13": "North and South America"
+      "1": "Ediacaran fossil beds",
+      "2": "Burgess Shale, Canada",
+      "3": "Baltic Sea deposits",
+      "4": "Scotland and New York",
+      "5": "Cleveland Shale, Ohio",
+      "6": "Coal forests of Europe",
+      "7": "Russia and South Africa",
+      "8": "Southwestern USA",
+      "9": "Western USA and Portugal",
+      "10": "Utah, USA",
+      "11": "Ediacaran fossil beds",
+      "12": "Western North America",
+      "13": "Europe",
+      "14": "Patagonia, Argentina",
+      "15": "North and South America",
+      "16": "Ediacaran fossil beds"
     },
     "diet": {
-      "1": "Carnivore",
+      "1": "No diet assigned",
       "2": "Carnivore",
       "3": "Carnivore",
       "4": "Carnivore",
-      "5": "Herbivore",
-      "6": "Carnivore",
+      "5": "Carnivore",
+      "6": "Herbivore",
       "7": "Carnivore",
       "8": "Carnivore",
       "9": "Carnivore",
       "10": "Carnivore",
-      "11": "Herbivore",
+      "11": "No diet assigned",
       "12": "Carnivore",
-      "13": "Carnivore"
+      "13": "Herbivore",
+      "14": "Carnivore",
+      "15": "Carnivore",
+      "16": "No diet assigned"
     },
     "traits": {
-      "1": "Large eyes and grasping frontal appendages",
-      "2": "Straight, chambered shell",
-      "3": "Armored aquatic arthropod with pincers",
-      "4": "Bony armor and blade-like jaw plates",
-      "5": "Giant millipede relative",
-      "6": "Saber-like canines",
-      "7": "Terrestrial crocodile relative",
-      "8": "Large three-fingered theropod",
-      "9": "Feathered body and raised sickle claw",
-      "10": "Massive jaws and tiny arms",
-      "11": "Large flightless bird with a heavy beak",
-      "12": "Tall flightless bird with a hooked beak",
-      "13": "Long saber canines and powerful forelimbs"
+      "1": "Fauna pending review",
+      "2": "Large eyes and grasping frontal appendages",
+      "3": "Straight, chambered shell",
+      "4": "Armored aquatic arthropod with pincers",
+      "5": "Bony armor and blade-like jaw plates",
+      "6": "Giant millipede relative",
+      "7": "Saber-like canines",
+      "8": "Terrestrial crocodile relative",
+      "9": "Large three-fingered theropod",
+      "10": "Feathered body and raised sickle claw",
+      "11": "Fauna pending review",
+      "12": "Massive jaws and tiny arms",
+      "13": "Large flightless bird with a heavy beak",
+      "14": "Tall flightless bird with a hooked beak",
+      "15": "Long saber canines and powerful forelimbs",
+      "16": "Fauna pending review"
     },
     "facts": {
-      "1": "Anomalocaris was a swimming radiodont of Cambrian seas. Its frontal appendages and large eyes helped it find food; it was not a dinosaur.",
-      "2": "Orthoconic cephalopods carried straight chambered shells. Many hunted in Ordovician seas, long before dinosaurs appeared.",
-      "3": "Pterygotus was a eurypterid, an extinct aquatic arthropod. Its grasping appendages were not a scorpion’s venomous tail.",
-      "4": "Dunkleosteus was an armored placoderm fish of the Late Devonian. Sharp bony plates formed the cutting edges of its jaws.",
-      "5": "Arthropleura was a giant millipede relative. It inhabited Carboniferous and early Permian environments and was not an insect.",
-      "6": "Inostrancevia was a saber-toothed gorgonopsian from the Late Permian. It belonged to the mammal lineage, rather than to dinosaurs.",
-      "7": "Postosuchus was a terrestrial pseudosuchian from the Late Triassic. It was a relative of the crocodile lineage, not a dinosaur.",
-      "8": "Allosaurus was a large theropod of the Late Jurassic. Its fossils occur in western North America and Portugal.",
-      "9": "Utahraptor was a large feathered dromaeosaur from Early Cretaceous Utah. Its raised second toe carried a curved claw.",
-      "10": "Tyrannosaurus rex lived in western North America at the end of the Cretaceous. Non-avian dinosaurs disappeared about 66 million years ago.",
-      "11": "Gastornis was a large flightless bird of the Paleogene. Evidence from its beak and isotopes supports a mainly plant-based diet.",
-      "12": "Kelenken was a large flightless phorusrhacid from Miocene Patagonia. It is known from a partial skeleton, so many aspects of its life remain uncertain.",
-      "13": "Smilodon was a saber-toothed cat of the Americas. It was not a tiger; its lineage became extinct near the end of the Pleistocene."
-    }
+      "1": "This explorable epoch has no featured specimen.",
+      "2": "Anomalocaris was a swimming radiodont of Cambrian seas. Its frontal appendages and large eyes helped it find food; it was not a dinosaur.",
+      "3": "Orthoconic cephalopods carried straight chambered shells. Many hunted in Ordovician seas, long before dinosaurs appeared.",
+      "4": "Pterygotus was a eurypterid, an extinct aquatic arthropod. Its grasping appendages were not a scorpion’s venomous tail.",
+      "5": "Dunkleosteus was an armored placoderm fish of the Late Devonian. Sharp bony plates formed the cutting edges of its jaws.",
+      "6": "Arthropleura was a giant millipede relative. It inhabited Carboniferous and early Permian environments and was not an insect.",
+      "7": "Inostrancevia was a saber-toothed gorgonopsian from the Late Permian. It belonged to the mammal lineage, rather than to dinosaurs.",
+      "8": "Postosuchus was a terrestrial pseudosuchian from the Late Triassic. It was a relative of the crocodile lineage, not a dinosaur.",
+      "9": "Allosaurus was a large theropod of the Late Jurassic. Its fossils occur in western North America and Portugal.",
+      "10": "Utahraptor was a large feathered dromaeosaur from Early Cretaceous Utah. Its raised second toe carried a curved claw.",
+      "11": "This explorable epoch has no featured specimen.",
+      "12": "Tyrannosaurus rex lived in western North America at the end of the Cretaceous. Non-avian dinosaurs disappeared about 66 million years ago.",
+      "13": "Gastornis was a large flightless bird of the Paleogene. Evidence from its beak and isotopes supports a mainly plant-based diet.",
+      "14": "Kelenken was a large flightless phorusrhacid from Miocene Patagonia. It is known from a partial skeleton, so many aspects of its life remain uncertain.",
+      "15": "Smilodon was a saber-toothed cat of the Americas. It was not a tiger; its lineage became extinct near the end of the Pleistocene.",
+      "16": "This explorable epoch has no featured specimen."
+    },
+    "noGuardian": "No guardian",
+    "noGuardianDescription": "This explorable epoch has no assigned boss."
   },
   "settings": {
     "language": "Language",
@@ -202,7 +230,7 @@
     }
   },
   "help": {
-    "story": "A meteor shattered the Chrono Core. Guide Chrono through 13 periods, gather fossils, recover the cores and return home.",
+    "story": "A meteor shattered the Chrono Core. Guide Chrono through 16 epochs, gather fossils, recover the cores and return home.",
     "keys": "Move: arrows / WASD · Jump: Space / K · Attack: J / B · Power: L · Pause: Escape",
     "rules": "Reach the time portal before the clock runs out. Water changes your movement; use up and down to swim. Collect clocks for extra time, fossils for your collection, and energy for your equipped power.",
     "combat": "Attack without direction for a short, strong bite; move while attacking for a wide tail sweep. Break crates and rocks in your path.",
@@ -222,5 +250,51 @@
     "ja": "日本語",
     "zh": "中文",
     "hi": "हिन्दी"
+  },
+  "maker": {
+    "title": "Maker mode",
+    "open": "Open maker mode",
+    "intro": "Edit an epoch, extend the route, and place platforms and checkpoints. Drafts stay on this device.",
+    "epoch": "Epoch",
+    "duration": "Mission timer",
+    "length": "Route length",
+    "checkpoints": "Checkpoints",
+    "platforms": "Platforms",
+    "x": "X position",
+    "y": "Y position",
+    "width": "Width",
+    "height": "Height",
+    "kind": "Type",
+    "surface": "Surface",
+    "addCheckpoint": "Add checkpoint",
+    "removeCheckpoint": "Remove checkpoint {{number}}",
+    "addPlatform": "Add platform",
+    "removePlatform": "Remove platform {{number}}",
+    "save": "Save draft",
+    "export": "Export JSON",
+    "test": "Test mission",
+    "saved": "Draft saved on this device.",
+    "saveError": "Could not save the draft.",
+    "testMode": "Maker test",
+    "checkpointHere": "Checkpoint here",
+    "nextCheckpoint": "Next checkpoint",
+    "return": "Return to maker",
+    "platformKinds": {
+      "solid": "Solid",
+      "oneWay": "One way",
+      "moving": "Moving",
+      "crumble": "Crumbling"
+    },
+    "surfaces": {
+      "rock": "Rock",
+      "sand": "Sand",
+      "wood": "Wood",
+      "mud": "Mud",
+      "ice": "Ice",
+      "hot": "Hot"
+    },
+    "seconds": "seconds",
+    "pixels": "pixels",
+    "checkpointError": "Place the checkpoint on a stable platform, away from other checkpoints."
   }
 }

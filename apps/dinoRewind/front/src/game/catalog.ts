@@ -1,16 +1,19 @@
-import cambrian from "./data/01-cambrian.json";
-import ordovician from "./data/02-ordovician.json";
-import silurian from "./data/03-silurian.json";
-import devonian from "./data/04-devonian.json";
-import carboniferous from "./data/05-carboniferous.json";
-import permian from "./data/06-permian.json";
-import triassic from "./data/07-triassic.json";
-import jurassic from "./data/08-jurassic.json";
-import earlyCretaceous from "./data/09-earlyCretaceous.json";
-import lateCretaceous from "./data/10-lateCretaceous.json";
-import paleogene from "./data/11-paleogene.json";
-import neogene from "./data/12-neogene.json";
-import quaternary from "./data/13-quaternary.json";
+import ediacaran from "./data/01-ediacaran.json";
+import cambrian from "./data/02-cambrian.json";
+import ordovician from "./data/03-ordovician.json";
+import silurian from "./data/04-silurian.json";
+import devonian from "./data/05-devonian.json";
+import carboniferous from "./data/06-carboniferous.json";
+import permian from "./data/07-permian.json";
+import triassic from "./data/08-triassic.json";
+import jurassic from "./data/09-jurassic.json";
+import earlyCretaceous from "./data/10-earlyCretaceous.json";
+import middleCretaceous from "./data/11-middleCretaceous.json";
+import lateCretaceous from "./data/12-lateCretaceous.json";
+import paleogene from "./data/13-paleogene.json";
+import neogene from "./data/14-neogene.json";
+import quaternary from "./data/15-quaternary.json";
+import holocene from "./data/16-holocene.json";
 import worldDefinitions from "./data/worlds.json";
 import english from "./locales/en.json";
 import type {
@@ -23,19 +26,20 @@ import type {
 } from "./types";
 
 const worldKeys = [
-  "cambrian", "ordovician", "silurian", "devonian", "carboniferous",
-  "permian", "triassic", "jurassic", "earlyCretaceous", "lateCretaceous",
-  "paleogene", "neogene", "quaternary",
+  "ediacaran", "cambrian", "ordovician", "silurian", "devonian", "carboniferous",
+  "permian", "triassic", "jurassic", "earlyCretaceous", "middleCretaceous",
+  "lateCretaceous", "paleogene", "neogene", "quaternary", "holocene",
 ];
 const bossKinds = [
-  "anomalocaris", "orthocone", "pterygotus", "dunkleosteus", "arthropleura",
-  "inostrancevia", "postosuchus", "allosaurus", "utahraptor", "trex",
-  "gastornis", "kelenken", "smilodon",
+  null, "anomalocaris", "orthocone", "pterygotus", "dunkleosteus", "arthropleura",
+  "inostrancevia", "postosuchus", "allosaurus", "utahraptor", null, "trex",
+  "gastornis", "kelenken", "smilodon", null,
 ];
-const bossMissions = [7, 14, 21, 28, 36, 44, 52, 60, 68, 76, 84, 92, 99];
+const bossMissions = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15];
 const difficulties: Difficulty[] = ["adventure", "classic", "expert"];
 const surfaces = ["rock", "sand", "wood", "mud", "ice", "hot"];
 const nativeSpecies = [
+  [],
   ["trilobite", "opabinia", "anomalocaris"],
   ["orthoceratida", "trilobite"],
   ["eurypterid", "pterygotus"],
@@ -45,15 +49,17 @@ const nativeSpecies = [
   ["coelophysis", "placerias", "postosuchus"],
   ["ceratosaurus", "stegosaurus", "diplodocus", "allosaurus"],
   ["gastonia", "iguanacolossus", "utahraptor"],
+  [],
   ["triceratops", "ankylosaurus", "trex"],
   ["propalaeotherium", "lophiodon", "gastornis"],
   ["astrapotherium", "miotypotherium", "kelenken"],
   ["mammuthus", "bison", "smilodon"],
+  [],
 ];
 const ageRanges = [
-  [485, 539], [444, 485], [419, 444], [359, 419], [299, 359],
-  [252, 299], [201, 252], [145, 201], [100.5, 145], [66, 100.5],
-  [23, 66], [2.58, 23], [0, 2.58],
+  [538, 635], [485, 539], [444, 485], [419, 444], [359, 419], [299, 359],
+  [252, 299], [201, 252], [145, 201], [100.5, 145], [93.9, 100.5], [66, 93.9],
+  [23, 66], [2.58, 23], [0.0117, 2.58], [0, 0.0117],
 ];
 
 type DataRecord = Record<string, unknown>;
@@ -91,7 +97,7 @@ function strings(value: unknown): value is string[] {
 
 function validateWorlds(input: unknown): string[] {
   const issues: string[] = [];
-  if (!Array.isArray(input) || input.length !== 13) return ["worlds: expected thirteen worlds"];
+  if (!Array.isArray(input) || input.length !== 16) return ["worlds: expected sixteen worlds"];
   let firstMission = 1;
   input.forEach((value: unknown, index) => {
     const path = `worlds[${index}]`;
@@ -100,7 +106,7 @@ function validateWorlds(input: unknown): string[] {
       return;
     }
     const id = index + 1;
-    const count = id <= 4 ? 7 : 8;
+    const count = 1;
     if (value.id !== id || value.key !== worldKeys[index]) issues.push(`${path}: invalid identity`);
     if (value.firstMission !== firstMission || value.count !== count) issues.push(`${path}: invalid mission range`);
     if (value.boss !== bossKinds[index]) issues.push(`${path}: invalid boss`);
@@ -125,7 +131,7 @@ function validateWorlds(input: unknown): string[] {
 export function validateMissionCatalog(input: unknown): string[] {
   const issues: string[] = [];
   if (!Array.isArray(input)) return ["missions: expected array"];
-  if (input.length !== 100) issues.push("missions: expected one hundred missions");
+  if (input.length !== 16) issues.push("missions: expected sixteen missions");
   const ids = new Set<number>();
   input.forEach((value: unknown, index) => {
     const path = `missions[${index}]`;
@@ -137,8 +143,8 @@ export function validateMissionCatalog(input: unknown): string[] {
       return;
     }
     const id = isNumber(value.id) ? value.id : Number.NaN;
-    const wi = id <= 28 ? Math.ceil(id / 7) : 5 + Math.floor((id - 29) / 8);
-    const first = wi <= 4 ? (wi - 1) * 7 + 1 : 29 + (wi - 5) * 8;
+    const wi = id;
+    const first = id;
     require(Number.isInteger(value.id) && id === index + 1 && !ids.has(id), "id", "expected unique ordered identity");
     ids.add(id);
     require(value.world === wi && value.worldKey === worldKeys[wi - 1], "world", "inconsistent world");
@@ -151,13 +157,13 @@ export function validateMissionCatalog(input: unknown): string[] {
     const ageRange = ageRanges[wi - 1];
     require(Boolean(ageRange) && within(value.ageMa, ageRange?.[0] ?? 0, ageRange?.[1] ?? 0), "ageMa", "outside world period");
     const isBoss = bossMissions.includes(id);
-    require(within(value.width, isBoss ? 1500 : 2200, isBoss ? 2400 : 4400), "width", "outside campaign range");
-    const width = isNumber(value.width) ? value.width : 4400;
+    require(within(value.width, 1500, 50000), "width", "outside campaign range");
+    const width = isNumber(value.width) ? value.width : 50000;
     require(value.groundY === 240, "groundY", "expected baseline 240");
     require(point(value.playerStart, width), "playerStart", "invalid coordinates");
     require(point(value.goal, width), "goal", "invalid coordinates");
-    require(within(value.timeLimit, 45, 150), "timeLimit", "outside 45–150 seconds");
-    require(within(value.timeCap, isNumber(value.timeLimit) ? value.timeLimit : Number.POSITIVE_INFINITY, 150), "timeCap", "invalid clock cap");
+    require(within(value.timeLimit, 300, 420), "timeLimit", "outside 300–420 seconds");
+    require(within(value.timeCap, isNumber(value.timeLimit) ? value.timeLimit : Number.POSITIVE_INFINITY, 420), "timeCap", "invalid clock cap");
     require(within(value.medalTime, 1, isNumber(value.timeLimit) ? value.timeLimit - 1 : 0), "medalTime", "invalid remaining-time target");
     require(enumValue(value.weather, ["clear", "rain", "mist", "sandstorm", "ash", "snow"]), "weather", "unknown weather");
     require(within(value.wind, -60, 60), "wind", "outside playable range");
@@ -247,7 +253,8 @@ export function validateMissionCatalog(input: unknown): string[] {
       require(enumValue(entry.kind, ["gate", "bridge"]), `${p}.kind`, "unknown mechanism");
       require(validReferences(entry.switchIds), `${p}.switchIds`, "missing, duplicate or unknown switch");
     });
-    array("checkpoints", (entry, p) => require(point(entry, width), p, "invalid coordinates"));
+    const checkpoints = array("checkpoints", (entry, p) => require(point(entry, width), p, "invalid coordinates"));
+    require(checkpoints.length >= 2, "checkpoints", "expected at least two safe points");
     array("movables", (entry, p) => {
       require(rectangle(entry, width), p, "invalid rectangle");
       require(typeof entry.id === "string", `${p}.id`, "required");
@@ -287,9 +294,9 @@ export function validateMissionCatalog(input: unknown): string[] {
 }
 
 const definitions: unknown = [
-  ...cambrian, ...ordovician, ...silurian, ...devonian, ...carboniferous,
-  ...permian, ...triassic, ...jurassic, ...earlyCretaceous, ...lateCretaceous,
-  ...paleogene, ...neogene, ...quaternary,
+  ...ediacaran, ...cambrian, ...ordovician, ...silurian, ...devonian, ...carboniferous,
+  ...permian, ...triassic, ...jurassic, ...earlyCretaceous, ...middleCretaceous,
+  ...lateCretaceous, ...paleogene, ...neogene, ...quaternary, ...holocene,
 ];
 const worldIssues = validateWorlds(worldDefinitions);
 const missionIssues = validateMissionCatalog(definitions);
@@ -304,14 +311,21 @@ export function missionById(id: number): Mission | undefined {
   return Number.isInteger(id) && id > 0 && id <= MISSIONS.length ? MISSIONS[id - 1] : undefined;
 }
 
+export function progressIdForMission(id: number): string {
+  return String(100 + id);
+}
+
+export function progressForMission(progress: CampaignProgress, id: number): CampaignProgress[string] {
+  return progress[progressIdForMission(id)];
+}
+
 export function worldById(id: number): WorldDefinition | undefined {
   return Number.isInteger(id) && id > 0 && id <= WORLDS.length ? WORLDS[id - 1] : undefined;
 }
 
 export function isUnlocked(progress: CampaignProgress, id: number, difficulty: Difficulty): boolean {
   if (!missionById(id) || !difficulties.includes(difficulty)) return false;
-  return id === 1 || (progress[String(id)]?.[difficulty]?.stars ?? 0) > 0
-    || (progress[String(id - 1)]?.[difficulty]?.stars ?? 0) > 0;
+  return id === 1 || (progressForMission(progress, id - 1)?.[difficulty]?.stars ?? 0) > 0;
 }
 
 function mergeMissionProgress(a: MissionProgress | undefined, b: MissionProgress): MissionProgress {
@@ -338,7 +352,7 @@ export function completeMission(progress: CampaignProgress, result: GameResult):
     fossils,
     core: Boolean(mission.boss && result.core),
   };
-  const key = String(mission.id);
+  const key = progressIdForMission(mission.id);
   return {
     ...progress,
     [key]: {
@@ -349,16 +363,38 @@ export function completeMission(progress: CampaignProgress, result: GameResult):
 }
 
 export function mergeProgress(a: CampaignProgress, b: CampaignProgress): CampaignProgress {
-  const merged: CampaignProgress = { ...a };
-  for (const [id, byDifficulty] of Object.entries(b)) {
-    if (String(missionById(Number(id))?.id) !== id) continue;
-    const entries = { ...merged[id] };
-    for (const difficulty of difficulties) {
-      const incoming = byDifficulty[difficulty];
-      if (incoming) entries[difficulty] = mergeMissionProgress(entries[difficulty], incoming);
+  const merged: CampaignProgress = {};
+  const oldRanges = [
+    [1, 7], [8, 14], [15, 21], [22, 28], [29, 36], [37, 44], [45, 52],
+    [53, 60], [61, 68], [69, 76], [77, 84], [85, 92], [93, 100],
+  ];
+  const oldWorldToNew = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15];
+  const normalize = (source: CampaignProgress) => {
+    for (const [id, byDifficulty] of Object.entries(source)) {
+      const numericId = Number(id);
+      if (numericId >= 101 && numericId <= 116) {
+        const target = { ...merged[id] };
+        for (const difficulty of difficulties) {
+          const entry = byDifficulty[difficulty];
+          if (entry) target[difficulty] = mergeMissionProgress(target[difficulty], entry);
+        }
+        merged[id] = target;
+        continue;
+      }
+      const oldWorld = oldRanges.findIndex(([first, last]) => numericId >= first && numericId <= last);
+      const missionId = oldWorld < 0 ? numericId : oldWorldToNew[oldWorld];
+      if (oldWorld < 0 && (numericId < 1 || numericId > 100)) continue;
+      const targetId = progressIdForMission(missionId);
+      const target = { ...merged[targetId] };
+      for (const difficulty of difficulties) {
+        const entry = byDifficulty[difficulty];
+        if (entry) target[difficulty] = mergeMissionProgress(target[difficulty], entry);
+      }
+      merged[targetId] = target;
     }
-    merged[id] = entries;
-  }
+  };
+  normalize(a);
+  normalize(b);
   return merged;
 }
 

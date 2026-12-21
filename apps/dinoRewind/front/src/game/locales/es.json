@@ -1,135 +1,150 @@
 {
   "worlds": {
     "w1": {
+      "name": "Ediacárico",
+      "era": "Neoproterozoico",
+      "age": "635–538 Ma"
+    },
+    "w2": {
       "name": "Cámbrico",
       "era": "Paleozoico",
       "age": "539–485 Ma"
     },
-    "w2": {
+    "w3": {
       "name": "Ordovícico",
       "era": "Paleozoico",
       "age": "485–444 Ma"
     },
-    "w3": {
+    "w4": {
       "name": "Silúrico",
       "era": "Paleozoico",
       "age": "444–419 Ma"
     },
-    "w4": {
+    "w5": {
       "name": "Devónico",
       "era": "Paleozoico",
       "age": "419–359 Ma"
     },
-    "w5": {
+    "w6": {
       "name": "Carbonífero",
       "era": "Paleozoico",
       "age": "359–299 Ma"
     },
-    "w6": {
+    "w7": {
       "name": "Pérmico",
       "era": "Paleozoico",
       "age": "299–252 Ma"
     },
-    "w7": {
+    "w8": {
       "name": "Triásico",
       "era": "Mesozoico",
       "age": "252–201 Ma"
     },
-    "w8": {
+    "w9": {
       "name": "Jurásico",
       "era": "Mesozoico",
       "age": "201–145 Ma"
     },
-    "w9": {
+    "w10": {
       "name": "Cretácico temprano",
       "era": "Mesozoico",
       "age": "145–100.5 Ma"
     },
-    "w10": {
+    "w11": {
+      "name": "Cretácico medio",
+      "era": "Mesozoico",
+      "age": "100.5–93.9 Ma"
+    },
+    "w12": {
       "name": "Cretácico tardío",
       "era": "Mesozoico",
-      "age": "100.5–66 Ma"
+      "age": "93.9–66 Ma"
     },
-    "w11": {
+    "w13": {
       "name": "Paleógeno",
       "era": "Cenozoico",
       "age": "66–23 Ma"
     },
-    "w12": {
+    "w14": {
       "name": "Neógeno",
       "era": "Cenozoico",
       "age": "23–2.58 Ma"
     },
-    "w13": {
+    "w15": {
       "name": "Cuaternario",
-      "era": "Cenozoico",
-      "age": "2.58 Ma–0"
+      "era": "Cuaternario",
+      "age": "2.58 Ma–11.7 ka (Pleistoceno)"
+    },
+    "w16": {
+      "name": "Holoceno",
+      "era": "Cuaternario",
+      "age": "11.7 ka–actualidad"
     }
   },
   "missions": {
     "m1": {
-      "name": "La grieta azul",
-      "objective": "Aprende a moverte y atraviesa el portal."
+      "name": "El último mundo de Avalon",
+      "objective": "Explora el mar ediacárico y abre el portal."
     },
     "m2": {
-      "name": "Mar de trilobites",
-      "objective": "Recoge fósiles entre pozas."
+      "name": "La gran travesía cámbrica",
+      "objective": "Cruza arrecifes y activa el núcleo de Anomalocaris."
     },
     "m3": {
-      "name": "Corriente inversa",
-      "objective": "Nada contra corrientes y cambia de ruta."
+      "name": "Mares del Ordovícico",
+      "objective": "Recorre corrientes antiguas y supera al cefalópodo."
     },
     "m4": {
-      "name": "Arrecife de burbujas",
-      "objective": "Usa la burbuja temporal para respirar."
+      "name": "Costa silúrica",
+      "objective": "Avanza entre arrecifes y derrota a Pterygotus."
     },
     "m5": {
-      "name": "Caverna de caparazones",
-      "objective": "Activa dos mecanismos marinos."
+      "name": "Ríos del Devónico",
+      "objective": "Cruza cauces y activa el núcleo de Dunkleosteus."
     },
     "m6": {
-      "name": "La gran marea",
-      "objective": "Escapa de una ola y plataformas que ceden."
+      "name": "Bosque de carbón",
+      "objective": "Atraviesa raíces y vence a Arthropleura."
     },
     "m7": {
-      "name": "Anomalocaris",
-      "objective": "Esquiva embestidas; activa el núcleo."
+      "name": "Pangea en llamas",
+      "objective": "Sobrevive al calor y supera a Inostrancevia."
     },
     "m8": {
-      "name": "Bajo el mar antiguo",
-      "objective": "Salta entre cornisas sumergidas."
+      "name": "Primeros dinosaurios",
+      "objective": "Cruza el desierto triásico y derrota a Postosuchus."
     },
     "m9": {
-      "name": "Espirales profundas",
-      "objective": "Evita cefalópodos y recoge fósiles."
+      "name": "Gigantes del Jurásico",
+      "objective": "Recorre el bosque y enfrenta a Allosaurus."
     },
     "m10": {
-      "name": "Tormenta de arena marina",
-      "objective": "Cruza con visibilidad reducida."
+      "name": "Cretácico temprano",
+      "objective": "Cruza llanuras y activa el núcleo de Utahraptor."
     },
     "m11": {
-      "name": "Canales cruzados",
-      "objective": "Alterna corrientes de dos direcciones."
+      "name": "Cretácico medio",
+      "objective": "Explora los paisajes de Iberia durante el Cretácico medio."
     },
     "m12": {
-      "name": "El arrecife perdido",
-      "objective": "Encuentra tres interruptores."
+      "name": "Cretácico tardío",
+      "objective": "Sobrevive a la extinción y derrota al Tyrannosaurus."
     },
     "m13": {
-      "name": "Glaciación",
-      "objective": "Huye de la caída del nivel marino."
+      "name": "Mundos del Paleógeno",
+      "objective": "Cruza bosques y supera a Gastornis."
     },
     "m14": {
-      "name": "Cefalópodo gigante",
-      "objective": "Desvía su embestida hacia obstáculos."
+      "name": "Mundos del Neógeno",
+      "objective": "Sigue el rastro de Kelenken por la estepa."
     },
     "m15": {
-      "name": "La primera orilla",
-      "objective": "Alterna zonas terrestres y agua."
+      "name": "La última glaciación",
+      "objective": "Cruza el Pleistoceno y enfrenta a Smilodon."
     },
     "m16": {
-      "name": "El litoral fracturado",
-      "objective": "Salta por rocas que se desprenden."
+      "name": "Un mundo reciente",
+      "objective": "Recorre el Holoceno y cierra la grieta temporal."
     },
     "m17": {
       "name": "Pinzas en la niebla",
@@ -506,18 +521,21 @@
     "smilodon": "Smilodon"
   },
   "story": {
-    "w1": "En los mares cámbricos de Laurentia, el primer fragmento del Núcleo Crono brilla entre nadadores extraños. Reúne pistas en Burgess Shale y sigue adelante.",
-    "w2": "El Ordovícico se abre a un océano inmenso. Cefalópodos de concha recta flotan arriba mientras el rastro lleva al siguiente fragmento.",
-    "w3": "Los arrecifes silúricos cobijan a euriptéridos parecidos a escorpiones. El fragmento está cerca, pero la marea cambia.",
-    "w4": "Peces acorazados dominan las aguas devónicas. Cruza los bajíos y las repisas rocosas para recuperar el fragmento antes de que cierre la corriente.",
-    "w5": "Los bosques carboníferos se alzan sobre milpiés gigantes. El aire zumba con alas y el fragmento espera tras la cresta iluminada por el carbón.",
-    "w6": "El Pérmico se vuelve duro. Gorgonopsios acechan en las llanuras secas bajo un cielo inquieto. Encuentra la pieza del núcleo y sigue.",
-    "w7": "Ríos triásicos cortan la tierra roja. Pseudosuquios patrullan las orillas mientras el rastro baja hacia el siguiente encuentro.",
-    "w8": "En el Jurásico, gigantes de cuello largo hacen temblar el suelo. El fragmento yace a la sombra de los grandes depredadores; atiende sus avisos.",
-    "w9": "Las llanuras de helechos del Cretácico temprano esconden raptores veloces. El siguiente fragmento brilla cerca de las antiguas llanuras de Utah.",
-    "w10": "El cielo del Cretácico tardío se oscurece. Tiranosaurios y triceratops comparten la tierra mientras el pulso del Núcleo Crono se fortalece.",
-    "w11": "Tras la gran extinción, los bosques del Paleógeno pertenecen a aves y primeros mamíferos. El fragmento descansa donde arraiga nueva vida.",
-    "w12": "Las praderas del Neógeno se extienden hasta el horizonte. Aves del terror y rebaños crecientes custodian el camino al siguiente núcleo.",
-    "w13": "En el Pleistoceno, el hielo y los dientes de sable marcan el último tramo. Recupera el fragmento final y lleva a casa la memoria de la vida."
+    "w1": "Las colinas de Ediacara guardan rastros de vida blanda. Encuentra el primer fragmento y abre el camino hacia el Cámbrico.",
+    "w2": "En Burgess Shale, extraños nadadores llenan el mar. Reúne el fragmento entre los arrecifes.",
+    "w3": "Los mares ordovícicos y sus corrientes conducen al siguiente núcleo. Mantén el rumbo entre los cefalópodos.",
+    "w4": "Los arrecifes silúricos albergan euriptéridos. Cruza la costa y recupera el fragmento.",
+    "w5": "Peces acorazados dominan los cauces devónicos. Avanza entre canales y repisas.",
+    "w6": "Bosques pantanosos y alas gigantes cubren el Carbonífero. Sigue el rastro entre raíces.",
+    "w7": "Pangea se seca y los gorgonopsios acechan. Cruza las llanuras para recuperar el núcleo.",
+    "w8": "Ríos triásicos cortan la tierra roja. Pseudosuquios patrullan las orillas.",
+    "w9": "Gigantes de cuello largo hacen temblar el Jurásico. Cruza el bosque hasta el núcleo.",
+    "w10": "Las llanuras de helechos del Cretácico temprano esconden raptores veloces.",
+    "w11": "En Iberia, el Cretácico medio combina costas, humedales y nuevos paisajes.",
+    "w12": "El cielo del Cretácico tardío se oscurece. Recupera el fragmento antes del impacto.",
+    "w13": "Tras la extinción, aves gigantes y mamíferos ocupan los bosques paleógenos.",
+    "w14": "Las praderas neógenas se extienden hasta el horizonte. Sigue el rastro por la estepa.",
+    "w15": "El hielo cubre el Pleistoceno y los dientes de sable acechan el último tramo.",
+    "w16": "En Star Carr, el Holoceno comienza a transformar el paisaje. Cierra la grieta temporal."
   }
 }

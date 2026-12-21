@@ -130,7 +130,7 @@ export function playSound(event: SoundEvent): void {
 }
 
 export function setMusicScene(nextScene: "menu" | "mission" | "silent", nextWorld = 1, bossActive = false): void {
-  const targetWorld = Math.max(1, Math.min(13, Math.floor(nextWorld)));
+  const targetWorld = Math.max(1, Math.min(16, Math.floor(nextWorld)));
   if (scene !== nextScene || world !== targetWorld || boss !== bossActive) beat = 0;
   scene = nextScene;
   world = targetWorld;

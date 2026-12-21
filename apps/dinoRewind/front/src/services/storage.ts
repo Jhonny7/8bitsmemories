@@ -1,4 +1,5 @@
 import { defaultPreferences, validateAccount, validatePreferences, validateProgress, type SavedProfile } from "../models/profile";
+import { mergeProgress } from "../game/catalog";
 
 const KEY = "dino-rewind.profile.v1";
 
@@ -7,7 +8,7 @@ export function loadProfile(): SavedProfile {
     const value = JSON.parse(localStorage.getItem(KEY) || "null");
     if (value?.version === 1) return {
       version: 1,
-      progress: validateProgress(value.progress),
+      progress: mergeProgress({}, validateProgress(value.progress)),
       preferences: validatePreferences(value.preferences),
       account: validateAccount(value.account)
     };

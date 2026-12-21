@@ -10,6 +10,7 @@ export function GameView() {
   const powers = game.mission.powers ?? [game.mission.power];
   const currentPower = state?.power ?? game.mission.power;
   return <main className="playing-screen" aria-label={t(game.mission.nameKey)}>
+    {game.makerTest && <div className="maker-test-tools"><span>{t("maker.testMode")}</span><button onClick={() => game.addMakerCheckpoint()}><GameIcon name="add_location_alt" />{t("maker.checkpointHere")}</button><button onClick={() => game.jumpMakerCheckpoint()}><GameIcon name="skip_next" />{t("maker.nextCheckpoint")}</button><button onClick={game.returnToMaker}><GameIcon name="build" />{t("maker.return")}</button></div>}
     <header className="game-hud">
       <div className="hud-mission"><span className="hud-mission-number">{String(game.mission.id).padStart(2, "0")}</span><div><span>{t("campaign.mission", { number: game.mission.id })}</span><strong>{t(game.mission.nameKey)}</strong></div></div>
       <div className="hud-health" aria-label={`${t("game.health")}: ${state?.player.health ?? state?.player.maxHealth ?? 3} / ${state?.player.maxHealth ?? 3}`}><GameIcon name="favorite" /><strong>{state?.player.health ?? 3}</strong></div>

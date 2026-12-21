@@ -4,7 +4,7 @@ export const LOGICAL_HEIGHT = 270;
 export type Point = { x: number; y: number };
 export type Rect = Point & { w: number; h: number };
 export type Difficulty = "adventure" | "classic" | "expert";
-export type WorldKind = "cambrian" | "ordovician" | "silurian" | "devonian" | "carboniferous" | "permian" | "triassic" | "jurassic" | "earlyCretaceous" | "lateCretaceous" | "paleogene" | "neogene" | "quaternary";
+export type WorldKind = "ediacaran" | "cambrian" | "ordovician" | "silurian" | "devonian" | "carboniferous" | "permian" | "triassic" | "jurassic" | "earlyCretaceous" | "middleCretaceous" | "lateCretaceous" | "paleogene" | "neogene" | "quaternary" | "holocene";
 export type Surface = "rock" | "sand" | "wood" | "mud" | "ice" | "hot";
 export type Platform = Rect & {
   id: string;
@@ -80,7 +80,7 @@ export type WorldDefinition = {
   eraKey: string;
   ageKey: string;
   region: string;
-  boss: BossKind;
+  boss: BossKind | null;
   firstMission: number;
   count: number;
   palette: { sky: string; far: string; near: string; ground: string; accent: string; water: string };
