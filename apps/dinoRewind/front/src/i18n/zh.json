@@ -212,7 +212,9 @@
       "bubble": "气泡",
       "slow": "减速",
       "dash": "冲刺"
-    }
+    },
+    "swim": "游泳",
+    "breathe": "快去换气！"
   },
   "result": {
     "win": "历史性的一刻。",
@@ -233,7 +235,7 @@
   "help": {
     "story": "陨石击碎了Chrono核心。带领Chrono穿越16个时代，收集化石和核心并返回家园。",
     "keys": "移动：方向键 / WASD · 跳跃：空格 / K · 攻击：J / B · 能力：L · 暂停：Escape",
-    "rules": "限时到达传送门，在水中可上下游动。收集时钟增加时间，收集化石与能量。",
+    "rules": "在时间耗尽前到达传送门。在水中点击跳跃／游泳可向上划水，松开则下沉。按下方向可潜水。氧气耗尽前到水面或空气区换气。收集时钟、化石和能量。",
     "combat": "不按方向攻击是短促有力的咬击；移动中攻击是宽幅尾扫。打碎挡路的木箱和岩石。",
     "assist": "冒险模式拥有更多时间、额外生命，并会用光标记未激活的开关和传送门。",
     "boss": "头目攻击前会预警，闪避后趁恢复时攻击，有些战斗需要开关。",
@@ -261,13 +263,20 @@
       "select": "移动",
       "platform": "平台",
       "checkpoint": "检查点",
-      "enemy": "敌人"
+      "enemy": "生物",
+      "decoration": "自然",
+      "water": "水",
+      "air": "空气",
+      "hazard": "尖刺"
     },
     "toolHint": {
-      "select": "拖动平台、检查点、起点或终点来调整路线。",
+      "select": "选择要移动或调整长度的部件。",
       "platform": "点击场景，按设定宽度放置平台。",
-      "checkpoint": "点击稳定平台来放置检查点。",
-      "enemy": "点击场景以放置所选时代的物种。"
+      "checkpoint": "点击稳定的平台或水域以放置检查点。",
+      "enemy": "点击场景以放置所选时代的物种。",
+      "water": "点击后从该高度到水底添加水域。拖动边缘或编辑尺寸。点击游泳上浮，松开下沉。",
+      "air": "在水中放置空气区，让克洛诺恢复氧气。",
+      "hazard": "放置一排尖刺。放置前选择长度，或放置后拖动边缘。"
     },
     "canvas": "路线可视化编辑器",
     "start": "起点",
@@ -292,7 +301,7 @@
     "export": "导出 JSON",
     "test": "测试任务",
     "saved": "草稿已保存在此设备。",
-    "saveError": "无法保存草稿。",
+    "saveError": "无法保存或测试。请保留十个物种、两个检查点，并确保所有部件位于关卡范围内。",
     "testMode": "制作测试",
     "checkpointHere": "在此设点",
     "nextCheckpoint": "下一个检查点",
@@ -333,6 +342,53 @@
       "branch": "树枝",
       "bubble": "水泡",
       "fossil": "化石"
+    },
+    "quickStart": "在面板中选择部件，然后点击场景放置。使用“移动”拖动部件，黄色手柄可调整长度。",
+    "undo": "撤销",
+    "redo": "重做",
+    "snap": "{{size}}像素网格",
+    "palette": "本时代的部件",
+    "nature": "本时代的自然景物",
+    "natureHint": "这些植物符合当前时代。植物仅作装饰，尖刺会造成伤害。",
+    "tilesHigh": "高{{count}}格",
+    "tiles": "{{count}}格",
+    "lengthTiles": "长度：{{count}}格",
+    "airShort": "空气",
+    "resizeHandle": "拖动调整长度，或使用左右方向键",
+    "viewRange": "第{{from}}至{{to}}格",
+    "previousArea": "上一段",
+    "nextArea": "下一段",
+    "canvasHelp": "选择“移动”后拖动部件，也可选中后使用方向键或下方输入框。按Delete删除选中部件。",
+    "selection": "选中的部件",
+    "delete": "删除",
+    "requiredPiece": "至少保留十个物种和两个检查点。起点和终点不可删除。",
+    "selectHint": "选择场景中的部件以移动、调整大小或删除。",
+    "missionSettings": "任务设置",
+    "levelTiles": "总长度（格）",
+    "lengthHint": "缩短关卡前请先移动末端部件。切换时代时会保存有效的修改。",
+    "savedShort": "已保存",
+    "unsaved": "有未保存的修改。关闭前请保存草稿。",
+    "waterHint": "每次点击跳跃／游泳可向上划水。松开后下沉；到水面或气泡区换气。",
+    "decorations": {
+      "algae": "藻类",
+      "bush": "灌木",
+      "tree": "树木",
+      "fern": "蕨类",
+      "conifer": "针叶树",
+      "reed": "芦苇",
+      "coral": "珊瑚",
+      "frond": "叶状体"
+    },
+    "selectionTypes": {
+      "platform": "平台",
+      "enemy": "敌人",
+      "decoration": "自然景物",
+      "water": "水域",
+      "air": "空气区",
+      "hazard": "危险物",
+      "checkpoint": "检查点",
+      "start": "起点",
+      "goal": "终点"
     }
   }
 }

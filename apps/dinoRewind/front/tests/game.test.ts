@@ -4,6 +4,7 @@ import test from "node:test";
 import { MISSIONS } from "../src/game/catalog";
 import { dinoFrameForPose, enemyAnimationFrame, enemySpriteMotion } from "../src/game/pixelArt";
 import { Simulation, intersects } from "../src/game/simulation";
+import { enemyBounds, enemyVisual } from "../src/game/spriteCatalog";
 import type { Mission } from "../src/game/types";
 
 function fixture(changes: Partial<Mission> = {}): Mission {
@@ -38,11 +39,9 @@ function frames(simulation: Simulation, seconds: number): void {
 
 test("Chrono pose animations stay inside the six-column sprite sheet and advance", () => {
   for (const pose of ["idle", "walk", "run", "jump", "swim", "attack", "hurt", "dead"]) {
-    const firstFrame = dinoFrameForPose(pose, 0);
-    const laterFrame = dinoFrameForPose(pose, 1.1);
-    assert.ok(firstFrame >= 0 && firstFrame < 30);
-    assert.ok(laterFrame >= 0 && laterFrame < 30);
-    assert.notEqual(firstFrame, laterFrame, `${pose} should animate over time`);
+    const observedFrames = new Set(Array.from({ length: 80 }, (_, index) => dinoFrameForPose(pose, index / 40)));
+    assert.ok([...observedFrames].every((frame) => frame >= 0 && frame < 30));
+    assert.ok(observedFrames.size > 1, `${pose} should animate over time`);
   }
   assert.equal(dinoFrameForPose("walk", 0), 6);
   assert.equal(dinoFrameForPose("run", 0), 12);
@@ -237,6 +236,107 @@ test("swimming responds to stroke and current; air pockets restore oxygen", () =
   const pocket = new Simulation({ ...mission, airPockets: [{ x: 0, y: 200, w: 1000, h: 40 }] });
   frames(pocket, 1);
   assert.equal(pocket.oxygen, 12);
+});
+
+test("underwater movement sinks naturally and requires another press for another stroke", () => {
+  const mission = fixture({
+    playerStart: { x: 80, y: 160 },
+    platforms: [{ id: "floor", x: 0, y: 264, w: 1000, h: 6, kind: "solid", surface: "sand" }],
+    waters: [{ x: 0, y: 20, w: 1000, h: 244, currentX: 0, currentY: 0 }],
+  });
+  const sinking = new Simulation(mission);
+  frames(sinking, 0.4);
+  assert.equal(sinking.player.swimming, true);
+  assert.equal(sinking.player.pose, "swim");
+  assert.ok(sinking.player.y > mission.playerStart.y);
+  assert.ok(sinking.player.vy > 0);
+
+  const held = new Simulation(mission);
+  const tapped = new Simulation(mission);
+  for (const simulation of [held, tapped]) {
+    simulation.command({ type: "jump", active: true });
+    frames(simulation, 0.1);
+  }
+  tapped.command({ type: "jump", active: false });
+  frames(held, 1.9);
+  frames(tapped, 1.9);
+  assert.equal(held.player.y, tapped.player.y, "holding swim must not repeat strokes");
+  assert.ok(held.player.vy > 0, "the character should sink after the stroke expires");
+  tapped.command({ type: "jump", active: true });
+  frames(tapped, 0.1);
+  assert.ok(tapped.player.vy < 0, "a fresh press must produce another upward stroke");
+});
+
+test("oxygen depends on the head being submerged and does not refill from a pocket below it", () => {
+  const mission = fixture({
+    playerStart: { x: 80, y: 46 },
+    waters: [{ x: 0, y: 40, w: 1000, h: 200, currentX: 0, currentY: 0 }],
+  });
+  const surfaced = new Simulation(mission);
+  surfaced.oxygen = 6;
+  surfaced.advance(1 / 60);
+  assert.equal(surfaced.player.swimming, true);
+  assert.ok(surfaced.oxygen > 6, "the head above the surface must replenish air");
+
+  const submerged = new Simulation({ ...mission, playerStart: { x: 80, y: 100 } });
+  submerged.oxygen = 6;
+  submerged.advance(1 / 60);
+  assert.ok(submerged.oxygen < 6);
+
+  const pocketBelowHead = new Simulation({
+    ...mission,
+    playerStart: { x: 80, y: 100 },
+    airPockets: [{ x: 60, y: 100, w: 40, h: 24 }],
+  });
+  pocketBelowHead.oxygen = 6;
+  pocketBelowHead.advance(1 / 60);
+  assert.ok(pocketBelowHead.oxygen < 6, "touching air with the body must not replenish air");
+
+  const breathing = new Simulation({
+    ...mission,
+    playerStart: { x: 80, y: 100 },
+    airPockets: [{ x: 60, y: 78, w: 40, h: 24 }],
+  });
+  breathing.oxygen = 6;
+  breathing.advance(1 / 60);
+  assert.ok(breathing.oxygen > 6);
+});
+
+test("exhausting underwater oxygen removes health and an aquatic checkpoint restores breathing", () => {
+  const simulation = new Simulation(fixture({
+    playerStart: { x: 80, y: 140 },
+    waters: [{ x: 0, y: 20, w: 1000, h: 220, currentX: 0, currentY: 0 }],
+    checkpoints: [{ x: 100, y: 140 }],
+  }));
+  simulation.oxygen = 0.01;
+  frames(simulation, 0.1);
+  assert.equal(simulation.player.health, 2);
+  assert.equal(simulation.checkpoint, 1);
+  assert.equal(simulation.player.grounded, false);
+  simulation.phase = "lost";
+  simulation.reason = "health";
+  simulation.player.health = 0;
+  simulation.oxygen = 0;
+  assert.equal(simulation.resumeCheckpoint(), true);
+  assert.equal(simulation.player.health, simulation.player.maxHealth);
+  assert.equal(simulation.oxygen, 12);
+  assert.equal(simulation.player.x, 100);
+  assert.equal(simulation.player.y, 140);
+});
+
+test("species sizes and collision bounds preserve large animals and feet alignment", () => {
+  const tyrannosaur = enemyVisual("trex");
+  const mammoth = enemyVisual("mammuthus");
+  const bear = enemyVisual("brown_bear");
+  assert.ok(tyrannosaur.h > mammoth.h && mammoth.h > bear.h);
+  assert.equal(tyrannosaur.tilesHigh, 3);
+  assert.equal(mammoth.tilesHigh, 2);
+  assert.equal(bear.tilesHigh, 1);
+  const terrestrial = enemyBounds({ x: 100, y: 228, species: "mammuthus", kind: "walker" });
+  const aquatic = enemyBounds({ x: 100, y: 140, species: "dunkleosteus", kind: "swimmer" });
+  assert.equal(terrestrial.y + terrestrial.h, 240);
+  assert.equal(aquatic.y + aquatic.h / 2, 140);
+  assert.ok(terrestrial.w > 0 && terrestrial.h > 0 && aquatic.w > 0 && aquatic.h > 0);
 });
 
 test("slowdown changes environment speed without slowing down the mission clock", () => {

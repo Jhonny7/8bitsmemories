@@ -1,144 +1,142 @@
-import { useRef, type PointerEvent } from "react";
-import type { Mission } from "../game/types";
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useTranslation } from "react-i18next";
+import { worldById } from "../game/catalog";
+import { decorationPaths } from "../game/environmentArt";
+import { enemyDrawBounds, enemyFrameBounds, ENEMY_FRAME_HEIGHT, ENEMY_FRAME_WIDTH, SPRITE_TILE_SIZE } from "../game/spriteCatalog";
+import type { DecorationKind, Mission, Point, Rect } from "../game/types";
+import { builderBounds, builderPoint, moveBuilderItem, resizeBuilderItem, snapBuilderPoint, type BuilderSelection, type BuilderTool } from "../models/missionMaker";
 
-export type BuilderTool = "select" | "platform" | "checkpoint" | "enemy";
+export function DecorationDrawing({ kind, bounds }: { kind: DecorationKind; bounds: Rect }) {
+  return <g transform={`translate(${bounds.x} ${bounds.y}) scale(${bounds.w / 48} ${bounds.h / 72})`}>
+    {decorationPaths(kind).map((path, index) => <path key={index} d={path.d} fill={path.fill} />)}
+  </g>;
+}
 
-type DragTarget =
-  | { type: "platform"; id: string }
-  | { type: "checkpoint"; index: number }
-  | { type: "enemy"; id: string }
-  | { type: "start" }
-  | { type: "goal" };
+export function EnemyDrawing({ worldKey, species, bounds }: { worldKey: string; species: string; bounds: Rect }) {
+  const frame = enemyFrameBounds(worldKey, species);
+  return <svg x={bounds.x} y={bounds.y} width={bounds.w} height={bounds.h} viewBox={`${frame.x} ${frame.y} ${frame.w} ${frame.h}`} preserveAspectRatio="xMidYMid meet" overflow="hidden" aria-hidden="true">
+    <image href={`${import.meta.env.BASE_URL}assets/enemies/${worldKey}/${species}.png`} width={ENEMY_FRAME_WIDTH * 4} height={ENEMY_FRAME_HEIGHT} />
+  </svg>;
+}
 
 type Props = {
   mission: Mission;
   cameraX: number;
   tool: BuilderTool;
-  onAddPlatform: (x: number, y: number) => void;
-  onAddCheckpoint: (x: number, y: number) => void;
-  onMovePlatform: (id: string, x: number, y: number) => void;
-  onMoveCheckpoint: (index: number, x: number, y: number) => void;
-  onAddEnemy: (x: number, y: number) => void;
-  onMoveEnemy: (id: string, x: number, y: number) => void;
-  onMovePlayerStart: (x: number, y: number) => void;
-  onMoveGoal: (x: number, y: number) => void;
-  ariaLabel: string;
-  startLabel: string;
-  goalLabel: string;
+  snap: boolean;
+  selected: BuilderSelection | null;
+  onSelect: (target: BuilderSelection | null) => void;
+  onPlace: (point: Point) => void;
+  onMove: (target: BuilderSelection, point: Point) => void;
+  onResize: (target: BuilderSelection, width: number, height: number) => void;
+  onDelete: () => void;
 };
 
-function eventPosition(event: PointerEvent<SVGSVGElement>, cameraX: number) {
-  const rect = event.currentTarget.getBoundingClientRect();
-  const scale = 480 / rect.width;
-  return {
-    x: Math.round(cameraX + (event.clientX - rect.left) * scale),
-    y: Math.round((event.clientY - rect.top) * scale),
+type Drag = { pointerId: number; target: BuilderSelection; origin: Point; start: Point; resize: boolean; bounds: Rect };
+
+export function MissionBuilderCanvas({ mission, cameraX, tool, snap, selected, onSelect, onPlace, onMove, onResize, onDelete }: Props) {
+  const { t } = useTranslation();
+  const svg = useRef<SVGSVGElement>(null);
+  const drag = useRef<Drag | null>(null);
+  const [preview, setPreview] = useState<Mission | null>(null);
+  const displayed = preview ?? mission;
+  const palette = worldById(mission.world)!.palette;
+  const position = (event: PointerEvent<SVGElement>): Point => {
+    const rect = svg.current!.getBoundingClientRect();
+    return { x: cameraX + (event.clientX - rect.left) * 480 / rect.width, y: (event.clientY - rect.top) * 270 / rect.height };
   };
-}
-
-export function MissionBuilderCanvas({
-  mission,
-  cameraX,
-  tool,
-  onAddPlatform,
-  onAddCheckpoint,
-  onMovePlatform,
-  onMoveCheckpoint,
-  onAddEnemy,
-  onMoveEnemy,
-  onMovePlayerStart,
-  onMoveGoal,
-  ariaLabel,
-  startLabel,
-  goalLabel,
-}: Props) {
-  const drag = useRef<{ pointerId: number; target: DragTarget } | null>(null);
-
-  const moveTarget = (target: DragTarget, x: number, y: number) => {
-    if (target.type === "platform") onMovePlatform(target.id, x, y);
-    else if (target.type === "checkpoint") onMoveCheckpoint(target.index, x, y);
-    else if (target.type === "enemy") onMoveEnemy(target.id, x, y);
-    else if (target.type === "start") onMovePlayerStart(x, y);
-    else onMoveGoal(x, y);
-  };
-
-  const beginDrag = (event: PointerEvent<SVGGElement>, target: DragTarget) => {
+  const begin = (event: PointerEvent<SVGElement>, target: BuilderSelection, resizing = false) => {
     event.stopPropagation();
-    event.currentTarget.setPointerCapture(event.pointerId);
-    drag.current = { pointerId: event.pointerId, target };
+    if (tool !== "select" && !resizing) {
+      onPlace(position(event));
+      return;
+    }
+    onSelect(target);
+    const origin = builderPoint(mission, target);
+    const bounds = builderBounds(mission, target);
+    if (!origin || !bounds) return;
+    svg.current?.setPointerCapture(event.pointerId);
+    svg.current?.focus();
+    drag.current = { pointerId: event.pointerId, target, start: position(event), origin, resize: resizing, bounds };
   };
-
-  const pointerDown = (event: PointerEvent<SVGSVGElement>) => {
-    if (tool === "select") return;
-    const point = eventPosition(event, cameraX);
-    if (tool === "platform") onAddPlatform(point.x, point.y);
-    if (tool === "checkpoint") onAddCheckpoint(point.x, point.y);
-    if (tool === "enemy") onAddEnemy(point.x, point.y);
+  const transformed = (event: PointerEvent<SVGElement>, active: Drag) => {
+    const point = position(event);
+    const delta = { x: point.x - active.start.x, y: point.y - active.start.y };
+    return active.resize
+      ? { point: active.origin, width: Math.max(24, snapBuilderPoint({ x: active.bounds.w + delta.x, y: 0 }, snap).x), height: active.bounds.h }
+      : { point: snapBuilderPoint({ x: active.origin.x + delta.x, y: active.origin.y + delta.y }, snap), width: active.bounds.w, height: active.bounds.h };
   };
-
   const pointerMove = (event: PointerEvent<SVGSVGElement>) => {
-    if (drag.current?.pointerId !== event.pointerId) return;
-    const point = eventPosition(event, cameraX);
-    moveTarget(drag.current.target, point.x, point.y);
+    const active = drag.current;
+    if (!active || active.pointerId !== event.pointerId) return;
+    const next = transformed(event, active);
+    setPreview(active.resize ? resizeBuilderItem(mission, active.target, next.width, next.height) : moveBuilderItem(mission, active.target, next.point));
   };
-
-  const endDrag = (event: PointerEvent<SVGSVGElement>) => {
-    if (drag.current?.pointerId === event.pointerId) drag.current = null;
+  const finish = (event: PointerEvent<SVGSVGElement>) => {
+    const active = drag.current;
+    if (!active || active.pointerId !== event.pointerId) return;
+    const next = transformed(event, active);
+    drag.current = null;
+    setPreview(null);
+    if (svg.current?.hasPointerCapture(event.pointerId)) svg.current.releasePointerCapture(event.pointerId);
+    if (active.resize) onResize(active.target, next.width, next.height);
+    else if (next.point.x !== active.origin.x || next.point.y !== active.origin.y) onMove(active.target, next.point);
   };
-
-  return <svg
-    className={`maker-stage maker-stage-${tool}`}
-    viewBox={`${cameraX} 0 480 270`}
-    role="img"
-    aria-label={ariaLabel}
-    onPointerDown={pointerDown}
-    onPointerMove={pointerMove}
-    onPointerUp={endDrag}
-    onPointerCancel={endDrag}
-  >
-    <rect x={cameraX} y="0" width="480" height="270" fill="#183a4a" />
-    <rect x={cameraX} y="0" width="480" height={mission.groundY} fill="#305d70" opacity="0.28" />
-    <circle cx={cameraX + 408} cy="47" r="19" fill="#e1c77b" opacity="0.8" />
-    <rect x={cameraX} y={mission.groundY} width="480" height={270 - mission.groundY} fill="#263d35" />
-    {mission.platforms.map((platform) => <g
-      key={platform.id}
-      className="maker-stage-platform"
-      onPointerDown={(event) => beginDrag(event, { type: "platform", id: platform.id })}
-    >
-      <rect x={platform.x} y={platform.y} width={platform.w} height={platform.h} fill="#b7aa7d" />
-      <rect x={platform.x} y={platform.y} width={platform.w} height="5" fill="#d9d39d" />
+  const cancel = () => {
+    drag.current = null;
+    setPreview(null);
+  };
+  const keyDown = (event: KeyboardEvent<SVGSVGElement>) => {
+    if (!selected) return;
+    if (event.key === "Delete" || event.key === "Backspace") {
+      event.preventDefault();
+      onDelete();
+      return;
+    }
+    const deltas: Record<string, Point> = { ArrowLeft: { x: -1, y: 0 }, ArrowRight: { x: 1, y: 0 }, ArrowUp: { x: 0, y: -1 }, ArrowDown: { x: 0, y: 1 } };
+    const delta = deltas[event.key];
+    const point = builderPoint(mission, selected);
+    if (!delta || !point) return;
+    event.preventDefault();
+    const step = snap ? SPRITE_TILE_SIZE : event.shiftKey ? 8 : 1;
+    onMove(selected, { x: point.x + delta.x * step, y: point.y + delta.y * step });
+  };
+  const selectedBounds = selected ? builderBounds(displayed, selected) : null;
+  const editableRect = selected && ["platform", "water", "air", "decoration", "hazard"].includes(selected.type);
+  const targetProps = (target: BuilderSelection) => ({
+    onPointerDown: (event: PointerEvent<SVGGElement>) => begin(event, target),
+    className: "maker-object",
+  });
+  return <svg ref={svg} className={`maker-stage maker-stage-${tool}`} viewBox={`${cameraX} 0 480 270`} tabIndex={0} role="application" aria-label={t("maker.canvas")} aria-describedby="maker-canvas-help" onKeyDown={keyDown} onPointerDown={(event) => {
+    if (tool === "select") onSelect(null);
+    else onPlace(position(event));
+  }} onPointerMove={pointerMove} onPointerUp={finish} onPointerCancel={cancel}>
+    <defs>
+      <pattern id="maker-grid-pattern" width={SPRITE_TILE_SIZE} height={SPRITE_TILE_SIZE} patternUnits="userSpaceOnUse"><path d={`M ${SPRITE_TILE_SIZE} 0 H 0 V ${SPRITE_TILE_SIZE}`} fill="none" stroke="#ffffff" strokeOpacity="0.18" strokeWidth="0.5" /></pattern>
+    </defs>
+    <rect x={cameraX} width="480" height="270" fill={palette.sky} />
+    <rect x={cameraX} y={displayed.groundY} width="480" height={270 - displayed.groundY} fill={palette.ground} />
+    {displayed.waters.map((water, index) => <g key={`water-${index}`} {...targetProps({ type: "water", index })}><rect x={water.x} y={water.y} width={water.w} height={water.h} fill={palette.water} fillOpacity="0.6" stroke="#72e5ec" strokeWidth="0.7" /></g>)}
+    {displayed.airPockets.map((air, index) => <g key={`air-${index}`} {...targetProps({ type: "air", index })}><rect x={air.x} y={air.y} width={air.w} height={air.h} rx="10" fill="#e6ffff" fillOpacity="0.24" stroke="#d0fffa" strokeDasharray="3 2" /><text x={air.x + 4} y={air.y + 10}>{t("maker.airShort")}</text></g>)}
+    {(displayed.decorations ?? []).map((item, index) => <g key={item.id} {...targetProps({ type: "decoration", index })}><DecorationDrawing kind={item.kind} bounds={item} /></g>)}
+    {displayed.platforms.map((platform, index) => <g key={platform.id} {...targetProps({ type: "platform", index })}>
+      <rect x={platform.x} y={platform.y} width={platform.w} height={platform.h} fill={platform.surface === "ice" ? "#9bd6e4" : platform.surface === "wood" ? "#92613f" : palette.ground} stroke="#ded7ac" strokeWidth="0.5" strokeDasharray={platform.kind === "oneWay" ? "5 3" : undefined} />
+      <rect x={platform.x} y={platform.y} width={platform.w} height="3" fill={platform.surface === "wood" ? "#d7a368" : palette.accent} />
+      {platform.kind === "moving" && <path d={`M ${platform.x + 4} ${platform.y - 5} h 20 m -4 -3 l 4 3 l -4 3`} fill="none" stroke="#fff1b9" />}
+      {platform.kind === "crumble" && <path d={`M ${platform.x + 10} ${platform.y} l -4 5 l 5 4 l -3 3`} fill="none" stroke="#3a2b20" />}
     </g>)}
-    {mission.checkpoints.map((point, index) => <g
-      key={`checkpoint-${index}`}
-      className="maker-stage-checkpoint"
-      onPointerDown={(event) => beginDrag(event, { type: "checkpoint", index })}
-    >
-      <line x1={point.x} y1={point.y} x2={point.x} y2={point.y - 27} stroke="#f5e2a0" strokeWidth="3" />
-      <path d={`M ${point.x + 1} ${point.y - 27} l 16 5 l -16 5 z`} fill="#e6a75b" />
-      <circle cx={point.x} cy={point.y} r="8" fill="transparent" />
-    </g>)}
-    {mission.enemies.map((enemy) => {
-      return <g
-        key={enemy.id}
-        className="maker-stage-enemy"
-        onPointerDown={(event) => beginDrag(event, { type: "enemy", id: enemy.id })}
-      >
-        <svg x={enemy.x - 15} y={enemy.y - 17} width="30" height="30" viewBox="0 0 320 128" aria-hidden="true">
-          <image href={`${import.meta.env.BASE_URL}assets/enemies/${mission.worldKey}/${enemy.species}.png`} x="0" y="0" width="1280" height="128" preserveAspectRatio="xMidYMid meet" />
-        </svg>
-      </g>;
-    })}
-    {mission.collectibles.map((item) => <circle key={item.id} cx={item.x} cy={item.y} r="3" fill="#e6d288" />)}
-    <g className="maker-stage-marker" onPointerDown={(event) => beginDrag(event, { type: "start" })}>
-      <circle cx={mission.playerStart.x} cy={mission.playerStart.y} r="8" fill="#72d4b5" />
-      <text x={mission.playerStart.x} y={mission.playerStart.y - 13} textAnchor="middle">{startLabel}</text>
-    </g>
-    <g className="maker-stage-marker" onPointerDown={(event) => beginDrag(event, { type: "goal" })}>
-      <circle cx={mission.goal.x} cy={mission.goal.y} r="9" fill="#d7d4f2" />
-      <circle cx={mission.goal.x} cy={mission.goal.y} r="4" fill="#aa86df" />
-      <text x={mission.goal.x} y={mission.goal.y - 15} textAnchor="middle">{goalLabel}</text>
-    </g>
-    <text x={cameraX + 10} y="18" className="maker-stage-coordinate">X {cameraX} — {cameraX + 480}</text>
-    <text x={cameraX + 10} y="260" className="maker-stage-coordinate">{mission.width} px</text>
+    {displayed.hazards.map((hazard, index) => <g key={hazard.id} {...targetProps({ type: "hazard", index })}><rect x={hazard.x} y={hazard.y} width={hazard.w} height={hazard.h} fill="#7c3733" fillOpacity="0.4" />{Array.from({ length: Math.ceil(hazard.w / 8) }, (_, item) => <path key={item} d={`M ${hazard.x + item * 8} ${hazard.y + hazard.h} l 4 ${-hazard.h} l 4 ${hazard.h} z`} fill="#ead8a7" />)}</g>)}
+    {displayed.enemies.map((enemy, index) => <g key={enemy.id} {...targetProps({ type: "enemy", index })}><EnemyDrawing species={enemy.species} worldKey={mission.worldKey} bounds={enemyDrawBounds(enemy)} /></g>)}
+    {displayed.checkpoints.map((point, index) => <g key={`checkpoint-${index}`} {...targetProps({ type: "checkpoint", index })}><rect x={point.x - 8} y={point.y - 28} width="26" height="30" fill="transparent" /><path d={`M ${point.x} ${point.y} v -26 l 16 5 l -16 5`} fill="#f3c470" stroke="#f8e8a6" strokeWidth="2" /></g>)}
+    {displayed.collectibles.map((item) => <circle key={item.id} cx={item.x} cy={item.y} r="3" fill="#f0d779" pointerEvents="none" />)}
+    {[{ type: "start", point: displayed.playerStart }, { type: "goal", point: displayed.goal }].map(({ type, point }) => <g key={type} {...targetProps({ type: type as "start" | "goal", index: 0 })}><circle cx={point.x} cy={point.y} r="9" fill={type === "start" ? "#6be4b1" : "#c4a4fb"} /><text x={point.x} y={point.y - 14} textAnchor="middle">{t(`maker.${type}`)}</text></g>)}
+    {snap && <rect x={cameraX} width="480" height="270" fill="url(#maker-grid-pattern)" pointerEvents="none" />}
+    {selectedBounds && <g><rect x={selectedBounds.x - 2} y={selectedBounds.y - 2} width={selectedBounds.w + 4} height={selectedBounds.h + 4} fill="none" stroke="#ffe48e" strokeWidth="1" pointerEvents="none" />{editableRect && selected && <rect role="button" tabIndex={0} aria-label={t("maker.resizeHandle")} x={selectedBounds.x + selectedBounds.w - 5} y={selectedBounds.y + selectedBounds.h / 2 - 6} width="12" height="12" rx="2" fill="#ffe48e" stroke="#23383c" className="maker-resize" onPointerDown={(event) => begin(event, selected, true)} onKeyDown={(event) => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        event.stopPropagation();
+        onResize(selected, selectedBounds.w + (event.key === "ArrowRight" ? SPRITE_TILE_SIZE : -SPRITE_TILE_SIZE), selectedBounds.h);
+      }
+    }} />}</g>}
   </svg>;
 }

@@ -16,6 +16,7 @@ import quaternary from "./data/15-quaternary.json";
 import holocene from "./data/16-holocene.json";
 import worldDefinitions from "./data/worlds.json";
 import english from "./locales/en.json";
+import { decorationKindsForWorld } from "./environment";
 import type {
   CampaignProgress,
   Difficulty,
@@ -276,6 +277,12 @@ export function validateMissionCatalog(input: unknown): string[] {
       require(rectangle(entry, width), p, "invalid rectangle");
       require(typeof entry.id === "string", `${p}.id`, "required");
       require(enumValue(entry.kind, ["crate", "rock"]), `${p}.kind`, "unknown breakable");
+    }, true);
+    array("decorations", (entry, p) => {
+      require(rectangle(entry, width), p, "invalid rectangle");
+      require(typeof entry.id === "string", `${p}.id`, "required");
+      require(enumValue(entry.kind, decorationKindsForWorld(wi)), `${p}.kind`, "plant incompatible with period");
+      require(within(entry.w, 4, 240) && within(entry.h, 4, 240), p, "outside decoration size range");
     }, true);
     if (isBoss) {
       require(isRecord(value.boss), "boss", "required world guardian");

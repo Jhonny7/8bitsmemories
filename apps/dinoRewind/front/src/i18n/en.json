@@ -212,7 +212,9 @@
       "bubble": "Bubble",
       "slow": "Slow",
       "dash": "Dash"
-    }
+    },
+    "swim": "Swim",
+    "breathe": "Find air!"
   },
   "result": {
     "win": "A moment in history.",
@@ -233,7 +235,7 @@
   "help": {
     "story": "A meteor shattered the Chrono Core. Guide Chrono through 16 epochs, gather fossils, recover the cores and return home.",
     "keys": "Move: arrows / WASD · Jump: Space / K · Attack: J / B · Power: L · Pause: Escape",
-    "rules": "Reach the time portal before the clock runs out. Water changes your movement; use up and down to swim. Collect clocks for extra time, fossils for your collection, and energy for your equipped power.",
+    "rules": "Reach the portal before time runs out. In water, tap Jump/Swim for an upward stroke; release to sink. Down lets you dive. Reach the surface or an air pocket before oxygen runs out. Collect clocks, fossils and energy.",
     "combat": "Attack without direction for a short, strong bite; move while attacking for a wide tail sweep. Break crates and rocks in your path.",
     "assist": "In Adventure you have more time, extra health and glowing guides toward unactivated switches and the portal.",
     "boss": "Bosses telegraph attacks. Watch their warning, evade, then strike during recovery. Some encounters require nearby switches.",
@@ -259,15 +261,22 @@
     "tools": "Editor tools",
     "tool": {
       "select": "Move",
-      "platform": "Platform",
+      "platform": "Platforms",
       "checkpoint": "Checkpoint",
-      "enemy": "Enemy"
+      "enemy": "Wildlife",
+      "decoration": "Nature",
+      "water": "Water",
+      "air": "Air",
+      "hazard": "Spikes"
     },
     "toolHint": {
-      "select": "Drag platforms, checkpoints, the start, or the goal to shape the route.",
+      "select": "Select a piece to move or resize it.",
       "platform": "Tap the stage to place a platform at the configured width.",
-      "checkpoint": "Tap a stable platform to place a checkpoint.",
-      "enemy": "Tap the stage to place the selected period-native species."
+      "checkpoint": "Tap a stable platform or an underwater area to place a checkpoint.",
+      "enemy": "Tap the stage to place the selected period-native species.",
+      "water": "Tap to add water from this height to the bottom. Drag its edge or edit the dimensions. Tap Swim to rise; release to sink.",
+      "air": "Place an air pocket underwater so Chrono can refill oxygen.",
+      "hazard": "Place a row of spikes. Choose its length before placing it or drag its edge afterwards."
     },
     "canvas": "Visual route editor",
     "start": "START",
@@ -292,7 +301,7 @@
     "export": "Export JSON",
     "test": "Test mission",
     "saved": "Draft saved on this device.",
-    "saveError": "Could not save the draft.",
+    "saveError": "Could not save or test. Keep ten species, two checkpoints and every piece inside the level.",
     "testMode": "Maker test",
     "checkpointHere": "Checkpoint here",
     "nextCheckpoint": "Next checkpoint",
@@ -333,6 +342,53 @@
       "branch": "Branch",
       "bubble": "Water bubble",
       "fossil": "Fossil"
+    },
+    "quickStart": "Choose a piece from the palette, then tap the stage to place it. Use Move to drag it; the yellow handle changes its length.",
+    "undo": "Undo",
+    "redo": "Redo",
+    "snap": "{{size}} px grid",
+    "palette": "Pieces for this epoch",
+    "nature": "Nature of this epoch",
+    "natureHint": "These plants belong to the selected epoch. They are decorative; spikes cause damage.",
+    "tilesHigh": "{{count}} tiles tall",
+    "tiles": "{{count}} tiles",
+    "lengthTiles": "Length: {{count}} tiles",
+    "airShort": "AIR",
+    "resizeHandle": "Drag to resize; use left and right arrows with the keyboard",
+    "viewRange": "Tiles {{from}}–{{to}}",
+    "previousArea": "Previous section",
+    "nextArea": "Next section",
+    "canvasHelp": "Choose Move and drag a piece. You can also select it and use arrow keys or the fields below. Delete removes the selection.",
+    "selection": "Selected piece",
+    "delete": "Delete",
+    "requiredPiece": "Keep at least ten species and two checkpoints. The start and goal are always required.",
+    "selectHint": "Select a piece on the stage to move, resize or delete it.",
+    "missionSettings": "Mission settings",
+    "levelTiles": "Total length in tiles",
+    "lengthHint": "To shorten the level, move pieces near the end first. Valid unsaved changes are kept when switching epochs.",
+    "savedShort": "Saved",
+    "unsaved": "There are unsaved changes. Save the draft before closing.",
+    "waterHint": "Tap Jump/Swim for an upward stroke. Release to sink; reach the surface or an air pocket to breathe.",
+    "decorations": {
+      "algae": "Algae",
+      "bush": "Bush",
+      "tree": "Tree",
+      "fern": "Fern",
+      "conifer": "Conifer",
+      "reed": "Reeds",
+      "coral": "Coral",
+      "frond": "Fronds"
+    },
+    "selectionTypes": {
+      "platform": "Platform",
+      "enemy": "Enemy",
+      "decoration": "Nature",
+      "water": "Water zone",
+      "air": "Air pocket",
+      "hazard": "Hazard",
+      "checkpoint": "Checkpoint",
+      "start": "Start",
+      "goal": "Goal"
     }
   }
 }

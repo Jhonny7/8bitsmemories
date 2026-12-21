@@ -1,5 +1,7 @@
 import { MISSIONS, validateMissionCatalog } from "../game/catalog";
-import type { Mission } from "../game/types";
+import { defaultDecorationSize } from "../game/environment";
+import { enemyDrawBounds, enemyVisual, SPRITE_TILE_SIZE } from "../game/spriteCatalog";
+import type { DecorationKind, Enemy, Mission, Platform, Point, Rect, Surface } from "../game/types";
 
 const STORAGE_KEY = "dino-rewind.maker-drafts.v1";
 
@@ -50,4 +52,144 @@ export function createMissionDraft(missionId: number): MissionDraft | null {
   const mission = MISSIONS.find((entry) => entry.id === missionId);
   if (!mission) return null;
   return { missionId, mission: structuredClone(mission), updatedAt: Date.now() };
+}
+
+export type BuilderTool = "select" | "platform" | "checkpoint" | "enemy" | "decoration" | "water" | "air" | "hazard";
+export type BuilderSelection = { type: "platform" | "checkpoint" | "enemy" | "decoration" | "water" | "air" | "hazard" | "start" | "goal"; index: number };
+export type BuilderBrush = {
+  tool: BuilderTool;
+  platformKind: Platform["kind"];
+  surface: Surface;
+  widthTiles: number;
+  enemySpecies: string;
+  enemyKind: Enemy["kind"];
+  projectile: "" | "branch" | "bubble" | "fossil";
+  decorationKind: DecorationKind;
+};
+
+export function snapBuilderPoint(point: Point, enabled: boolean): Point {
+  const step = enabled ? SPRITE_TILE_SIZE : 1;
+  return { x: Math.round(point.x / step) * step, y: Math.round(point.y / step) * step };
+}
+
+export function builderBounds(mission: Mission, selected: BuilderSelection): Rect | null {
+  const index = selected.index;
+  if (selected.type === "platform") return mission.platforms[index] ?? null;
+  if (selected.type === "water") return mission.waters[index] ?? null;
+  if (selected.type === "air") return mission.airPockets[index] ?? null;
+  if (selected.type === "hazard") return mission.hazards[index] ?? null;
+  if (selected.type === "decoration") return mission.decorations?.[index] ?? null;
+  if (selected.type === "enemy") {
+    const enemy = mission.enemies[index];
+    if (!enemy) return null;
+    return enemyDrawBounds(enemy);
+  }
+  const point = selected.type === "start" ? mission.playerStart : selected.type === "goal" ? mission.goal : mission.checkpoints[index];
+  return point ? { x: point.x - 10, y: point.y - 24, w: 20, h: 30 } : null;
+}
+
+export function builderPoint(mission: Mission, selected: BuilderSelection): Point | null {
+  if (selected.type === "enemy") return mission.enemies[selected.index] ?? null;
+  if (selected.type === "checkpoint") return mission.checkpoints[selected.index] ?? null;
+  if (selected.type === "start") return mission.playerStart;
+  if (selected.type === "goal") return mission.goal;
+  return builderBounds(mission, selected);
+}
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, value));
+}
+
+function safePoint(mission: Mission, point: Point, margin = 12): Point {
+  return { x: clamp(point.x, margin, mission.width - margin), y: clamp(point.y, 12, 252) };
+}
+
+export function moveBuilderItem(mission: Mission, selected: BuilderSelection, point: Point): Mission {
+  if (![point.x, point.y].every(Number.isFinite)) return mission;
+  const index = selected.index;
+  if (selected.type === "start") return { ...mission, playerStart: safePoint(mission, point) };
+  if (selected.type === "goal") return { ...mission, goal: safePoint(mission, point) };
+  if (selected.type === "enemy") return { ...mission, enemies: mission.enemies.map((item, itemIndex) => itemIndex === index ? { ...item, ...safePoint(mission, point) } : item) };
+  if (selected.type === "checkpoint") {
+    const location = safePoint(mission, point);
+    const support = mission.platforms.filter((platform) => (platform.kind === "solid" || platform.kind === "oneWay") && location.x >= platform.x + 9 && location.x <= platform.x + platform.w - 9).sort((a, b) => Math.abs(a.y - location.y) - Math.abs(b.y - location.y))[0];
+    const swimming = mission.waters.some((water) => location.x >= water.x && location.x <= water.x + water.w && location.y >= water.y && location.y <= water.y + water.h);
+    if (!support && !swimming) return mission;
+    return { ...mission, checkpoints: mission.checkpoints.map((item, itemIndex) => itemIndex === index ? { x: location.x, y: swimming ? location.y : support.y - 12 } : item) };
+  }
+  const move = <T extends Rect>(items: T[]): T[] => items.map((item, itemIndex) => itemIndex === index ? { ...item, x: clamp(point.x, 0, mission.width - item.w), y: clamp(point.y, 0, 270 - item.h) } : item);
+  if (selected.type === "platform") return { ...mission, platforms: move(mission.platforms) };
+  if (selected.type === "water") return { ...mission, waters: move(mission.waters) };
+  if (selected.type === "air") return { ...mission, airPockets: move(mission.airPockets) };
+  if (selected.type === "hazard") return { ...mission, hazards: move(mission.hazards) };
+  return { ...mission, decorations: move(mission.decorations ?? []) };
+}
+
+export function resizeBuilderItem(mission: Mission, selected: BuilderSelection, width: number, height: number): Mission {
+  const bounds = builderBounds(mission, selected);
+  if (!bounds || ![width, height].every(Number.isFinite)) return mission;
+  const resize = <T extends Rect>(items: T[]): T[] => items.map((item, index) => index === selected.index ? { ...item, w: clamp(width, selected.type === "platform" ? 24 : 12, mission.width - item.x), h: clamp(height, 8, 270 - item.y) } : item);
+  if (selected.type === "platform") return { ...mission, platforms: resize(mission.platforms) };
+  if (selected.type === "water") return { ...mission, waters: resize(mission.waters) };
+  if (selected.type === "air") return { ...mission, airPockets: resize(mission.airPockets) };
+  if (selected.type === "hazard") return { ...mission, hazards: resize(mission.hazards) };
+  if (selected.type === "decoration") return { ...mission, decorations: resize(mission.decorations ?? []) };
+  return mission;
+}
+
+export function canDeleteBuilderItem(mission: Mission, selected: BuilderSelection): boolean {
+  if (selected.type === "start" || selected.type === "goal") return false;
+  if (selected.type === "checkpoint") return mission.checkpoints.length > 2;
+  if (selected.type === "enemy") return new Set(mission.enemies.filter((_, index) => index !== selected.index).map((enemy) => enemy.species)).size >= 10;
+  return true;
+}
+
+export function deleteBuilderItem(mission: Mission, selected: BuilderSelection): Mission {
+  if (!canDeleteBuilderItem(mission, selected)) return mission;
+  const keep = (_: unknown, index: number) => index !== selected.index;
+  if (selected.type === "platform") return { ...mission, platforms: mission.platforms.filter(keep) };
+  if (selected.type === "enemy") return { ...mission, enemies: mission.enemies.filter(keep) };
+  if (selected.type === "checkpoint") return { ...mission, checkpoints: mission.checkpoints.filter(keep) };
+  if (selected.type === "water") return { ...mission, waters: mission.waters.filter(keep) };
+  if (selected.type === "air") return { ...mission, airPockets: mission.airPockets.filter(keep) };
+  if (selected.type === "hazard") return { ...mission, hazards: mission.hazards.filter(keep) };
+  return { ...mission, decorations: (mission.decorations ?? []).filter(keep) };
+}
+
+export function placeBuilderItem(mission: Mission, brush: BuilderBrush, point: Point): { mission: Mission; selected: BuilderSelection | null } {
+  const next = structuredClone(mission);
+  const id = `maker-${brush.tool}-${crypto.randomUUID()}`;
+  const location = safePoint(mission, point);
+  const width = Math.min(mission.width - location.x, brush.widthTiles * SPRITE_TILE_SIZE);
+  let selected: BuilderSelection | null = null;
+  if (brush.tool === "platform") {
+    next.platforms.push({ id, ...location, w: width, h: 12, kind: brush.platformKind, surface: brush.surface, ...(brush.platformKind === "moving" ? { motion: { axis: "x", distance: 24, period: 4, phase: 0 } as const } : {}), ...(brush.platformKind === "crumble" ? { delay: 1.1 } : {}) });
+    selected = { type: "platform", index: next.platforms.length - 1 };
+  } else if (brush.tool === "enemy") {
+    next.enemies.push({ id, ...location, species: brush.enemySpecies, kind: brush.enemyKind, patrol: 48, speed: 30, period: 4, ...(mission.world === 1 ? { harmless: true } : {}), ...(brush.projectile ? { attack: { projectile: brush.projectile, period: 4, speed: 90 } } : {}) });
+    selected = { type: "enemy", index: next.enemies.length - 1 };
+  } else if (brush.tool === "checkpoint") {
+    next.checkpoints.push(location);
+    selected = { type: "checkpoint", index: next.checkpoints.length - 1 };
+    return { mission: moveBuilderItem(next, selected, location), selected };
+  } else if (brush.tool === "decoration") {
+    const size = defaultDecorationSize(brush.decorationKind);
+    next.decorations = [...(next.decorations ?? []), { id, kind: brush.decorationKind, x: Math.min(location.x, mission.width - size.w), y: Math.max(0, location.y - size.h), ...size }];
+    selected = { type: "decoration", index: next.decorations.length - 1 };
+  } else if (brush.tool === "water") {
+    next.waters.push({ x: location.x, y: location.y, w: width, h: 270 - location.y, currentX: 0, currentY: 0 });
+    selected = { type: "water", index: next.waters.length - 1 };
+  } else if (brush.tool === "air") {
+    next.airPockets.push({ ...location, w: width, h: Math.min(48, 270 - location.y) });
+    selected = { type: "air", index: next.airPockets.length - 1 };
+  } else if (brush.tool === "hazard") {
+    next.hazards.push({ id, ...location, w: width, h: 12, kind: "spikes", period: 4, phase: 0 });
+    selected = { type: "hazard", index: next.hazards.length - 1 };
+  }
+  return { mission: next, selected };
+}
+
+export function minimumBuilderWidth(mission: Mission): number {
+  const rightEdges = [mission.goal.x + 48, mission.playerStart.x + 48, ...mission.platforms.map((item) => item.x + item.w), ...mission.enemies.map((item) => item.x + enemyVisual(item.species).w / 2), ...mission.hazards.map((item) => item.x + item.w), ...mission.waters.map((item) => item.x + item.w), ...mission.airPockets.map((item) => item.x + item.w), ...mission.checkpoints.map((item) => item.x + 24), ...mission.collectibles.map((item) => item.x + 24), ...(mission.decorations ?? []).map((item) => item.x + item.w), ...mission.switches.map((item) => item.x + item.w), ...mission.mechanisms.map((item) => item.x + item.w), ...(mission.movables ?? []).map((item) => item.x + item.w), ...(mission.breakables ?? []).map((item) => item.x + item.w), ...(mission.boss ? [mission.boss.arenaEnd] : [])];
+  return Math.min(50000, Math.max(1500, Math.ceil(Math.max(...rightEdges))));
 }

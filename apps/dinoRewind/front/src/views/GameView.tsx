@@ -25,6 +25,7 @@ export function GameView() {
       {powers.length > 1 && <div className="power-selector" role="group" aria-label={t("game.selectPower")}><span>{t("game.power")}</span>{powers.map((power) => <button key={power} type="button" aria-pressed={currentPower === power} className={currentPower === power ? "selected" : ""} onClick={() => game.selectPower(power)}>{t(`game.powers.${power}`)}</button>)}</div>}
       <div className="power-current" aria-label={t("game.power")}><GameIcon name="auto_awesome" /><span>{t(`game.powers.${currentPower}`)}</span></div>
       {state?.player.swimming && <div className="oxygen-meter" role="meter" aria-label={t("game.oxygen")} aria-valuemin={0} aria-valuemax={12} aria-valuenow={Math.ceil(state.oxygen)}><GameIcon name="air" /><div><span style={{ width: `${state.oxygen / 12 * 100}%` }} /></div></div>}
+      {state?.player.swimming && state.oxygen < 4 && <span className="oxygen-warning" role="status">{t("game.breathe")}</span>}
     </div>
     {!game.sheet && <TouchControls />}
   </main>;

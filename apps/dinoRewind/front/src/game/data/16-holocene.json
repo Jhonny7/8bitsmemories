@@ -1225,9 +1225,9 @@
         "id": "s16-enemy1",
         "species": "wolf",
         "kind": "ambusher",
-        "x": 1981,
-        "y": 222,
-        "patrol": 55,
+        "x": 1972,
+        "y": 162,
+        "patrol": 2,
         "speed": 35,
         "period": 3.2,
         "attack": {
@@ -1241,8 +1241,8 @@
         "species": "brown_bear",
         "kind": "charger",
         "x": 3962,
-        "y": 222,
-        "patrol": 67,
+        "y": 178,
+        "patrol": 15,
         "speed": 44,
         "period": 3.5,
         "attack": {
@@ -1256,8 +1256,8 @@
         "species": "wild_boar",
         "kind": "walker",
         "x": 5943,
-        "y": 222,
-        "patrol": 79,
+        "y": 164,
+        "patrol": 9,
         "speed": 53,
         "period": 3.8000000000000003
       },
@@ -1266,7 +1266,7 @@
         "species": "european_bison",
         "kind": "walker",
         "x": 7924,
-        "y": 222,
+        "y": 228,
         "patrol": 55,
         "speed": 62,
         "period": 4.1,
@@ -1279,10 +1279,10 @@
       {
         "id": "s16-enemy5",
         "species": "lynx",
-        "kind": "jumper",
-        "x": 9905,
-        "y": 222,
-        "patrol": 67,
+        "kind": "walker",
+        "x": 9794,
+        "y": 228,
+        "patrol": 2,
         "speed": 35,
         "period": 3.2,
         "attack": {
@@ -1296,8 +1296,8 @@
         "species": "beaver",
         "kind": "walker",
         "x": 11885,
-        "y": 222,
-        "patrol": 79,
+        "y": 130,
+        "patrol": 71,
         "speed": 44,
         "period": 3.5
       },
@@ -1306,8 +1306,8 @@
         "species": "red_fox",
         "kind": "walker",
         "x": 13866,
-        "y": 222,
-        "patrol": 55,
+        "y": 196,
+        "patrol": 20,
         "speed": 53,
         "period": 3.8000000000000003,
         "attack": {
@@ -1321,7 +1321,7 @@
         "species": "red_deer",
         "kind": "walker",
         "x": 15847,
-        "y": 222,
+        "y": 228,
         "patrol": 67,
         "speed": 62,
         "period": 4.1,
@@ -1334,10 +1334,10 @@
       {
         "id": "s16-enemy9",
         "species": "roe_deer",
-        "kind": "jumper",
+        "kind": "walker",
         "x": 17828,
-        "y": 222,
-        "patrol": 79,
+        "y": 228,
+        "patrol": 71,
         "speed": 35,
         "period": 3.2
       },
@@ -1345,9 +1345,9 @@
         "id": "s16-enemy10",
         "species": "aurochs",
         "kind": "walker",
-        "x": 19809,
-        "y": 222,
-        "patrol": 55,
+        "x": 20038,
+        "y": 228,
+        "patrol": 2,
         "speed": 44,
         "period": 3.5,
         "attack": {
@@ -1701,6 +1701,768 @@
         "y": 216,
         "w": 24,
         "h": 24
+      }
+    ],
+    "decorations": [
+      {
+        "id": "era-plant-1",
+        "kind": "tree",
+        "x": 120,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      {
+        "id": "era-plant-2",
+        "kind": "conifer",
+        "x": 288,
+        "y": 144,
+        "w": 48,
+        "h": 96
+      },
+      {
+        "id": "era-plant-3",
+        "kind": "bush",
+        "x": 456,
+        "y": 216,
+        "w": 48,
+        "h": 24
+      },
+      {
+        "id": "era-plant-5",
+        "kind": "reed",
+        "x": 792,
+        "y": 192,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-9",
+        "kind": "fern",
+        "x": 1464,
+        "y": 204,
+        "w": 48,
+        "h": 36
+      },
+      {
+        "id": "era-plant-10",
+        "kind": "reed",
+        "x": 1632,
+        "y": 192,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-11",
+        "kind": "tree",
+        "x": 1800,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      {
+        "id": "era-plant-13",
+        "kind": "bush",
+        "x": 2136,
+        "y": 216,
+        "w": 48,
+        "h": 24
+      },
+      {
+        "id": "era-plant-14",
+        "kind": "fern",
+        "x": 2304,
+        "y": 204,
+        "w": 48,
+        "h": 36
+      },
+      {
+        "id": "era-plant-15",
+        "kind": "reed",
+        "x": 2472,
+        "y": 192,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-17",
+        "kind": "conifer",
+        "x": 2808,
+        "y": 144,
+        "w": 48,
+        "h": 96
+      },
+      {
+        "id": "era-plant-18",
+        "kind": "bush",
+        "x": 2976,
+        "y": 216,
+        "w": 48,
+        "h": 24
+      },
+      {
+        "id": "era-plant-19",
+        "kind": "fern",
+        "x": 3144,
+        "y": 204,
+        "w": 48,
+        "h": 36
+      },
+      {
+        "id": "era-plant-20",
+        "kind": "reed",
+        "x": 3312,
+        "y": 192,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-21",
+        "kind": "tree",
+        "x": 3480,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      {
+        "id": "era-plant-26",
+        "kind": "tree",
+        "x": 4320,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      {
+        "id": "era-plant-27",
+        "kind": "conifer",
+        "x": 4488,
+        "y": 144,
+        "w": 48,
+        "h": 96
+      },
+      {
+        "id": "era-plant-29",
+        "kind": "fern",
+        "x": 4824,
+        "y": 204,
+        "w": 48,
+        "h": 36
+      },
+      {
+        "id": "era-plant-30",
+        "kind": "reed",
+        "x": 4992,
+        "y": 192,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-31",
+        "kind": "tree",
+        "x": 5160,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      {
+        "id": "era-plant-32",
+        "kind": "conifer",
+        "x": 5328,
+        "y": 144,
+        "w": 48,
+        "h": 96
+      },
+      {
+        "id": "era-plant-33",
+        "kind": "bush",
+        "x": 5496,
+        "y": 216,
+        "w": 48,
+        "h": 24
+      },
+      {
+        "id": "era-plant-34",
+        "kind": "fern",
+        "x": 5664,
+        "y": 106,
+        "w": 48,
+        "h": 36
+      },
+      {
+        "id": "era-plant-35",
+        "kind": "reed",
+        "x": 5832,
+        "y": 192,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-36",
+        "kind": "tree",
+        "x": 6000,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      {
+        "id": "era-plant-37",
+        "kind": "conifer",
+        "x": 6168,
+        "y": 144,
+        "w": 48,
+        "h": 96
+      },
+      {
+        "id": "era-plant-38",
+        "kind": "bush",
+        "x": 6336,
+        "y": 216,
+        "w": 48,
+        "h": 24
+      },
+      {
+        "id": "era-plant-39",
+        "kind": "fern",
+        "x": 6504,
+        "y": 204,
+        "w": 48,
+        "h": 36
+      },
+      {
+        "id": "era-plant-40",
+        "kind": "reed",
+        "x": 6672,
+        "y": 192,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-41",
+        "kind": "tree",
+        "x": 6840,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      {
+        "id": "era-plant-42",
+        "kind": "conifer",
+        "x": 7008,
+        "y": 144,
+        "w": 48,
+        "h": 96
+      },
+      {
+        "id": "era-plant-43",
+        "kind": "bush",
+        "x": 7176,
+        "y": 216,
+        "w": 48,
+        "h": 24
+      },
+      {
+        "id": "era-plant-44",
+        "kind": "fern",
+        "x": 7344,
+        "y": 204,
+        "w": 48,
+        "h": 36
+      },
+      {
+        "id": "era-plant-46",
+        "kind": "tree",
+        "x": 7680,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      {
+        "id": "era-plant-47",
+        "kind": "conifer",
+        "x": 7848,
+        "y": 144,
+        "w": 48,
+        "h": 96
+      },
+      {
+        "id": "era-plant-48",
+        "kind": "bush",
+        "x": 8016,
+        "y": 216,
+        "w": 48,
+        "h": 24
+      },
+      {
+        "id": "era-plant-49",
+        "kind": "fern",
+        "x": 8184,
+        "y": 204,
+        "w": 48,
+        "h": 36
+      },
+      {
+        "id": "era-plant-50",
+        "kind": "reed",
+        "x": 8352,
+        "y": 192,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-51",
+        "kind": "tree",
+        "x": 8520,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      {
+        "id": "era-plant-52",
+        "kind": "conifer",
+        "x": 8688,
+        "y": 144,
+        "w": 48,
+        "h": 96
+      },
+      {
+        "id": "era-plant-53",
+        "kind": "bush",
+        "x": 8856,
+        "y": 216,
+        "w": 48,
+        "h": 24
+      },
+      {
+        "id": "era-plant-54",
+        "kind": "fern",
+        "x": 9024,
+        "y": 204,
+        "w": 48,
+        "h": 36
+      },
+      {
+        "id": "era-plant-55",
+        "kind": "reed",
+        "x": 9192,
+        "y": 192,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-56",
+        "kind": "tree",
+        "x": 9360,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      {
+        "id": "era-plant-57",
+        "kind": "conifer",
+        "x": 9528,
+        "y": 144,
+        "w": 48,
+        "h": 96
+      },
+      {
+        "id": "era-plant-58",
+        "kind": "bush",
+        "x": 9696,
+        "y": 216,
+        "w": 48,
+        "h": 24
+      },
+      {
+        "id": "era-plant-63",
+        "kind": "bush",
+        "x": 10536,
+        "y": 216,
+        "w": 48,
+        "h": 24
+      },
+      {
+        "id": "era-plant-64",
+        "kind": "fern",
+        "x": 10704,
+        "y": 204,
+        "w": 48,
+        "h": 36
+      },
+      {
+        "id": "era-plant-65",
+        "kind": "reed",
+        "x": 10872,
+        "y": 192,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-66",
+        "kind": "tree",
+        "x": 11040,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      {
+        "id": "era-plant-70",
+        "kind": "reed",
+        "x": 11712,
+        "y": 192,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-71",
+        "kind": "tree",
+        "x": 11880,
+        "y": 22,
+        "w": 72,
+        "h": 120
+      },
+      {
+        "id": "era-plant-72",
+        "kind": "conifer",
+        "x": 12048,
+        "y": 144,
+        "w": 48,
+        "h": 96
+      },
+      {
+        "id": "era-plant-73",
+        "kind": "bush",
+        "x": 12216,
+        "y": 68,
+        "w": 48,
+        "h": 24
+      },
+      {
+        "id": "era-plant-74",
+        "kind": "fern",
+        "x": 12384,
+        "y": 204,
+        "w": 48,
+        "h": 36
+      },
+      {
+        "id": "era-plant-78",
+        "kind": "bush",
+        "x": 13056,
+        "y": 216,
+        "w": 48,
+        "h": 24
+      },
+      {
+        "id": "era-plant-79",
+        "kind": "fern",
+        "x": 13224,
+        "y": 204,
+        "w": 48,
+        "h": 36
+      },
+      {
+        "id": "era-plant-80",
+        "kind": "reed",
+        "x": 13392,
+        "y": 192,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-82",
+        "kind": "conifer",
+        "x": 13728,
+        "y": 144,
+        "w": 48,
+        "h": 96
+      },
+      {
+        "id": "era-plant-83",
+        "kind": "bush",
+        "x": 13896,
+        "y": 216,
+        "w": 48,
+        "h": 24
+      },
+      {
+        "id": "era-plant-84",
+        "kind": "fern",
+        "x": 14064,
+        "y": 204,
+        "w": 48,
+        "h": 36
+      },
+      {
+        "id": "era-plant-85",
+        "kind": "reed",
+        "x": 14232,
+        "y": 192,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-86",
+        "kind": "tree",
+        "x": 14400,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      {
+        "id": "era-plant-87",
+        "kind": "conifer",
+        "x": 14568,
+        "y": 144,
+        "w": 48,
+        "h": 96
+      },
+      {
+        "id": "era-plant-91",
+        "kind": "tree",
+        "x": 15240,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      {
+        "id": "era-plant-92",
+        "kind": "algae",
+        "x": 15408,
+        "y": 192,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-93",
+        "kind": "algae",
+        "x": 15576,
+        "y": 192,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-94",
+        "kind": "algae",
+        "x": 15744,
+        "y": 192,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-95",
+        "kind": "algae",
+        "x": 15912,
+        "y": 192,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-96",
+        "kind": "tree",
+        "x": 16080,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      {
+        "id": "era-plant-97",
+        "kind": "conifer",
+        "x": 16248,
+        "y": 144,
+        "w": 48,
+        "h": 96
+      },
+      {
+        "id": "era-plant-98",
+        "kind": "bush",
+        "x": 16416,
+        "y": 216,
+        "w": 48,
+        "h": 24
+      },
+      {
+        "id": "era-plant-99",
+        "kind": "fern",
+        "x": 16584,
+        "y": 204,
+        "w": 48,
+        "h": 36
+      },
+      {
+        "id": "era-plant-100",
+        "kind": "reed",
+        "x": 16752,
+        "y": 94,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-101",
+        "kind": "tree",
+        "x": 16920,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      {
+        "id": "era-plant-102",
+        "kind": "conifer",
+        "x": 17088,
+        "y": 144,
+        "w": 48,
+        "h": 96
+      },
+      {
+        "id": "era-plant-103",
+        "kind": "bush",
+        "x": 17256,
+        "y": 216,
+        "w": 48,
+        "h": 24
+      },
+      {
+        "id": "era-plant-104",
+        "kind": "fern",
+        "x": 17424,
+        "y": 204,
+        "w": 48,
+        "h": 36
+      },
+      {
+        "id": "era-plant-105",
+        "kind": "reed",
+        "x": 17592,
+        "y": 192,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-106",
+        "kind": "tree",
+        "x": 17760,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      {
+        "id": "era-plant-107",
+        "kind": "conifer",
+        "x": 17928,
+        "y": 144,
+        "w": 48,
+        "h": 96
+      },
+      {
+        "id": "era-plant-108",
+        "kind": "bush",
+        "x": 18096,
+        "y": 216,
+        "w": 48,
+        "h": 24
+      },
+      {
+        "id": "era-plant-110",
+        "kind": "reed",
+        "x": 18432,
+        "y": 192,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-111",
+        "kind": "tree",
+        "x": 18600,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      {
+        "id": "era-plant-112",
+        "kind": "conifer",
+        "x": 18768,
+        "y": 144,
+        "w": 48,
+        "h": 96
+      },
+      {
+        "id": "era-plant-113",
+        "kind": "bush",
+        "x": 18936,
+        "y": 216,
+        "w": 48,
+        "h": 24
+      },
+      {
+        "id": "era-plant-114",
+        "kind": "fern",
+        "x": 19104,
+        "y": 204,
+        "w": 48,
+        "h": 36
+      },
+      {
+        "id": "era-plant-115",
+        "kind": "reed",
+        "x": 19272,
+        "y": 192,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-120",
+        "kind": "reed",
+        "x": 20112,
+        "y": 192,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-124",
+        "kind": "fern",
+        "x": 20784,
+        "y": 204,
+        "w": 48,
+        "h": 36
+      },
+      {
+        "id": "era-plant-125",
+        "kind": "reed",
+        "x": 20952,
+        "y": 192,
+        "w": 24,
+        "h": 48
+      },
+      {
+        "id": "era-plant-126",
+        "kind": "tree",
+        "x": 21120,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      {
+        "id": "era-plant-127",
+        "kind": "conifer",
+        "x": 21288,
+        "y": 144,
+        "w": 48,
+        "h": 96
+      },
+      {
+        "id": "era-plant-128",
+        "kind": "bush",
+        "x": 21456,
+        "y": 216,
+        "w": 48,
+        "h": 24
+      },
+      {
+        "id": "era-plant-129",
+        "kind": "fern",
+        "x": 21624,
+        "y": 204,
+        "w": 48,
+        "h": 36
       }
     ]
   }

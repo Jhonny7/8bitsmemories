@@ -1,0 +1,642 @@
+{
+  "ediacaran/dickinsonia": {
+    "w": 273,
+    "h": 123
+  },
+  "ediacaran/spriggina": {
+    "w": 277,
+    "h": 90
+  },
+  "ediacaran/kimberella": {
+    "w": 276,
+    "h": 98
+  },
+  "ediacaran/tribrachidium": {
+    "w": 234,
+    "h": 138
+  },
+  "ediacaran/charniodiscus": {
+    "w": 281,
+    "h": 131
+  },
+  "ediacaran/pteridinium": {
+    "w": 278,
+    "h": 103
+  },
+  "ediacaran/rangea": {
+    "w": 208,
+    "h": 137
+  },
+  "ediacaran/yorgia": {
+    "w": 278,
+    "h": 88
+  },
+  "ediacaran/ikaria": {
+    "w": 285,
+    "h": 89
+  },
+  "ediacaran/parvancorina": {
+    "w": 264,
+    "h": 96
+  },
+  "cambrian/anomalocaris": {
+    "w": 287,
+    "h": 105
+  },
+  "cambrian/hallucigenia": {
+    "w": 225,
+    "h": 118
+  },
+  "cambrian/opabinia": {
+    "w": 290,
+    "h": 99
+  },
+  "cambrian/pikaia": {
+    "w": 262,
+    "h": 69
+  },
+  "cambrian/wiwaxia": {
+    "w": 194,
+    "h": 122
+  },
+  "cambrian/marrella": {
+    "w": 249,
+    "h": 96
+  },
+  "cambrian/trilobite": {
+    "w": 229,
+    "h": 95
+  },
+  "cambrian/sidneyia": {
+    "w": 287,
+    "h": 102
+  },
+  "cambrian/leanchoilia": {
+    "w": 295,
+    "h": 104
+  },
+  "cambrian/ottoia": {
+    "w": 277,
+    "h": 85
+  },
+  "ordovician/orthoceratida": {
+    "w": 302,
+    "h": 103
+  },
+  "ordovician/asaphus": {
+    "w": 274,
+    "h": 111
+  },
+  "ordovician/isotelus": {
+    "w": 288,
+    "h": 109
+  },
+  "ordovician/arandaspis": {
+    "w": 290,
+    "h": 96
+  },
+  "ordovician/cyclonema": {
+    "w": 233,
+    "h": 128
+  },
+  "ordovician/orthis": {
+    "w": 251,
+    "h": 122
+  },
+  "ordovician/diplograptus": {
+    "w": 269,
+    "h": 106
+  },
+  "ordovician/endoceras": {
+    "w": 301,
+    "h": 94
+  },
+  "ordovician/megalaspides": {
+    "w": 301,
+    "h": 122
+  },
+  "ordovician/neseuretus": {
+    "w": 292,
+    "h": 121
+  },
+  "silurian/eurypterid": {
+    "w": 298,
+    "h": 101
+  },
+  "silurian/pterygotus": {
+    "w": 300,
+    "h": 114
+  },
+  "silurian/cephalaspis": {
+    "w": 277,
+    "h": 105
+  },
+  "silurian/thelodus": {
+    "w": 280,
+    "h": 82
+  },
+  "silurian/climatius": {
+    "w": 279,
+    "h": 109
+  },
+  "silurian/acanthodes": {
+    "w": 273,
+    "h": 112
+  },
+  "silurian/scyphocrinites": {
+    "w": 291,
+    "h": 111
+  },
+  "silurian/pentamerus": {
+    "w": 176,
+    "h": 100
+  },
+  "silurian/cyrtoceras": {
+    "w": 296,
+    "h": 98
+  },
+  "silurian/encrinurus": {
+    "w": 233,
+    "h": 103
+  },
+  "devonian/cladoselache": {
+    "w": 280,
+    "h": 110
+  },
+  "devonian/dunkleosteus": {
+    "w": 281,
+    "h": 119
+  },
+  "devonian/tiktaalik": {
+    "w": 294,
+    "h": 76
+  },
+  "devonian/eusthenopteron": {
+    "w": 287,
+    "h": 92
+  },
+  "devonian/bothriolepis": {
+    "w": 281,
+    "h": 110
+  },
+  "devonian/hyneria": {
+    "w": 289,
+    "h": 95
+  },
+  "devonian/ichthyostega": {
+    "w": 288,
+    "h": 82
+  },
+  "devonian/coccosteus": {
+    "w": 288,
+    "h": 106
+  },
+  "devonian/placoderm": {
+    "w": 285,
+    "h": 108
+  },
+  "devonian/goniatite": {
+    "w": 236,
+    "h": 124
+  },
+  "carboniferous/meganeura": {
+    "w": 214,
+    "h": 159
+  },
+  "carboniferous/arthropleura": {
+    "w": 303,
+    "h": 81
+  },
+  "carboniferous/pulmonoscorpius": {
+    "w": 226,
+    "h": 129
+  },
+  "carboniferous/hylonomus": {
+    "w": 289,
+    "h": 69
+  },
+  "carboniferous/eryops": {
+    "w": 297,
+    "h": 85
+  },
+  "carboniferous/ophiacodon": {
+    "w": 300,
+    "h": 96
+  },
+  "carboniferous/edaphosaurus": {
+    "w": 296,
+    "h": 143
+  },
+  "carboniferous/westlothiana": {
+    "w": 278,
+    "h": 68
+  },
+  "carboniferous/proterogyrinus": {
+    "w": 302,
+    "h": 73
+  },
+  "carboniferous/pederpes": {
+    "w": 298,
+    "h": 84
+  },
+  "permian/scutosaurus": {
+    "w": 284,
+    "h": 119
+  },
+  "permian/inostrancevia": {
+    "w": 299,
+    "h": 97
+  },
+  "permian/dimetrodon": {
+    "w": 285,
+    "h": 137
+  },
+  "permian/moschops": {
+    "w": 269,
+    "h": 113
+  },
+  "permian/estemmenosuchus": {
+    "w": 286,
+    "h": 121
+  },
+  "permian/biarmosuchus": {
+    "w": 288,
+    "h": 86
+  },
+  "permian/cotylorhynchus": {
+    "w": 287,
+    "h": 103
+  },
+  "permian/gorgonops": {
+    "w": 291,
+    "h": 93
+  },
+  "permian/pareiasaurus": {
+    "w": 282,
+    "h": 119
+  },
+  "permian/helicoprion": {
+    "w": 290,
+    "h": 138
+  },
+  "triassic/coelophysis": {
+    "w": 279,
+    "h": 111
+  },
+  "triassic/placerias": {
+    "w": 270,
+    "h": 120
+  },
+  "triassic/postosuchus": {
+    "w": 316,
+    "h": 98
+  },
+  "triassic/plateosaurus": {
+    "w": 308,
+    "h": 146
+  },
+  "triassic/eoraptor": {
+    "w": 275,
+    "h": 107
+  },
+  "triassic/herrerasaurus": {
+    "w": 288,
+    "h": 108
+  },
+  "triassic/desmatosuchus": {
+    "w": 309,
+    "h": 95
+  },
+  "triassic/tanystropheus": {
+    "w": 303,
+    "h": 97
+  },
+  "triassic/nothosaurus": {
+    "w": 299,
+    "h": 84
+  },
+  "triassic/shonisaurus": {
+    "w": 298,
+    "h": 103
+  },
+  "jurassic/ceratosaurus": {
+    "w": 283,
+    "h": 112
+  },
+  "jurassic/stegosaurus": {
+    "w": 265,
+    "h": 126
+  },
+  "jurassic/diplodocus": {
+    "w": 311,
+    "h": 109
+  },
+  "jurassic/allosaurus": {
+    "w": 280,
+    "h": 113
+  },
+  "jurassic/brachiosaurus": {
+    "w": 262,
+    "h": 152
+  },
+  "jurassic/compsognathus": {
+    "w": 242,
+    "h": 91
+  },
+  "jurassic/archaeopteryx": {
+    "w": 263,
+    "h": 105
+  },
+  "jurassic/megalosaurus": {
+    "w": 284,
+    "h": 109
+  },
+  "jurassic/plesiosaurus": {
+    "w": 286,
+    "h": 102
+  },
+  "jurassic/dilophosaurus": {
+    "w": 273,
+    "h": 117
+  },
+  "earlyCretaceous/gastonia": {
+    "w": 293,
+    "h": 108
+  },
+  "earlyCretaceous/iguanocolossus": {
+    "w": 301,
+    "h": 121
+  },
+  "earlyCretaceous/utahraptor": {
+    "w": 299,
+    "h": 110
+  },
+  "earlyCretaceous/iguanodon": {
+    "w": 300,
+    "h": 118
+  },
+  "earlyCretaceous/ouranosaurus": {
+    "w": 302,
+    "h": 134
+  },
+  "earlyCretaceous/deinonychus": {
+    "w": 300,
+    "h": 105
+  },
+  "earlyCretaceous/baryonyx": {
+    "w": 308,
+    "h": 108
+  },
+  "earlyCretaceous/polacanthus": {
+    "w": 298,
+    "h": 100
+  },
+  "earlyCretaceous/eotyrannus": {
+    "w": 300,
+    "h": 114
+  },
+  "earlyCretaceous/acrocanthosaurus": {
+    "w": 303,
+    "h": 136
+  },
+  "middleCretaceous/spinosaurus": {
+    "w": 301,
+    "h": 129
+  },
+  "middleCretaceous/carcharodontosaurus": {
+    "w": 307,
+    "h": 103
+  },
+  "middleCretaceous/sarcosuchus": {
+    "w": 308,
+    "h": 80
+  },
+  "middleCretaceous/suchomimus": {
+    "w": 307,
+    "h": 96
+  },
+  "middleCretaceous/nigersaurus": {
+    "w": 300,
+    "h": 94
+  },
+  "middleCretaceous/ouranosaurus": {
+    "w": 294,
+    "h": 111
+  },
+  "middleCretaceous/paralititan": {
+    "w": 308,
+    "h": 154
+  },
+  "middleCretaceous/lurdusaurus": {
+    "w": 298,
+    "h": 100
+  },
+  "middleCretaceous/kryptops": {
+    "w": 300,
+    "h": 100
+  },
+  "middleCretaceous/rebbachisaurus": {
+    "w": 312,
+    "h": 108
+  },
+  "lateCretaceous/triceratops": {
+    "w": 277,
+    "h": 118
+  },
+  "lateCretaceous/ankylosaurus": {
+    "w": 282,
+    "h": 102
+  },
+  "lateCretaceous/trex": {
+    "w": 294,
+    "h": 120
+  },
+  "lateCretaceous/parasaurolophus": {
+    "w": 281,
+    "h": 124
+  },
+  "lateCretaceous/pachycephalosaurus": {
+    "w": 243,
+    "h": 113
+  },
+  "lateCretaceous/edmontosaurus": {
+    "w": 292,
+    "h": 106
+  },
+  "lateCretaceous/quetzalcoatlus": {
+    "w": 275,
+    "h": 142
+  },
+  "lateCretaceous/mosasaurus": {
+    "w": 297,
+    "h": 84
+  },
+  "lateCretaceous/velociraptor": {
+    "w": 254,
+    "h": 103
+  },
+  "lateCretaceous/beelzebufo": {
+    "w": 199,
+    "h": 113
+  },
+  "paleogene/propalaeotherium": {
+    "w": 221,
+    "h": 114
+  },
+  "paleogene/lophiodon": {
+    "w": 237,
+    "h": 118
+  },
+  "paleogene/gastornis": {
+    "w": 172,
+    "h": 142
+  },
+  "paleogene/ambulocetus": {
+    "w": 285,
+    "h": 80
+  },
+  "paleogene/basilosaurus": {
+    "w": 298,
+    "h": 82
+  },
+  "paleogene/hyaenodon": {
+    "w": 238,
+    "h": 101
+  },
+  "paleogene/arsinoitherium": {
+    "w": 252,
+    "h": 114
+  },
+  "paleogene/uintatherium": {
+    "w": 228,
+    "h": 114
+  },
+  "paleogene/andrewsarchus": {
+    "w": 281,
+    "h": 124
+  },
+  "paleogene/megacerops": {
+    "w": 253,
+    "h": 131
+  },
+  "neogene/astrapotherium": {
+    "w": 260,
+    "h": 116
+  },
+  "neogene/miotypotherium": {
+    "w": 258,
+    "h": 106
+  },
+  "neogene/kelenken": {
+    "w": 221,
+    "h": 135
+  },
+  "neogene/megatherium": {
+    "w": 265,
+    "h": 128
+  },
+  "neogene/macrauchenia": {
+    "w": 246,
+    "h": 133
+  },
+  "neogene/thylacosmilus": {
+    "w": 253,
+    "h": 102
+  },
+  "neogene/argentavis": {
+    "w": 227,
+    "h": 157
+  },
+  "neogene/deinotherium": {
+    "w": 247,
+    "h": 123
+  },
+  "neogene/chalicotherium": {
+    "w": 237,
+    "h": 118
+  },
+  "neogene/amphicyon": {
+    "w": 266,
+    "h": 85
+  },
+  "quaternary/mammuthus": {
+    "w": 234,
+    "h": 138
+  },
+  "quaternary/bison": {
+    "w": 208,
+    "h": 123
+  },
+  "quaternary/smilodon": {
+    "w": 200,
+    "h": 97
+  },
+  "quaternary/megaloceros": {
+    "w": 195,
+    "h": 170
+  },
+  "quaternary/glyptodon": {
+    "w": 219,
+    "h": 101
+  },
+  "quaternary/coelodonta": {
+    "w": 245,
+    "h": 116
+  },
+  "quaternary/arctodus": {
+    "w": 200,
+    "h": 101
+  },
+  "quaternary/mastodon": {
+    "w": 235,
+    "h": 119
+  },
+  "quaternary/aenocyon": {
+    "w": 214,
+    "h": 97
+  },
+  "quaternary/equus": {
+    "w": 206,
+    "h": 101
+  },
+  "holocene/wolf": {
+    "w": 214,
+    "h": 110
+  },
+  "holocene/brown_bear": {
+    "w": 231,
+    "h": 125
+  },
+  "holocene/wild_boar": {
+    "w": 200,
+    "h": 104
+  },
+  "holocene/european_bison": {
+    "w": 231,
+    "h": 139
+  },
+  "holocene/lynx": {
+    "w": 204,
+    "h": 111
+  },
+  "holocene/beaver": {
+    "w": 212,
+    "h": 80
+  },
+  "holocene/red_fox": {
+    "w": 208,
+    "h": 88
+  },
+  "holocene/red_deer": {
+    "w": 212,
+    "h": 158
+  },
+  "holocene/roe_deer": {
+    "w": 186,
+    "h": 119
+  },
+  "holocene/aurochs": {
+    "w": 248,
+    "h": 123
+  }
+}

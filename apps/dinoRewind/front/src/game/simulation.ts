@@ -14,7 +14,9 @@ import {
   type Rect,
   type SoundEvent,
   type TemporalPower,
+  type WaterZone,
 } from "./types";
+import { enemyBounds } from "./spriteCatalog";
 
 const STEP = 1 / 60;
 const HALF_WIDTH = 9;
@@ -135,6 +137,8 @@ export class Simulation {
       facing: -1,
       active: false,
     } : null;
+    this.player.swimming = Boolean(this.waterAtPlayer());
+    if (this.player.swimming) this.player.pose = "swim";
   }
 
   command(command: GameCommand): void {
@@ -153,8 +157,10 @@ export class Simulation {
     this.player.vx = 0;
     this.player.vy = 0;
     this.player.health = this.player.maxHealth;
+    this.oxygen = 12;
     this.player.invulnerable = 1.5;
-    this.player.pose = "idle";
+    this.player.swimming = Boolean(this.waterAtPlayer());
+    this.player.pose = this.player.swimming ? "swim" : "idle";
     this.player.attack = 0;
     this.player.attackKind = "bite";
     this.phase = "playing";
@@ -165,9 +171,9 @@ export class Simulation {
   }
 
   addCheckpointAtPlayer(): Point | null {
-    if (this.phase !== "playing" || !this.player.grounded) return null;
+    if (this.phase !== "playing" || (!this.player.grounded && !this.player.swimming)) return null;
     const support = this.mission.platforms.find((platform) => platform.id === this.standingPlatform);
-    if (!support || (support.kind !== "solid" && support.kind !== "oneWay")) return null;
+    if (!this.player.swimming && (!support || (support.kind !== "solid" && support.kind !== "oneWay"))) return null;
     const point = {
       x: Math.round(clamp(this.player.x, 40, this.mission.width - 40)),
       y: Math.round(this.player.y),
@@ -186,8 +192,10 @@ export class Simulation {
     this.player.y = point.y;
     this.player.vx = 0;
     this.player.vy = 0;
-    this.player.grounded = true;
-    this.player.pose = "idle";
+    this.player.swimming = Boolean(this.waterAtPlayer());
+    this.player.grounded = !this.player.swimming;
+    this.player.pose = this.player.swimming ? "swim" : "idle";
+    this.oxygen = 12;
     this.standingPlatform = null;
     this.checkpoint = index + 1;
     this.clearInput();
@@ -387,21 +395,38 @@ export class Simulation {
     }
   }
 
+  private waterAtPlayer(): WaterZone | undefined {
+    const shift = this.mission.waterLevel
+      ? Math.sin(this.environmentTime * Math.PI * 2 / this.mission.waterLevel.period) * this.mission.waterLevel.amplitude
+      : 0;
+    return this.mission.waters
+      .map((zone) => ({ ...zone, y: zone.y + shift, h: zone.h - shift }))
+      .find((zone) => this.player.x > zone.x && this.player.x < zone.x + zone.w
+        && this.player.y + HALF_HEIGHT / 2 > zone.y && this.player.y - HALF_HEIGHT < zone.y + zone.h);
+  }
+
+  private updateBreathing(dt: number, water: WaterZone | undefined): void {
+    const head = { x: this.player.x + this.player.facing * 5, y: this.player.y - HALF_HEIGHT * 0.65 };
+    const containsHead = (zone: Rect) => head.x >= zone.x && head.x <= zone.x + zone.w
+      && head.y >= zone.y && head.y <= zone.y + zone.h;
+    const submerged = water && containsHead(water);
+    const breathing = this.mission.airPockets.some(containsHead);
+    const protectedByBubble = this.powerActive > 0 && this.power === "bubble";
+    if (submerged && !breathing && !protectedByBubble) {
+      this.oxygen = Math.max(0, this.oxygen - dt);
+      if (this.oxygen === 0) this.damage();
+    } else {
+      this.oxygen = Math.min(12, this.oxygen + dt * 9);
+    }
+  }
+
   private movePlayer(dt: number): void {
     const p = this.player;
     const previousBody = body(p);
-    const water = this.mission.waters.find((zone) => {
-      const shift = this.mission.waterLevel ? Math.sin(this.environmentTime * Math.PI * 2 / this.mission.waterLevel.period) * this.mission.waterLevel.amplitude : 0;
-      return intersects(body(p), { ...zone, y: zone.y + shift, h: zone.h - shift });
-    });
+    const water = this.waterAtPlayer();
     p.swimming = Boolean(water);
     const support = this.platforms.find((platform) => platform.id === this.standingPlatform);
     const material = support?.surface ?? "rock";
-    const airPocket = this.mission.airPockets.some((pocket) => intersects(body(p), pocket));
-    if (water && !airPocket && !(this.powerActive > 0 && this.power === "bubble")) {
-      this.oxygen = Math.max(0, this.oxygen - dt);
-      if (this.oxygen === 0) this.damage();
-    } else this.oxygen = Math.min(12, this.oxygen + dt * 9);
 
     this.runTime = Math.abs(this.input.axis) > 0.1 ? this.runTime + dt : 0;
     const crouching = p.grounded && this.input.vertical > 0.5 && !water;
@@ -418,7 +443,7 @@ export class Simulation {
 
     this.coyote = p.grounded ? COYOTE : Math.max(0, this.coyote - dt);
     if (water) {
-      p.vy += (85 + this.input.vertical * 400) * dt;
+      p.vy += (85 + Math.max(0, this.input.vertical) * 140) * dt;
       if (this.jumpBuffer > 0) {
         p.vy = -150;
         this.jumpBuffer = 0;
@@ -479,6 +504,13 @@ export class Simulation {
         p.vy = 0;
       }
     }
+    if (water && water.y + water.h >= 270 && p.y + HALF_HEIGHT > 270) {
+      p.y = 270 - HALF_HEIGHT;
+      p.vy = Math.min(0, p.vy);
+    }
+    const currentWater = this.waterAtPlayer();
+    p.swimming = Boolean(currentWater);
+    this.updateBreathing(dt, currentWater);
     p.pose = p.invulnerable > 0.9 ? "hurt"
       : p.attack > 0 ? "attack"
         : p.swimming ? "swim"
@@ -531,12 +563,12 @@ export class Simulation {
       if (!enemy.warning && Math.abs(enemy.x - oldX) > 0.01) enemy.facing = enemy.x < oldX ? -1 : 1;
 
       const hitbox = this.attackBox();
-      if (hitbox && !enemy.harmless && intersects(hitbox, body(enemy, 22, 19))) {
+      if (hitbox && !enemy.harmless && intersects(hitbox, enemyBounds(enemy))) {
         enemy.alive = false;
         this.sounds.push("attack");
         continue;
       }
-      if (!enemy.harmless && intersects(body(this.player), body(enemy, 22, 19))) this.damage();
+      if (!enemy.harmless && intersects(body(this.player), enemyBounds(enemy))) this.damage();
     }
   }
 
@@ -680,7 +712,8 @@ export class Simulation {
     }
     for (let i = 0; i < this.mission.checkpoints.length; i++) {
       const checkpoint = this.mission.checkpoints[i];
-      if (Math.abs(this.player.x - checkpoint.x) < 24 && Math.abs(this.player.y - checkpoint.y) < 25 && this.player.grounded) this.checkpoint = Math.max(this.checkpoint, i + 1);
+      if (Math.abs(this.player.x - checkpoint.x) < 24 && Math.abs(this.player.y - checkpoint.y) < 25
+        && (this.player.grounded || this.player.swimming)) this.checkpoint = Math.max(this.checkpoint, i + 1);
     }
     if (this.remaining < 15 && Math.floor((this.elapsed - dt) * 2) !== Math.floor(this.elapsed * 2)) this.sounds.push("step");
   }

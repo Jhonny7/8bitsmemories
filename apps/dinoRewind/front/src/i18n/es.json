@@ -212,7 +212,9 @@
       "bubble": "Burbuja",
       "slow": "Ralentizar",
       "dash": "Impulso"
-    }
+    },
+    "swim": "Nadar",
+    "breathe": "¡Busca aire!"
   },
   "result": {
     "win": "Un momento para la historia.",
@@ -233,7 +235,7 @@
   "help": {
     "story": "Un meteorito rompió el Núcleo Chrono. Guía a Chrono por 16 épocas, reúne fósiles, recupera los núcleos y vuelve a casa.",
     "keys": "Mover: flechas / WASD · Saltar: Espacio / K · Atacar: J / B · Poder: L · Pausa: Escape",
-    "rules": "Llega al portal antes de que se acabe el tiempo. Usa arriba y abajo para nadar. Reúne relojes para ganar tiempo, fósiles para tu colección y energía para el poder equipado.",
+    "rules": "Llega al portal antes de que se agote el tiempo. En el agua pulsa Salto/Nadar para dar una brazada; sin pulsar te hundes. Abajo permite bucear. Sal a la superficie o entra en bolsas de aire antes de agotar el oxígeno. Recoge relojes, fósiles y energía.",
     "combat": "Ataca sin dirección para una mordida corta y fuerte; muévete al atacar para un coletazo amplio. Rompe cajas y rocas en tu camino.",
     "assist": "En Aventura tienes más tiempo, vida extra y guías luminosas hacia interruptores sin activar y el portal.",
     "boss": "Los jefes avisan antes de atacar. Observa, esquiva y ataca cuando se recuperen. Algunos encuentros requieren activar interruptores.",
@@ -259,15 +261,22 @@
     "tools": "Herramientas de edición",
     "tool": {
       "select": "Mover",
-      "platform": "Plataforma",
+      "platform": "Plataformas",
       "checkpoint": "Checkpoint",
-      "enemy": "Enemigo"
+      "enemy": "Fauna",
+      "decoration": "Naturaleza",
+      "water": "Agua",
+      "air": "Aire",
+      "hazard": "Espinas"
     },
     "toolHint": {
-      "select": "Arrastra plataformas, checkpoints, inicio o meta para ajustar la ruta.",
+      "select": "Selecciona una pieza para moverla o cambiar su largo.",
       "platform": "Toca el escenario para colocar una plataforma del ancho configurado.",
-      "checkpoint": "Toca una plataforma estable para colocar un checkpoint.",
-      "enemy": "Toca el escenario para colocar la especie histórica seleccionada."
+      "checkpoint": "Toca una plataforma estable o una zona de agua para colocar un checkpoint.",
+      "enemy": "Toca el escenario para colocar la especie histórica seleccionada.",
+      "water": "Toca para colocar agua desde esa altura hasta el fondo. Arrastra sus extremos o edita las medidas. En el agua, pulsa Nadar para subir; sin pulsar te hundes.",
+      "air": "Coloca una bolsa de aire dentro del agua para que Chrono recupere oxígeno.",
+      "hazard": "Coloca una hilera de espinas. Ajusta el largo antes de colocarla o arrastra su extremo después."
     },
     "canvas": "Editor visual del recorrido",
     "start": "INICIO",
@@ -292,7 +301,7 @@
     "export": "Exportar JSON",
     "test": "Probar misión",
     "saved": "Borrador guardado en este dispositivo.",
-    "saveError": "No se pudo guardar el borrador.",
+    "saveError": "No se pudo guardar o probar. Revisa que queden diez especies, dos checkpoints y todas las piezas dentro del nivel.",
     "testMode": "Prueba maker",
     "checkpointHere": "Checkpoint aquí",
     "nextCheckpoint": "Siguiente checkpoint",
@@ -333,6 +342,53 @@
       "branch": "Rama",
       "bubble": "Burbuja de agua",
       "fossil": "Fósil"
+    },
+    "quickStart": "Elige una pieza de la paleta y toca el escenario para colocarla. Usa Mover para arrastrarla; el tirador amarillo cambia su largo.",
+    "undo": "Deshacer",
+    "redo": "Rehacer",
+    "snap": "Cuadrícula de {{size}} px",
+    "palette": "Piezas de esta época",
+    "nature": "Naturaleza de la época",
+    "natureHint": "Estas plantas pertenecen a la época seleccionada. Son decorativas; las espinas sí causan daño.",
+    "tilesHigh": "{{count}} cuadros de alto",
+    "tiles": "{{count}} cuadros",
+    "lengthTiles": "Largo: {{count}} cuadros",
+    "airShort": "AIRE",
+    "resizeHandle": "Arrastrar para cambiar el largo; flechas izquierda y derecha con teclado",
+    "viewRange": "Cuadros {{from}}–{{to}}",
+    "previousArea": "Ver tramo anterior",
+    "nextArea": "Ver siguiente tramo",
+    "canvasHelp": "Elige Mover y arrastra una pieza. También puedes seleccionarla y usar las flechas o los campos de abajo. Suprimir elimina la selección.",
+    "selection": "Pieza seleccionada",
+    "delete": "Eliminar",
+    "requiredPiece": "Se conservan al menos diez especies y dos checkpoints. Inicio y meta siempre son necesarios.",
+    "selectHint": "Selecciona una pieza del escenario para moverla, cambiar su tamaño o eliminarla.",
+    "missionSettings": "Ajustes de la misión",
+    "levelTiles": "Largo total en cuadros",
+    "lengthHint": "Para acortar el nivel, mueve primero las piezas que están al final. Los cambios sin guardar se conservan al cambiar de época si son válidos.",
+    "savedShort": "Guardado",
+    "unsaved": "Hay cambios sin guardar. Guarda el borrador antes de cerrar.",
+    "waterHint": "Pulsa Salto/Nadar para dar una brazada. Sin pulsar te hundes; sal a la superficie o entra en una bolsa de aire para respirar.",
+    "decorations": {
+      "algae": "Algas",
+      "bush": "Arbusto",
+      "tree": "Árbol",
+      "fern": "Helecho",
+      "conifer": "Conífera",
+      "reed": "Juncos",
+      "coral": "Coral",
+      "frond": "Frondas"
+    },
+    "selectionTypes": {
+      "platform": "Plataforma",
+      "enemy": "Enemigo",
+      "decoration": "Naturaleza",
+      "water": "Zona de agua",
+      "air": "Bolsa de aire",
+      "hazard": "Peligro",
+      "checkpoint": "Checkpoint",
+      "start": "Inicio",
+      "goal": "Meta"
     }
   }
 }

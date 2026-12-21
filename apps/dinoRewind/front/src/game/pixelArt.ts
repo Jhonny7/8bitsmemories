@@ -1,6 +1,8 @@
 import type { BossKind, Enemy, EnemyState, GameSnapshot, Mission, Platform, Rect, WorldDefinition } from "./types";
 import { enemySpeciesForWorld } from "./catalog";
 import { hazardActive } from "./simulation";
+import { enemyVisual, enemyFrameBounds } from "./spriteCatalog";
+import { drawEnvironmentDecoration } from "./environmentArt";
 
 function shade(hex: string, amount: number): string {
   const value = Number.parseInt(hex.replace("#", ""), 16);
@@ -19,7 +21,7 @@ export function dinoFrameForPose(pose: string, time: number): number {
     walk: { row: 1, rate: 8 },
     run: { row: 2, rate: 13 },
     jump: { row: 4, rate: 8 },
-    swim: { row: 1, rate: 8 },
+    swim: { row: 4, rate: 6 },
     crouch: { row: 0, rate: 2 },
     lookUp: { row: 0, rate: 3 },
     attack: { row: 3, rate: 12 },
@@ -108,9 +110,15 @@ export class PixelArt {
     c.fillStyle = world.palette.sky;
     c.fillRect(0, 0, 480, 270);
     this.backdrop(world, camera);
-    this.decorations(mission, world, camera, t);
+    if (mission.decorations === undefined) this.decorations(mission, world, camera, t);
     c.save();
     c.translate(-camera, 0);
+
+    for (const decoration of mission.decorations ?? []) {
+      if (decoration.x + decoration.w >= camera && decoration.x <= camera + 480) {
+        drawEnvironmentDecoration(c, decoration, t, reducedMotion);
+      }
+    }
 
     for (const platform of state.platforms) this.platform(platform, world, state, camera);
     for (const mechanism of mission.mechanisms) {
@@ -194,7 +202,7 @@ export class PixelArt {
     this.portal(mission, state);
     if (state.difficulty === "adventure") this.adventureHints(mission, state, t);
     for (const enemy of state.enemies) {
-      if (enemy.alive && enemy.x > camera - 80 && enemy.x < camera + 560) this.enemy(enemy, t, world.id, reducedMotion);
+      if (enemy.alive && enemy.x > camera - 100 && enemy.x < camera + 580) this.enemy(enemy, t, world.id, world.key, reducedMotion);
     }
     if (state.boss) this.boss(state.boss.kind, state.boss.x, state.boss.y, state.boss.facing, state.boss.phase, t);
     for (const shot of state.projectiles) {
@@ -437,11 +445,15 @@ export class PixelArt {
     if (pose === "dead") c.rotate(0.5);
     if (this.heroSheet) {
       const frame = dinoFrameForPose(pose, time);
-      const bounds = this.spriteBounds(this.heroSheet, "hero", frame, 6, 6);
-      const reference = this.spriteBounds(this.heroSheet, "hero", 0, 6, 6);
-      const scale = (pose === "crouch" ? 28 : 34) / reference.h;
-      const tilt = pose === "lookUp" ? -0.08 : 0;
+      const bounds = this.spriteBounds(this.heroSheet, "hero", frame, 6, 5);
+      const reference = this.spriteBounds(this.heroSheet, "hero", 0, 6, 5);
+      const scale = 34 / reference.h;
+      const swimming = pose === "swim";
+      const tilt = swimming ? 0.19 + Math.sin(time * 7) * 0.035 : pose === "lookUp" ? -0.12 : 0;
+      c.translate(0, swimming ? 2 : 12);
       c.rotate(tilt);
+      if (pose === "crouch") c.scale(1.08, 0.72);
+      if (swimming) c.scale(1.04, 0.78);
       c.drawImage(this.heroSheet, bounds.x, bounds.y, bounds.w, bounds.h, -bounds.w * scale / 2, -bounds.h * scale, bounds.w * scale, bounds.h * scale);
       if (pose === "attack") {
         c.strokeStyle = "#ffe3a0";
@@ -556,33 +568,40 @@ export class PixelArt {
     c.fill();
   }
 
-  private enemy(enemy: EnemyState, time: number, worldId: number, reducedMotion: boolean): void {
+  private enemy(enemy: EnemyState, time: number, worldId: number, worldKey: string, reducedMotion: boolean): void {
     const c = this.ctx;
     const species = enemy.species.toLowerCase();
     let seed = 0;
     for (const character of enemy.id) seed = (seed * 31 + character.charCodeAt(0)) >>> 0;
-    const motion = enemySpriteMotion(enemy.kind, time, seed, enemy.warning);
+    const motion = reducedMotion
+      ? { bob: 0, rotation: 0, scaleX: 1, scaleY: 1 }
+      : enemySpriteMotion(enemy.kind, time, seed, enemy.warning);
     c.save();
-    c.translate(Math.round(enemy.x), Math.round(enemy.y + motion.bob));
-    c.rotate(motion.rotation);
-    c.scale(enemy.facing * motion.scaleX, motion.scaleY);
+    c.translate(Math.round(enemy.x), Math.round(enemy.y));
+    c.scale(enemy.facing, 1);
     const periodSpecies = enemySpeciesForWorld(worldId);
     const periodFrame = periodSpecies.indexOf(species);
     const enemySheet = this.enemySheets.get(species);
     if (enemySheet && periodFrame !== -1) {
       const frame = enemyAnimationFrame(enemy.kind, time, seed, reducedMotion);
-      const bounds = this.spriteBounds(enemySheet, `enemy-${worldId}-${species}`, frame, 4, 1);
-      const h = enemy.kind === "swimmer" ? 24 : enemy.kind === "flyer" ? 29 : 30;
-      const w = bounds.w / bounds.h * h;
-      c.drawImage(enemySheet, bounds.x, bounds.y, bounds.w, bounds.h, -w / 2, -h / 2, w, h);
+      const bounds = enemyFrameBounds(worldKey, species, frame);
+      const size = enemyVisual(species);
+      const w = size.w;
+      const h = size.h;
+      const floating = enemy.kind === "swimmer" || enemy.kind === "flyer";
+      const bottom = floating ? size.h / 2 : 12;
+      c.drawImage(enemySheet, bounds.x, bounds.y, bounds.w, bounds.h, -w / 2, bottom - h, w, h);
       if (enemy.warning) {
         c.fillStyle = "#ffe6a0";
-        c.fillRect(-1, -h / 2 - 12, 2, 6);
-        c.fillRect(-1, -h / 2 - 4, 2, 2);
+        c.fillRect(-1, bottom - size.h - 12, 2, 6);
+        c.fillRect(-1, bottom - size.h - 4, 2, 2);
       }
       c.restore();
       return;
     }
+    c.translate(0, motion.bob);
+    c.rotate(motion.rotation);
+    c.scale(motion.scaleX, motion.scaleY);
     const atlasSpecies = ["anomalocaris", "orthoceratida", "pterygotus", "dunkleosteus", "arthropleura", "inostrancevia", "postosuchus", "allosaurus", "utahraptor", "trex", "gastornis", "kelenken", "smilodon", "trilobite", "meganeura", "mammuthus"];
     const frame = atlasSpecies.indexOf(species);
     if (this.creatureSheet && frame !== -1) {

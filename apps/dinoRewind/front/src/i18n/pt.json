@@ -212,7 +212,9 @@
       "bubble": "Bolha",
       "slow": "Desacelerar",
       "dash": "Investida"
-    }
+    },
+    "swim": "Nadar",
+    "breathe": "Procure ar!"
   },
   "result": {
     "win": "Um momento para a história.",
@@ -233,7 +235,7 @@
   "help": {
     "story": "Um meteoro quebrou o Núcleo Chrono. Guie Chrono por 16 épocas, colete fósseis, recupere os núcleos e volte para casa.",
     "keys": "Mover: setas / WASD · Pular: Espaço / K · Atacar: J / B · Poder: L · Pausa: Escape",
-    "rules": "Chegue ao portal antes que o tempo acabe. Use cima e baixo para nadar. Colete relógios, fósseis e energia para seu poder.",
+    "rules": "Alcance o portal antes do tempo acabar. Na água, toque em Pular/Nadar para dar uma braçada; solte para afundar. Use baixo para mergulhar. Vá à superfície ou a uma bolsa de ar antes de esgotar o oxigênio. Colete relógios, fósseis e energia.",
     "combat": "Ataque sem direção para uma mordida curta e forte; mova-se ao atacar para um golpe amplo de cauda. Quebre caixas e rochas no caminho.",
     "assist": "Na Aventura há mais tempo, vida extra e guias brilhantes até interruptores desativados e o portal.",
     "boss": "Chefes avisam antes de atacar. Observe, desvie e ataque na recuperação. Alguns encontros exigem interruptores.",
@@ -259,15 +261,22 @@
     "tools": "Ferramentas do editor",
     "tool": {
       "select": "Mover",
-      "platform": "Plataforma",
+      "platform": "Plataformas",
       "checkpoint": "Checkpoint",
-      "enemy": "Inimigo"
+      "enemy": "Fauna",
+      "decoration": "Natureza",
+      "water": "Água",
+      "air": "Ar",
+      "hazard": "Espinhos"
     },
     "toolHint": {
-      "select": "Arraste plataformas, checkpoints, início ou meta para ajustar o percurso.",
+      "select": "Selecione uma peça para mover ou redimensionar.",
       "platform": "Toque no cenário para colocar uma plataforma com a largura configurada.",
-      "checkpoint": "Toque em uma plataforma estável para colocar um checkpoint.",
-      "enemy": "Toque no cenário para colocar a espécie histórica selecionada."
+      "checkpoint": "Toque numa plataforma estável ou numa área de água para colocar um checkpoint.",
+      "enemy": "Toque no cenário para colocar a espécie histórica selecionada.",
+      "water": "Toque para colocar água desta altura até o fundo. Arraste a borda ou edite as medidas. Toque em Nadar para subir; solte para afundar.",
+      "air": "Coloque uma bolsa de ar sob a água para Chrono recuperar oxigênio.",
+      "hazard": "Coloque uma fileira de espinhos. Escolha o comprimento ou arraste a borda depois."
     },
     "canvas": "Editor visual do percurso",
     "start": "INÍCIO",
@@ -292,7 +301,7 @@
     "export": "Exportar JSON",
     "test": "Testar missão",
     "saved": "Rascunho salvo neste dispositivo.",
-    "saveError": "Não foi possível salvar o rascunho.",
+    "saveError": "Não foi possível salvar ou testar. Mantenha dez espécies, dois checkpoints e todas as peças dentro do nível.",
     "testMode": "Teste maker",
     "checkpointHere": "Checkpoint aqui",
     "nextCheckpoint": "Próximo checkpoint",
@@ -333,6 +342,53 @@
       "branch": "Galho",
       "bubble": "Bolha de água",
       "fossil": "Fóssil"
+    },
+    "quickStart": "Escolha uma peça na paleta e toque no cenário para colocá-la. Use Mover para arrastar; a alça amarela muda o comprimento.",
+    "undo": "Desfazer",
+    "redo": "Refazer",
+    "snap": "Grade de {{size}} px",
+    "palette": "Peças desta época",
+    "nature": "Natureza da época",
+    "natureHint": "Estas plantas pertencem à época escolhida. São decorativas; espinhos causam dano.",
+    "tilesHigh": "{{count}} blocos de altura",
+    "tiles": "{{count}} blocos",
+    "lengthTiles": "Comprimento: {{count}} blocos",
+    "airShort": "AR",
+    "resizeHandle": "Arraste para redimensionar; use as setas esquerda e direita no teclado",
+    "viewRange": "Blocos {{from}}–{{to}}",
+    "previousArea": "Trecho anterior",
+    "nextArea": "Próximo trecho",
+    "canvasHelp": "Escolha Mover e arraste uma peça. Você também pode selecioná-la e usar as setas ou os campos abaixo. Delete remove a seleção.",
+    "selection": "Peça selecionada",
+    "delete": "Excluir",
+    "requiredPiece": "Mantenha pelo menos dez espécies e dois checkpoints. Início e meta são obrigatórios.",
+    "selectHint": "Selecione uma peça do cenário para mover, redimensionar ou excluir.",
+    "missionSettings": "Ajustes da missão",
+    "levelTiles": "Comprimento total em blocos",
+    "lengthHint": "Para encurtar o nível, mova primeiro as peças no final. Alterações válidas são salvas ao trocar de época.",
+    "savedShort": "Salvo",
+    "unsaved": "Há alterações não salvas. Salve o rascunho antes de fechar.",
+    "waterHint": "Toque em Pular/Nadar para dar uma braçada. Solte para afundar; alcance a superfície ou uma bolsa de ar para respirar.",
+    "decorations": {
+      "algae": "Algas",
+      "bush": "Arbusto",
+      "tree": "Árvore",
+      "fern": "Samambaia",
+      "conifer": "Conífera",
+      "reed": "Juncos",
+      "coral": "Coral",
+      "frond": "Frondes"
+    },
+    "selectionTypes": {
+      "platform": "Plataforma",
+      "enemy": "Inimigo",
+      "decoration": "Natureza",
+      "water": "Zona de água",
+      "air": "Bolsa de ar",
+      "hazard": "Perigo",
+      "checkpoint": "Checkpoint",
+      "start": "Início",
+      "goal": "Meta"
     }
   }
 }

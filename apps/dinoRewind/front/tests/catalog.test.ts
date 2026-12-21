@@ -130,6 +130,20 @@ test("catalog rejects malformed geometry, missing shapes, fauna, clocks and mech
   }
 });
 
+test("mission decorations validate geometry, identity and historical compatibility", () => {
+  const missions = structuredClone(MISSIONS);
+  missions[0].decorations = [{ id: "algae-1", kind: "algae", x: 120, y: 160, w: 24, h: 72 }];
+  assert.deepEqual(validateMissionCatalog(missions), []);
+  missions[0].decorations[0].kind = "tree";
+  assert.ok(validateMissionCatalog(missions).some((issue) => issue.includes("decorations")));
+  missions[0].decorations[0].kind = "algae";
+  missions[0].decorations[0].w = -1;
+  assert.ok(validateMissionCatalog(missions).some((issue) => issue.includes("decorations")));
+  missions[0].decorations[0].w = 24;
+  missions[0].decorations.push({ ...missions[0].decorations[0], x: 168 });
+  assert.ok(validateMissionCatalog(missions).some((issue) => issue.includes("decorations")));
+});
+
 test("all three fossils, switches, portals and checkpoints have statically reachable support", () => {
   for (const mission of MISSIONS) {
     const { platforms, reached } = reachablePlatforms(mission);

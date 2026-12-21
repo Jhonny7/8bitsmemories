@@ -6,7 +6,7 @@ import { GameIcon } from "./GameIcon";
 import { VirtualJoystick } from "./VirtualJoystick";
 
 export function TouchControls() {
-  const { input } = useGame();
+  const { input, snapshot } = useGame();
   const { t } = useTranslation();
   const actions: { action: InputAction; icon: string; key?: string }[] = [
     { action: "power", icon: "bolt", key: "L" }, { action: "attack", icon: "flash_on", key: "J" },
@@ -17,15 +17,18 @@ export function TouchControls() {
     if (active) event.currentTarget.setPointerCapture(event.pointerId);
     input.press(action, `pointer-${event.pointerId}`, active);
   };
-  return <div className="touch-controls"><VirtualJoystick />{actions.map(({ action, icon, key }) => <button
+  return <div className="touch-controls"><VirtualJoystick />{actions.map(({ action, icon, key }) => {
+    const label = action === "jump" && snapshot?.player.swimming ? "game.swim" : `game.${action}`;
+    return <button
     key={action}
     className={`touch-button touch-${action}`}
-    aria-label={t(`game.${action}`)}
+    aria-label={t(label)}
     onPointerDown={(event) => pointer(event, action, true)}
     onPointerUp={(event) => pointer(event, action, false)}
     onPointerCancel={(event) => pointer(event, action, false)}
     onLostPointerCapture={(event) => input.press(action, `pointer-${event.pointerId}`, false)}
     onContextMenu={(event) => event.preventDefault()}
     tabIndex={-1}
-  ><GameIcon name={icon} /><span>{t(`game.${action}`)}</span>{key && <kbd>{key}</kbd>}</button>)}</div>;
+  ><GameIcon name={action === "jump" && snapshot?.player.swimming ? "pool" : icon} /><span>{t(label)}</span>{key && <kbd>{key}</kbd>}</button>;
+  })}</div>;
 }

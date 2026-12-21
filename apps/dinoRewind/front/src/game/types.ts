@@ -6,6 +6,8 @@ export type Rect = Point & { w: number; h: number };
 export type Difficulty = "adventure" | "classic" | "expert";
 export type WorldKind = "ediacaran" | "cambrian" | "ordovician" | "silurian" | "devonian" | "carboniferous" | "permian" | "triassic" | "jurassic" | "earlyCretaceous" | "middleCretaceous" | "lateCretaceous" | "paleogene" | "neogene" | "quaternary" | "holocene";
 export type Surface = "rock" | "sand" | "wood" | "mud" | "ice" | "hot";
+export type DecorationKind = "algae" | "bush" | "tree" | "fern" | "conifer" | "reed" | "coral" | "frond";
+export type Decoration = Rect & { id: string; kind: DecorationKind };
 export type Platform = Rect & {
   id: string;
   kind: "solid" | "oneWay" | "moving" | "crumble";
@@ -73,6 +75,7 @@ export type Mission = {
   powers?: TemporalPower[];
   movables?: Movable[];
   breakables?: Breakable[];
+  decorations?: Decoration[];
 };
 export type WorldDefinition = {
   id: number;

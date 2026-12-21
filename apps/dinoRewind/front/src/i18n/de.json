@@ -212,7 +212,9 @@
       "bubble": "Blase",
       "slow": "Verlangsamen",
       "dash": "Sprint"
-    }
+    },
+    "swim": "Schwimmen",
+    "breathe": "Hole Luft!"
   },
   "result": {
     "win": "Ein historischer Moment.",
@@ -233,7 +235,7 @@
   "help": {
     "story": "Ein Meteorit zerbrach den Chrono-Kern. Führe Chrono durch 16 Erdzeitalter, sammle Fossilien und Kerne und kehre nach Hause zurück.",
     "keys": "Bewegen: Pfeile / WASD · Springen: Leertaste / K · Angriff: J / B · Kraft: L · Pause: Escape",
-    "rules": "Erreiche das Portal rechtzeitig. Schwimme mit Hoch und Runter. Sammle Uhren für Zeit, Fossilien und Energie für deine Kraft.",
+    "rules": "Erreiche das Portal, bevor die Zeit abläuft. Tippe im Wasser auf Springen/Schwimmen für einen Schwimmzug nach oben; ohne Tippen sinkst du. Mit Unten tauchst du. Erreiche die Oberfläche oder eine Lufttasche, bevor der Sauerstoff ausgeht. Sammle Uhren, Fossilien und Energie.",
     "combat": "Angriff ohne Richtung löst einen kurzen, starken Biss aus; mit Bewegung einen breiten Schwanzschlag. Zerstöre Kisten und Felsen im Weg.",
     "assist": "In Abenteuer hast du mehr Zeit, zusätzliche Gesundheit und leuchtende Hinweise zu nicht aktivierten Schaltern und zum Portal.",
     "boss": "Bosse kündigen Angriffe an. Weiche aus und schlage in der Erholungsphase zu. Manche Kämpfe benötigen Schalter.",
@@ -258,16 +260,23 @@
     "intro": "Gestalte ein Erdzeitalter visuell, platziere Plattformen und Checkpoints, verschiebe Start und Ziel und teste jede Änderung. Entwürfe bleiben auf diesem Gerät.",
     "tools": "Editorwerkzeuge",
     "tool": {
-      "select": "Verschieben",
-      "platform": "Plattform",
+      "select": "Bewegen",
+      "platform": "Plattformen",
       "checkpoint": "Checkpoint",
-      "enemy": "Gegner"
+      "enemy": "Tierwelt",
+      "decoration": "Natur",
+      "water": "Wasser",
+      "air": "Luft",
+      "hazard": "Stacheln"
     },
     "toolHint": {
-      "select": "Ziehe Plattformen, Checkpoints, Start oder Ziel, um die Strecke anzupassen.",
+      "select": "Wähle ein Teil zum Bewegen oder Vergrößern.",
       "platform": "Tippe auf die Bühne, um eine Plattform in der eingestellten Breite zu platzieren.",
-      "checkpoint": "Tippe auf eine stabile Plattform, um einen Checkpoint zu platzieren.",
-      "enemy": "Tippe auf die Bühne, um die ausgewählte zeittypische Art zu platzieren."
+      "checkpoint": "Tippe auf eine stabile Plattform oder einen Wasserbereich für einen Checkpoint.",
+      "enemy": "Tippe auf die Bühne, um die ausgewählte zeittypische Art zu platzieren.",
+      "water": "Tippe, um Wasser ab dieser Höhe bis zum Boden hinzuzufügen. Ziehe den Rand oder bearbeite die Maße. Tippe zum Hochschwimmen; ohne Tippen sinkst du.",
+      "air": "Platziere eine Lufttasche unter Wasser, damit Chrono Sauerstoff erhält.",
+      "hazard": "Platziere eine Stachelreihe. Wähle die Länge vorher oder ziehe danach am Rand."
     },
     "canvas": "Visueller Streckeneditor",
     "start": "START",
@@ -292,7 +301,7 @@
     "export": "JSON exportieren",
     "test": "Mission testen",
     "saved": "Entwurf auf diesem Gerät gespeichert.",
-    "saveError": "Entwurf konnte nicht gespeichert werden.",
+    "saveError": "Speichern oder Testen fehlgeschlagen. Zehn Arten, zwei Checkpoints und alle Teile innerhalb des Levels sind erforderlich.",
     "testMode": "Maker-Test",
     "checkpointHere": "Checkpoint hier",
     "nextCheckpoint": "Nächster Checkpoint",
@@ -333,6 +342,53 @@
       "branch": "Ast",
       "bubble": "Wasserblase",
       "fossil": "Fossil"
+    },
+    "quickStart": "Wähle ein Teil aus der Palette und tippe auf die Bühne, um es zu platzieren. Mit Bewegen kannst du es ziehen; der gelbe Griff ändert die Länge.",
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "snap": "{{size}}-px-Raster",
+    "palette": "Teile dieser Epoche",
+    "nature": "Natur dieser Epoche",
+    "natureHint": "Diese Pflanzen passen zur gewählten Epoche. Sie sind Dekoration; Stacheln verursachen Schaden.",
+    "tilesHigh": "{{count}} Felder hoch",
+    "tiles": "{{count}} Felder",
+    "lengthTiles": "Länge: {{count}} Felder",
+    "airShort": "LUFT",
+    "resizeHandle": "Zum Vergrößern ziehen oder Pfeiltasten links und rechts verwenden",
+    "viewRange": "Felder {{from}}–{{to}}",
+    "previousArea": "Vorheriger Abschnitt",
+    "nextArea": "Nächster Abschnitt",
+    "canvasHelp": "Wähle Bewegen und ziehe ein Teil. Du kannst es auch auswählen und mit Pfeiltasten oder den Feldern unten bearbeiten. Entf entfernt die Auswahl.",
+    "selection": "Ausgewähltes Teil",
+    "delete": "Löschen",
+    "requiredPiece": "Mindestens zehn Arten und zwei Checkpoints bleiben erhalten. Start und Ziel sind erforderlich.",
+    "selectHint": "Wähle ein Teil auf der Bühne zum Bewegen, Vergrößern oder Löschen.",
+    "missionSettings": "Missionseinstellungen",
+    "levelTiles": "Gesamtlänge in Feldern",
+    "lengthHint": "Verschiebe zuerst die Teile am Ende, um das Level zu verkürzen. Gültige Änderungen bleiben beim Epochenwechsel erhalten.",
+    "savedShort": "Gespeichert",
+    "unsaved": "Es gibt ungespeicherte Änderungen. Speichere den Entwurf vor dem Schließen.",
+    "waterHint": "Tippe auf Springen/Schwimmen für einen Schwimmzug nach oben. Ohne Tippen sinkst du. Hole an der Oberfläche oder in Luftblasen Luft.",
+    "decorations": {
+      "algae": "Algen",
+      "bush": "Busch",
+      "tree": "Baum",
+      "fern": "Farn",
+      "conifer": "Nadelbaum",
+      "reed": "Schilf",
+      "coral": "Koralle",
+      "frond": "Wedel"
+    },
+    "selectionTypes": {
+      "platform": "Plattform",
+      "enemy": "Gegner",
+      "decoration": "Natur",
+      "water": "Wasserbereich",
+      "air": "Lufttasche",
+      "hazard": "Gefahr",
+      "checkpoint": "Checkpoint",
+      "start": "Start",
+      "goal": "Ziel"
     }
   }
 }
