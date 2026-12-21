@@ -72,6 +72,14 @@ export function snapBuilderPoint(point: Point, enabled: boolean): Point {
   return { x: Math.round(point.x / step) * step, y: Math.round(point.y / step) * step };
 }
 
+export function snapBuilderTargetPoint(mission: Mission, target: BuilderSelection, point: Point, enabled: boolean): Point {
+  const enemy = target.type === "enemy" ? mission.enemies[target.index] : null;
+  const usesFeet = target.type === "checkpoint" || target.type === "start" || Boolean(enemy && enemy.kind !== "swimmer" && enemy.kind !== "flyer");
+  const offset = usesFeet ? 12 : 0;
+  const snapped = snapBuilderPoint({ x: point.x, y: point.y + offset }, enabled);
+  return { x: snapped.x, y: snapped.y - offset };
+}
+
 export function builderBounds(mission: Mission, selected: BuilderSelection): Rect | null {
   const index = selected.index;
   if (selected.type === "platform") return mission.platforms[index] ?? null;
@@ -104,6 +112,18 @@ function safePoint(mission: Mission, point: Point, margin = 12): Point {
   return { x: clamp(point.x, margin, mission.width - margin), y: clamp(point.y, 12, 252) };
 }
 
+function checkpointLocation(mission: Mission, point: Point): Point | null {
+  const location = safePoint(mission, point);
+  const swimming = mission.waters.some((water) => location.x >= water.x && location.x <= water.x + water.w
+    && location.y >= water.y && location.y <= water.y + water.h);
+  if (swimming) return location;
+  const support = mission.platforms
+    .filter((platform) => (platform.kind === "solid" || platform.kind === "oneWay")
+      && location.x >= platform.x + 9 && location.x <= platform.x + platform.w - 9)
+    .sort((a, b) => Math.abs(a.y - location.y) - Math.abs(b.y - location.y))[0];
+  return support ? { x: location.x, y: support.y - 12 } : null;
+}
+
 export function moveBuilderItem(mission: Mission, selected: BuilderSelection, point: Point): Mission {
   if (![point.x, point.y].every(Number.isFinite)) return mission;
   const index = selected.index;
@@ -111,11 +131,9 @@ export function moveBuilderItem(mission: Mission, selected: BuilderSelection, po
   if (selected.type === "goal") return { ...mission, goal: safePoint(mission, point) };
   if (selected.type === "enemy") return { ...mission, enemies: mission.enemies.map((item, itemIndex) => itemIndex === index ? { ...item, ...safePoint(mission, point) } : item) };
   if (selected.type === "checkpoint") {
-    const location = safePoint(mission, point);
-    const support = mission.platforms.filter((platform) => (platform.kind === "solid" || platform.kind === "oneWay") && location.x >= platform.x + 9 && location.x <= platform.x + platform.w - 9).sort((a, b) => Math.abs(a.y - location.y) - Math.abs(b.y - location.y))[0];
-    const swimming = mission.waters.some((water) => location.x >= water.x && location.x <= water.x + water.w && location.y >= water.y && location.y <= water.y + water.h);
-    if (!support && !swimming) return mission;
-    return { ...mission, checkpoints: mission.checkpoints.map((item, itemIndex) => itemIndex === index ? { x: location.x, y: swimming ? location.y : support.y - 12 } : item) };
+    const location = checkpointLocation(mission, point);
+    if (!location) return mission;
+    return { ...mission, checkpoints: mission.checkpoints.map((item, itemIndex) => itemIndex === index ? location : item) };
   }
   const move = <T extends Rect>(items: T[]): T[] => items.map((item, itemIndex) => itemIndex === index ? { ...item, x: clamp(point.x, 0, mission.width - item.w), y: clamp(point.y, 0, 270 - item.h) } : item);
   if (selected.type === "platform") return { ...mission, platforms: move(mission.platforms) };
@@ -166,12 +184,14 @@ export function placeBuilderItem(mission: Mission, brush: BuilderBrush, point: P
     next.platforms.push({ id, ...location, w: width, h: 12, kind: brush.platformKind, surface: brush.surface, ...(brush.platformKind === "moving" ? { motion: { axis: "x", distance: 24, period: 4, phase: 0 } as const } : {}), ...(brush.platformKind === "crumble" ? { delay: 1.1 } : {}) });
     selected = { type: "platform", index: next.platforms.length - 1 };
   } else if (brush.tool === "enemy") {
-    next.enemies.push({ id, ...location, species: brush.enemySpecies, kind: brush.enemyKind, patrol: 48, speed: 30, period: 4, ...(mission.world === 1 ? { harmless: true } : {}), ...(brush.projectile ? { attack: { projectile: brush.projectile, period: 4, speed: 90 } } : {}) });
+    const enemyY = brush.enemyKind === "swimmer" || brush.enemyKind === "flyer" ? location.y : location.y - 12;
+    next.enemies.push({ id, ...location, y: enemyY, species: brush.enemySpecies, kind: brush.enemyKind, patrol: 48, speed: 30, period: 4, ...(mission.world === 1 ? { harmless: true } : {}), ...(brush.projectile ? { attack: { projectile: brush.projectile, period: 4, speed: 90 } } : {}) });
     selected = { type: "enemy", index: next.enemies.length - 1 };
   } else if (brush.tool === "checkpoint") {
-    next.checkpoints.push(location);
+    const checkpoint = checkpointLocation(mission, point);
+    if (!checkpoint) return { mission, selected: null };
+    next.checkpoints.push(checkpoint);
     selected = { type: "checkpoint", index: next.checkpoints.length - 1 };
-    return { mission: moveBuilderItem(next, selected, location), selected };
   } else if (brush.tool === "decoration") {
     const size = defaultDecorationSize(brush.decorationKind);
     next.decorations = [...(next.decorations ?? []), { id, kind: brush.decorationKind, x: Math.min(location.x, mission.width - size.w), y: Math.max(0, location.y - size.h), ...size }];

@@ -5,6 +5,7 @@ import { MISSIONS } from "../src/game/catalog";
 import { dinoFrameForPose, enemyAnimationFrame, enemySpriteMotion } from "../src/game/pixelArt";
 import { Simulation, intersects } from "../src/game/simulation";
 import { enemyBounds, enemyVisual } from "../src/game/spriteCatalog";
+import { canDeleteBuilderItem, deleteBuilderItem, moveBuilderItem, placeBuilderItem, resizeBuilderItem, type BuilderBrush } from "../src/models/missionMaker";
 import type { Mission } from "../src/game/types";
 
 function fixture(changes: Partial<Mission> = {}): Mission {
@@ -337,6 +338,63 @@ test("species sizes and collision bounds preserve large animals and feet alignme
   assert.equal(terrestrial.y + terrestrial.h, 240);
   assert.equal(aquatic.y + aquatic.h / 2, 140);
   assert.ok(terrestrial.w > 0 && terrestrial.h > 0 && aquatic.w > 0 && aquatic.h > 0);
+});
+
+test("visual mission editing places and resizes pieces without mutating the campaign", () => {
+  const mission = structuredClone(MISSIONS[0]);
+  const before = JSON.stringify(mission);
+  const brush: BuilderBrush = {
+    tool: "platform",
+    platformKind: "oneWay",
+    surface: "sand",
+    widthTiles: 4,
+    enemySpecies: "dickinsonia",
+    enemyKind: "swimmer",
+    projectile: "",
+    decorationKind: "algae",
+  };
+  const placed = placeBuilderItem(mission, brush, { x: 240, y: 168 });
+  assert.ok(placed.selected);
+  const platform = placed.mission.platforms.at(-1)!;
+  assert.equal(platform.w, 96);
+  assert.equal(platform.kind, "oneWay");
+  const widened = resizeBuilderItem(placed.mission, placed.selected, 192, 12);
+  assert.equal(widened.platforms.at(-1)?.w, 192);
+  const moved = moveBuilderItem(widened, placed.selected, { x: 288, y: 144 });
+  assert.equal(moved.platforms.at(-1)?.x, 288);
+  assert.equal(moved.platforms.at(-1)?.y, 144);
+  const removed = deleteBuilderItem(moved, placed.selected);
+  assert.equal(removed.platforms.length, mission.platforms.length);
+  assert.equal(JSON.stringify(mission), before);
+  assert.equal(canDeleteBuilderItem(mission, { type: "enemy", index: 0 }), false);
+
+  for (const tool of ["water", "air", "decoration", "hazard", "enemy", "checkpoint"] as const) {
+    const next = placeBuilderItem(mission, { ...brush, tool }, { x: 240, y: 168 });
+    assert.equal(next.selected?.type, tool);
+    assert.equal(JSON.stringify(mission), before);
+  }
+});
+
+test("Maker checkpoints require stable support or water before insertion and movement", () => {
+  const mission = fixture({
+    platforms: [{ id: "ledge", x: 0, y: 180, w: 240, h: 12, kind: "oneWay", surface: "rock" }],
+    waters: [{ x: 500, y: 60, w: 300, h: 210, currentX: 0, currentY: 0 }],
+    checkpoints: [{ x: 120, y: 168 }],
+  });
+  const brush: BuilderBrush = {
+    tool: "checkpoint", platformKind: "solid", surface: "rock", widthTiles: 4,
+    enemySpecies: "dickinsonia", enemyKind: "swimmer", projectile: "", decorationKind: "algae",
+  };
+  const unsupported = { x: 360, y: 120 };
+  const rejected = placeBuilderItem(mission, brush, unsupported);
+  assert.equal(rejected.mission, mission);
+  assert.equal(rejected.selected, null);
+  assert.equal(moveBuilderItem(mission, { type: "checkpoint", index: 0 }, unsupported), mission);
+  const onLedge = placeBuilderItem(mission, brush, { x: 180, y: 120 });
+  assert.deepEqual(onLedge.mission.checkpoints.at(-1), { x: 180, y: 168 });
+  const inWater = placeBuilderItem(mission, brush, { x: 600, y: 120 });
+  assert.deepEqual(inWater.mission.checkpoints.at(-1), { x: 600, y: 120 });
+  assert.equal(mission.checkpoints.length, 1);
 });
 
 test("slowdown changes environment speed without slowing down the mission clock", () => {

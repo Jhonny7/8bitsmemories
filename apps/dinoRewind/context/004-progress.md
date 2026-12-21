@@ -97,3 +97,34 @@ No se ejecutaron pruebas unitarias, compilaciones nativas, pruebas en dispositiv
 - `npm run build`: correcto.
 - `npm test`: 30 pruebas correctas y 2 fallidas en métricas/progreso de campaña (`completion awards stars...` y `cloud and local progress merge...`), las mismas fallas previas no relacionadas con sprites.
 - No se realizó una pasada interactiva en navegador o dispositivo. Falta confirmar en partida el encuadre visual a tamaño real y el ritmo de los ciclos.
+
+## Recuperación e integración tras el error 502 (21 de diciembre de 2026)
+
+Se recuperó el último encargo completo leyendo por líneas el registro local, sin modificar el historial. El registro terminaba tras reparar sprites y comprobar sus recortes; los archivos actuales también contenían los cambios de Maker, agua, vegetación, traducciones y pruebas de aquella ronda. Se conservaron esos cambios y se continuó con revisión, correcciones puntuales y validación integrada.
+
+### Comportamiento confirmado
+
+- 160 hojas de enemigos, con 640 cuadros completos y margen transparente; Chrono con 30 cuadros completos y pies alineados. Revisión independiente de los PNG existentes, sin regenerar arte.
+- Tamaños compartidos por render, colisiones y Maker: cuadro lógico 24 px, T. rex tres cuadros de altura, mamut dos y oso pardo uno.
+- Natación con hundimiento y brazadas por pulsación; oxígeno según posición de la cabeza, recuperación en superficie/aire y daño al agotarse. Checkpoints acuáticos restauran salud y oxígeno.
+- Decoración explícita en las 16 misiones y paleta compatible con cada época. El Maker tiene miniaturas, selección de plataformas/superficies, longitud en cuadros, agua/aire/espinas, arrastre, redimensionado y deshacer/rehacer.
+
+### Correcciones nuevas de la recuperación
+
+- `front/src/models/missionMaker.ts`: una misma resolución de apoyo/agua valida colocación y movimiento de checkpoints. Se rechaza colocar uno sobre un hueco antes de insertarlo.
+- `front/src/presenters/useMakerPresenter.ts`: un fallo del autoguardado activa el mensaje de error existente.
+- `front/src/styles.scss`: fondo explícito para hacer legibles los botones durante una prueba del Maker.
+- `front/tests/game.test.ts`: regresión de checkpoints sin apoyo, con plataforma y bajo el agua.
+- `front/tests/maker-browser.mjs`: idioma y borradores iniciales reproducibles en perfil desechable; reselección tras rehacer; manejo del cambio de etiqueta del botón Guardar; fallo de almacenamiento simulado, conservación de ediciones y progreso intacto al volver del juego.
+- Contexto actualizado en `README.md`, `003-frontend.md` y este documento. Assets web de `dist/`, `android/app/src/main/assets/public/` e `ios/App/App/public/` renovados mediante build y Capacitor; configuraciones/plugins nativos sincronizados.
+
+### Validación ejecutada
+
+- `npm test`: **39 pruebas, 37 correctas y dos fallidas**. Son las dos fallas previas `completion awards stars...` y `cloud and local progress merge...`: las expectativas usan dos fósiles y tiempos de medalla de la campaña antigua para esperar dos estrellas. No se cambió la puntuación ni esas pruebas ajenas a sprites/Maker/agua.
+- `node --test-name-pattern='Maker|swim|underwater|oxygen|species|visual mission|decoration|Chrono' node_modules/.test-dist/game.test.js`: **10 correctas, cero fallidas**.
+- `node tests/maker-browser.mjs`: correcto en Chrome headless con perfil temporal. Comprueba añadir plataforma, deshacer/rehacer, redimensionar de 96 a 144 px, paleta de diez especies, dos plantas del Ediacárico, colocar fauna/vegetación, error de autoguardado y recuperación, probar una misión acuática, volver conservando ediciones y progreso intacto, y ausencia de desbordamiento horizontal a 844×390. Cero excepciones de ejecución.
+- Capturas revisadas en `front/artifacts/browser-maker/`; `results.json` es el resultado vigente. `failure.json` y `failure.png` conservan evidencia del intento previo fallido por suponer inglés mientras el navegador detectaba otro idioma.
+- `npm run build`: TypeScript y Vite correctos, 545 módulos.
+- `npx cap sync`: Android, iOS y web correctos, incluido `pod install`.
+
+No se ejecutó Git ni se accedió a bases de datos. No se compilaron binarios nativos ni se probaron dispositivos físicos. Quedan la revisión humana del balance/animación de las 16 misiones, las dos pruebas antiguas de puntuación y los pendientes de firma/tiendas ya documentados.

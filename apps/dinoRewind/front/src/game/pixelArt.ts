@@ -450,7 +450,7 @@ export class PixelArt {
       const scale = 34 / reference.h;
       const swimming = pose === "swim";
       const tilt = swimming ? 0.19 + Math.sin(time * 7) * 0.035 : pose === "lookUp" ? -0.12 : 0;
-      c.translate(0, swimming ? 2 : 12);
+      c.translate(0, swimming ? bounds.h * scale * 0.78 / 2 : 12);
       c.rotate(tilt);
       if (pose === "crouch") c.scale(1.08, 0.72);
       if (swimming) c.scale(1.04, 0.78);

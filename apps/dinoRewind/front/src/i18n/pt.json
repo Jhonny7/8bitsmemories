@@ -367,7 +367,7 @@
     "levelTiles": "Comprimento total em blocos",
     "lengthHint": "Para encurtar o nível, mova primeiro as peças no final. Alterações válidas são salvas ao trocar de época.",
     "savedShort": "Salvo",
-    "unsaved": "Há alterações não salvas. Salve o rascunho antes de fechar.",
+    "unsaved": "Rascunhos válidos são salvos automaticamente. Salve ou exporte antes de fechar se houver alterações pendentes.",
     "waterHint": "Toque em Pular/Nadar para dar uma braçada. Solte para afundar; alcance a superfície ou uma bolsa de ar para respirar.",
     "decorations": {
       "algae": "Algas",

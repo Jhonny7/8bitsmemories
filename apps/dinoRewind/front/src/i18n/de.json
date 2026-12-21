@@ -367,7 +367,7 @@
     "levelTiles": "Gesamtlänge in Feldern",
     "lengthHint": "Verschiebe zuerst die Teile am Ende, um das Level zu verkürzen. Gültige Änderungen bleiben beim Epochenwechsel erhalten.",
     "savedShort": "Gespeichert",
-    "unsaved": "Es gibt ungespeicherte Änderungen. Speichere den Entwurf vor dem Schließen.",
+    "unsaved": "Gültige Entwürfe werden automatisch gespeichert. Speichere oder exportiere vor dem Schließen, falls Änderungen ausstehen.",
     "waterHint": "Tippe auf Springen/Schwimmen für einen Schwimmzug nach oben. Ohne Tippen sinkst du. Hole an der Oberfläche oder in Luftblasen Luft.",
     "decorations": {
       "algae": "Algen",

@@ -367,7 +367,7 @@
     "levelTiles": "Total length in tiles",
     "lengthHint": "To shorten the level, move pieces near the end first. Valid unsaved changes are kept when switching epochs.",
     "savedShort": "Saved",
-    "unsaved": "There are unsaved changes. Save the draft before closing.",
+    "unsaved": "Valid drafts save automatically. Save or export before closing if changes are still pending.",
     "waterHint": "Tap Jump/Swim for an upward stroke. Release to sink; reach the surface or an air pocket to breathe.",
     "decorations": {
       "algae": "Algae",

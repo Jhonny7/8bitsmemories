@@ -4,7 +4,7 @@ import { worldById } from "../game/catalog";
 import { decorationPaths } from "../game/environmentArt";
 import { enemyDrawBounds, enemyFrameBounds, ENEMY_FRAME_HEIGHT, ENEMY_FRAME_WIDTH, SPRITE_TILE_SIZE } from "../game/spriteCatalog";
 import type { DecorationKind, Mission, Point, Rect } from "../game/types";
-import { builderBounds, builderPoint, moveBuilderItem, resizeBuilderItem, snapBuilderPoint, type BuilderSelection, type BuilderTool } from "../models/missionMaker";
+import { builderBounds, builderPoint, moveBuilderItem, resizeBuilderItem, snapBuilderPoint, snapBuilderTargetPoint, type BuilderSelection, type BuilderTool } from "../models/missionMaker";
 
 export function DecorationDrawing({ kind, bounds }: { kind: DecorationKind; bounds: Rect }) {
   return <g transform={`translate(${bounds.x} ${bounds.y}) scale(${bounds.w / 48} ${bounds.h / 72})`}>
@@ -64,7 +64,7 @@ export function MissionBuilderCanvas({ mission, cameraX, tool, snap, selected, o
     const delta = { x: point.x - active.start.x, y: point.y - active.start.y };
     return active.resize
       ? { point: active.origin, width: Math.max(24, snapBuilderPoint({ x: active.bounds.w + delta.x, y: 0 }, snap).x), height: active.bounds.h }
-      : { point: snapBuilderPoint({ x: active.origin.x + delta.x, y: active.origin.y + delta.y }, snap), width: active.bounds.w, height: active.bounds.h };
+      : { point: snapBuilderTargetPoint(mission, active.target, { x: active.origin.x + delta.x, y: active.origin.y + delta.y }, snap), width: active.bounds.w, height: active.bounds.h };
   };
   const pointerMove = (event: PointerEvent<SVGSVGElement>) => {
     const active = drag.current;
@@ -103,10 +103,18 @@ export function MissionBuilderCanvas({ mission, cameraX, tool, snap, selected, o
   };
   const selectedBounds = selected ? builderBounds(displayed, selected) : null;
   const editableRect = selected && ["platform", "water", "air", "decoration", "hazard"].includes(selected.type);
-  const targetProps = (target: BuilderSelection) => ({
-    onPointerDown: (event: PointerEvent<SVGGElement>) => begin(event, target),
-    className: "maker-object",
-  });
+  const targetProps = (target: BuilderSelection) => {
+    const bounds = builderBounds(displayed, target);
+    const visible = bounds && bounds.x + bounds.w >= cameraX && bounds.x <= cameraX + 480;
+    return {
+      onPointerDown: (event: PointerEvent<SVGGElement>) => begin(event, target),
+      onFocus: () => onSelect(target),
+      role: "button",
+      tabIndex: visible ? 0 : -1,
+      "aria-label": `${t(`maker.selectionTypes.${target.type}`)} ${target.index + 1}`,
+      className: "maker-object",
+    };
+  };
   return <svg ref={svg} className={`maker-stage maker-stage-${tool}`} viewBox={`${cameraX} 0 480 270`} tabIndex={0} role="application" aria-label={t("maker.canvas")} aria-describedby="maker-canvas-help" onKeyDown={keyDown} onPointerDown={(event) => {
     if (tool === "select") onSelect(null);
     else onPlace(position(event));

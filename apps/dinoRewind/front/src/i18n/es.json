@@ -367,7 +367,7 @@
     "levelTiles": "Largo total en cuadros",
     "lengthHint": "Para acortar el nivel, mueve primero las piezas que están al final. Los cambios sin guardar se conservan al cambiar de época si son válidos.",
     "savedShort": "Guardado",
-    "unsaved": "Hay cambios sin guardar. Guarda el borrador antes de cerrar.",
+    "unsaved": "Los borradores válidos se guardan automáticamente. Guarda o exporta antes de cerrar si aún hay cambios pendientes.",
     "waterHint": "Pulsa Salto/Nadar para dar una brazada. Sin pulsar te hundes; sal a la superficie o entra en una bolsa de aire para respirar.",
     "decorations": {
       "algae": "Algas",

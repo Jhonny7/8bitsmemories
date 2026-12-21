@@ -15,4 +15,4 @@ Documentos: `001-architecture.md`, `002-backend.md`, `003-frontend.md`, `004-pro
 
 No modificar `doctorTiempo` ni aplicaciones de referencia. Leer `../../AGENTS.md` y usar los skills del repositorio. No ejecutar Git.
 
-Estado: campaña rediseñada a 16 misiones/épocas; Maker local accesible desde navegación con editor visual, borradores y pruebas; joystick táctil y poses adicionales del personaje. Pendientes manuales y evidencia en `004-progress.md`.
+Estado: campaña de 16 misiones/épocas con vegetación JSON; Maker con paleta visual, cuadrícula de 24 px, arrastre, redimensionado y deshacer/rehacer; sprites completos con escalas por especie; natación por pulsaciones y respiración. Recuperación e integración verificadas en navegador, build web y Capacitor. Pendientes manuales y resultados completos en `004-progress.md`.

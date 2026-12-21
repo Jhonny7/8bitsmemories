@@ -85,11 +85,21 @@ npm run build
 npx cap sync
 ```
 
-- `npm test`: La suite existente cubre catálogo, paridad i18n de los siete idiomas, métricas de campaña, simulación, checkpoints, combate, poderes y datos de misión. La campaña actual contiene 16 misiones; las expectativas de campaña de la suite se ajustaron a 16 misiones, pero no se ejecutó en esta ronda.
+- `npm test`: suite de 39 pruebas sobre catálogo, siete idiomas, métricas, simulación, combate, sprites, agua y Maker. Última ejecución: 37 correctas y dos fallas preexistentes de puntuación documentadas en `004-progress.md`. Las diez pruebas enfocadas en sprites, vegetación, agua y Maker pasan.
 - `npm run build`: TypeScript estricto (`tsc -b`) + Vite de producción.
 - Las dependencias se instalan localmente con npm desde `package.json`, `vendor/common-lib-1.1.74.tgz` y `package-lock.json`; no usar enlaces simbólicos a otras aplicaciones.
 - En desarrollo, `main.tsx` desregistra service workers heredados y borra Cache Storage al iniciar para evitar que un `sw.js` antiguo de otra app compartiendo `localhost:5173` intercepte la app; tras el primer inicio, recargar una vez.
 - `tests/browser.mjs` es un smoke CDP opcional que requiere servidor Vite y Chrome con puerto de depuración; no está enlazado a `npm test`.
+- `node tests/maker-browser.mjs` verifica colocación, selección, deshacer/rehacer, redimensionado, guardado, fallo de almacenamiento, prueba acuática y retorno al editor sin afectar progreso. Requiere Vite en `127.0.0.1:5188` y Chrome CDP en `127.0.0.1:9238` (variables `DINO_TEST_URL` y `DINO_CDP_URL`). Usar un perfil de Chrome desechable: el smoke inicializa perfil y borradores de ese origen.
+
+## Integración de sprites, agua y Maker
+
+- `spriteCatalog.ts` comparte geometría entre render, colisiones y editor. Cada especie tiene cuatro cuadros en un PNG de 1280×192; `sprite-frames.json` define el recorte uniforme por especie/época y `sprite-geometry.json` la altura y proporción. Un cuadro lógico mide 24 px: T. rex 72 px, mamut 48 px y oso pardo 24 px. Chrono usa la cuadrícula normalizada 6×5, con 30 cuadros completos y pies alineados.
+- `artifacts/sprites/repack_sprites.py` permite reconstruir recursos desde las fuentes conservadas; no debe ejecutarse para una validación rutinaria porque reescribe PNG/JSON. `validation.json` documenta los 640 cuadros enemigos y 30 de Chrono comprobados.
+- `environment.ts` limita la paleta de vegetación por periodo. Las 16 misiones almacenan sus decoraciones con coordenadas en JSON; `environmentArt.ts` comparte las formas entre SVG del editor y canvas del juego. Las espinas son peligros independientes.
+- La simulación hunde al personaje suavemente y aplica una brazada por pulsación de salto/nado; mantener el botón pulsado no repite brazadas. La respiración depende de la cabeza: superficie y bolsas de aire recargan oxígeno; agotarlo causa daño. El HUD cambia el control a nadar y muestra el aviso de respirar.
+- El Maker ofrece miniaturas de diez especies por época, piezas naturales compatibles, cuatro tipos de plataforma, superficies, longitud en cuadros, agua, aire, espinas y checkpoints. El modelo comparte validación de apoyo/agua al colocar o mover checkpoints. No modifica la campaña original; conserva borradores locales, exportación y prueba aislada del progreso.
+- El presenter conserva historial, selección y autoguardado con errores visibles; el canvas muestra el arrastre antes de confirmar un único cambio. Los botones del modo de prueba mantienen contraste sobre el escenario.
 
 ## Pendientes manuales
 

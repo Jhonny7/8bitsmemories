@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import { useGame } from "../context/GameContext";
 import { enemySpeciesForWorld, MISSIONS, validateMissionCatalog } from "../game/catalog";
 import { decorationKindsForWorld } from "../game/environment";
-import type { Mission, Point } from "../game/types";
+import type { Enemy, Mission, Platform, Point, Surface } from "../game/types";
 import {
   builderBounds, builderPoint, canDeleteBuilderItem, createMissionDraft, deleteBuilderItem,
   loadMissionDrafts, minimumBuilderWidth, moveBuilderItem, placeBuilderItem, resizeBuilderItem,
-  saveMissionDraft, snapBuilderPoint, type BuilderBrush, type BuilderSelection, type MissionDraft,
+  saveMissionDraft, snapBuilderPoint, snapBuilderTargetPoint, type BuilderBrush, type BuilderSelection, type MissionDraft,
 } from "../models/missionMaker";
 
 function initialBrush(world: number): BuilderBrush {
@@ -43,6 +43,16 @@ export function useMakerPresenter() {
     setError(false);
   }, [game.makerDraftMission, missionId]);
 
+  useEffect(() => {
+    if (!draft || saved) return;
+    const timer = window.setTimeout(() => {
+      const success = saveMissionDraft(draft);
+      setSaved(success);
+      setError(!success);
+    }, 600);
+    return () => window.clearTimeout(timer);
+  }, [draft, saved]);
+
   const mission = draft?.mission ?? null;
   const commit = (next: Mission) => {
     if (!draft || next === draft.mission) return;
@@ -60,7 +70,7 @@ export function useMakerPresenter() {
     setSelected(result.selected);
   };
   const move = (target: BuilderSelection, point: Point) => {
-    if (mission) commit(moveBuilderItem(mission, target, snapBuilderPoint(point, snap)));
+    if (mission) commit(moveBuilderItem(mission, target, snapBuilderTargetPoint(mission, target, point, snap)));
   };
   const resize = (target: BuilderSelection, width: number, height: number) => {
     if (mission) commit(resizeBuilderItem(mission, target, Math.round(width), Math.round(height)));
@@ -121,6 +131,33 @@ export function useMakerPresenter() {
   };
   const bounds = mission && selected ? builderBounds(mission, selected) : null;
   const selectedPoint = mission && selected ? builderPoint(mission, selected) : null;
+  const setEnemyKind = (kind: Enemy["kind"]) => {
+    if (!mission || selected?.type !== "enemy") return;
+    update({ enemies: mission.enemies.map((enemy, index) => index === selected.index ? { ...enemy, kind } : enemy) });
+  };
+  const setEnemyProjectile = (projectile: BuilderBrush["projectile"]) => {
+    if (!mission || selected?.type !== "enemy") return;
+    update({ enemies: mission.enemies.map((enemy, index) => {
+      if (index !== selected.index) return enemy;
+      if (!projectile) {
+        const { attack: _attack, ...withoutAttack } = enemy;
+        return withoutAttack;
+      }
+      return { ...enemy, attack: { projectile, period: enemy.attack?.period ?? 4, speed: enemy.attack?.speed ?? 90 } };
+    }) });
+  };
+  const setPlatformKind = (kind: Platform["kind"]) => {
+    if (!mission || selected?.type !== "platform") return;
+    update({ platforms: mission.platforms.map((platform, index) => {
+      if (index !== selected.index) return platform;
+      const { motion: _motion, delay: _delay, ...plain } = platform;
+      return { ...plain, kind, ...(kind === "moving" ? { motion: { axis: "x" as const, distance: 24, period: 4, phase: 0 } } : {}), ...(kind === "crumble" ? { delay: 1.1 } : {}) };
+    }) });
+  };
+  const setPlatformSurface = (surface: Surface) => {
+    if (!mission || selected?.type !== "platform") return;
+    update({ platforms: mission.platforms.map((platform, index) => index === selected.index ? { ...platform, surface } : platform) });
+  };
   return {
     mission, missionId, selectMission, brush, setBrush, selected, setSelected, cameraX,
     setCameraX: (x: number) => setCameraX(Math.max(0, Math.min((mission?.width ?? 480) - 480, x))),
@@ -128,5 +165,6 @@ export function useMakerPresenter() {
     canUndo: past.length > 0, canRedo: future.length > 0, save, exportDraft, test,
     bounds, selectedPoint, canRemove: Boolean(mission && selected && canDeleteBuilderItem(mission, selected)),
     minimumWidth: mission ? minimumBuilderWidth(mission) : 1500,
+    setEnemyKind, setEnemyProjectile, setPlatformKind, setPlatformSurface,
   };
 }

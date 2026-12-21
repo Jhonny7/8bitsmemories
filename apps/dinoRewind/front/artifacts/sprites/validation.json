@@ -1,0 +1,16 @@
+{
+  "enemySheets": 160,
+  "completeFramesWithMargin": 640,
+  "chronoFrames": 30,
+  "chronoFixedFootBaseline": 140,
+  "frameCanvas": [
+    320,
+    192
+  ],
+  "logicalTileSize": 24,
+  "heightExamples": {
+    "trex": 72,
+    "mammuthus": 48,
+    "brown_bear": 24
+  }
+}
