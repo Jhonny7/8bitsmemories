@@ -6,9 +6,9 @@ import type { GameRuntime } from "../game/bridge";
 import { completeMission, isUnlocked, mergeProgress, MISSIONS, missionById, progressForMission, worldById } from "../game/catalog";
 import type { GameResult, GameSnapshot, Mission, TemporalPower } from "../game/types";
 import { type Account, type Preferences, type Screen, type Sheet, type SyncState } from "../models/profile";
-import { loadProfile, saveProfile } from "../services/storage";
+import { hasHiddenIntroVideo, hasHiddenStory, hideIntroVideo as persistHiddenIntroVideo, hideStory as persistHiddenStory, loadProfile, saveProfile } from "../services/storage";
 import { api } from "../services/api";
-import { playSound, setAudioPreferences, unlockAudio } from "../services/audio";
+import { playSound, playVoice, setAudioPreferences, stopVoice, unlockAudio } from "../services/audio";
 import i18n from "../i18n";
 import { campaignMetrics } from "../models/campaignMetrics";
 import { useGameInput } from "./useGameInput";
@@ -29,6 +29,8 @@ export function useDinoPresenter() {
   const [storageError, setStorageError] = useState(false);
   const [makerTest, setMakerTest] = useState(false);
   const [makerDraftMission, setMakerDraftMission] = useState<Mission | null>(null);
+  const [story, setStory] = useState<{ id: string; worldId: number | null; targetMission: number | null; line: number } | null>(null);
+  const shownStories = useRef(new Set<string>());
   const makerTestRef = useRef(false);
   makerTestRef.current = makerTest;
   const [syncRetry, setSyncRetry] = useState(0);
@@ -48,7 +50,7 @@ export function useDinoPresenter() {
       reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
       onBootComplete() {
         queueMicrotask(() => runtime.current?.title());
-        setScreen("title");
+        setScreen(hasHiddenIntroVideo() ? "title" : "introVideo");
       },
       onSnapshot(value) {
         const now = performance.now();
@@ -79,6 +81,11 @@ export function useDinoPresenter() {
     document.title = `${i18n.t("app.title")}: ${i18n.t("app.subtitle")}`;
     setAudioPreferences(profile.preferences);
   }, [profile]);
+
+  useEffect(() => {
+    if (story) playVoice();
+    return stopVoice;
+  }, [story?.id, story?.line]);
 
   useEffect(() => {
     const visibility = () => { if (document.hidden) pause(); };
@@ -137,7 +144,7 @@ export function useDinoPresenter() {
   const preferences = (change: Partial<Preferences>) => {
     setProfile((current) => ({ ...current, preferences: { ...current.preferences, ...change } }));
   };
-  const start = (id: number) => {
+  const launchMission = (id: number) => {
     const next = missionById(id);
     const current = profileRef.current;
     if (!next || !isUnlocked(current.progress, id, current.preferences.difficulty)) return;
@@ -152,6 +159,36 @@ export function useDinoPresenter() {
     void unlockAudio().catch(() => undefined);
     runtime.current?.start(next, current.preferences.difficulty);
     (document.activeElement as HTMLElement | null)?.blur();
+  };
+  const start = (id: number) => {
+    const next = missionById(id);
+    const current = profileRef.current;
+    if (!next || !isUnlocked(current.progress, id, current.preferences.difficulty)) return;
+    const storyId = `world-${next.world}`;
+    if (!makerTestRef.current && !shownStories.current.has(storyId) && !hasHiddenStory(storyId)) {
+      setStory({ id: storyId, worldId: next.world, targetMission: id, line: 0 });
+      setSheet("story");
+      void unlockAudio().catch(() => undefined);
+      return;
+    }
+    launchMission(id);
+  };
+  const advanceStory = (neverAgain = false) => {
+    if (!story) return;
+    if (neverAgain) persistHiddenStory(story.id);
+    const lineCount = story.worldId === null ? 7 : 3;
+    if (story.line + 1 < lineCount) {
+      setStory((current) => current ? { ...current, line: current.line + 1 } : null);
+      return;
+    }
+    shownStories.current.add(story.id);
+    setStory(null);
+    if (story.worldId === null) {
+      menu();
+      return;
+    }
+    setSheet(null);
+    if (story.targetMission !== null) launchMission(story.targetMission);
   };
   const testMakerMission = (draftMission: Mission) => {
     input.release();
@@ -188,10 +225,22 @@ export function useDinoPresenter() {
   };
   const enter = () => {
     void unlockAudio().then(() => playSound("roar")).catch(() => undefined);
-    menu();
+    if (hasHiddenStory("global") || shownStories.current.has("global")) {
+      menu();
+      return;
+    }
+    setStory({ id: "global", worldId: null, targetMission: null, line: 0 });
+    setSheet("story");
+  };
+  const finishIntroVideo = () => setScreen((current) => current === "introVideo" ? "introVideoTransition" : current);
+  const completeIntroTransition = () => setScreen((current) => current === "introVideoTransition" ? "title" : current);
+  const hideIntroVideo = () => {
+    persistHiddenIntroVideo();
+    finishIntroVideo();
   };
   const openSheet = (value: Sheet) => { setMessage(""); setSheet(value); };
   const closeSheet = () => {
+    if (sheet === "story") { advanceStory(); return; }
     if (busy || sheet === "delete") { if (!busy) setSheet("profile"); return; }
     if (screen === "playing" && sheet === "result") { menu(); return; }
     if (sheet === "maker") setMakerDraftMission(null);
@@ -259,10 +308,10 @@ export function useDinoPresenter() {
   };
 
   return {
-    profile, screen, sheet, mission, snapshot, result, sync, busy, message, storageError, nextMission, makerTest, makerDraftMission,
+    profile, screen, sheet, mission, snapshot, result, sync, busy, message, storageError, nextMission, makerTest, makerDraftMission, story,
     metrics: campaignMetrics(profile.progress, profile.preferences.difficulty),
-    input, attachRuntime, preferences, start, menu, enter, pause, openSheet, closeSheet,
-    register, restore, backup, deleteAccount, checkpoint, selectPower, testMakerMission, addMakerCheckpoint, jumpMakerCheckpoint, returnToMaker,
+    input, attachRuntime, preferences, start, menu, enter, finishIntroVideo, completeIntroTransition, hideIntroVideo, pause, openSheet, closeSheet,
+    register, restore, backup, deleteAccount, checkpoint, selectPower, testMakerMission, addMakerCheckpoint, jumpMakerCheckpoint, returnToMaker, advanceStory,
     retrySync: () => setSyncRetry((value) => value + 1)
   };
 }

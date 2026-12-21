@@ -243,7 +243,9 @@
   },
   "intro": {
     "studio": "8BITS MEMORIES",
-    "presents": "APRESENTA"
+    "presents": "APRESENTA",
+    "videoLabel": "Vídeo de introdução do Dino Rewind",
+    "neverShow": "Não mostrar novamente"
   },
   "languages": {
     "en": "English",
@@ -255,6 +257,8 @@
     "hi": "हिन्दी"
   },
   "maker": {
+    "decrease": "Diminuir",
+    "increase": "Aumentar",
     "title": "Modo maker",
     "open": "Abrir modo maker",
     "intro": "Monte uma época visualmente, coloque plataformas e checkpoints, mova o início e a meta e teste cada mudança. Os rascunhos ficam neste dispositivo.",
@@ -285,6 +289,8 @@
     "epoch": "Época",
     "duration": "Tempo da missão",
     "length": "Comprimento do percurso",
+    "lengthPixels": "Comprimento (pixels)",
+    "levelWidthPixels": "Largura do nível (pixels)",
     "checkpoints": "Checkpoints",
     "platforms": "Plataformas",
     "x": "Posição X",
@@ -389,6 +395,364 @@
       "checkpoint": "Checkpoint",
       "start": "Início",
       "goal": "Meta"
+    }
+  },
+  "dialogue": {
+    "characters": {
+      "chrono": "Chrono",
+      "family": "Mãe de Chrono",
+      "anomaly": "Eco temporal"
+    },
+    "title": "O primeiro salto",
+    "worldTitle": "Encontro neste mundo",
+    "neverShow": "Não mostrar novamente",
+    "next": "Próximo",
+    "begin": "Começar aventura",
+    "progress": "Diálogo {{current}} de {{total}}",
+    "global": {
+      "lines": [
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "O céu do Cretáceo fica vermelho. Minha manada corre e o chão treme sob meus pés."
+        },
+        {
+          "speaker": "family",
+          "portrait": "family",
+          "text": "Chrono, corra para a colina! Não pare por nós!"
+        },
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "Uma pedra brilha entre as rochas. Quando a toco, o tempo se abre como uma porta."
+        },
+        {
+          "speaker": "anomaly",
+          "portrait": "anomaly",
+          "text": "Você cruzou milhões de anos. A fenda partiu a pedra em treze núcleos."
+        },
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "Então vou encontrá-los. Cada mundo deve guardar uma pista para voltar para casa."
+        },
+        {
+          "speaker": "anomaly",
+          "portrait": "anomaly",
+          "text": "Você pode fechar a fenda, mas não apagar a história do impacto."
+        },
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "Vou encontrar minha família. Se o tempo não pode mudar, encontrarei outro caminho."
+        }
+      ]
+    },
+    "worlds": {
+      "1": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "As colinas de Ediacara preservam vestígios de vida de corpo mole. Encontre o primeiro fragmento e abra o caminho ao Cambriano."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Este mundo guarda um núcleo. Você não vai passar por mim!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Não quero mudar seu mundo. Vou fechar a fenda e encontrar o caminho de volta."
+          }
+        ]
+      },
+      "2": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Nadadores estranhos percorrem o mar de Burgess Shale. Reúna o fragmento entre os recifes."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Este mundo guarda um núcleo. Você não vai passar por mim!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Não quero mudar seu mundo. Vou fechar a fenda e encontrar o caminho de volta."
+          }
+        ]
+      },
+      "3": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Correntes ordovicianas levam ao próximo núcleo. Mantenha o rumo entre os cefalópodes."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Este mundo guarda um núcleo. Você não vai passar por mim!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Não quero mudar seu mundo. Vou fechar a fenda e encontrar o caminho de volta."
+          }
+        ]
+      },
+      "4": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Recifes silurianos abrigam euriptéridos. Atravesse a costa e recupere o fragmento."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Este mundo guarda um núcleo. Você não vai passar por mim!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Não quero mudar seu mundo. Vou fechar a fenda e encontrar o caminho de volta."
+          }
+        ]
+      },
+      "5": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Peixes encouraçados dominam os canais devonianos. Avance entre águas e cornijas."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Este mundo guarda um núcleo. Você não vai passar por mim!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Não quero mudar seu mundo. Vou fechar a fenda e encontrar o caminho de volta."
+          }
+        ]
+      },
+      "6": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Florestas pantanosas e asas gigantes cobrem o Carbonífero. Siga pelas raízes."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Este mundo guarda um núcleo. Você não vai passar por mim!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Não quero mudar seu mundo. Vou fechar a fenda e encontrar o caminho de volta."
+          }
+        ]
+      },
+      "7": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Pangeia seca enquanto gorgonopsídeos caçam. Atravesse as planícies e recupere o núcleo."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Este mundo guarda um núcleo. Você não vai passar por mim!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Não quero mudar seu mundo. Vou fechar a fenda e encontrar o caminho de volta."
+          }
+        ]
+      },
+      "8": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Rios triássicos cortam a terra vermelha. Pseudosúquios patrulham as margens."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Este mundo guarda um núcleo. Você não vai passar por mim!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Não quero mudar seu mundo. Vou fechar a fenda e encontrar o caminho de volta."
+          }
+        ]
+      },
+      "9": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Gigantes de pescoço longo estremecem o Jurássico. Atravesse a floresta até o núcleo."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Este mundo guarda um núcleo. Você não vai passar por mim!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Não quero mudar seu mundo. Vou fechar a fenda e encontrar o caminho de volta."
+          }
+        ]
+      },
+      "10": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Planícies de samambaias do Cretáceo inferior escondem raptores velozes."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Este mundo guarda um núcleo. Você não vai passar por mim!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Não quero mudar seu mundo. Vou fechar a fenda e encontrar o caminho de volta."
+          }
+        ]
+      },
+      "11": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "A Ibéria do Cretáceo médio reúne costas, pântanos e paisagens em mudança."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Este mundo guarda um núcleo. Você não vai passar por mim!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Não quero mudar seu mundo. Vou fechar a fenda e encontrar o caminho de volta."
+          }
+        ]
+      },
+      "12": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "O céu do Cretáceo superior escurece. Recupere o fragmento antes do impacto."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Este mundo guarda um núcleo. Você não vai passar por mim!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Não quero mudar seu mundo. Vou fechar a fenda e encontrar o caminho de volta."
+          }
+        ]
+      },
+      "13": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Após a extinção, aves gigantes e mamíferos ocupam as florestas paleógenas."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Este mundo guarda um núcleo. Você não vai passar por mim!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Não quero mudar seu mundo. Vou fechar a fenda e encontrar o caminho de volta."
+          }
+        ]
+      },
+      "14": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Pradarias neógenas se estendem até o horizonte. Siga a trilha pela estepe."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Este mundo guarda um núcleo. Você não vai passar por mim!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Não quero mudar seu mundo. Vou fechar a fenda e encontrar o caminho de volta."
+          }
+        ]
+      },
+      "15": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "O gelo cobre o Pleistoceno e dentes-de-sabre espreitam o trecho final."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Este mundo guarda um núcleo. Você não vai passar por mim!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Não quero mudar seu mundo. Vou fechar a fenda e encontrar o caminho de volta."
+          }
+        ]
+      },
+      "16": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Em Star Carr, o Holoceno começa a transformar a paisagem. Feche a fenda temporal."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Este mundo guarda um núcleo. Você não vai passar por mim!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Não quero mudar seu mundo. Vou fechar a fenda e encontrar o caminho de volta."
+          }
+        ]
+      }
     }
   }
 }

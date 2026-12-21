@@ -243,7 +243,9 @@
   },
   "intro": {
     "studio": "8BITS MEMORIES",
-    "presents": "PRÄSENTIERT"
+    "presents": "PRÄSENTIERT",
+    "videoLabel": "Dino Rewind Einführungsvideo",
+    "neverShow": "Nicht erneut anzeigen"
   },
   "languages": {
     "en": "English",
@@ -255,6 +257,8 @@
     "hi": "हिन्दी"
   },
   "maker": {
+    "decrease": "Verringern",
+    "increase": "Erhöhen",
     "title": "Maker-Modus",
     "open": "Maker-Modus öffnen",
     "intro": "Gestalte ein Erdzeitalter visuell, platziere Plattformen und Checkpoints, verschiebe Start und Ziel und teste jede Änderung. Entwürfe bleiben auf diesem Gerät.",
@@ -285,6 +289,8 @@
     "epoch": "Erdzeitalter",
     "duration": "Missionszeit",
     "length": "Streckenlänge",
+    "lengthPixels": "Länge (Pixel)",
+    "levelWidthPixels": "Levelbreite (Pixel)",
     "checkpoints": "Checkpoints",
     "platforms": "Plattformen",
     "x": "X-Position",
@@ -389,6 +395,364 @@
       "checkpoint": "Checkpoint",
       "start": "Start",
       "goal": "Ziel"
+    }
+  },
+  "dialogue": {
+    "characters": {
+      "chrono": "Chrono",
+      "family": "Chronos Mutter",
+      "anomaly": "Zeit-Echo"
+    },
+    "title": "Der erste Sprung",
+    "worldTitle": "Begegnung in dieser Welt",
+    "neverShow": "Nicht erneut anzeigen",
+    "next": "Weiter",
+    "begin": "Abenteuer beginnen",
+    "progress": "Dialog {{current}} von {{total}}",
+    "global": {
+      "lines": [
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "Der Himmel der späten Kreidezeit wird rot. Meine Herde flieht und der Boden bebt."
+        },
+        {
+          "speaker": "family",
+          "portrait": "family",
+          "text": "Chrono, lauf zum Hügel! Lauf weiter, egal was passiert!"
+        },
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "Ein Stein leuchtet zwischen den Felsen. Als ich ihn berühre, öffnet sich die Zeit wie eine Tür."
+        },
+        {
+          "speaker": "anomaly",
+          "portrait": "anomaly",
+          "text": "Du hast Millionen Jahre durchquert. Der Riss zerbrach den Stein in dreizehn Kerne."
+        },
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "Dann werde ich sie finden. Jede Welt muss einen Hinweis auf den Heimweg bewahren."
+        },
+        {
+          "speaker": "anomaly",
+          "portrait": "anomaly",
+          "text": "Du kannst den Riss schließen, aber die Geschichte des Einschlags nicht auslöschen."
+        },
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "Ich werde meine Familie finden. Wenn sich die Zeit nicht ändern lässt, finde ich einen anderen Weg."
+        }
+      ]
+    },
+    "worlds": {
+      "1": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Die Ediacara-Hügel bewahren Spuren weichkörperiger Lebewesen. Finde das erste Fragment und öffne den Weg ins Kambrium."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Diese Welt bewahrt einen Kern. Du kommst nicht an mir vorbei!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Ich will deine Welt nicht verändern. Ich schließe den Riss und finde den Heimweg."
+          }
+        ]
+      },
+      "2": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Seltsame Schwimmer bevölkern das Meer von Burgess Shale. Sammle das Fragment zwischen den Riffen."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Diese Welt bewahrt einen Kern. Du kommst nicht an mir vorbei!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Ich will deine Welt nicht verändern. Ich schließe den Riss und finde den Heimweg."
+          }
+        ]
+      },
+      "3": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Ordovizische Strömungen führen zum nächsten Kern. Halte zwischen den Kopffüßern Kurs."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Diese Welt bewahrt einen Kern. Du kommst nicht an mir vorbei!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Ich will deine Welt nicht verändern. Ich schließe den Riss und finde den Heimweg."
+          }
+        ]
+      },
+      "4": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Silurische Riffe bieten Eurypteriden Schutz. Überquere die Küste und finde das Fragment."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Diese Welt bewahrt einen Kern. Du kommst nicht an mir vorbei!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Ich will deine Welt nicht verändern. Ich schließe den Riss und finde den Heimweg."
+          }
+        ]
+      },
+      "5": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Panzerfische beherrschen die devonischen Wasserwege. Bewege dich durch Kanäle und Felsvorsprünge."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Diese Welt bewahrt einen Kern. Du kommst nicht an mir vorbei!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Ich will deine Welt nicht verändern. Ich schließe den Riss und finde den Heimweg."
+          }
+        ]
+      },
+      "6": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Sumpfwälder und riesige Flügel prägen das Karbon. Folge der Spur durch die Wurzeln."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Diese Welt bewahrt einen Kern. Du kommst nicht an mir vorbei!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Ich will deine Welt nicht verändern. Ich schließe den Riss und finde den Heimweg."
+          }
+        ]
+      },
+      "7": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Pangäa trocknet aus, während Gorgonopsier jagen. Überquere die Ebenen zum Kern."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Diese Welt bewahrt einen Kern. Du kommst nicht an mir vorbei!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Ich will deine Welt nicht verändern. Ich schließe den Riss und finde den Heimweg."
+          }
+        ]
+      },
+      "8": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Triasflüsse schneiden durch rotes Land. Pseudosuchier patrouillieren am Ufer."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Diese Welt bewahrt einen Kern. Du kommst nicht an mir vorbei!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Ich will deine Welt nicht verändern. Ich schließe den Riss und finde den Heimweg."
+          }
+        ]
+      },
+      "9": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Langhalssaurier erschüttern den Jura. Durchquere den Wald bis zum Kern."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Diese Welt bewahrt einen Kern. Du kommst nicht an mir vorbei!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Ich will deine Welt nicht verändern. Ich schließe den Riss und finde den Heimweg."
+          }
+        ]
+      },
+      "10": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Farnebenen der Unterkreide verbergen flinke Raubsaurier."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Diese Welt bewahrt einen Kern. Du kommst nicht an mir vorbei!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Ich will deine Welt nicht verändern. Ich schließe den Riss und finde den Heimweg."
+          }
+        ]
+      },
+      "11": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Die mittlere Kreide Iberiens zeigt Küsten, Feuchtgebiete und neue Landschaften."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Diese Welt bewahrt einen Kern. Du kommst nicht an mir vorbei!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Ich will deine Welt nicht verändern. Ich schließe den Riss und finde den Heimweg."
+          }
+        ]
+      },
+      "12": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Der Himmel der Oberkreide verdunkelt sich. Finde das Fragment vor dem Einschlag."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Diese Welt bewahrt einen Kern. Du kommst nicht an mir vorbei!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Ich will deine Welt nicht verändern. Ich schließe den Riss und finde den Heimweg."
+          }
+        ]
+      },
+      "13": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Nach dem Aussterben breiten sich Riesen Vögel und Säugetiere in Paläogenwäldern aus."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Diese Welt bewahrt einen Kern. Du kommst nicht an mir vorbei!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Ich will deine Welt nicht verändern. Ich schließe den Riss und finde den Heimweg."
+          }
+        ]
+      },
+      "14": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Neogene Grasländer reichen bis zum Horizont. Folge der Spur durch die Steppe."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Diese Welt bewahrt einen Kern. Du kommst nicht an mir vorbei!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Ich will deine Welt nicht verändern. Ich schließe den Riss und finde den Heimweg."
+          }
+        ]
+      },
+      "15": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Eis bedeckt das Pleistozän, Säbelzahnkatzen lauern auf der letzten Strecke."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Diese Welt bewahrt einen Kern. Du kommst nicht an mir vorbei!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Ich will deine Welt nicht verändern. Ich schließe den Riss und finde den Heimweg."
+          }
+        ]
+      },
+      "16": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Bei Star Carr verändert das Holozän die Landschaft. Schließe den Zeitriss."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Diese Welt bewahrt einen Kern. Du kommst nicht an mir vorbei!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Ich will deine Welt nicht verändern. Ich schließe den Riss und finde den Heimweg."
+          }
+        ]
+      }
     }
   }
 }

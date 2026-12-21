@@ -85,7 +85,7 @@ npm run build
 npx cap sync
 ```
 
-- `npm test`: suite de 39 pruebas sobre catálogo, siete idiomas, métricas, simulación, combate, sprites, agua y Maker. Última ejecución: 37 correctas y dos fallas preexistentes de puntuación documentadas en `004-progress.md`. Las diez pruebas enfocadas en sprites, vegetación, agua y Maker pasan.
+- `npm test`: suite de 42 pruebas sobre catálogo, siete idiomas, métricas, simulación, combate, sprites, agua y Maker. Última ejecución: 40 correctas y dos fallas preexistentes de puntuación documentadas en `004-progress.md`. Las nueve pruebas enfocadas en fondos, contacto enemigo, agua y Maker pasan.
 - `npm run build`: TypeScript estricto (`tsc -b`) + Vite de producción.
 - Las dependencias se instalan localmente con npm desde `package.json`, `vendor/common-lib-1.1.74.tgz` y `package-lock.json`; no usar enlaces simbólicos a otras aplicaciones.
 - En desarrollo, `main.tsx` desregistra service workers heredados y borra Cache Storage al iniciar para evitar que un `sw.js` antiguo de otra app compartiendo `localhost:5173` intercepte la app; tras el primer inicio, recargar una vez.
@@ -100,6 +100,32 @@ npx cap sync
 - La simulación hunde al personaje suavemente y aplica una brazada por pulsación de salto/nado; mantener el botón pulsado no repite brazadas. La respiración depende de la cabeza: superficie y bolsas de aire recargan oxígeno; agotarlo causa daño. El HUD cambia el control a nadar y muestra el aviso de respirar.
 - El Maker ofrece miniaturas de diez especies por época, piezas naturales compatibles, cuatro tipos de plataforma, superficies, longitud en cuadros, agua, aire, espinas y checkpoints. El modelo comparte validación de apoyo/agua al colocar o mover checkpoints. No modifica la campaña original; conserva borradores locales, exportación y prueba aislada del progreso.
 - El presenter conserva historial, selección y autoguardado con errores visibles; el canvas muestra el arrastre antes de confirmar un único cambio. Los botones del modo de prueba mantienen contraste sobre el escenario.
+- Los campos numéricos del inspector y ajustes de misión ofrecen botones `+`/`−` con límites y etiquetas accesibles en siete idiomas. Posición, largo, alto y ancho de nivel se ajustan por píxel sin aplicar el snap de arrastre; los valores escritos quedan editables mientras se teclean.
+
+## Fondos continuos, miniaturas y daño enemigo
+
+- `backdropCatalog.ts` relaciona la clave estable de cada mundo con su escena del atlas de 1672×941, compartida por juego y miniaturas. Evita usar el ordinal de las 16 épocas sobre un atlas anterior con otra distribución. Las épocas acuáticas reutilizan escenarios submarinos; las nuevas épocas comparten arte existente compatible.
+- El recorte usa coordenadas enteras y un píxel de margen para evitar contaminación de celdas vecinas. El paralaje alterna copias reflejadas: ambos lados de cada unión comparten el mismo borde y mantienen su orientación al cruzar un ciclo de desplazamiento.
+- `WorldBackdrop.tsx` reutiliza ese recorte en las tarjetas de mundo y en la tarjeta de continuar; conserva número, bloqueo y etiquetas existentes. Los fondos originales no se editaron.
+- Todo enemigo vivo causa daño por contacto, con escudo e invulnerabilidad temporal de 1,35 s. Se retiró la excepción `harmless` del contrato, simulación, render, Maker y los veinte enemigos que la declaraban. Los borradores antiguos que aún tengan ese campo siguen siendo utilizables y ya no anulan el daño ni el combate.
+- El impulso de nado y su límite ascendente son 80 px/s. Una brazada aislada en agua quieta sube aproximadamente 38 px; mantener pulsado no repite brazadas y las pulsaciones sucesivas no acumulan velocidad. El hundimiento, las corrientes y la respiración conservan sus reglas.
+- El smoke `tests/browser.mjs` verifica miniaturas reales y compara píxeles de 48 uniones en los 16 mundos antes de comprobar partida, pausa y vista horizontal.
+
+## Video después de la intro de 8bits Memories
+
+- Tras terminar la escena Phaser de presentación de 8bits Memories, la vista `introVideo` reproduce `public/video/intro.mp4`. Al terminar continúa al título normal. No muestra controles visibles de reproducción; si autoplay está bloqueado, tocar el video o usar Enter/Espacio lo inicia sin agregar controles de pausa.
+- El botón «No volver a mostrar» guarda una preferencia local y lleva al título. En aperturas posteriores la app omite el video. La preferencia vive fuera del perfil para no sincronizarla entre dispositivos.
+- La etiqueta accesible y el botón se traducen en `src/i18n/*.json` para los siete idiomas.
+- Al terminar o esconder el video, la capa de video se difumina y desenfoca mientras el título aparece debajo; la transición respeta `prefers-reduced-motion`.
+- El build web incorpora el MP4 en `dist/video/intro.mp4`; sincronizar Capacitor con `npx cap sync` para incluirlo en Android e iOS.
+
+## Diálogos RPG de campaña
+
+- Tras pulsar comenzar, el título abre el prólogo global en un `SwipeableDrawer` inferior. Antes de entrar por primera vez a cada mundo de una sesión se presenta su diálogo; al terminar se inicia la misión seleccionada.
+- El drawer narrativo ocupa casi todo el ancho y alto disponible. Cada turno muestra una escena de fondo tomada del atlas de esa época, Chrono en escena, retrato del hablante, nombre y texto traducido, con avance y «No volver a mostrar» al estilo de la referencia RPG.
+- Chrono usa su sprite; los antagonistas usan el sprite de jefe del mundo (con fauna de época en mundos sin jefe). La madre y el eco temporal tienen retratos pixel art transparentes en `public/art/chrono-mother-portrait.png` y `public/art/temporal-echo-portrait.png`. `voices.mp3` acompaña cada turno.
+- «No volver a mostrar» se guarda en una preferencia local independiente: una clave para la historia global y una por mundo. Los diálogos también se marcan como vistos durante la sesión para que reintentos y navegación no los repitan.
+- Los textos viven en `src/i18n/*.json` para es, en, pt, de, ja, zh e hi. Las líneas por mundo se apoyan en el catálogo traducido existente y conectan los núcleos, las épocas y sus guardianes con la trama de Chrono.
 
 ## Pendientes manuales
 

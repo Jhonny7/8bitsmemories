@@ -243,7 +243,9 @@
   },
   "intro": {
     "studio": "8BITS MEMORIES",
-    "presents": "PRESENTS"
+    "presents": "PRESENTS",
+    "videoLabel": "Dino Rewind introduction video",
+    "neverShow": "Don't show again"
   },
   "languages": {
     "en": "English",
@@ -255,6 +257,8 @@
     "hi": "हिन्दी"
   },
   "maker": {
+    "decrease": "Decrease",
+    "increase": "Increase",
     "title": "Maker mode",
     "open": "Open maker mode",
     "intro": "Build an epoch visually, place platforms and checkpoints, move the start and goal, and test each change. Drafts stay on this device.",
@@ -285,6 +289,8 @@
     "epoch": "Epoch",
     "duration": "Mission timer",
     "length": "Route length",
+    "lengthPixels": "Length (pixels)",
+    "levelWidthPixels": "Level width (pixels)",
     "checkpoints": "Checkpoints",
     "platforms": "Platforms",
     "x": "X position",
@@ -389,6 +395,365 @@
       "checkpoint": "Checkpoint",
       "start": "Start",
       "goal": "Goal"
+    }
+  },
+  "dialogue": {
+    "characters": {
+      "chrono": "Chrono",
+      "family": "Chrono’s mother",
+      "anomaly": "Temporal Echo",
+      "enemy": "Guardian"
+    },
+    "title": "The first leap",
+    "worldTitle": "Encounter in this world",
+    "neverShow": "Do not show again",
+    "next": "Next",
+    "begin": "Begin adventure",
+    "progress": "Dialogue {{current}} of {{total}}",
+    "global": {
+      "lines": [
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "The Cretaceous sky turns red. My herd runs, and the ground trembles beneath my feet."
+        },
+        {
+          "speaker": "family",
+          "portrait": "family",
+          "text": "Chrono, run for the hill! Keep going, no matter what!"
+        },
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "A stone glows among the rocks. When I touch it, time opens like a doorway."
+        },
+        {
+          "speaker": "anomaly",
+          "portrait": "anomaly",
+          "text": "You crossed millions of years. The rift shattered the stone into thirteen cores."
+        },
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "Then I will find them. Every world must hold a clue to the way home."
+        },
+        {
+          "speaker": "anomaly",
+          "portrait": "anomaly",
+          "text": "You can close the rift, little traveler. You cannot erase the history of the impact."
+        },
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "I will find my family. If time cannot be changed, I will find another way."
+        }
+      ]
+    },
+    "worlds": {
+      "1": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "This ancient sea teems with strange life. If the core followed the current, I will find it."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "The current is mine, traveler! You will not cross my reef."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "I will not change this world. I only need the core to follow its trail."
+          }
+        ]
+      },
+      "2": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "The Cambrian waters hide the first core. The portal is far from shore."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "This reef has an owner! Turn back before my claws close."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Then I will cross carefully. The core is waiting on the other side."
+          }
+        ]
+      },
+      "3": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Ordovician currents push toward a glowing rift."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "The time spiral feeds my charge! Stay away from the core."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "I will use the current and open a path without breaking the reef."
+          }
+        ]
+      },
+      "4": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Silurian shores now have plants. The core’s signal comes from the estuary."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "My claws control this channel! The portal will be mine."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "The tide will turn. I will cross when you let your guard down."
+          }
+        ]
+      },
+      "5": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Armored fish guard the Devonian ledges. I must leap between channels."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "My jaws are a wall! Hand over that shard."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "I do not need to defeat the sea. I just need to dodge your charge and reach the core."
+          }
+        ]
+      },
+      "6": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "The swamp forest stretches beneath a shower of spores."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "My many segments block the trail! The core will sink with me."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "The roots mark a safe path. I will circle around and lift the core from the mud."
+          }
+        ]
+      },
+      "7": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Pangaea cracks as heat blankets the trail. The signal lies beyond the red canyon."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "Extinction is coming, and still you chase a stone!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "The core can help me close the rift. I will not let time stop me."
+          }
+        ]
+      },
+      "8": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "The Triassic is dry land again, but rivers split the plain."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "These shores are my territory! No traveler gets across."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "I can follow the river to the portal. I need not fight every guardian."
+          }
+        ]
+      },
+      "9": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Conifers and ferns fill the Jurassic. The echo leads me into the forest."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "The core will make my roar stronger! You will not touch it."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "I did not come to steal your age. Let me pass and keep searching for home."
+          }
+        ]
+      },
+      "10": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Ferns hide a core near the plains. The sky is still calm."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "I am faster than time! That shard belongs to me now."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "I can wait for your charge and cross when the trail is clear."
+          }
+        ]
+      },
+      "11": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Iberia’s mid-Cretaceous coast hides a signal underwater."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "The marsh and shore are mine! Stay away from the portal!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "The signal belongs to neither of us. I only want the rift to stop growing."
+          }
+        ]
+      },
+      "12": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "The Late Cretaceous sky darkens. The stone remembers my home."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "The impact is near! The core will not change this world’s fate."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "I know. Still, I can gather the cores and close the rift before the final leap."
+          }
+        ]
+      },
+      "13": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "The extinction is past. Giant birds roam forests I have never seen."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "This new world needs no travelers! The portal must stay closed."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "I will not change your home. I need to learn where the last rift left me."
+          }
+        ]
+      },
+      "14": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Neogene grasslands stretch to the horizon. Another signal appears in the grass."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "The steppe is wide, but you cannot escape my charge!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "I will follow the tracks and save my strength. My family is still waiting."
+          }
+        ]
+      },
+      "15": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Ice covers the Pleistocene. The next-to-last core beats beside a shelter."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "The cold and my fangs guard this pass!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "I know the danger. I will cross the ice and reach the core without changing the past."
+          }
+        ]
+      },
+      "16": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "At Star Carr, the Holocene begins to reshape the land. The rift is close."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "This is the last passage, traveler! I will not let you close the rift."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "I came to heal the wound, not erase history, and find my way back."
+          }
+        ]
+      }
     }
   }
 }

@@ -47,6 +47,41 @@
     border-radius: 6px;
   }
 
+  .maker-number-field {
+    min-width: 0;
+    display: grid;
+    gap: 6px;
+    color: #d8e3d0;
+    font-size: 0.78rem;
+  }
+
+  .maker-number-stepper {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 42px;
+    gap: 5px;
+    align-items: stretch;
+  }
+
+  .maker-number-stepper input[type="number"] {
+    text-align: center;
+    appearance: textfield;
+  }
+
+  .maker-number-stepper input[type="number"]::-webkit-inner-spin-button,
+  .maker-number-stepper input[type="number"]::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+
+  .maker-number-stepper button {
+    min-width: 42px;
+    min-height: 42px;
+    padding: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
   input[type="range"] {
     width: 100%;
     accent-color: #e4c477;

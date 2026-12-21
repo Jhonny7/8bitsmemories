@@ -23,6 +23,7 @@ const HALF_WIDTH = 9;
 const HALF_HEIGHT = 12;
 const GRAVITY = 900;
 const JUMP_SPEED = 310;
+const SWIM_STROKE_SPEED = 80;
 const COYOTE = 0.1;
 const JUMP_BUFFER = 0.12;
 
@@ -445,11 +446,11 @@ export class Simulation {
     if (water) {
       p.vy += (85 + Math.max(0, this.input.vertical) * 140) * dt;
       if (this.jumpBuffer > 0) {
-        p.vy = -150;
+        p.vy = -SWIM_STROKE_SPEED;
         this.jumpBuffer = 0;
         this.sounds.push("jump");
       }
-      p.vy = clamp(p.vy, -145, 115);
+      p.vy = clamp(p.vy, -SWIM_STROKE_SPEED, 115);
     } else {
       if (this.jumpBuffer > 0 && this.coyote > 0) {
         p.vy = -JUMP_SPEED;

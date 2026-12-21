@@ -243,7 +243,9 @@
   },
   "intro": {
     "studio": "8BITS MEMORIES",
-    "presents": "出品"
+    "presents": "出品",
+    "videoLabel": "Dino Rewind 介绍视频",
+    "neverShow": "不再显示"
   },
   "languages": {
     "en": "English",
@@ -255,6 +257,8 @@
     "hi": "हिन्दी"
   },
   "maker": {
+    "decrease": "减少",
+    "increase": "增加",
     "title": "制作模式",
     "open": "打开制作模式",
     "intro": "可视化搭建时代场景、放置平台和检查点、移动起点与终点，并测试每次更改。草稿仅保存在此设备。",
@@ -285,6 +289,8 @@
     "epoch": "时代",
     "duration": "任务计时",
     "length": "路线长度",
+    "lengthPixels": "长度（像素）",
+    "levelWidthPixels": "关卡宽度（像素）",
     "checkpoints": "检查点",
     "platforms": "平台",
     "x": "X坐标",
@@ -389,6 +395,364 @@
       "checkpoint": "检查点",
       "start": "起点",
       "goal": "终点"
+    }
+  },
+  "dialogue": {
+    "characters": {
+      "chrono": "Chrono",
+      "family": "Chrono的母亲",
+      "anomaly": "时间回声"
+    },
+    "title": "第一次跃迁",
+    "worldTitle": "这个世界的遭遇",
+    "neverShow": "不再显示",
+    "next": "继续",
+    "begin": "开始冒险",
+    "progress": "对话 {{current}} / {{total}}",
+    "global": {
+      "lines": [
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "白垩纪的天空变红了。族群正在逃跑，脚下的大地也在颤抖。"
+        },
+        {
+          "speaker": "family",
+          "portrait": "family",
+          "text": "Chrono，快跑向山坡！不要停下来！"
+        },
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "岩石间有一块发光的石头。我碰到它时，时间像门一样打开了。"
+        },
+        {
+          "speaker": "anomaly",
+          "portrait": "anomaly",
+          "text": "你跨越了数百万年。裂隙把石头打碎成十三颗核心。"
+        },
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "那我就把它们找齐。每个世界都该藏着回家的线索。"
+        },
+        {
+          "speaker": "anomaly",
+          "portrait": "anomaly",
+          "text": "你可以关闭裂隙，但无法抹去撞击的历史。"
+        },
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "我会找到家人。如果时间不能改变，我就寻找另一条路。"
+        }
+      ]
+    },
+    "worlds": {
+      "1": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "埃迪卡拉丘陵保存着软体生物的痕迹。找到第一块碎片，开启通往寒武纪的道路。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "这个世界守护着一颗核心。你休想通过！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "我不想改变你的世界。我会关闭裂隙，寻找回家的路。"
+          }
+        ]
+      },
+      "2": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "奇异的游泳生物遍布伯吉斯页岩海域。在礁石间收集碎片。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "这个世界守护着一颗核心。你休想通过！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "我不想改变你的世界。我会关闭裂隙，寻找回家的路。"
+          }
+        ]
+      },
+      "3": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "奥陶纪洋流引向下一个核心。穿过头足类，保持方向。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "这个世界守护着一颗核心。你休想通过！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "我不想改变你的世界。我会关闭裂隙，寻找回家的路。"
+          }
+        ]
+      },
+      "4": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "志留纪礁石中栖息着广翅鲎。穿越海岸并找回碎片。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "这个世界守护着一颗核心。你休想通过！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "我不想改变你的世界。我会关闭裂隙，寻找回家的路。"
+          }
+        ]
+      },
+      "5": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "甲胄鱼统治泥盆纪水道。穿过河道和岩架。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "这个世界守护着一颗核心。你休想通过！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "我不想改变你的世界。我会关闭裂隙，寻找回家的路。"
+          }
+        ]
+      },
+      "6": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "石炭纪遍布沼泽森林与巨翼生物。沿着树根间的路线前进。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "这个世界守护着一颗核心。你休想通过！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "我不想改变你的世界。我会关闭裂隙，寻找回家的路。"
+          }
+        ]
+      },
+      "7": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "盘古大陆逐渐干旱，丽齿兽四处捕猎。穿越平原找回核心。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "这个世界守护着一颗核心。你休想通过！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "我不想改变你的世界。我会关闭裂隙，寻找回家的路。"
+          }
+        ]
+      },
+      "8": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "三叠纪河流切开红色大地，伪鳄类在岸边巡游。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "这个世界守护着一颗核心。你休想通过！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "我不想改变你的世界。我会关闭裂隙，寻找回家的路。"
+          }
+        ]
+      },
+      "9": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "长颈巨兽震撼侏罗纪大地。穿越森林前往核心。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "这个世界守护着一颗核心。你休想通过！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "我不想改变你的世界。我会关闭裂隙，寻找回家的路。"
+          }
+        ]
+      },
+      "10": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "早白垩世的蕨类平原潜伏着迅捷的盗龙。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "这个世界守护着一颗核心。你休想通过！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "我不想改变你的世界。我会关闭裂隙，寻找回家的路。"
+          }
+        ]
+      },
+      "11": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "中白垩世的伊比利亚拥有海岸、湿地和不断变化的地貌。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "这个世界守护着一颗核心。你休想通过！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "我不想改变你的世界。我会关闭裂隙，寻找回家的路。"
+          }
+        ]
+      },
+      "12": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "晚白垩世的天空逐渐暗淡。在撞击前找回碎片。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "这个世界守护着一颗核心。你休想通过！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "我不想改变你的世界。我会关闭裂隙，寻找回家的路。"
+          }
+        ]
+      },
+      "13": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "大灭绝之后，巨鸟和哺乳动物扩散到古近纪森林。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "这个世界守护着一颗核心。你休想通过！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "我不想改变你的世界。我会关闭裂隙，寻找回家的路。"
+          }
+        ]
+      },
+      "14": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "新近纪草原延伸到地平线。沿着草原追踪前行。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "这个世界守护着一颗核心。你休想通过！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "我不想改变你的世界。我会关闭裂隙，寻找回家的路。"
+          }
+        ]
+      },
+      "15": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "更新世冰雪覆盖大地，剑齿猫守在最后一段路上。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "这个世界守护着一颗核心。你休想通过！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "我不想改变你的世界。我会关闭裂隙，寻找回家的路。"
+          }
+        ]
+      },
+      "16": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "在Star Carr，全新世开始改变景观。关闭时间裂隙。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "这个世界守护着一颗核心。你休想通过！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "我不想改变你的世界。我会关闭裂隙，寻找回家的路。"
+          }
+        ]
+      }
     }
   }
 }

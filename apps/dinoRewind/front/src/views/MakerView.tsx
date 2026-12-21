@@ -1,3 +1,4 @@
+import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { GameIcon } from "../components/GameIcon";
 import { enemySpeciesForWorld, WORLDS } from "../game/catalog";
@@ -8,6 +9,67 @@ import type { BuilderTool } from "../models/missionMaker";
 import { useMakerPresenter } from "../presenters/useMakerPresenter";
 import { DecorationDrawing, EnemyDrawing, MissionBuilderCanvas } from "./MissionBuilderCanvas";
 import "./maker.scss";
+
+function MakerNumberField({
+  label,
+  value,
+  min,
+  max,
+  step = 1,
+  onChange,
+}: {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step?: number;
+  onChange: (value: number) => void;
+}) {
+  const { t } = useTranslation();
+  const id = useId();
+  const [draft, setDraft] = useState(String(value));
+  useEffect(() => setDraft(String(value)), [value]);
+
+  const commit = () => {
+    const parsed = Number(draft);
+    if (!Number.isFinite(parsed)) {
+      setDraft(String(value));
+      return;
+    }
+    const next = Math.max(min, Math.min(max, Math.round(parsed)));
+    setDraft(String(next));
+    if (next !== value) onChange(next);
+  };
+
+  const adjust = (direction: -1 | 1) => {
+    const parsed = Number(draft);
+    const current = Number.isFinite(parsed) ? parsed : value;
+    const next = Math.max(min, Math.min(max, Math.round(current + direction * step)));
+    setDraft(String(next));
+    if (next !== value) onChange(next);
+  };
+
+  return <div className="maker-number-field">
+    <label htmlFor={id}>{label}</label>
+    <span className="maker-number-stepper">
+      <button type="button" aria-label={`${t("maker.decrease")} ${label}`} disabled={Number(draft) <= min} onClick={() => adjust(-1)}>−</button>
+      <input
+        id={id}
+        type="number"
+        min={min}
+        max={max}
+        step={step}
+        value={draft}
+        onChange={(event) => setDraft(event.target.value)}
+        onBlur={commit}
+        onKeyDown={(event) => {
+          if (event.key === "Enter") event.currentTarget.blur();
+        }}
+      />
+      <button type="button" aria-label={`${t("maker.increase")} ${label}`} disabled={Number(draft) >= max} onClick={() => adjust(1)}>+</button>
+    </span>
+  </div>;
+}
 
 const platformKinds: Platform["kind"][] = ["solid", "oneWay", "moving", "crumble"];
 const surfaces: Surface[] = ["rock", "sand", "wood", "mud", "ice", "hot"];
@@ -66,7 +128,14 @@ export function MakerView() {
         <section className="maker-inspector" aria-label={t("maker.selection")}>
           {selected && bounds && selectedPoint ? <>
             <div className="maker-inspector-heading"><h3>{selectedEnemy ? t(`species.${selectedEnemy.species}`) : t(`maker.selectionTypes.${selected.type}`)}</h3><button type="button" onClick={() => brushChange({ tool: "select" })}><GameIcon name="open_with" />{t("maker.tool.select")}</button><button type="button" disabled={!editor.canRemove} onClick={editor.remove}><GameIcon name="delete_outline" />{t("maker.delete")}</button></div>
-            <div className="maker-inspector-fields"><label>{t("maker.x")}<input type="number" min="0" max={mission.width} value={Math.round(selectedPoint.x)} onChange={(event) => editor.move(selected, { ...selectedPoint, x: Number(event.target.value) })} /></label><label>{t("maker.y")}<input type="number" min="0" max="270" value={Math.round(selectedPoint.y)} onChange={(event) => editor.move(selected, { ...selectedPoint, y: Number(event.target.value) })} /></label>{canResize && <><label>{t("maker.lengthTiles", { count: Math.round(bounds.w / SPRITE_TILE_SIZE * 10) / 10 })}<input type="number" min="1" max="2000" step="1" value={Math.round(bounds.w / SPRITE_TILE_SIZE * 10) / 10} onChange={(event) => editor.resize(selected, Number(event.target.value) * SPRITE_TILE_SIZE, bounds.h)} /></label><label>{t("maker.height")}<input type="number" min="8" max={270 - bounds.y} value={bounds.h} onChange={(event) => editor.resize(selected, bounds.w, Number(event.target.value))} /></label></>}</div>
+            <div className="maker-inspector-fields">
+              <MakerNumberField label={t("maker.x")} value={Math.round(selectedPoint.x)} min={0} max={mission.width} onChange={(x) => editor.moveExact(selected, { ...selectedPoint, x })} />
+              <MakerNumberField label={t("maker.y")} value={Math.round(selectedPoint.y)} min={0} max={270} onChange={(y) => editor.moveExact(selected, { ...selectedPoint, y })} />
+              {canResize && <>
+                <MakerNumberField label={t("maker.lengthPixels")} value={bounds.w} min={selected.type === "platform" ? 24 : 12} max={mission.width - bounds.x} onChange={(length) => editor.resize(selected, length, bounds.h)} />
+                <MakerNumberField label={t("maker.height")} value={bounds.h} min={8} max={270 - bounds.y} onChange={(height) => editor.resize(selected, bounds.w, height)} />
+              </>}
+            </div>
             {selectedEnemy && <div className="maker-inspector-fields"><label>{t("maker.enemyBehavior")}<select value={selectedEnemy.kind} onChange={(event) => editor.setEnemyKind(event.target.value as Enemy["kind"])}>{enemyKinds.map((kind) => <option key={kind} value={kind}>{t(`maker.enemyKinds.${kind}`)}</option>)}</select></label><label>{t("maker.enemyProjectile")}<select value={selectedEnemy.attack?.projectile ?? ""} onChange={(event) => editor.setEnemyProjectile(event.target.value as typeof brush.projectile)}>{(["", "branch", "bubble", "fossil"] as const).map((value) => <option key={value} value={value}>{t(`maker.projectiles.${value || "none"}`)}</option>)}</select></label></div>}
             {selectedPlatform && <div className="maker-inspector-fields"><label>{t("maker.kind")}<select value={selectedPlatform.kind} onChange={(event) => editor.setPlatformKind(event.target.value as Platform["kind"])}>{platformKinds.map((kind) => <option key={kind} value={kind}>{t(`maker.platformKinds.${kind}`)}</option>)}</select></label><label>{t("maker.surface")}<select value={selectedPlatform.surface} onChange={(event) => editor.setPlatformSurface(event.target.value as Surface)}>{surfaces.map((surface) => <option key={surface} value={surface}>{t(`maker.surfaces.${surface}`)}</option>)}</select></label></div>}
             {!editor.canRemove && <p className="muted compact-note">{t("maker.requiredPiece")}</p>}
@@ -74,7 +143,10 @@ export function MakerView() {
         </section>
       </div>
     </div>
-    <details className="maker-mission-settings"><summary>{t("maker.missionSettings")}</summary><div className="maker-inspector-fields"><label>{t("maker.duration")}<input type="number" min="300" max="420" step="30" value={mission.timeLimit} onChange={(event) => { const value = Number(event.target.value); if (value >= 300 && value <= 420) editor.update({ timeLimit: value, timeCap: Math.max(value, mission.timeCap) }); }} /></label><label>{t("maker.levelTiles")}<input type="number" min={Math.ceil(editor.minimumWidth / SPRITE_TILE_SIZE)} max={Math.floor(50000 / SPRITE_TILE_SIZE)} value={Math.ceil(mission.width / SPRITE_TILE_SIZE)} onChange={(event) => { const value = Number(event.target.value) * SPRITE_TILE_SIZE; if (value >= editor.minimumWidth && value <= 50000) editor.update({ width: value }); }} /></label></div><p className="muted compact-note">{t("maker.lengthHint")}</p></details>
+    <details className="maker-mission-settings"><summary>{t("maker.missionSettings")}</summary><div className="maker-inspector-fields">
+      <MakerNumberField label={t("maker.duration")} value={mission.timeLimit} min={300} max={420} onChange={(timeLimit) => editor.update({ timeLimit, timeCap: Math.max(timeLimit, mission.timeCap) })} />
+      <MakerNumberField label={t("maker.levelWidthPixels")} value={mission.width} min={editor.minimumWidth} max={50000} onChange={(width) => editor.update({ width })} />
+    </div><p className="muted compact-note">{t("maker.lengthHint")}</p></details>
     {editor.error && <p className="error-message" role="alert">{t("maker.saveError")}</p>}
     <div className="maker-actions"><button type="button" className="button button-primary" onClick={editor.save}><GameIcon name="save" />{t(editor.saved ? "maker.savedShort" : "maker.save")}</button><button type="button" className="button button-secondary" onClick={editor.exportDraft}><GameIcon name="download" />{t("maker.export")}</button><button type="button" className="button button-secondary" onClick={editor.test}><GameIcon name="play_arrow" />{t("maker.test")}</button></div>
     <p className="muted compact-note" role="status">{t(editor.saved ? "maker.saved" : "maker.unsaved")}</p>

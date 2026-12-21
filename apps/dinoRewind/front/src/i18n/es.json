@@ -243,7 +243,9 @@
   },
   "intro": {
     "studio": "8BITS MEMORIES",
-    "presents": "PRESENTA"
+    "presents": "PRESENTA",
+    "videoLabel": "Video de introducción de Dino Rewind",
+    "neverShow": "No volver a mostrar"
   },
   "languages": {
     "en": "English",
@@ -255,6 +257,8 @@
     "hi": "हिन्दी"
   },
   "maker": {
+    "decrease": "Disminuir",
+    "increase": "Aumentar",
     "title": "Modo maker",
     "open": "Abrir modo maker",
     "intro": "Construye visualmente una época, coloca plataformas y checkpoints, mueve el inicio y la meta, y prueba cada cambio. Los borradores se guardan solo en este dispositivo.",
@@ -285,6 +289,8 @@
     "epoch": "Época",
     "duration": "Tiempo de misión",
     "length": "Longitud del recorrido",
+    "lengthPixels": "Largo (píxeles)",
+    "levelWidthPixels": "Ancho del nivel (píxeles)",
     "checkpoints": "Checkpoints",
     "platforms": "Plataformas",
     "x": "Posición X",
@@ -389,6 +395,365 @@
       "checkpoint": "Checkpoint",
       "start": "Inicio",
       "goal": "Meta"
+    }
+  },
+  "dialogue": {
+    "characters": {
+      "chrono": "Chrono",
+      "family": "Mamá de Chrono",
+      "anomaly": "Eco temporal",
+      "enemy": "Guardián"
+    },
+    "title": "El primer salto",
+    "worldTitle": "Encuentro en el mundo",
+    "neverShow": "No volver a mostrar",
+    "next": "Siguiente",
+    "begin": "Comenzar aventura",
+    "progress": "Diálogo {{current}} de {{total}}",
+    "global": {
+      "lines": [
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "El cielo del Cretácico se vuelve rojo. Mi manada corre, pero el suelo tiembla bajo mis patas."
+        },
+        {
+          "speaker": "family",
+          "portrait": "family",
+          "text": "¡Chrono, corre hacia la colina! ¡No te detengas por nosotros!"
+        },
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "Una piedra brilla entre las rocas. Cuando la toco, el tiempo se abre como una puerta."
+        },
+        {
+          "speaker": "anomaly",
+          "portrait": "anomaly",
+          "text": "Has cruzado millones de años. La grieta rompió la piedra en trece núcleos."
+        },
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "Entonces los reuniré. Cada mundo debe guardar una pista para volver a casa."
+        },
+        {
+          "speaker": "anomaly",
+          "portrait": "anomaly",
+          "text": "Puedes cerrar la grieta, pequeño viajero. Pero no borrarás la historia del impacto."
+        },
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "Encontraré a mi familia. Y si el tiempo no puede cambiar, buscaré otro camino."
+        }
+      ]
+    },
+    "worlds": {
+      "1": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "El mar antiguo está lleno de vida extraña. Si el núcleo sigue la corriente, lo encontraré."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "¡La corriente es mía, viajero! No pasarás por mi arrecife."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "No quiero cambiar este mundo. Solo necesito el núcleo para seguir el rastro."
+          }
+        ]
+      },
+      "2": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Las aguas del Cámbrico guardan el primer núcleo. El portal quedó lejos de la costa."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "¡Este arrecife tiene dueño! Da media vuelta antes de que cierre mis pinzas."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Entonces tendré que cruzar con cuidado. El núcleo me espera al otro lado."
+          }
+        ]
+      },
+      "3": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Las corrientes del Ordovícico empujan hacia una grieta luminosa."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "¡La espiral del tiempo alimenta mi embestida! No te acerques al núcleo."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Usaré la corriente a mi favor y abriré el camino sin romper el arrecife."
+          }
+        ]
+      },
+      "4": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "La costa silúrica ya tiene plantas. La señal del núcleo viene del estuario."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "¡Mis pinzas controlan este canal! El portal será mío."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "La marea cambiará. Cruzaré cuando bajes la guardia."
+          }
+        ]
+      },
+      "5": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Los peces acorazados custodian las repisas del Devónico. Hay que saltar entre canales."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "¡Mis mandíbulas son una muralla! Entrégame ese fragmento."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "No necesito vencer al mar; solo esquivar tu carga y alcanzar el núcleo."
+          }
+        ]
+      },
+      "6": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "El bosque de pantano se extiende bajo una lluvia de esporas."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "¡Mis segmentos bloquean el sendero! El núcleo se hundirá conmigo."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Las raíces marcan una ruta segura. Te rodearé y sacaré el núcleo del fango."
+          }
+        ]
+      },
+      "7": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Pangea se agrieta y el calor cubre el camino. La señal está tras el cañón rojo."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "¡La extinción se acerca y aun así persigues una piedra!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Si recupero el núcleo podré cerrar la grieta. No dejaré que el tiempo me detenga."
+          }
+        ]
+      },
+      "8": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "El Triásico vuelve a ser tierra firme, pero los ríos cortan la llanura."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "¡Estas orillas son mi territorio! Ningún viajero cruzará."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Puedo seguir el cauce hasta el portal. No hace falta luchar contra cada guardián."
+          }
+        ]
+      },
+      "9": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Coníferas y helechos cubren el Jurásico. El eco me guía hasta el bosque."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "¡El núcleo hará más fuerte mi rugido! No lo tocarás."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "No vine a robar tu época. Déjame pasar y seguiré buscando el camino a casa."
+          }
+        ]
+      },
+      "10": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Los helechos esconden un núcleo cerca de las llanuras. El cielo todavía parece en calma."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "¡Soy más rápido que el tiempo! El fragmento ya tiene dueño."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Puedo esperar tu embestida y cruzar cuando el sendero quede libre."
+          }
+        ]
+      },
+      "11": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "En Iberia, las costas del Cretácico medio esconden una señal bajo el agua."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "¡El pantano y la costa son míos! ¡Aléjate del portal!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "La señal no es tuya ni mía. Solo quiero que la grieta deje de crecer."
+          }
+        ]
+      },
+      "12": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "El cielo del Cretácico tardío se oscurece. La piedra recuerda mi hogar."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "¡El impacto se acerca! El núcleo no cambiará el destino de este mundo."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Lo sé. Aun así, puedo reunirlo todo y cerrar la grieta antes del último salto."
+          }
+        ]
+      },
+      "13": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "La extinción quedó atrás. Aves gigantes recorren bosques que nunca había visto."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "¡Este mundo nuevo no necesita viajeros! El portal debe permanecer cerrado."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "No quiero alterar tu hogar. Necesito saber dónde me dejó la última grieta."
+          }
+        ]
+      },
+      "14": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Las praderas neógenas se abren hasta el horizonte. Otra señal aparece entre la hierba."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "¡La estepa es vasta, pero no escaparás de mi ataque!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Seguiré las huellas y guardaré fuerzas. Mi familia aún me espera."
+          }
+        ]
+      },
+      "15": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "El hielo cubre el Pleistoceno. El penúltimo núcleo late junto a un refugio."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "¡El frío y mis colmillos protegen este paso!"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "Conozco el peligro. Cruzaré el hielo y llegaré al núcleo sin cambiar el pasado."
+          }
+        ]
+      },
+      "16": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "En Star Carr, el Holoceno comienza a transformar el paisaje. La grieta está cerca."
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "¡Este es el último paso, viajero! No dejaré que cierres la grieta."
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "No vine a borrar la historia. Vine a cerrar la herida y encontrar el camino de vuelta."
+          }
+        ]
+      }
     }
   }
 }

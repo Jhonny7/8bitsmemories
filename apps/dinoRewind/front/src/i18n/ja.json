@@ -243,7 +243,9 @@
   },
   "intro": {
     "studio": "8BITS MEMORIES",
-    "presents": "制作"
+    "presents": "制作",
+    "videoLabel": "Dino Rewind 紹介動画",
+    "neverShow": "今後表示しない"
   },
   "languages": {
     "en": "English",
@@ -255,6 +257,8 @@
     "hi": "हिन्दी"
   },
   "maker": {
+    "decrease": "減らす",
+    "increase": "増やす",
     "title": "メーカー モード",
     "open": "メーカー モードを開く",
     "intro": "時代を画面上で作り、足場とチェックポイントを配置し、開始地点とゴールを動かして変更をテストできます。下書きはこの端末に保存されます。",
@@ -285,6 +289,8 @@
     "epoch": "時代",
     "duration": "ミッション時間",
     "length": "コースの長さ",
+    "lengthPixels": "長さ（ピクセル）",
+    "levelWidthPixels": "ステージ幅（ピクセル）",
     "checkpoints": "チェックポイント",
     "platforms": "足場",
     "x": "X座標",
@@ -389,6 +395,364 @@
       "checkpoint": "中間地点",
       "start": "開始位置",
       "goal": "ゴール"
+    }
+  },
+  "dialogue": {
+    "characters": {
+      "chrono": "クロノ",
+      "family": "クロノの母",
+      "anomaly": "時の残響"
+    },
+    "title": "最初の跳躍",
+    "worldTitle": "この世界での出会い",
+    "neverShow": "今後表示しない",
+    "next": "次へ",
+    "begin": "冒険を始める",
+    "progress": "会話 {{current}} / {{total}}",
+    "global": {
+      "lines": [
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "白亜紀の空が赤く染まる。群れは走り、足元の大地が揺れている。"
+        },
+        {
+          "speaker": "family",
+          "portrait": "family",
+          "text": "クロノ、丘へ走って！振り返らずに！"
+        },
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "岩の間で石が光っている。触れた瞬間、時が扉のように開いた。"
+        },
+        {
+          "speaker": "anomaly",
+          "portrait": "anomaly",
+          "text": "何百万年もの時を越えたな。裂け目が石を十三の核に砕いた。"
+        },
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "全部集めよう。どの世界にも帰る手がかりがあるはずだ。"
+        },
+        {
+          "speaker": "anomaly",
+          "portrait": "anomaly",
+          "text": "裂け目は閉じられる。だが、衝突の歴史は消せない。"
+        },
+        {
+          "speaker": "chrono",
+          "portrait": "chrono",
+          "text": "家族を見つける。時を変えられないなら、別の道を探す。"
+        }
+      ]
+    },
+    "worlds": {
+      "1": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "エディアカラの丘には柔らかな体を持つ生物の痕跡が残ります。最初の欠片を見つけ、カンブリア紀への道を開こう。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "この世界の核は渡さない。ここは通さない！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "この世界を変えるためではない。裂け目を閉じ、帰る道を探す。"
+          }
+        ]
+      },
+      "2": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "バージェス頁岩の海を奇妙な生物が泳ぎます。礁の間で欠片を集めよう。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "この世界の核は渡さない。ここは通さない！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "この世界を変えるためではない。裂け目を閉じ、帰る道を探す。"
+          }
+        ]
+      },
+      "3": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "オルドビス紀の潮流が次の核へ導きます。頭足類に注意して進もう。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "この世界の核は渡さない。ここは通さない！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "この世界を変えるためではない。裂け目を閉じ、帰る道を探す。"
+          }
+        ]
+      },
+      "4": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "シルル紀の礁にはウミサソリが潜みます。海岸を越えて欠片を回収しよう。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "この世界の核は渡さない。ここは通さない！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "この世界を変えるためではない。裂け目を閉じ、帰る道を探す。"
+          }
+        ]
+      },
+      "5": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "デボン紀の水路は板皮魚が支配します。水路と岩棚を進もう。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "この世界の核は渡さない。ここは通さない！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "この世界を変えるためではない。裂け目を閉じ、帰る道を探す。"
+          }
+        ]
+      },
+      "6": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "石炭紀の湿地林には巨大な翼が舞います。根の間を進もう。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "この世界の核は渡さない。ここは通さない！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "この世界を変えるためではない。裂け目を閉じ、帰る道を探す。"
+          }
+        ]
+      },
+      "7": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "パンゲアが乾き、ゴルゴノプス類が狩りをします。平原を越えて核を回収しよう。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "この世界の核は渡さない。ここは通さない！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "この世界を変えるためではない。裂け目を閉じ、帰る道を探す。"
+          }
+        ]
+      },
+      "8": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "三畳紀の川が赤い大地を切り開きます。岸辺には偽鰐類がいます。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "この世界の核は渡さない。ここは通さない！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "この世界を変えるためではない。裂け目を閉じ、帰る道を探す。"
+          }
+        ]
+      },
+      "9": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "長い首の巨獣がジュラ紀の大地を揺らします。森を越えて核へ向かおう。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "この世界の核は渡さない。ここは通さない！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "この世界を変えるためではない。裂け目を閉じ、帰る道を探す。"
+          }
+        ]
+      },
+      "10": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "前期白亜紀のシダの平原には素早いラプトルが潜みます。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "この世界の核は渡さない。ここは通さない！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "この世界を変えるためではない。裂け目を閉じ、帰る道を探す。"
+          }
+        ]
+      },
+      "11": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "中期白亜紀のイベリアには海岸、湿地、変化する景色が広がります。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "この世界の核は渡さない。ここは通さない！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "この世界を変えるためではない。裂け目を閉じ、帰る道を探す。"
+          }
+        ]
+      },
+      "12": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "後期白亜紀の空が暗くなります。衝突の前に欠片を回収しよう。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "この世界の核は渡さない。ここは通さない！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "この世界を変えるためではない。裂け目を閉じ、帰る道を探す。"
+          }
+        ]
+      },
+      "13": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "大量絶滅の後、古第三紀の森には巨大な鳥と哺乳類が広がります。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "この世界の核は渡さない。ここは通さない！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "この世界を変えるためではない。裂け目を閉じ、帰る道を探す。"
+          }
+        ]
+      },
+      "14": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "新第三紀の草原は地平線まで続きます。ステップを進もう。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "この世界の核は渡さない。ここは通さない！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "この世界を変えるためではない。裂け目を閉じ、帰る道を探す。"
+          }
+        ]
+      },
+      "15": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "更新世の氷の中、サーベルタイガーが最後の道を狙います。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "この世界の核は渡さない。ここは通さない！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "この世界を変えるためではない。裂け目を閉じ、帰る道を探す。"
+          }
+        ]
+      },
+      "16": {
+        "lines": [
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "スター・カーでは完新世が景色を変え始めます。時の裂け目を閉じよう。"
+          },
+          {
+            "speaker": "enemy",
+            "portrait": "enemy",
+            "text": "この世界の核は渡さない。ここは通さない！"
+          },
+          {
+            "speaker": "chrono",
+            "portrait": "chrono",
+            "text": "この世界を変えるためではない。裂け目を閉じ、帰る道を探す。"
+          }
+        ]
+      }
     }
   }
 }

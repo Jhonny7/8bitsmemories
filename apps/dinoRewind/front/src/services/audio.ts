@@ -26,6 +26,7 @@ let beat = 0;
 let world = 1;
 let scene: "menu" | "mission" | "silent" = "menu";
 let boss = false;
+let voiceAudio: HTMLAudioElement | undefined;
 
 function tone(frequency: number, duration: number, volume: number, type: OscillatorType = "square", destination?: number, delay = 0) {
   if (!context || context.state !== "running" || volume <= 0) return;
@@ -102,6 +103,18 @@ export async function unlockAudio(): Promise<void> {
 export function setAudioPreferences(preferences: { music: number; effects: number }): void {
   music = Math.max(0, Math.min(1, preferences.music));
   effects = Math.max(0, Math.min(1, preferences.effects));
+}
+
+export function playVoice(): void {
+  voiceAudio?.pause();
+  voiceAudio = new Audio(`${import.meta.env.BASE_URL}audio/voices.mp3`);
+  voiceAudio.volume = effects;
+  void voiceAudio.play().catch(() => undefined);
+}
+
+export function stopVoice(): void {
+  voiceAudio?.pause();
+  voiceAudio = undefined;
 }
 
 export function playSound(event: SoundEvent): void {

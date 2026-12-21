@@ -317,6 +317,34 @@ test("underwater movement sinks naturally and requires another press for another
   assert.ok(tapped.player.vy < 0, "a fresh press must produce another upward stroke");
 });
 
+test("one swim stroke rises gently and repeated clicks do not stack upward speed", () => {
+  const mission = fixture({
+    playerStart: { x: 80, y: 180 },
+    platforms: [],
+    waters: [{ x: 0, y: 20, w: 1000, h: 250, currentX: 0, currentY: 0 }],
+  });
+  const simulation = new Simulation(mission);
+  simulation.command({ type: "jump", active: true });
+  frames(simulation, 1 / 60);
+  simulation.command({ type: "jump", active: false });
+  let highest = simulation.player.y;
+  for (let frame = 0; frame < 89; frame++) {
+    frames(simulation, 1 / 60);
+    highest = Math.min(highest, simulation.player.y);
+  }
+  const rise = mission.playerStart.y - highest;
+  assert.ok(rise >= 24 && rise <= 42, `single stroke rose ${rise} pixels`);
+  assert.ok(simulation.player.vy > 0);
+  const repeated = new Simulation(mission);
+  for (let press = 0; press < 12; press++) {
+    repeated.command({ type: "jump", active: true });
+    frames(repeated, 1 / 60);
+    assert.ok(repeated.player.vy >= -85 && repeated.player.vy < 0);
+    repeated.command({ type: "jump", active: false });
+    frames(repeated, 1 / 60);
+  }
+});
+
 test("oxygen depends on the head being submerged and does not refill from a pocket below it", () => {
   const mission = fixture({
     playerStart: { x: 80, y: 46 },

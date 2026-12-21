@@ -72,6 +72,9 @@ export function useMakerPresenter() {
   const move = (target: BuilderSelection, point: Point) => {
     if (mission) commit(moveBuilderItem(mission, target, snapBuilderTargetPoint(mission, target, point, snap)));
   };
+  const moveExact = (target: BuilderSelection, point: Point) => {
+    if (mission) commit(moveBuilderItem(mission, target, point));
+  };
   const resize = (target: BuilderSelection, width: number, height: number) => {
     if (mission) commit(resizeBuilderItem(mission, target, Math.round(width), Math.round(height)));
   };
@@ -161,7 +164,7 @@ export function useMakerPresenter() {
   return {
     mission, missionId, selectMission, brush, setBrush, selected, setSelected, cameraX,
     setCameraX: (x: number) => setCameraX(Math.max(0, Math.min((mission?.width ?? 480) - 480, x))),
-    snap, setSnap, saved, error, place, move, resize, remove, update, undo, redo,
+    snap, setSnap, saved, error, place, move, moveExact, resize, remove, update, undo, redo,
     canUndo: past.length > 0, canRedo: future.length > 0, save, exportDraft, test,
     bounds, selectedPoint, canRemove: Boolean(mission && selected && canDeleteBuilderItem(mission, selected)),
     minimumWidth: mission ? minimumBuilderWidth(mission) : 1500,

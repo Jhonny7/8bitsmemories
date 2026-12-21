@@ -128,3 +128,60 @@ Se recuperó el último encargo completo leyendo por líneas el registro local, 
 - `npx cap sync`: Android, iOS y web correctos, incluido `pod install`.
 
 No se ejecutó Git ni se accedió a bases de datos. No se compilaron binarios nativos ni se probaron dispositivos físicos. Quedan la revisión humana del balance/animación de las 16 misiones, las dos pruebas antiguas de puntuación y los pendientes de firma/tiendas ya documentados.
+
+## Escenarios, daño enemigo y brazada suave (21 de diciembre de 2026)
+
+### Cambios y archivos
+
+- `front/src/game/backdropCatalog.ts` (nuevo): recortes enteros del atlas por clave de época y disposición alternada de copias reflejadas para paralaje continuo. Corrige tanto el borde vertical entre repeticiones como la asignación de escenas tras ampliar la campaña a 16 mundos.
+- `front/src/components/WorldBackdrop.tsx` (nuevo), `front/src/views/MenuView.tsx` y `front/src/styles.scss`: las miniaturas de mundos y la tarjeta de continuar muestran el escenario utilizado en partida. Se retiraron los soles/montañas de sustitución y sus estilos.
+- `front/src/game/pixelArt.ts`: usa los recortes y el paralaje compartidos; elimina la presentación de enemigo inofensivo en el fallback.
+- `front/src/game/simulation.ts`, `front/src/game/types.ts`, `front/src/game/catalog.ts` y `front/src/models/missionMaker.ts`: todos los enemigos hacen daño por contacto y se pueden combatir. Se elimina la excepción de inofensivos; los campos antiguos de borradores no alteran estas reglas. Se mantienen escudo, dash e invulnerabilidad temporal.
+- `front/src/game/data/{01-ediacaran,03-ordovician,04-silurian,08-triassic,09-jurassic,12-lateCretaceous,13-paleogene,14-neogene,15-quaternary}.json`: se quitaron veinte marcas `harmless`, incluidas las diez del primer mundo. Se conservaron posiciones, especies y comportamientos.
+- `simulation.ts`: brazada reducida de una velocidad efectiva de 145 a 80 px/s hacia arriba. En agua quieta una pulsación sube unos 38 px, frente a unos 124 px anteriormente. Los impulsos no se suman y se conserva la necesidad de soltar y volver a pulsar.
+- `front/tests/game.test.ts`: regresiones de continuidad/orientación del fondo, daño por contacto de los 160 enemigos de campaña, compatibilidad con `harmless` antiguo, escudo/invulnerabilidad, combate y recorrido suave de una brazada.
+- `front/tests/browser.mjs`: comprueba cuatro miniaturas de escenario y la de continuar, ausencia de sustitutos geométricos y continuidad de píxeles en las uniones del fondo. Capturas y reporte en `front/artifacts/browser/`.
+- Contexto actualizado en README, `003-frontend.md` y este documento; distribución web y copias de assets Android/iOS actualizadas con build y Capacitor.
+
+### Evidencia
+
+- `npm test`: **42 pruebas, 40 correctas y las mismas dos fallas preexistentes** de puntuación/progreso (`completion awards stars...` y `cloud and local progress merge...`). Las tres regresiones nuevas pasan.
+- `node --test-name-pattern='backdrops|campaign enemy|swim|underwater|oxygen|Maker|visual mission' node_modules/.test-dist/game.test.js`: **9 correctas, cero fallidas**.
+- `node tests/browser.mjs`: correcto; 16 mundos y **48 uniones verificadas píxel a píxel**, cinco miniaturas reales, pausa que conserva el reloj, un canvas, tres controles táctiles y cero excepciones. Captura de menú revisada visualmente.
+- `npm run build`: TypeScript y Vite correctos, 547 módulos.
+- `node tests/maker-browser.mjs`: correcto después de suavizar la brazada; colocación, guardado, prueba acuática y regreso al Maker conservando ediciones, sin modificar progreso ni producir excepciones.
+- `npx cap sync`: Android, iOS y web correctos, incluido `pod install`.
+
+Las épocas que comparten ilustración siguen compartiéndola; no se generó arte nuevo. Pendientes la prueba física de Android/iOS y el ajuste humano fino del balance. No se ejecutó Git ni se accedió a bases de datos.
+
+## Video de intro de 8bits Memories (21 de diciembre de 2026)
+
+- Se inserta `front/public/video/intro.mp4` (6.7 MB) después de la escena de presentación “8bits Memories”; al terminar pasa al título usual de Dino Rewind.
+- Se agregó el estado de vista `introVideo` en el presenter y se muestra el MP4 en un elemento HTML adaptable, a pantalla completa y con `playsInline`, controles nativos y opción de omitir. Si el navegador bloquea autoplay con audio, el usuario puede iniciar el video desde los controles.
+- Etiqueta accesible y texto de omisión añadidos en los siete archivos de idioma. Build y tipos TypeScript comprobados con `npm run build`; JSON de los siete idiomas validado. No se ejecutaron pruebas por tratarse de una integración pequeña y no haberse solicitado pruebas.
+- `npx cap sync`: sincronización de assets Android, iOS y web correcta, con `pod install` completado.
+- Contexto actualizado en `003-frontend.md` y en este registro. Pendiente reproducción manual en Safari/iOS y dispositivos nativos.
+
+### Ajuste de reproducción del video
+
+- Se ocultaron controles HTML del MP4. El video se reproduce automáticamente cuando el navegador lo permite; si autoplay está bloqueado, un toque o Enter/Espacio sobre el video lo inicia sin mostrar controles de pausa.
+- La acción ahora dice «No volver a mostrar». Guarda `dino-rewind.intro-video-hidden.v1` en el almacenamiento local, que no se sube al perfil ni se sincroniza. En futuros arranques del mismo dispositivo la escena de 8bits Memories pasa al título sin mostrar el video.
+- Traducción actualizada en los siete idiomas. `npm run build` pasó y `npx cap sync` actualizó correctamente Android, iOS y web.
+
+### Transición difuminada al título
+
+- Al terminar el video o usar «No volver a mostrar», el título se monta debajo del video y la capa se desvanece con desenfoque durante 600 ms. El cambio de estado sucede al terminar la animación y usa una duración de 1 ms cuando el dispositivo solicita movimiento reducido.
+
+## Controles numéricos del Maker (21 de diciembre de 2026)
+
+- Los campos de posición X/Y, largo y alto del inspector, además de duración y ancho del nivel, ahora incluyen botones `+` y `−` estilo carrito. Los campos geométricos incrementan por píxel. El valor se conserva como borrador mientras se teclea y se aplica al confirmar o salir del campo, sin que el snap de arrastre cambie lo escrito.
+- Las etiquetas accesibles «Aumentar» y «Disminuir» están en los siete idiomas. Implementado en `front/src/views/MakerView.tsx`, `front/src/views/maker.scss` y `front/src/i18n/*.json`; descrito en `003-frontend.md`.
+- Validación: `npm run build` pasó y `npx cap sync` sincronizó web, Android e iOS.
+
+## Diálogos de historia
+
+- Añadido un prólogo RPG global de siete turnos después de comenzar desde el título y una escena de tres turnos antes de la primera misión de cada uno de los 16 mundos por sesión.
+- Los parlamentos incluyen a Chrono, su madre, el eco temporal y guardianes de mundo. Los textos están en los siete idiomas y los mundos reutilizan el resumen de época existente para mantener coherencia con la campaña.
+- El drawer casi llena la pantalla; cada turno presenta el fondo de época, a Chrono en escena y el retrato del hablante. La madre y el eco temporal tienen retratos pixel art propios en `front/public/art/chrono-mother-portrait.png` y `front/public/art/temporal-echo-portrait.png`; los guardianes usan sprites de época.
+- `voices.mp3` acompaña cada turno. «No volver a mostrar» guarda de forma local e independiente el prólogo global y la historia de cada mundo.
+- Validación: `npm run build`, comprobación de 7 líneas globales y 16 × 3 líneas en cada idioma, y `npx cap sync` en Android, iOS y web.
