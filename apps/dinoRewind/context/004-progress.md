@@ -77,3 +77,13 @@ No se ejecutaron pruebas unitarias, compilaciones nativas, pruebas en dispositiv
 - Cada una de las 16 misiones tiene diez especies distintas compatibles con su época y un spritesheet transparente organizado en `front/public/assets/enemies/<worldKey>/spritesheet.png`. Maker permite añadir/mover enemigos, elegir especie y comportamiento, y configurar proyectiles de rama, burbuja o fósil.
 - Controles táctiles: joystick de 8 direcciones para desplazamiento, subida/bajada, agacharse y mirar arriba; botones separados para salto, ataque y poder.
 - `front npm run build`: correcto tras estos cambios. No se ejecutó la suite unitaria.
+
+## Verificación de sprites y animación
+
+- `public/art/dino.png` es una hoja de 1152×864 con cuadrícula 6×6. Se corrigió el recorte del jugador, que asumía ocho columnas y mezclaba cuadros de varios dinos.
+- Cada especie enemiga conserva una ilustración dentro de la cuadrícula 4×4 por época; no son secuencias ilustradas completas. En partida el render aplica movimiento procedural según tipo de enemigo y la simulación ya desplaza patrulleros, nadadores, voladores, saltadores y atacantes. Los enemigos con ataque también generan el proyectil configurado.
+- Se agregaron pruebas de límites y avance de cuadros de Chrono, variación de pose para los seis tipos de enemigos y desplazamiento/disparo de enemigos.
+- `front npm run build`: correcto.
+- Pruebas enfocadas de sprites, poses, patrulla y disparo: 3 correctas, 0 fallidas.
+- `front npm test`: 29 correctas y 2 fallidas. Las fallas están en expectativas previas de métricas/progreso de campaña (`completion awards stars...` y `cloud and local progress merge...`); no corresponden a sprites, movimiento o combate.
+- No se realizó una pasada visual interactiva en navegador/dispositivo en esta verificación.

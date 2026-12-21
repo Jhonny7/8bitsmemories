@@ -493,7 +493,8 @@ export class Simulation {
     for (const enemy of this.enemies) {
       if (!enemy.alive) continue;
       const phase = (t + Number.parseInt(enemy.id.replace(/\D/g, ""), 10) * 0.19 || t) % enemy.period;
-      enemy.warning = phase > enemy.period * 0.52 && phase < enemy.period * 0.68;
+      enemy.warning = (enemy.kind === "charger" || enemy.kind === "ambusher")
+        && phase > enemy.period * 0.52 && phase < enemy.period * 0.68;
       const oldX = enemy.x;
       if (enemy.kind === "walker") enemy.x = enemy.originX + Math.sin(t * enemy.speed / Math.max(1, enemy.patrol)) * enemy.patrol;
       if (enemy.kind === "swimmer") {

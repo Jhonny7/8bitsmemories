@@ -1,4 +1,4 @@
-import type { BossKind, EnemyState, GameSnapshot, Mission, Platform, Rect, WorldDefinition } from "./types";
+import type { BossKind, Enemy, EnemyState, GameSnapshot, Mission, Platform, Rect, WorldDefinition } from "./types";
 import { enemySpeciesForWorld } from "./catalog";
 import { hazardActive } from "./simulation";
 
@@ -11,6 +11,59 @@ function shade(hex: string, amount: number): string {
 function seeded(index: number): number {
   const value = Math.sin(index * 127.1 + 311.7) * 43758.5453;
   return value - Math.floor(value);
+}
+
+export function dinoFrameForPose(pose: string, time: number): number {
+  const sequences: Record<string, { row: number; rate: number }> = {
+    idle: { row: 0, rate: 3 },
+    walk: { row: 1, rate: 8 },
+    run: { row: 2, rate: 13 },
+    jump: { row: 3, rate: 8 },
+    swim: { row: 4, rate: 8 },
+    crouch: { row: 0, rate: 2 },
+    lookUp: { row: 0, rate: 3 },
+    attack: { row: 5, rate: 12 },
+    hurt: { row: 5, rate: 4 },
+    dead: { row: 5, rate: 1 },
+  };
+  const sequence = sequences[pose] ?? sequences.idle;
+  return sequence.row * 6 + Math.floor(time * sequence.rate) % 6;
+}
+
+export function enemySpriteMotion(kind: Enemy["kind"], time: number, seed: number, warning = false) {
+  const rate = kind === "flyer" ? 13 : kind === "charger" ? 17 : 8;
+  const stride = Math.sin(time * rate + seed % 360 / 57);
+  let bob = 0;
+  let rotation = 0;
+  let scaleX = 1;
+  let scaleY = 1;
+  if (kind === "walker") {
+    bob = Math.abs(stride) * 1.4;
+    scaleX = 1 + stride * 0.025;
+    scaleY = 1 - Math.abs(stride) * 0.035;
+  } else if (kind === "swimmer") {
+    bob = Math.sin((time * rate + seed / 57) * 0.62) * 2.2;
+    rotation = Math.sin((time * rate + seed / 57) * 0.7) * 0.075;
+    scaleX = 1 + Math.sin((time * rate + seed / 57) * 0.65) * 0.035;
+  } else if (kind === "flyer") {
+    bob = Math.sin((time * rate + seed / 57) * 0.85) * 2.4;
+    scaleY = 0.76 + Math.abs(stride) * 0.23;
+    rotation = stride * 0.035;
+  } else if (kind === "charger") {
+    bob = Math.abs(stride) * 2.4;
+    scaleX = 1.04 + Math.abs(stride) * 0.05;
+    scaleY = 0.96 - Math.abs(stride) * 0.06;
+  } else if (kind === "jumper") {
+    bob = Math.abs(stride) * 1.1;
+    scaleY = 0.92 + Math.abs(stride) * 0.11;
+    scaleX = 1.03 - Math.abs(stride) * 0.03;
+  } else {
+    bob = warning ? 0 : Math.sin((time * rate + seed / 57) * 0.45) * 0.7;
+    scaleY = warning ? 0.78 + Math.abs(stride) * 0.07 : 1;
+    rotation = warning ? stride * 0.025 : 0;
+  }
+  if (warning && kind !== "ambusher") rotation += Math.sin(time * 34 + seed) * 0.055;
+  return { bob, rotation, scaleX, scaleY };
 }
 
 export class PixelArt {
@@ -375,9 +428,9 @@ export class PixelArt {
     c.scale(facing, 1);
     if (pose === "dead") c.rotate(0.5);
     if (this.heroSheet) {
-      const frame = this.heroFrame(pose, time);
-      const bounds = this.spriteBounds(this.heroSheet, "hero", frame, 4, 3);
-      const reference = this.spriteBounds(this.heroSheet, "hero", 0, 4, 3);
+      const frame = dinoFrameForPose(pose, time);
+      const bounds = this.spriteBounds(this.heroSheet, "hero", frame, 6, 6);
+      const reference = this.spriteBounds(this.heroSheet, "hero", 0, 6, 6);
       const scale = 34 / reference.h;
       const height = pose === "crouch" ? 25 : 34;
       const tilt = pose === "lookUp" ? -0.08 : 0;
@@ -457,23 +510,6 @@ export class PixelArt {
     c.restore();
   }
 
-  private heroFrame(pose: string, time: number): number {
-    const sequences: Record<string, { start: number; length: number; rate: number }> = {
-      idle: { start: 0, length: 4, rate: 4 },
-      walk: { start: 0, length: 4, rate: 8 },
-      run: { start: 4, length: 4, rate: 13 },
-      jump: { start: 8, length: 1, rate: 1 },
-      swim: { start: 8, length: 4, rate: 7 },
-      crouch: { start: 9, length: 1, rate: 1 },
-      lookUp: { start: 10, length: 1, rate: 1 },
-      attack: { start: 11, length: 1, rate: 1 },
-      hurt: { start: 11, length: 1, rate: 1 },
-      dead: { start: 11, length: 1, rate: 1 },
-    };
-    const sequence = sequences[pose] ?? sequences.idle;
-    return sequence.start + Math.floor(time * sequence.rate) % sequence.length;
-  }
-
   private fossil(): void {
     const c = this.ctx;
     c.fillStyle = "#563d45";
@@ -515,18 +551,21 @@ export class PixelArt {
 
   private enemy(enemy: EnemyState, time: number, worldId: number): void {
     const c = this.ctx;
-    c.save();
-    c.translate(Math.round(enemy.x), Math.round(enemy.y));
-    c.scale(enemy.facing, 1);
     const species = enemy.species.toLowerCase();
+    let seed = 0;
+    for (const character of enemy.id) seed = (seed * 31 + character.charCodeAt(0)) >>> 0;
+    const motion = enemySpriteMotion(enemy.kind, time, seed, enemy.warning);
+    c.save();
+    c.translate(Math.round(enemy.x), Math.round(enemy.y + motion.bob));
+    c.rotate(motion.rotation);
+    c.scale(enemy.facing * motion.scaleX, motion.scaleY);
     const periodSpecies = enemySpeciesForWorld(worldId);
     const periodFrame = periodSpecies.indexOf(species);
     if (this.enemySheet && periodFrame !== -1) {
       const bounds = this.spriteBounds(this.enemySheet, `enemy-${worldId}`, periodFrame, 4, 4);
       const h = enemy.kind === "swimmer" ? 24 : enemy.kind === "flyer" ? 29 : 30;
       const w = bounds.w / bounds.h * h;
-      const bob = enemy.kind === "flyer" ? Math.sin(time * 12) * 2 : Math.sin(time * 7) * 1;
-      c.drawImage(this.enemySheet, bounds.x, bounds.y, bounds.w, bounds.h, -w / 2, -h / 2 + bob, w, h);
+      c.drawImage(this.enemySheet, bounds.x, bounds.y, bounds.w, bounds.h, -w / 2, -h / 2, w, h);
       if (enemy.warning) {
         c.fillStyle = "#ffe6a0";
         c.fillRect(-1, -h / 2 - 12, 2, 6);

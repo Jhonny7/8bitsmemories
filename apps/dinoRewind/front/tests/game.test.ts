@@ -2,6 +2,7 @@ import "./catalog.test";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { MISSIONS } from "../src/game/catalog";
+import { dinoFrameForPose, enemySpriteMotion } from "../src/game/pixelArt";
 import { Simulation, intersects } from "../src/game/simulation";
 import type { Mission } from "../src/game/types";
 
@@ -34,6 +35,40 @@ function fixture(changes: Partial<Mission> = {}): Mission {
 function frames(simulation: Simulation, seconds: number): void {
   for (let i = 0; i < Math.ceil(seconds * 60); i++) simulation.advance(1 / 60);
 }
+
+test("Chrono pose animations stay inside the six-column sprite sheet and advance", () => {
+  for (const pose of ["idle", "walk", "run", "jump", "swim", "attack", "hurt", "dead"]) {
+    const firstFrame = dinoFrameForPose(pose, 0);
+    const laterFrame = dinoFrameForPose(pose, 1.1);
+    assert.ok(firstFrame >= 0 && firstFrame < 36);
+    assert.ok(laterFrame >= 0 && laterFrame < 36);
+    assert.notEqual(firstFrame, laterFrame, `${pose} should animate over time`);
+  }
+  assert.equal(dinoFrameForPose("walk", 0), 6);
+  assert.equal(dinoFrameForPose("run", 0), 12);
+  assert.equal(dinoFrameForPose("attack", 0), 30);
+});
+
+test("enemy sprite motion changes by animation time for each behavior", () => {
+  for (const kind of ["walker", "swimmer", "flyer", "charger", "jumper", "ambusher"] as const) {
+    const firstFrame = enemySpriteMotion(kind, 0, 23);
+    const laterFrame = enemySpriteMotion(kind, 0.2, 23);
+    assert.notDeepEqual(laterFrame, firstFrame, `${kind} should show motion`);
+  }
+});
+
+test("patrolling enemies move and ranged enemies launch their configured projectile", () => {
+  const simulation = new Simulation(fixture({
+    enemies: [
+      { id: "walker-1", species: "allosaurus", kind: "walker", x: 240, y: 228, patrol: 80, speed: 50, period: 3 },
+      { id: "shooter-1", species: "allosaurus", kind: "ambusher", x: 180, y: 228, patrol: 60, speed: 50, period: 3, attack: { projectile: "fossil", period: 0.4, speed: 100 } },
+    ],
+  }));
+  const initialWalkerX = simulation.enemies[0].x;
+  frames(simulation, 0.5);
+  assert.notEqual(simulation.enemies[0].x, initialWalkerX);
+  assert.ok(simulation.snapshot().projectiles.some((projectile) => projectile.kind === "fossil"));
+});
 
 test("the simulation is deterministic at the fixed timestep across rendering rates", () => {
   const a = new Simulation(fixture());
