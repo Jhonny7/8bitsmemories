@@ -18,16 +18,24 @@ export function dinoFrameForPose(pose: string, time: number): number {
     idle: { row: 0, rate: 3 },
     walk: { row: 1, rate: 8 },
     run: { row: 2, rate: 13 },
-    jump: { row: 3, rate: 8 },
-    swim: { row: 4, rate: 8 },
+    jump: { row: 4, rate: 8 },
+    swim: { row: 1, rate: 8 },
     crouch: { row: 0, rate: 2 },
     lookUp: { row: 0, rate: 3 },
-    attack: { row: 5, rate: 12 },
-    hurt: { row: 5, rate: 4 },
-    dead: { row: 5, rate: 1 },
+    attack: { row: 3, rate: 12 },
+    hurt: { row: 3, rate: 4 },
+    dead: { row: 4, rate: 1 },
   };
   const sequence = sequences[pose] ?? sequences.idle;
   return sequence.row * 6 + Math.floor(time * sequence.rate) % 6;
+}
+
+export function enemyAnimationFrame(kind: Enemy["kind"], time: number, seed: number, reducedMotion: boolean): number {
+  if (reducedMotion) return 0;
+  const frames = [0, 1, 2, 3, 2, 1];
+  const rate = kind === "flyer" ? 10 : kind === "charger" ? 12 : 8;
+  const phase = seed % 97 / 97;
+  return frames[Math.floor((time + phase) * rate) % frames.length];
 }
 
 export function enemySpriteMotion(kind: Enemy["kind"], time: number, seed: number, warning = false) {
@@ -72,7 +80,7 @@ export class PixelArt {
   private background: HTMLImageElement | null = null;
   private heroSheet: HTMLImageElement | null = null;
   private creatureSheet: HTMLImageElement | null = null;
-  private enemySheet: HTMLImageElement | null = null;
+  private enemySheets: ReadonlyMap<string, HTMLImageElement> = new Map();
   private frameBounds = new Map<string, Rect>();
 
   constructor(canvas: HTMLCanvasElement) {
@@ -85,10 +93,10 @@ export class PixelArt {
     this.background = image;
   }
 
-  setSprites(hero: HTMLImageElement | null, creatures: HTMLImageElement | null, enemies: HTMLImageElement | null = null): void {
+  setSprites(hero: HTMLImageElement | null, creatures: HTMLImageElement | null, enemies: ReadonlyMap<string, HTMLImageElement> = new Map()): void {
     this.heroSheet = hero;
     this.creatureSheet = creatures;
-    this.enemySheet = enemies;
+    this.enemySheets = enemies;
     this.frameBounds.clear();
   }
 
@@ -186,7 +194,7 @@ export class PixelArt {
     this.portal(mission, state);
     if (state.difficulty === "adventure") this.adventureHints(mission, state, t);
     for (const enemy of state.enemies) {
-      if (enemy.alive && enemy.x > camera - 80 && enemy.x < camera + 560) this.enemy(enemy, t, world.id);
+      if (enemy.alive && enemy.x > camera - 80 && enemy.x < camera + 560) this.enemy(enemy, t, world.id, reducedMotion);
     }
     if (state.boss) this.boss(state.boss.kind, state.boss.x, state.boss.y, state.boss.facing, state.boss.phase, t);
     for (const shot of state.projectiles) {
@@ -431,11 +439,10 @@ export class PixelArt {
       const frame = dinoFrameForPose(pose, time);
       const bounds = this.spriteBounds(this.heroSheet, "hero", frame, 6, 6);
       const reference = this.spriteBounds(this.heroSheet, "hero", 0, 6, 6);
-      const scale = 34 / reference.h;
-      const height = pose === "crouch" ? 25 : 34;
+      const scale = (pose === "crouch" ? 28 : 34) / reference.h;
       const tilt = pose === "lookUp" ? -0.08 : 0;
       c.rotate(tilt);
-      c.drawImage(this.heroSheet, bounds.x, bounds.y, bounds.w, bounds.h, -bounds.w * scale * 0.63, 12 - height, bounds.w * scale, height);
+      c.drawImage(this.heroSheet, bounds.x, bounds.y, bounds.w, bounds.h, -bounds.w * scale / 2, -bounds.h * scale, bounds.w * scale, bounds.h * scale);
       if (pose === "attack") {
         c.strokeStyle = "#ffe3a0";
         c.lineWidth = 1;
@@ -549,7 +556,7 @@ export class PixelArt {
     c.fill();
   }
 
-  private enemy(enemy: EnemyState, time: number, worldId: number): void {
+  private enemy(enemy: EnemyState, time: number, worldId: number, reducedMotion: boolean): void {
     const c = this.ctx;
     const species = enemy.species.toLowerCase();
     let seed = 0;
@@ -561,8 +568,10 @@ export class PixelArt {
     c.scale(enemy.facing * motion.scaleX, motion.scaleY);
     const periodSpecies = enemySpeciesForWorld(worldId);
     const periodFrame = periodSpecies.indexOf(species);
-    if (this.enemySheet && periodFrame !== -1) {
-      const bounds = this.spriteBounds(this.enemySheet, `enemy-${worldId}`, periodFrame, 4, 4);
+    const enemySheet = this.enemySheets.get(species);
+    if (enemySheet && periodFrame !== -1) {
+      const frame = enemyAnimationFrame(enemy.kind, time, seed, reducedMotion);
+      const bounds = this.spriteBounds(enemySheet, `enemy-${worldId}-${species}`, frame, 4, 1);
       const h = enemy.kind === "swimmer" ? 24 : enemy.kind === "flyer" ? 29 : 30;
       const w = bounds.w / bounds.h * h;
       c.drawImage(this.enemySheet, bounds.x, bounds.y, bounds.w, bounds.h, -w / 2, -h / 2, w, h);

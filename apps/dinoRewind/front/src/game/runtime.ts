@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import i18n from "../i18n";
 import { playSound, setMusicScene } from "../services/audio";
-import { WORLDS, worldById } from "./catalog";
+import { WORLDS, enemySpeciesForWorld, worldById } from "./catalog";
 import type { GameRuntime, RuntimeOptions } from "./bridge";
 import type { Difficulty, GameCommand, Mission, Point } from "./types";
 import { PixelArt } from "./pixelArt";
@@ -119,21 +119,25 @@ export function createGameRuntime(host: HTMLElement, options: RuntimeOptions): G
     private textureKey = "";
     private hudTime = 0;
     private settled = false;
-    private enemySheetKey = "";
+    private enemySheetKeys = new Map<string, string>();
 
     constructor() {
       super("MissionScene");
     }
 
     init(data: { mission: Mission }): void {
-      this.enemySheetKey = `enemy-sheet-${data.mission.worldKey}`;
+      this.enemySheetKeys = new Map(
+        enemySpeciesForWorld(data.mission.world).map((species) => [species, `enemy-sheet-${data.mission.worldKey}-${species}`]),
+      );
     }
 
     preload(): void {
       if (!this.textures.exists("world-backgrounds")) this.load.image("world-backgrounds", asset("art/world-backgrounds.png"));
       if (!this.textures.exists("chrono-player")) this.load.image("chrono-player", asset("art/dino.png"));
       if (!this.textures.exists("creature-atlas")) this.load.image("creature-atlas", asset("art/creature-atlas.png"));
-      if (!this.textures.exists(this.enemySheetKey)) this.load.image(this.enemySheetKey, asset(`assets/enemies/${this.enemySheetKey.replace("enemy-sheet-", "")}/spritesheet.png`));
+      for (const [species, key] of this.enemySheetKeys) {
+        if (!this.textures.exists(key)) this.load.image(key, asset(`assets/enemies/${this.simulation?.mission.worldKey ?? ""}/${species}.png`));
+      }
     }
 
     create(data: { mission: Mission; difficulty: Difficulty }): void {
@@ -146,10 +150,14 @@ export function createGameRuntime(host: HTMLElement, options: RuntimeOptions): G
       if (!this.texture) throw new Error("CANVAS_TEXTURE_UNAVAILABLE");
       this.painter = new PixelArt(this.texture.getCanvas());
       if (this.textures.exists("world-backgrounds")) this.painter.setBackground(this.textures.get("world-backgrounds").getSourceImage() as HTMLImageElement);
+      const enemySheets = new Map<string, HTMLImageElement>();
+      for (const [species, key] of this.enemySheetKeys) {
+        if (this.textures.exists(key)) enemySheets.set(species, this.textures.get(key).getSourceImage() as HTMLImageElement);
+      }
       this.painter.setSprites(
         this.textures.exists("chrono-player") ? this.textures.get("chrono-player").getSourceImage() as HTMLImageElement : null,
         this.textures.exists("creature-atlas") ? this.textures.get("creature-atlas").getSourceImage() as HTMLImageElement : null,
-        this.textures.exists(this.enemySheetKey) ? this.textures.get(this.enemySheetKey).getSourceImage() as HTMLImageElement : null,
+        enemySheets,
       );
       this.add.image(0, 0, this.textureKey).setOrigin(0);
       this.draw();
