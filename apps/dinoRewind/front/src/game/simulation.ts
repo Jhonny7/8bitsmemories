@@ -563,12 +563,12 @@ export class Simulation {
       if (!enemy.warning && Math.abs(enemy.x - oldX) > 0.01) enemy.facing = enemy.x < oldX ? -1 : 1;
 
       const hitbox = this.attackBox();
-      if (hitbox && !enemy.harmless && intersects(hitbox, enemyBounds(enemy))) {
+      if (hitbox && intersects(hitbox, enemyBounds(enemy))) {
         enemy.alive = false;
         this.sounds.push("attack");
         continue;
       }
-      if (!enemy.harmless && intersects(body(this.player), enemyBounds(enemy))) this.damage();
+      if (intersects(body(this.player), enemyBounds(enemy))) this.damage();
     }
   }
 

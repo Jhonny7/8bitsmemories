@@ -1160,8 +1160,7 @@
         "y": 228,
         "patrol": 0,
         "speed": 0,
-        "period": 3.5,
-        "harmless": true
+        "period": 3.5
       },
       {
         "id": "s3-enemy7",
@@ -1171,8 +1170,7 @@
         "y": 228,
         "patrol": 0,
         "speed": 0,
-        "period": 3.8000000000000003,
-        "harmless": true
+        "period": 3.8000000000000003
       },
       {
         "id": "s3-enemy8",

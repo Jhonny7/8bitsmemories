@@ -1130,8 +1130,7 @@
         "y": 130,
         "patrol": 28,
         "speed": 18,
-        "period": 3.3,
-        "harmless": true
+        "period": 3.3
       },
       {
         "id": "s8-enemy3",

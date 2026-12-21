@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 
 const base = process.env.DINO_TEST_URL || "http://127.0.0.1:5188";
@@ -36,6 +37,7 @@ async function wait(selector) {
   await evaluate(`new Promise((resolve,reject)=>{let tries=0;const timer=setInterval(()=>{if(document.querySelector(${JSON.stringify(selector)})){clearInterval(timer);resolve(true)}else if(++tries>100){clearInterval(timer);reject(new Error('missing selector'))}},100)})`);
 }
 async function screenshot(name) {
+  await evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))");
   const image = await call("Page.captureScreenshot", { format: "png" });
   await writeFile(new URL(`${name}.png`, output), Buffer.from(image.data, "base64"));
 }
@@ -48,6 +50,32 @@ try {
   await screenshot("title-desktop");
   await evaluate("document.querySelector('.press-start').click()");
   await wait(".menu-screen");
+  const thumbnails = await evaluate("({worlds:document.querySelectorAll('.mini-landscape .world-backdrop image').length,continued:document.querySelectorAll('.period-art .world-backdrop image').length,placeholders:document.querySelectorAll('.mini-mountain,.mini-sun').length})");
+  assert.deepEqual(thumbnails, { worlds: 4, continued: 1, placeholders: 0 });
+  const scenery = await evaluate(`(async()=>{
+    const {PixelArt}=await import('/src/game/pixelArt.ts');
+    const {WORLDS}=await import('/src/game/catalog.ts');
+    const {backdropTiles,WORLD_BACKDROP_WIDTH,WORLD_BACKDROP_HEIGHT}=await import('/src/game/backdropCatalog.ts');
+    const atlas=new Image();atlas.src='/art/world-backgrounds.png';await atlas.decode();
+    if(atlas.naturalWidth!==WORLD_BACKDROP_WIDTH||atlas.naturalHeight!==WORLD_BACKDROP_HEIGHT)throw new Error('atlas dimensions changed');
+    const canvas=document.createElement('canvas');canvas.width=480;canvas.height=270;
+    const painter=new PixelArt(canvas);painter.setBackground(atlas);
+    const context=canvas.getContext('2d');
+    let seams=0;
+    for(const world of WORLDS){
+      for(const camera of [1000,6000,12000]){
+        painter.backdrop(world,camera);
+        const edge=backdropTiles(camera)[1].x;
+        const pixels=context.getImageData(edge-1,0,2,270).data;
+        for(let y=0;y<270;y++)for(let channel=0;channel<4;channel++){
+          if(pixels[y*8+channel]!==pixels[y*8+4+channel])throw new Error('background seam: '+world.key+'/'+camera+'/'+y);
+        }
+        seams++;
+      }
+    }
+    return {worlds:WORLDS.length,seams};
+  })()`);
+  assert.deepEqual(scenery, { worlds: 16, seams: 48 });
   await screenshot("menu-desktop");
   await evaluate("document.querySelector('.continue-card .button').click()");
   await wait(".game-hud");
@@ -73,8 +101,8 @@ try {
   if (checks.canvas !== 1) throw new Error("expected one Phaser canvas");
   if (checks.horizontalOverflow) throw new Error("horizontal overflow");
   if (errors.length) throw new Error(JSON.stringify(errors));
-  await writeFile(new URL("results.json", output), JSON.stringify({ passed: true, checks, pausedTimer, errors }, null, 2));
-  console.log(JSON.stringify({ passed: true, canvas: checks.canvas, controls: checks.controls, errors: errors.length }));
+  await writeFile(new URL("results.json", output), JSON.stringify({ passed: true, checks, thumbnails, scenery, pausedTimer, errors }, null, 2));
+  console.log(JSON.stringify({ passed: true, canvas: checks.canvas, controls: checks.controls, thumbnails, scenery, errors: errors.length }));
 } finally {
   socket.close();
 }

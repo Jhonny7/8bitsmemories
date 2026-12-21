@@ -223,7 +223,6 @@ export function validateMissionCatalog(input: unknown): string[] {
       require(enumValue(entry.kind, ["walker", "swimmer", "flyer", "charger", "jumper", "ambusher"]), `${p}.kind`, "unknown behavior");
       require(enumValue(entry.species, nativeSpecies[wi - 1] ?? []), `${p}.species`, "species incompatible with region and age");
       require(within(entry.patrol, 0, 500) && within(entry.speed, 0, 180) && within(entry.period, 0.5, 30), p, "invalid movement timing");
-      require(entry.harmless === undefined || typeof entry.harmless === "boolean", `${p}.harmless`, "expected boolean");
       if (entry.attack !== undefined) {
         require(isRecord(entry.attack), `${p}.attack`, "expected object");
         if (isRecord(entry.attack)) {

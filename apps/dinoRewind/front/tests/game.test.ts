@@ -5,6 +5,7 @@ import { MISSIONS } from "../src/game/catalog";
 import { dinoFrameForPose, enemyAnimationFrame, enemySpriteMotion } from "../src/game/pixelArt";
 import { Simulation, intersects } from "../src/game/simulation";
 import { enemyBounds, enemyVisual } from "../src/game/spriteCatalog";
+import { backdropTiles, worldBackdropFrame, WORLD_BACKDROP_HEIGHT, WORLD_BACKDROP_WIDTH } from "../src/game/backdropCatalog";
 import { canDeleteBuilderItem, deleteBuilderItem, moveBuilderItem, placeBuilderItem, resizeBuilderItem, type BuilderBrush } from "../src/models/missionMaker";
 import type { Mission } from "../src/game/types";
 
@@ -37,6 +38,27 @@ function fixture(changes: Partial<Mission> = {}): Mission {
 function frames(simulation: Simulation, seconds: number): void {
   for (let i = 0; i < Math.ceil(seconds * 60); i++) simulation.advance(1 / 60);
 }
+
+test("world backdrops stay within atlas cells and mirror adjoining edges throughout scrolling", () => {
+  for (const mission of MISSIONS) {
+    const frame = worldBackdropFrame(mission.worldKey);
+    assert.ok(Object.values(frame).every(Number.isInteger));
+    assert.ok(frame.x > 0 && frame.y > 0 && frame.w > 0 && frame.h > 0);
+    assert.ok(frame.x + frame.w < WORLD_BACKDROP_WIDTH);
+    assert.ok(frame.y + frame.h < WORLD_BACKDROP_HEIGHT);
+  }
+  assert.deepEqual(worldBackdropFrame("ediacaran"), worldBackdropFrame("cambrian"));
+  assert.notDeepEqual(worldBackdropFrame("cambrian"), worldBackdropFrame("carboniferous"));
+  for (const camera of [0, 1, 479, 1000, 5333, 5334, 10666, 10667, 49999]) {
+    const [left, right] = backdropTiles(camera);
+    assert.ok(left.x <= 0 && left.x + 480 > 0);
+    assert.equal(left.x + 480, right.x);
+    assert.ok(right.x + 480 >= 480);
+    assert.notEqual(left.mirrored, right.mirrored);
+  }
+  assert.equal(backdropTiles(5334)[0].mirrored, true);
+  assert.equal(backdropTiles(10667)[0].mirrored, false);
+});
 
 test("Chrono pose animations stay inside the six-column sprite sheet and advance", () => {
   for (const pose of ["idle", "walk", "run", "jump", "swim", "attack", "hurt", "dead"]) {
@@ -220,6 +242,33 @@ test("damage has invulnerability and a shield absorbs exactly one strike", () =>
   assert.equal(simulation.player.shield, false);
   frames(simulation, 1.4);
   assert.equal(simulation.player.health, 2);
+});
+
+test("every campaign enemy damages on contact, including enemies in old harmless drafts", () => {
+  for (const mission of MISSIONS) {
+    for (const enemy of mission.enemies) {
+      assert.equal("harmless" in enemy, false);
+      const simulation = new Simulation(fixture({
+        enemies: [{ ...enemy, x: 40, y: 228, speed: 0, patrol: 0, attack: undefined }],
+      }));
+      frames(simulation, 0.05);
+      assert.equal(simulation.player.health, 2, `${mission.id}/${enemy.species}`);
+    }
+  }
+  const legacyEnemy = { ...MISSIONS[0].enemies[0], x: 40, y: 228, speed: 0, patrol: 0, harmless: true };
+  const legacy = new Simulation(fixture({ enemies: [legacyEnemy] }));
+  legacy.player.shield = true;
+  frames(legacy, 0.05);
+  assert.equal(legacy.player.health, 3);
+  assert.equal(legacy.player.shield, false);
+  frames(legacy, 0.5);
+  assert.equal(legacy.player.health, 3);
+  frames(legacy, 0.9);
+  assert.equal(legacy.player.health, 2);
+  const attackable = new Simulation(fixture({ enemies: [{ ...legacyEnemy, x: 60 }] }));
+  attackable.command({ type: "attack", active: true });
+  frames(attackable, 0.05);
+  assert.equal(attackable.enemies[0].alive, false);
 });
 
 test("swimming responds to stroke and current; air pockets restore oxygen", () => {

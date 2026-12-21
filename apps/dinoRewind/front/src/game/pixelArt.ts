@@ -3,6 +3,7 @@ import { enemySpeciesForWorld } from "./catalog";
 import { hazardActive } from "./simulation";
 import { enemyVisual, enemyFrameBounds } from "./spriteCatalog";
 import { drawEnvironmentDecoration } from "./environmentArt";
+import { backdropTiles, worldBackdropFrame } from "./backdropCatalog";
 
 function shade(hex: string, amount: number): string {
   const value = Number.parseInt(hex.replace("#", ""), 16);
@@ -268,11 +269,14 @@ export class PixelArt {
   private backdrop(world: WorldDefinition, camera: number): void {
     const c = this.ctx;
     if (this.background) {
-      const index = world.id - 1;
-      const sw = this.background.naturalWidth / 4;
-      const sh = this.background.naturalHeight / 4;
-      const shift = camera * 0.09 % 480;
-      for (let i = 0; i < 2; i++) c.drawImage(this.background, index % 4 * sw, Math.floor(index / 4) * sh, sw, sh, -shift + i * 480, 0, 481, 270);
+      const frame = worldBackdropFrame(world.key);
+      for (const tile of backdropTiles(camera)) {
+        c.save();
+        c.translate(tile.x + (tile.mirrored ? 480 : 0), 0);
+        c.scale(tile.mirrored ? -1 : 1, 1);
+        c.drawImage(this.background, frame.x, frame.y, frame.w, frame.h, 0, 0, 480, 270);
+        c.restore();
+      }
       c.fillStyle = "rgba(7, 21, 34, 0.12)";
       c.fillRect(0, 0, 480, 270);
       return;
@@ -655,7 +659,7 @@ export class PixelArt {
       c.fillRect(-7, 7, 3, 7);
       c.fillRect(4, 7, 3, 7);
     } else {
-      c.fillStyle = enemy.harmless ? "#78977b" : "#b67b64";
+      c.fillStyle = "#b67b64";
       c.fillRect(-13, -7, 25, 13);
       c.fillRect(5, -13, 12, 13);
       c.fillRect(-22, -3, 11, 4);

@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useGame } from "../context/GameContext";
 import { MISSIONS, WORLDS, isUnlocked, progressForMission, worldById } from "../game/catalog";
 import { GameIcon } from "../components/GameIcon";
+import { WorldBackdrop } from "../components/WorldBackdrop";
 
 export function MenuView() {
   const game = useGame();
@@ -37,7 +38,7 @@ export function MenuView() {
         <div className="page-heading"><div><p className="eyebrow">{t("app.eyebrow")}</p><h1>{t("menu.title")}</h1><p className="muted">{t("menu.subtitle")}</p></div><button className="difficulty-pill" onClick={() => game.openSheet("settings")}><GameIcon name="sports_esports" />{t(`settings.${difficulty}`)}<GameIcon name="expand_more" /></button></div>
         <div className="journey-grid">
           <article className="continue-card" style={{ "--world-accent": world.palette.accent } as React.CSSProperties}>
-            <div className="period-art"><img src={`${import.meta.env.BASE_URL}art/title-meadow.png`} alt="" /><span className="period-chip">{t(world.eraKey)}</span><div className="art-coordinate">{t(world.ageKey)}</div></div>
+            <div className="period-art"><WorldBackdrop worldKey={world.key} /><span className="period-chip">{t(world.eraKey)}</span><div className="art-coordinate">{t(world.ageKey)}</div></div>
             <div className="continue-copy"><p className="eyebrow">{t("app.chapter", { number: world.id })}</p><h2>{t(world.nameKey)}</h2><p>{t(game.nextMission.nameKey)}</p><button className="button button-primary" onClick={() => game.start(game.nextMission.id)}><GameIcon name="play_arrow" />{t("menu.continue")}<span className="button-key">{String(game.nextMission.id).padStart(2, "0")}</span></button></div>
           </article>
           <article className="progress-card"><div className="section-label"><GameIcon name="flag" /><span>{t("menu.campaign")}</span><span className="progress-fraction">{completed}<small> / 16</small></span></div><div className="progress-track"><span style={{ width: `${completed / 16 * 100}%` }} /></div><div className="stat-pair"><div><GameIcon name="star" /><strong>{stars}<small> / 48</small></strong><span>{t("menu.stars")}</span></div><div><GameIcon name="pets" /><strong>{fossils}</strong><span>{t("menu.fossils")}</span></div></div><div className="timeline-dots">{WORLDS.map((period) => <span key={period.id} className={period.id < world.id ? "done" : period.id === world.id ? "current" : ""} />)}</div><button className="text-button" onClick={() => game.openSheet("missions")}>{t("campaign.title")}<GameIcon name="arrow_forward" /></button></article>
@@ -47,7 +48,7 @@ export function MenuView() {
           const missions = MISSIONS.filter((entry) => entry.world === period.id);
           const cleared = missions.filter((entry) => progressForMission(game.profile.progress, entry.id)?.[difficulty]?.stars).length;
           const unlocked = isUnlocked(game.profile.progress, period.firstMission, difficulty);
-          return <button key={period.id} className={`world-preview ${!unlocked ? "world-locked" : ""}`} onClick={() => game.openSheet("missions")} style={{ "--period-sky": period.palette.sky, "--period-far": period.palette.far, "--period-near": period.palette.near, "--period-accent": period.palette.accent } as React.CSSProperties}><div className="mini-landscape"><span className="mini-sun" /><span className="mini-mountain back" /><span className="mini-mountain" /><span className="world-number">{String(period.id).padStart(2, "0")}</span>{!unlocked && <span className="world-lock"><GameIcon name="lock" /></span>}</div><div className="world-card-copy"><strong>{t(period.nameKey)}</strong><span>{t(period.ageKey)}<small>{cleared} / {period.count}</small></span></div></button>;
+          return <button key={period.id} className={`world-preview ${!unlocked ? "world-locked" : ""}`} onClick={() => game.openSheet("missions")}><div className="mini-landscape"><WorldBackdrop worldKey={period.key} /><span className="world-number">{String(period.id).padStart(2, "0")}</span>{!unlocked && <span className="world-lock"><GameIcon name="lock" /></span>}</div><div className="world-card-copy"><strong>{t(period.nameKey)}</strong><span>{t(period.ageKey)}<small>{cleared} / {period.count}</small></span></div></button>;
         })}</div>
         {game.storageError && <p className="error-message" role="alert">{t("error.storage")}</p>}
       </section>

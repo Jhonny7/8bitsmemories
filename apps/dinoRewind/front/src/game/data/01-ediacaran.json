@@ -1015,8 +1015,7 @@
         "y": 170,
         "patrol": 55,
         "speed": 35,
-        "period": 3.2,
-        "harmless": true
+        "period": 3.2
       },
       {
         "id": "s1-enemy2",
@@ -1026,8 +1025,7 @@
         "y": 164,
         "patrol": 67,
         "speed": 44,
-        "period": 3.5,
-        "harmless": true
+        "period": 3.5
       },
       {
         "id": "s1-enemy3",
@@ -1037,8 +1035,7 @@
         "y": 167,
         "patrol": 79,
         "speed": 53,
-        "period": 3.8000000000000003,
-        "harmless": true
+        "period": 3.8000000000000003
       },
       {
         "id": "s1-enemy4",
@@ -1048,8 +1045,7 @@
         "y": 228,
         "patrol": 0,
         "speed": 0,
-        "period": 4.1,
-        "harmless": true
+        "period": 4.1
       },
       {
         "id": "s1-enemy5",
@@ -1059,8 +1055,7 @@
         "y": 228,
         "patrol": 0,
         "speed": 0,
-        "period": 3.2,
-        "harmless": true
+        "period": 3.2
       },
       {
         "id": "s1-enemy6",
@@ -1070,8 +1065,7 @@
         "y": 228,
         "patrol": 0,
         "speed": 0,
-        "period": 3.5,
-        "harmless": true
+        "period": 3.5
       },
       {
         "id": "s1-enemy7",
@@ -1081,8 +1075,7 @@
         "y": 228,
         "patrol": 0,
         "speed": 0,
-        "period": 3.8000000000000003,
-        "harmless": true
+        "period": 3.8000000000000003
       },
       {
         "id": "s1-enemy8",
@@ -1092,8 +1085,7 @@
         "y": 155,
         "patrol": 67,
         "speed": 62,
-        "period": 4.1,
-        "harmless": true
+        "period": 4.1
       },
       {
         "id": "s1-enemy9",
@@ -1103,8 +1095,7 @@
         "y": 155,
         "patrol": 79,
         "speed": 35,
-        "period": 3.2,
-        "harmless": true
+        "period": 3.2
       },
       {
         "id": "s1-enemy10",
@@ -1114,8 +1105,7 @@
         "y": 173,
         "patrol": 55,
         "speed": 44,
-        "period": 3.5,
-        "harmless": true
+        "period": 3.5
       }
     ],
     "hazards": [],

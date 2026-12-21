@@ -3,9 +3,18 @@
   "checks": {
     "canvas": 1,
     "horizontalOverflow": false,
-    "controls": 7,
-    "body": "01\nMISIÓN 1\nLa grieta azul\nfavorite\n3\ntimer\n75\npets\n0\npause\nAprende a moverte y atraviesa el portal.\nbolt\nchevron_left\nchevron_right\nkeyboard_arrow_up\nkeyboard_arrow_down\nbolt\nL\nflash_on\nJ\narrow_upward\nK"
+    "controls": 3,
+    "body": "01\nMISIÓN 1\nEl último mundo de Avalon\nfavorite\n3\ntimer\n300\npets\n0\npause\nExplora el mar ediacárico y abre el portal.\nbolt\nauto_awesome\nBurbuja\nair\nbolt\nL\nflash_on\nJ\npool\nK"
   },
-  "pausedTimer": "75",
+  "thumbnails": {
+    "worlds": 4,
+    "continued": 1,
+    "placeholders": 0
+  },
+  "scenery": {
+    "worlds": 16,
+    "seams": 48
+  },
+  "pausedTimer": "300",
   "errors": []
 }

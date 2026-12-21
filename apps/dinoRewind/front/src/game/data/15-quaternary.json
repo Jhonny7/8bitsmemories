@@ -1221,8 +1221,7 @@
         "y": 178,
         "patrol": 9,
         "speed": 22,
-        "period": 3.3,
-        "harmless": true
+        "period": 3.3
       },
       {
         "id": "s15-enemy3",

@@ -185,7 +185,7 @@ export function placeBuilderItem(mission: Mission, brush: BuilderBrush, point: P
     selected = { type: "platform", index: next.platforms.length - 1 };
   } else if (brush.tool === "enemy") {
     const enemyY = brush.enemyKind === "swimmer" || brush.enemyKind === "flyer" ? location.y : location.y - 12;
-    next.enemies.push({ id, ...location, y: enemyY, species: brush.enemySpecies, kind: brush.enemyKind, patrol: 48, speed: 30, period: 4, ...(mission.world === 1 ? { harmless: true } : {}), ...(brush.projectile ? { attack: { projectile: brush.projectile, period: 4, speed: 90 } } : {}) });
+    next.enemies.push({ id, ...location, y: enemyY, species: brush.enemySpecies, kind: brush.enemyKind, patrol: 48, speed: 30, period: 4, ...(brush.projectile ? { attack: { projectile: brush.projectile, period: 4, speed: 90 } } : {}) });
     selected = { type: "enemy", index: next.enemies.length - 1 };
   } else if (brush.tool === "checkpoint") {
     const checkpoint = checkpointLocation(mission, point);
