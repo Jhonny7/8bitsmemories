@@ -197,6 +197,7 @@
     "time": "剩余时间",
     "health": "生命值",
     "energy": "能量",
+    "joystick": "移动摇杆",
     "left": "向左",
     "right": "向右",
     "up": "向上游",
@@ -254,7 +255,24 @@
   "maker": {
     "title": "制作模式",
     "open": "打开制作模式",
-    "intro": "编辑一个时代、延长路线并放置平台和检查点。草稿仅保存在此设备。",
+    "intro": "可视化搭建时代场景、放置平台和检查点、移动起点与终点，并测试每次更改。草稿仅保存在此设备。",
+    "tools": "编辑工具",
+    "tool": {
+      "select": "移动",
+      "platform": "平台",
+      "checkpoint": "检查点",
+      "enemy": "敌人"
+    },
+    "toolHint": {
+      "select": "拖动平台、检查点、起点或终点来调整路线。",
+      "platform": "点击场景，按设定宽度放置平台。",
+      "checkpoint": "点击稳定平台来放置检查点。",
+      "enemy": "点击场景以放置所选时代的物种。"
+    },
+    "canvas": "路线可视化编辑器",
+    "start": "起点",
+    "goal": "终点",
+    "pan": "移动场景",
     "epoch": "时代",
     "duration": "任务计时",
     "length": "路线长度",
@@ -295,6 +313,26 @@
     },
     "seconds": "秒",
     "pixels": "像素",
-    "checkpointError": "请将检查点放在稳定平台上，并与其他检查点保持距离。"
+    "checkpointError": "请将检查点放在稳定平台上，并与其他检查点保持距离。",
+    "enemies": "本时代的敌人",
+    "enemySpecies": "物种",
+    "enemyBehavior": "行为",
+    "enemyProjectile": "投射物",
+    "enemyPeriod": "目录中有{{count}}种属于本时代的物种。",
+    "removeEnemy": "移除敌人{{number}}",
+    "enemyKinds": {
+      "walker": "行走",
+      "swimmer": "游泳",
+      "flyer": "飞行",
+      "charger": "冲撞",
+      "jumper": "跳跃",
+      "ambusher": "伏击"
+    },
+    "projectiles": {
+      "none": "无",
+      "branch": "树枝",
+      "bubble": "水泡",
+      "fossil": "化石"
+    }
   }
 }

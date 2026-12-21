@@ -27,7 +27,6 @@
     "chase": null,
     "waterLevel": null,
     "power": "dash",
-    "powers": null,
     "platforms": [
       {
         "id": "s1-p1",
@@ -232,8 +231,8 @@
         "motion": {
           "axis": "y",
           "distance": 12,
-          "period": 5.0,
-          "phase": 3.0
+          "period": 5,
+          "phase": 3
         }
       },
       {
@@ -1305,7 +1304,143 @@
         "surface": "rock"
       }
     ],
-    "enemies": [],
+    "enemies": [
+      {
+        "id": "s11-enemy1",
+        "species": "spinosaurus",
+        "kind": "ambusher",
+        "x": 1837,
+        "y": 222,
+        "patrol": 55,
+        "speed": 35,
+        "period": 3.2,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 75
+        }
+      },
+      {
+        "id": "s11-enemy2",
+        "species": "carcharodontosaurus",
+        "kind": "charger",
+        "x": 3675,
+        "y": 222,
+        "patrol": 67,
+        "speed": 44,
+        "period": 3.5,
+        "attack": {
+          "projectile": "fossil",
+          "period": 4.2,
+          "speed": 87
+        }
+      },
+      {
+        "id": "s11-enemy3",
+        "species": "sarcosuchus",
+        "kind": "walker",
+        "x": 5512,
+        "y": 222,
+        "patrol": 79,
+        "speed": 53,
+        "period": 3.8000000000000003
+      },
+      {
+        "id": "s11-enemy4",
+        "species": "suchomimus",
+        "kind": "walker",
+        "x": 7349,
+        "y": 222,
+        "patrol": 55,
+        "speed": 62,
+        "period": 4.1,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 111
+        }
+      },
+      {
+        "id": "s11-enemy5",
+        "species": "nigersaurus",
+        "kind": "jumper",
+        "x": 9186,
+        "y": 222,
+        "patrol": 67,
+        "speed": 35,
+        "period": 3.2,
+        "attack": {
+          "projectile": "fossil",
+          "period": 4.2,
+          "speed": 75
+        }
+      },
+      {
+        "id": "s11-enemy6",
+        "species": "ouranosaurus",
+        "kind": "walker",
+        "x": 11024,
+        "y": 222,
+        "patrol": 79,
+        "speed": 44,
+        "period": 3.5
+      },
+      {
+        "id": "s11-enemy7",
+        "species": "paralititan",
+        "kind": "walker",
+        "x": 12861,
+        "y": 222,
+        "patrol": 55,
+        "speed": 53,
+        "period": 3.8000000000000003,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 99
+        }
+      },
+      {
+        "id": "s11-enemy8",
+        "species": "lurdusaurus",
+        "kind": "walker",
+        "x": 14698,
+        "y": 222,
+        "patrol": 67,
+        "speed": 62,
+        "period": 4.1,
+        "attack": {
+          "projectile": "fossil",
+          "period": 4.2,
+          "speed": 111
+        }
+      },
+      {
+        "id": "s11-enemy9",
+        "species": "kryptops",
+        "kind": "jumper",
+        "x": 16535,
+        "y": 222,
+        "patrol": 79,
+        "speed": 35,
+        "period": 3.2
+      },
+      {
+        "id": "s11-enemy10",
+        "species": "rebbachisaurus",
+        "kind": "walker",
+        "x": 18373,
+        "y": 222,
+        "patrol": 55,
+        "speed": 44,
+        "period": 3.5,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 87
+        }
+      }
+    ],
     "hazards": [
       {
         "id": "s4-h1",

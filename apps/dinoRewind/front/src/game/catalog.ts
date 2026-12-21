@@ -39,23 +39,27 @@ const bossMissions = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15];
 const difficulties: Difficulty[] = ["adventure", "classic", "expert"];
 const surfaces = ["rock", "sand", "wood", "mud", "ice", "hot"];
 const nativeSpecies = [
-  [],
-  ["trilobite", "opabinia", "anomalocaris"],
-  ["orthoceratida", "trilobite"],
-  ["eurypterid", "pterygotus"],
-  ["cladoselache", "dunkleosteus"],
-  ["meganeura", "arthropleura"],
-  ["scutosaurus", "inostrancevia"],
-  ["coelophysis", "placerias", "postosuchus"],
-  ["ceratosaurus", "stegosaurus", "diplodocus", "allosaurus"],
-  ["gastonia", "iguanacolossus", "utahraptor"],
-  [],
-  ["triceratops", "ankylosaurus", "trex"],
-  ["propalaeotherium", "lophiodon", "gastornis"],
-  ["astrapotherium", "miotypotherium", "kelenken"],
-  ["mammuthus", "bison", "smilodon"],
-  [],
+  ["dickinsonia", "spriggina", "kimberella", "tribrachidium", "charniodiscus", "pteridinium", "rangea", "yorgia", "ikaria", "parvancorina"],
+  ["anomalocaris", "hallucigenia", "opabinia", "pikaia", "wiwaxia", "marrella", "trilobite", "sidneyia", "leanchoilia", "ottoia"],
+  ["orthoceratida", "asaphus", "isotelus", "arandaspis", "cyclonema", "orthis", "diplograptus", "endoceras", "megalaspides", "neseuretus"],
+  ["eurypterid", "pterygotus", "cephalaspis", "thelodus", "climatius", "acanthodes", "scyphocrinites", "pentamerus", "cyrtoceras", "encrinurus"],
+  ["cladoselache", "dunkleosteus", "tiktaalik", "eusthenopteron", "bothriolepis", "hyneria", "ichthyostega", "coccosteus", "placoderm", "goniatite"],
+  ["meganeura", "arthropleura", "pulmonoscorpius", "hylonomus", "eryops", "ophiacodon", "edaphosaurus", "westlothiana", "proterogyrinus", "pederpes"],
+  ["scutosaurus", "inostrancevia", "dimetrodon", "moschops", "estemmenosuchus", "biarmosuchus", "cotylorhynchus", "gorgonops", "pareiasaurus", "helicoprion"],
+  ["coelophysis", "placerias", "postosuchus", "plateosaurus", "eoraptor", "herrerasaurus", "desmatosuchus", "tanystropheus", "nothosaurus", "shonisaurus"],
+  ["ceratosaurus", "stegosaurus", "diplodocus", "allosaurus", "brachiosaurus", "compsognathus", "archaeopteryx", "megalosaurus", "plesiosaurus", "dilophosaurus"],
+  ["gastonia", "iguanocolossus", "utahraptor", "iguanodon", "ouranosaurus", "deinonychus", "baryonyx", "polacanthus", "eotyrannus", "acrocanthosaurus"],
+  ["spinosaurus", "carcharodontosaurus", "sarcosuchus", "suchomimus", "nigersaurus", "ouranosaurus", "paralititan", "lurdusaurus", "kryptops", "rebbachisaurus"],
+  ["triceratops", "ankylosaurus", "trex", "parasaurolophus", "pachycephalosaurus", "edmontosaurus", "quetzalcoatlus", "mosasaurus", "velociraptor", "beelzebufo"],
+  ["propalaeotherium", "lophiodon", "gastornis", "ambulocetus", "basilosaurus", "hyaenodon", "arsinoitherium", "uintatherium", "andrewsarchus", "megacerops"],
+  ["astrapotherium", "miotypotherium", "kelenken", "megatherium", "macrauchenia", "thylacosmilus", "argentavis", "deinotherium", "chalicotherium", "amphicyon"],
+  ["mammuthus", "bison", "smilodon", "megaloceros", "glyptodon", "coelodonta", "arctodus", "mastodon", "aenocyon", "equus"],
+  ["wolf", "brown_bear", "wild_boar", "european_bison", "lynx", "beaver", "red_fox", "red_deer", "roe_deer", "aurochs"],
 ];
+
+export function enemySpeciesForWorld(worldId: number): readonly string[] {
+  return nativeSpecies[worldId - 1] ?? [];
+}
 const ageRanges = [
   [538, 635], [485, 539], [444, 485], [419, 444], [359, 419], [299, 359],
   [252, 299], [201, 252], [145, 201], [100.5, 145], [93.9, 100.5], [66, 93.9],
@@ -212,14 +216,23 @@ export function validateMissionCatalog(input: unknown): string[] {
       } else require(entry.motion === undefined, `${p}.motion`, "only moving platforms may move");
       if (entry.kind === "crumble") require(within(entry.delay, 0.4, 10), `${p}.delay`, "invalid crumble delay");
     });
-    array("enemies", (entry, p) => {
+    const enemies = array("enemies", (entry, p) => {
       require(point(entry, width), p, "invalid coordinates");
       require(typeof entry.id === "string", `${p}.id`, "required");
       require(enumValue(entry.kind, ["walker", "swimmer", "flyer", "charger", "jumper", "ambusher"]), `${p}.kind`, "unknown behavior");
       require(enumValue(entry.species, nativeSpecies[wi - 1] ?? []), `${p}.species`, "species incompatible with region and age");
       require(within(entry.patrol, 0, 500) && within(entry.speed, 0, 180) && within(entry.period, 0.5, 30), p, "invalid movement timing");
       require(entry.harmless === undefined || typeof entry.harmless === "boolean", `${p}.harmless`, "expected boolean");
+      if (entry.attack !== undefined) {
+        require(isRecord(entry.attack), `${p}.attack`, "expected object");
+        if (isRecord(entry.attack)) {
+          require(enumValue(entry.attack.projectile, ["branch", "bubble", "fossil"]), `${p}.attack.projectile`, "unknown projectile");
+          require(within(entry.attack.period, 1, 20) && within(entry.attack.speed, 20, 220), `${p}.attack`, "invalid attack timing or speed");
+        }
+      }
     });
+    const enemySpecies = new Set(enemies.map((enemy) => enemy.species).filter((species): species is string => typeof species === "string"));
+    require(enemySpecies.size >= 10, "enemies", "expected at least ten historically compatible enemy species");
     array("hazards", (entry, p) => {
       require(rectangle(entry, width), p, "invalid rectangle");
       require(typeof entry.id === "string", `${p}.id`, "required");

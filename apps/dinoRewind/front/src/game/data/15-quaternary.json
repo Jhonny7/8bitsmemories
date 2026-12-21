@@ -31,7 +31,6 @@
     },
     "waterLevel": null,
     "power": "slow",
-    "powers": null,
     "platforms": [
       {
         "id": "s1-p1",
@@ -836,8 +835,8 @@
         "motion": {
           "axis": "y",
           "distance": 12,
-          "period": 5.0,
-          "phase": 3.0
+          "period": 5,
+          "phase": 3
         }
       },
       {
@@ -1200,114 +1199,135 @@
     ],
     "enemies": [
       {
-        "id": "s1-e1",
-        "x": 1335,
-        "y": 226,
+        "id": "s15-enemy1",
         "species": "mammuthus",
-        "kind": "walker",
+        "kind": "jumper",
+        "x": 1981,
+        "y": 222,
         "patrol": 55,
         "speed": 39,
         "period": 3.3,
-        "harmless": false
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 75
+        }
       },
       {
-        "id": "s2-e1",
-        "x": 3000,
-        "y": 226,
+        "id": "s15-enemy2",
         "species": "bison",
         "kind": "walker",
+        "x": 3962,
+        "y": 222,
         "patrol": 50,
         "speed": 22,
         "period": 3.3,
         "harmless": true
       },
       {
-        "id": "s2-e2",
-        "x": 3197,
-        "y": 226,
-        "species": "bison",
-        "kind": "walker",
-        "patrol": 50,
-        "speed": 22,
-        "period": 3.6999999999999997,
-        "harmless": true
+        "id": "s15-enemy3",
+        "species": "smilodon",
+        "kind": "ambusher",
+        "x": 5943,
+        "y": 222,
+        "patrol": 79,
+        "speed": 53,
+        "period": 3.8000000000000003
       },
       {
-        "id": "s2-e3",
-        "x": 3393,
-        "y": 226,
-        "species": "bison",
+        "id": "s15-enemy4",
+        "species": "megaloceros",
         "kind": "walker",
-        "patrol": 50,
-        "speed": 22,
+        "x": 7924,
+        "y": 222,
+        "patrol": 55,
+        "speed": 62,
         "period": 4.1,
-        "harmless": true
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 111
+        }
       },
       {
-        "id": "s2-e4",
-        "x": 4083,
-        "y": 226,
-        "species": "mammuthus",
-        "kind": "walker",
-        "patrol": 55,
-        "speed": 39,
-        "period": 3.3,
-        "harmless": false
+        "id": "s15-enemy5",
+        "species": "glyptodon",
+        "kind": "jumper",
+        "x": 9905,
+        "y": 222,
+        "patrol": 67,
+        "speed": 35,
+        "period": 3.2,
+        "attack": {
+          "projectile": "fossil",
+          "period": 4.2,
+          "speed": 75
+        }
       },
       {
-        "id": "s3-e1",
-        "x": 6834,
-        "y": 226,
-        "species": "mammuthus",
+        "id": "s15-enemy6",
+        "species": "coelodonta",
         "kind": "walker",
-        "patrol": 55,
-        "speed": 39,
-        "period": 3.3,
-        "harmless": false
+        "x": 11885,
+        "y": 222,
+        "patrol": 79,
+        "speed": 44,
+        "period": 3.5
       },
       {
-        "id": "s4-e1",
-        "x": 9520,
-        "y": 226,
-        "species": "mammuthus",
+        "id": "s15-enemy7",
+        "species": "arctodus",
         "kind": "walker",
+        "x": 13866,
+        "y": 222,
         "patrol": 55,
-        "speed": 39,
-        "period": 3.3,
-        "harmless": false
+        "speed": 53,
+        "period": 3.8000000000000003,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 99
+        }
       },
       {
-        "id": "s5-e1",
-        "x": 12223,
-        "y": 226,
-        "species": "mammuthus",
+        "id": "s15-enemy8",
+        "species": "mastodon",
         "kind": "walker",
-        "patrol": 55,
-        "speed": 39,
-        "period": 3.3,
-        "harmless": false
+        "x": 15847,
+        "y": 222,
+        "patrol": 67,
+        "speed": 62,
+        "period": 4.1,
+        "attack": {
+          "projectile": "fossil",
+          "period": 4.2,
+          "speed": 111
+        }
       },
       {
-        "id": "s6-e1",
-        "x": 15070,
-        "y": 226,
-        "species": "mammuthus",
-        "kind": "walker",
-        "patrol": 55,
-        "speed": 39,
-        "period": 3.3,
-        "harmless": false
+        "id": "s15-enemy9",
+        "species": "aenocyon",
+        "kind": "ambusher",
+        "x": 17828,
+        "y": 222,
+        "patrol": 79,
+        "speed": 35,
+        "period": 3.2
       },
       {
-        "id": "s8-e1",
-        "x": 19842,
-        "y": 226,
-        "species": "mammuthus",
+        "id": "s15-enemy10",
+        "species": "equus",
         "kind": "walker",
+        "x": 19809,
+        "y": 222,
         "patrol": 55,
-        "speed": 39,
-        "period": 3.3,
-        "harmless": false
+        "speed": 44,
+        "period": 3.5,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 87
+        }
       }
     ],
     "hazards": [
@@ -1319,7 +1339,7 @@
         "h": 205,
         "kind": "falling",
         "period": 4.1,
-        "phase": 0.0
+        "phase": 0
       },
       {
         "id": "s4-h2",
@@ -1349,7 +1369,7 @@
         "h": 205,
         "kind": "falling",
         "period": 4.1,
-        "phase": 0.0
+        "phase": 0
       },
       {
         "id": "s8-h2",

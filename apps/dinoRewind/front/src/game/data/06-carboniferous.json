@@ -31,7 +31,6 @@
     },
     "waterLevel": null,
     "power": "slow",
-    "powers": null,
     "platforms": [
       {
         "id": "s1-p1",
@@ -1379,81 +1378,139 @@
     ],
     "enemies": [
       {
-        "id": "s1-e1",
-        "x": 1265,
-        "y": 150,
+        "id": "s6-enemy1",
         "species": "meganeura",
         "kind": "flyer",
+        "x": 1779,
+        "y": 222,
         "patrol": 55,
         "speed": 31,
         "period": 3.3,
-        "harmless": false
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 75
+        }
       },
       {
-        "id": "s2-e1",
-        "x": 3709,
-        "y": 150,
-        "species": "meganeura",
-        "kind": "flyer",
-        "patrol": 55,
-        "speed": 31,
-        "period": 3.3,
-        "harmless": false
+        "id": "s6-enemy2",
+        "species": "arthropleura",
+        "kind": "walker",
+        "x": 3558,
+        "y": 222,
+        "patrol": 67,
+        "speed": 44,
+        "period": 3.5,
+        "attack": {
+          "projectile": "fossil",
+          "period": 4.2,
+          "speed": 87
+        }
       },
       {
-        "id": "s3-e1",
-        "x": 6305,
-        "y": 150,
-        "species": "meganeura",
-        "kind": "flyer",
-        "patrol": 55,
-        "speed": 31,
-        "period": 3.3,
-        "harmless": false
+        "id": "s6-enemy3",
+        "species": "pulmonoscorpius",
+        "kind": "walker",
+        "x": 5337,
+        "y": 222,
+        "patrol": 79,
+        "speed": 53,
+        "period": 3.8000000000000003
       },
       {
-        "id": "s4-e1",
-        "x": 8868,
-        "y": 150,
-        "species": "meganeura",
-        "kind": "flyer",
+        "id": "s6-enemy4",
+        "species": "hylonomus",
+        "kind": "walker",
+        "x": 7116,
+        "y": 222,
         "patrol": 55,
-        "speed": 31,
-        "period": 3.3,
-        "harmless": false
+        "speed": 62,
+        "period": 4.1,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 111
+        }
       },
       {
-        "id": "s5-e1",
-        "x": 11317,
-        "y": 150,
-        "species": "meganeura",
-        "kind": "flyer",
-        "patrol": 55,
-        "speed": 31,
-        "period": 3.3,
-        "harmless": false
+        "id": "s6-enemy5",
+        "species": "eryops",
+        "kind": "jumper",
+        "x": 8895,
+        "y": 222,
+        "patrol": 67,
+        "speed": 35,
+        "period": 3.2,
+        "attack": {
+          "projectile": "fossil",
+          "period": 4.2,
+          "speed": 75
+        }
       },
       {
-        "id": "s6-e1",
-        "x": 13937,
-        "y": 150,
-        "species": "meganeura",
-        "kind": "flyer",
-        "patrol": 55,
-        "speed": 31,
-        "period": 3.3,
-        "harmless": false
+        "id": "s6-enemy6",
+        "species": "ophiacodon",
+        "kind": "walker",
+        "x": 10675,
+        "y": 222,
+        "patrol": 79,
+        "speed": 44,
+        "period": 3.5
       },
       {
-        "id": "s7-e1",
-        "x": 16506,
-        "y": 150,
-        "species": "meganeura",
-        "kind": "flyer",
+        "id": "s6-enemy7",
+        "species": "edaphosaurus",
+        "kind": "walker",
+        "x": 12454,
+        "y": 222,
         "patrol": 55,
-        "speed": 31,
-        "period": 3.3,
-        "harmless": false
+        "speed": 53,
+        "period": 3.8000000000000003,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 99
+        }
+      },
+      {
+        "id": "s6-enemy8",
+        "species": "westlothiana",
+        "kind": "walker",
+        "x": 14233,
+        "y": 222,
+        "patrol": 67,
+        "speed": 62,
+        "period": 4.1,
+        "attack": {
+          "projectile": "fossil",
+          "period": 4.2,
+          "speed": 111
+        }
+      },
+      {
+        "id": "s6-enemy9",
+        "species": "proterogyrinus",
+        "kind": "jumper",
+        "x": 16012,
+        "y": 222,
+        "patrol": 79,
+        "speed": 35,
+        "period": 3.2
+      },
+      {
+        "id": "s6-enemy10",
+        "species": "pederpes",
+        "kind": "walker",
+        "x": 17791,
+        "y": 222,
+        "patrol": 55,
+        "speed": 44,
+        "period": 3.5,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 87
+        }
       }
     ],
     "hazards": [
@@ -1475,7 +1532,7 @@
         "h": 205,
         "kind": "falling",
         "period": 4.1,
-        "phase": 0.0
+        "phase": 0
       },
       {
         "id": "s7-h2",

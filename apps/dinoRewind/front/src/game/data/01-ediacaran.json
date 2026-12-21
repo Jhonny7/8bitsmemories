@@ -27,7 +27,6 @@
     "chase": null,
     "waterLevel": null,
     "power": "bubble",
-    "powers": null,
     "platforms": [
       {
         "id": "s1-p1",
@@ -998,7 +997,118 @@
         "surface": "sand"
       }
     ],
-    "enemies": [],
+    "enemies": [
+      {
+        "id": "s1-enemy1",
+        "species": "dickinsonia",
+        "kind": "walker",
+        "x": 1485,
+        "y": 190,
+        "patrol": 55,
+        "speed": 35,
+        "period": 3.2,
+        "harmless": true
+      },
+      {
+        "id": "s1-enemy2",
+        "species": "spriggina",
+        "kind": "walker",
+        "x": 2971,
+        "y": 199,
+        "patrol": 67,
+        "speed": 44,
+        "period": 3.5,
+        "harmless": true
+      },
+      {
+        "id": "s1-enemy3",
+        "species": "kimberella",
+        "kind": "walker",
+        "x": 4456,
+        "y": 208,
+        "patrol": 79,
+        "speed": 53,
+        "period": 3.8000000000000003,
+        "harmless": true
+      },
+      {
+        "id": "s1-enemy4",
+        "species": "tribrachidium",
+        "kind": "walker",
+        "x": 5942,
+        "y": 190,
+        "patrol": 55,
+        "speed": 62,
+        "period": 4.1,
+        "harmless": true
+      },
+      {
+        "id": "s1-enemy5",
+        "species": "charniodiscus",
+        "kind": "walker",
+        "x": 7427,
+        "y": 199,
+        "patrol": 67,
+        "speed": 35,
+        "period": 3.2,
+        "harmless": true
+      },
+      {
+        "id": "s1-enemy6",
+        "species": "pteridinium",
+        "kind": "walker",
+        "x": 8913,
+        "y": 208,
+        "patrol": 79,
+        "speed": 44,
+        "period": 3.5,
+        "harmless": true
+      },
+      {
+        "id": "s1-enemy7",
+        "species": "rangea",
+        "kind": "walker",
+        "x": 10398,
+        "y": 190,
+        "patrol": 55,
+        "speed": 53,
+        "period": 3.8000000000000003,
+        "harmless": true
+      },
+      {
+        "id": "s1-enemy8",
+        "species": "yorgia",
+        "kind": "walker",
+        "x": 11884,
+        "y": 199,
+        "patrol": 67,
+        "speed": 62,
+        "period": 4.1,
+        "harmless": true
+      },
+      {
+        "id": "s1-enemy9",
+        "species": "ikaria",
+        "kind": "walker",
+        "x": 13369,
+        "y": 208,
+        "patrol": 79,
+        "speed": 35,
+        "period": 3.2,
+        "harmless": true
+      },
+      {
+        "id": "s1-enemy10",
+        "species": "parvancorina",
+        "kind": "walker",
+        "x": 14855,
+        "y": 190,
+        "patrol": 55,
+        "speed": 44,
+        "period": 3.5,
+        "harmless": true
+      }
+    ],
     "hazards": [],
     "waters": [
       {

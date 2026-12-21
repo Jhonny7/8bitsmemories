@@ -197,6 +197,7 @@
     "time": "残り時間",
     "health": "体力",
     "energy": "エネルギー",
+    "joystick": "移動ジョイスティック",
     "left": "左へ",
     "right": "右へ",
     "up": "上へ泳ぐ",
@@ -254,7 +255,24 @@
   "maker": {
     "title": "メーカー モード",
     "open": "メーカー モードを開く",
-    "intro": "時代を編集し、コースを延長して、足場とチェックポイントを配置します。下書きはこの端末に保存されます。",
+    "intro": "時代を画面上で作り、足場とチェックポイントを配置し、開始地点とゴールを動かして変更をテストできます。下書きはこの端末に保存されます。",
+    "tools": "編集ツール",
+    "tool": {
+      "select": "移動",
+      "platform": "足場",
+      "checkpoint": "チェックポイント",
+      "enemy": "敵"
+    },
+    "toolHint": {
+      "select": "足場、チェックポイント、開始地点、ゴールをドラッグしてコースを調整します。",
+      "platform": "ステージをタップして設定した幅の足場を配置します。",
+      "checkpoint": "安定した足場をタップしてチェックポイントを配置します。",
+      "enemy": "ステージをタップして選択した時代の生物を配置します。"
+    },
+    "canvas": "コースビジュアルエディター",
+    "start": "開始",
+    "goal": "ゴール",
+    "pan": "ステージを移動",
     "epoch": "時代",
     "duration": "ミッション時間",
     "length": "コースの長さ",
@@ -295,6 +313,26 @@
     },
     "seconds": "秒",
     "pixels": "ピクセル",
-    "checkpointError": "チェックポイントは他の地点から離れた安定した足場に置いてください。"
+    "checkpointError": "チェックポイントは他の地点から離れた安定した足場に置いてください。",
+    "enemies": "この時代の敵",
+    "enemySpecies": "生物種",
+    "enemyBehavior": "動き",
+    "enemyProjectile": "飛び道具",
+    "enemyPeriod": "この時代に生息した{{count}}種から選べます。",
+    "removeEnemy": "敵{{number}}を削除",
+    "enemyKinds": {
+      "walker": "歩行",
+      "swimmer": "遊泳",
+      "flyer": "飛行",
+      "charger": "突進",
+      "jumper": "ジャンプ",
+      "ambusher": "待ち伏せ"
+    },
+    "projectiles": {
+      "none": "なし",
+      "branch": "枝",
+      "bubble": "水泡",
+      "fossil": "化石"
+    }
   }
 }

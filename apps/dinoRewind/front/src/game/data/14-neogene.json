@@ -27,7 +27,6 @@
     "chase": null,
     "waterLevel": null,
     "power": "dash",
-    "powers": null,
     "platforms": [
       {
         "id": "s1-p1",
@@ -1271,136 +1270,135 @@
     ],
     "enemies": [
       {
-        "id": "s1-e1",
-        "x": 1398,
-        "y": 226,
+        "id": "s14-enemy1",
         "species": "astrapotherium",
-        "kind": "walker",
+        "kind": "jumper",
+        "x": 1895,
+        "y": 222,
         "patrol": 55,
         "speed": 38,
         "period": 3.3,
-        "harmless": false
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 75
+        }
       },
       {
-        "id": "s2-e1",
-        "x": 4075,
-        "y": 226,
-        "species": "astrapotherium",
-        "kind": "walker",
-        "patrol": 55,
-        "speed": 38,
-        "period": 3.3,
-        "harmless": false
-      },
-      {
-        "id": "s3-e1",
-        "x": 5720,
-        "y": 226,
+        "id": "s14-enemy2",
         "species": "miotypotherium",
         "kind": "walker",
+        "x": 3789,
+        "y": 222,
         "patrol": 50,
         "speed": 22,
         "period": 3.3,
         "harmless": true
       },
       {
-        "id": "s3-e2",
-        "x": 5907,
-        "y": 226,
-        "species": "miotypotherium",
-        "kind": "walker",
-        "patrol": 50,
-        "speed": 22,
-        "period": 3.6999999999999997,
-        "harmless": true
+        "id": "s14-enemy3",
+        "species": "kelenken",
+        "kind": "flyer",
+        "x": 5684,
+        "y": 222,
+        "patrol": 45,
+        "speed": 40,
+        "period": 3.6999999999999997
       },
       {
-        "id": "s3-e3",
-        "x": 6093,
-        "y": 226,
-        "species": "miotypotherium",
+        "id": "s14-enemy4",
+        "species": "megatherium",
         "kind": "walker",
-        "patrol": 50,
-        "speed": 22,
+        "x": 7578,
+        "y": 222,
+        "patrol": 55,
+        "speed": 62,
         "period": 4.1,
-        "harmless": true
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 111
+        }
       },
       {
-        "id": "s3-e4",
-        "x": 6807,
-        "y": 226,
-        "species": "miotypotherium",
+        "id": "s14-enemy5",
+        "species": "macrauchenia",
+        "kind": "jumper",
+        "x": 9473,
+        "y": 222,
+        "patrol": 67,
+        "speed": 35,
+        "period": 3.2,
+        "attack": {
+          "projectile": "fossil",
+          "period": 4.2,
+          "speed": 75
+        }
+      },
+      {
+        "id": "s14-enemy6",
+        "species": "thylacosmilus",
         "kind": "walker",
-        "patrol": 65,
-        "speed": 18,
-        "period": 3.3,
-        "harmless": true
+        "x": 11367,
+        "y": 222,
+        "patrol": 79,
+        "speed": 44,
+        "period": 3.5
       },
       {
-        "id": "s3-e5",
-        "x": 7460,
-        "y": 226,
-        "species": "kelenken",
-        "kind": "ambusher",
-        "patrol": 45,
-        "speed": 40,
-        "period": 3.6999999999999997,
-        "harmless": false
-      },
-      {
-        "id": "s4-e1",
-        "x": 9480,
-        "y": 226,
-        "species": "astrapotherium",
-        "kind": "walker",
+        "id": "s14-enemy7",
+        "species": "argentavis",
+        "kind": "flyer",
+        "x": 13262,
+        "y": 222,
         "patrol": 55,
-        "speed": 38,
-        "period": 3.3,
-        "harmless": false
+        "speed": 53,
+        "period": 3.8000000000000003,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 99
+        }
       },
       {
-        "id": "s5-e1",
-        "x": 11466,
-        "y": 226,
-        "species": "kelenken",
-        "kind": "ambusher",
-        "patrol": 45,
-        "speed": 40,
-        "period": 3.3,
-        "harmless": false
-      },
-      {
-        "id": "s5-e2",
-        "x": 12132,
-        "y": 226,
-        "species": "kelenken",
-        "kind": "charger",
-        "patrol": 90,
-        "speed": 38,
-        "period": 3.6999999999999997,
-        "harmless": false
-      },
-      {
-        "id": "s6-e1",
-        "x": 14870,
-        "y": 226,
-        "species": "astrapotherium",
+        "id": "s14-enemy8",
+        "species": "deinotherium",
         "kind": "walker",
-        "patrol": 55,
-        "speed": 38,
-        "period": 3.3,
-        "harmless": false
+        "x": 15156,
+        "y": 222,
+        "patrol": 67,
+        "speed": 62,
+        "period": 4.1,
+        "attack": {
+          "projectile": "fossil",
+          "period": 4.2,
+          "speed": 111
+        }
       },
       {
-        "id": "s7-e1",
-        "x": 17587,
-        "y": 226,
-        "species": "astrapotherium",
+        "id": "s14-enemy9",
+        "species": "chalicotherium",
+        "kind": "jumper",
+        "x": 17051,
+        "y": 222,
+        "patrol": 79,
+        "speed": 35,
+        "period": 3.2
+      },
+      {
+        "id": "s14-enemy10",
+        "species": "amphicyon",
         "kind": "walker",
+        "x": 18945,
+        "y": 222,
         "patrol": 55,
-        "speed": 38,
-        "period": 3.3,
-        "harmless": false
+        "speed": 44,
+        "period": 3.5,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 87
+        }
       }
     ],
     "hazards": [

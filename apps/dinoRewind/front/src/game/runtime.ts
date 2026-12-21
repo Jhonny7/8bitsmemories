@@ -91,7 +91,6 @@ export function createGameRuntime(host: HTMLElement, options: RuntimeOptions): G
 
     preload(): void {
       if (!this.textures.exists("world-backgrounds")) this.load.image("world-backgrounds", asset("art/world-backgrounds.png"));
-      if (!this.textures.exists("chrono-poses")) this.load.image("chrono-poses", asset("art/chrono-poses.png"));
       if (!this.textures.exists("creature-atlas")) this.load.image("creature-atlas", asset("art/creature-atlas.png"));
     }
 
@@ -120,15 +119,21 @@ export function createGameRuntime(host: HTMLElement, options: RuntimeOptions): G
     private textureKey = "";
     private hudTime = 0;
     private settled = false;
+    private enemySheetKey = "";
 
     constructor() {
       super("MissionScene");
     }
 
+    init(data: { mission: Mission }): void {
+      this.enemySheetKey = `enemy-sheet-${data.mission.worldKey}`;
+    }
+
     preload(): void {
       if (!this.textures.exists("world-backgrounds")) this.load.image("world-backgrounds", asset("art/world-backgrounds.png"));
-      if (!this.textures.exists("chrono-poses")) this.load.image("chrono-poses", asset("art/chrono-poses.png"));
+      if (!this.textures.exists("chrono-player")) this.load.image("chrono-player", asset("art/dino.png"));
       if (!this.textures.exists("creature-atlas")) this.load.image("creature-atlas", asset("art/creature-atlas.png"));
+      if (!this.textures.exists(this.enemySheetKey)) this.load.image(this.enemySheetKey, asset(`assets/enemies/${this.enemySheetKey.replace("enemy-sheet-", "")}/spritesheet.png`));
     }
 
     create(data: { mission: Mission; difficulty: Difficulty }): void {
@@ -142,8 +147,9 @@ export function createGameRuntime(host: HTMLElement, options: RuntimeOptions): G
       this.painter = new PixelArt(this.texture.getCanvas());
       if (this.textures.exists("world-backgrounds")) this.painter.setBackground(this.textures.get("world-backgrounds").getSourceImage() as HTMLImageElement);
       this.painter.setSprites(
-        this.textures.exists("chrono-poses") ? this.textures.get("chrono-poses").getSourceImage() as HTMLImageElement : null,
+        this.textures.exists("chrono-player") ? this.textures.get("chrono-player").getSourceImage() as HTMLImageElement : null,
         this.textures.exists("creature-atlas") ? this.textures.get("creature-atlas").getSourceImage() as HTMLImageElement : null,
+        this.textures.exists(this.enemySheetKey) ? this.textures.get(this.enemySheetKey).getSourceImage() as HTMLImageElement : null,
       );
       this.add.image(0, 0, this.textureKey).setOrigin(0);
       this.draw();

@@ -2,7 +2,7 @@
 
 ## Stack y estructura
 
-React 19, Vite 6, TypeScript estricto, Phaser 4, Material UI 7, i18next, SCSS y Capacitor 7. La app se monta desde `src/main.tsx` y `src/App.tsx` dentro de un contenedor seguro para navegador y WebView.
+React y React DOM 19.2.7 (versiones fijadas para coincidir con el bundle de `common-lib`), Vite 6, TypeScript estricto, Phaser 4, Material UI 7, i18next, SCSS y Capacitor 7. La app se monta desde `src/main.tsx` y `src/App.tsx` dentro de un contenedor seguro para navegador y WebView.
 
 ```text
 src/
@@ -23,7 +23,7 @@ No se usa `lucide-react`; los iconos pasan por `GameIcon` de la librería común
 
 - **Modelo**: `game/types.ts` define contratos de datos, comandos y snapshots. `models/` calcula métricas de campaña y preferencias.
 - **Catálogo y simulación**: `game/data` contiene las misiones; `game/catalog.ts` valida y resuelve desbloqueos/progreso; `simulation.ts` concentra física, combate, peligros, mecanismos, jefes, oxígeno, poderes y checkpoints sin depender del DOM.
-- **Render**: `pixelArt.ts` y `runtime.ts` usan Phaser/canvas únicamente para dibujar snapshots y enviar comandos.
+- **Render**: `pixelArt.ts` y `runtime.ts` usan Phaser/canvas únicamente para dibujar snapshots y enviar comandos. Chrono usa su hoja existente `public/art/dino.png`; las poses de espera, caminar, correr, salto, nado, agacharse, mirar arriba y atacar se resuelven desde esa hoja y el render pixel art.
 - **Servicios**: `storage.ts` guarda perfil/progreso local, `api.ts` habla con el backend NestJS y `audio.ts` reproduce sonidos a partir de eventos.
 - **Presenters**: `useDinoPresenter` coordina sesión, campaña, checkpoint, selección de poder y sincronización; `useGameInput` unifica teclado y táctil.
 - **Vistas**: `MenuView`, `GameView` y `DrawerViews` presentan y delegan acciones a los presenters.
@@ -49,8 +49,9 @@ No se usa `lucide-react`; los iconos pasan por `GameIcon` de la librería común
 - Resultado muestra estrellas, mejor marca, reintento de checkpoint cuando aplica y final secreto.
 - HUD con vida máxima, energía, oxígeno, poder actual, selector de poder, tiempo, fósiles y barra de jefe.
 - Todos los modales, hojas de detalle y overlays interactivos usan `SwipeableDrawer` de Material UI anclado abajo. No hay modales centrados propios.
-- Modo Maker accesible desde Ajustes: edita tiempo, longitud, plataformas y checkpoints; guarda borradores locales, exporta JSON y prueba la misión. Durante la prueba permite colocar checkpoints en suelo y saltar al siguiente.
-- Controles táctiles visibles en dispositivos móviles y teclado en escritorio.
+- Modo Maker accesible desde la navegación: editor visual desplazable para colocar y mover plataformas/checkpoints, ajustar inicio y meta, editar duración y longitud; guarda borradores locales, exporta JSON y prueba la misión. Durante la prueba permite colocar checkpoints en suelo y saltar al siguiente.
+- En cada misión hay diez especies distintas compatibles con su época. El Maker permite elegir especie y comportamiento, colocar/mover enemigos y configurar proyectiles de rama, burbuja de agua o fósil. Los sprites están organizados en `public/assets/enemies/<worldKey>/spritesheet.png`, con diez cuadros por época.
+- Controles táctiles con joystick analógico para direcciones y botones de salto, ataque y poder; el teclado conserva flechas/WASD, espacio/K, J/B y L en escritorio.
 
 ## Internacionalización
 

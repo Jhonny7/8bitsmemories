@@ -27,7 +27,6 @@
     "chase": null,
     "waterLevel": null,
     "power": "dash",
-    "powers": null,
     "platforms": [
       {
         "id": "s1-p1",
@@ -349,8 +348,8 @@
         "motion": {
           "axis": "y",
           "distance": 12,
-          "period": 5.0,
-          "phase": 3.0
+          "period": 5,
+          "phase": 3
         }
       },
       {
@@ -1150,147 +1149,135 @@
     ],
     "enemies": [
       {
-        "id": "s1-e1",
-        "x": 1347,
-        "y": 226,
+        "id": "s12-enemy1",
+        "species": "triceratops",
+        "kind": "jumper",
+        "x": 1852,
+        "y": 222,
+        "patrol": 55,
+        "speed": 36,
+        "period": 3.3,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 75
+        }
+      },
+      {
+        "id": "s12-enemy2",
         "species": "ankylosaurus",
         "kind": "walker",
+        "x": 3704,
+        "y": 222,
         "patrol": 65,
         "speed": 18,
         "period": 3.3,
         "harmless": true
       },
       {
-        "id": "s2-e1",
-        "x": 2910,
-        "y": 226,
-        "species": "ankylosaurus",
-        "kind": "walker",
-        "patrol": 50,
-        "speed": 22,
-        "period": 3.3,
-        "harmless": true
+        "id": "s12-enemy3",
+        "species": "trex",
+        "kind": "ambusher",
+        "x": 5555,
+        "y": 222,
+        "patrol": 79,
+        "speed": 53,
+        "period": 3.8000000000000003
       },
       {
-        "id": "s2-e2",
-        "x": 3123,
-        "y": 226,
-        "species": "ankylosaurus",
+        "id": "s12-enemy4",
+        "species": "parasaurolophus",
         "kind": "walker",
-        "patrol": 50,
-        "speed": 22,
-        "period": 3.6999999999999997,
-        "harmless": true
-      },
-      {
-        "id": "s2-e3",
-        "x": 3337,
-        "y": 226,
-        "species": "ankylosaurus",
-        "kind": "walker",
-        "patrol": 50,
-        "speed": 22,
+        "x": 7407,
+        "y": 222,
+        "patrol": 55,
+        "speed": 62,
         "period": 4.1,
-        "harmless": true
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 111
+        }
       },
       {
-        "id": "s2-e4",
-        "x": 3987,
-        "y": 226,
-        "species": "triceratops",
+        "id": "s12-enemy5",
+        "species": "pachycephalosaurus",
+        "kind": "jumper",
+        "x": 9259,
+        "y": 222,
+        "patrol": 67,
+        "speed": 35,
+        "period": 3.2,
+        "attack": {
+          "projectile": "fossil",
+          "period": 4.2,
+          "speed": 75
+        }
+      },
+      {
+        "id": "s12-enemy6",
+        "species": "edmontosaurus",
         "kind": "walker",
+        "x": 11111,
+        "y": 222,
+        "patrol": 79,
+        "speed": 44,
+        "period": 3.5
+      },
+      {
+        "id": "s12-enemy7",
+        "species": "quetzalcoatlus",
+        "kind": "flyer",
+        "x": 12963,
+        "y": 222,
         "patrol": 55,
-        "speed": 36,
-        "period": 3.3,
-        "harmless": false
+        "speed": 53,
+        "period": 3.8000000000000003,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 99
+        }
       },
       {
-        "id": "s2-e5",
-        "x": 4320,
-        "y": 226,
-        "species": "ankylosaurus",
-        "kind": "walker",
-        "patrol": 50,
-        "speed": 22,
-        "period": 3.6999999999999997,
-        "harmless": true
-      },
-      {
-        "id": "s2-e6",
-        "x": 4487,
-        "y": 226,
-        "species": "ankylosaurus",
-        "kind": "walker",
-        "patrol": 50,
-        "speed": 22,
+        "id": "s12-enemy8",
+        "species": "mosasaurus",
+        "kind": "swimmer",
+        "x": 14815,
+        "y": 222,
+        "patrol": 67,
+        "speed": 62,
         "period": 4.1,
-        "harmless": true
+        "attack": {
+          "projectile": "fossil",
+          "period": 4.2,
+          "speed": 111
+        }
       },
       {
-        "id": "s2-e7",
-        "x": 4653,
-        "y": 226,
-        "species": "ankylosaurus",
-        "kind": "walker",
-        "patrol": 50,
-        "speed": 22,
-        "period": 3.3,
-        "harmless": true
+        "id": "s12-enemy9",
+        "species": "velociraptor",
+        "kind": "jumper",
+        "x": 16666,
+        "y": 222,
+        "patrol": 79,
+        "speed": 35,
+        "period": 3.2
       },
       {
-        "id": "s3-e1",
-        "x": 6564,
-        "y": 226,
-        "species": "triceratops",
+        "id": "s12-enemy10",
+        "species": "beelzebufo",
         "kind": "walker",
+        "x": 18518,
+        "y": 222,
         "patrol": 55,
-        "speed": 36,
-        "period": 3.3,
-        "harmless": false
-      },
-      {
-        "id": "s4-e1",
-        "x": 9185,
-        "y": 226,
-        "species": "triceratops",
-        "kind": "walker",
-        "patrol": 55,
-        "speed": 36,
-        "period": 3.3,
-        "harmless": false
-      },
-      {
-        "id": "s5-e1",
-        "x": 11837,
-        "y": 226,
-        "species": "triceratops",
-        "kind": "walker",
-        "patrol": 55,
-        "speed": 36,
-        "period": 3.3,
-        "harmless": false
-      },
-      {
-        "id": "s6-e1",
-        "x": 14557,
-        "y": 226,
-        "species": "triceratops",
-        "kind": "walker",
-        "patrol": 55,
-        "speed": 36,
-        "period": 3.3,
-        "harmless": false
-      },
-      {
-        "id": "s7-e1",
-        "x": 17210,
-        "y": 226,
-        "species": "triceratops",
-        "kind": "walker",
-        "patrol": 55,
-        "speed": 36,
-        "period": 3.3,
-        "harmless": false
+        "speed": 44,
+        "period": 3.5,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 87
+        }
       }
     ],
     "hazards": [
@@ -1302,7 +1289,7 @@
         "h": 205,
         "kind": "falling",
         "period": 4.1,
-        "phase": 0.0
+        "phase": 0
       },
       {
         "id": "s4-h2",
@@ -1332,7 +1319,7 @@
         "h": 205,
         "kind": "falling",
         "period": 4.1,
-        "phase": 0.0
+        "phase": 0
       },
       {
         "id": "s5-h2",
@@ -1372,7 +1359,7 @@
         "h": 205,
         "kind": "falling",
         "period": 4.1,
-        "phase": 0.0
+        "phase": 0
       },
       {
         "id": "s7-h2",
@@ -1402,7 +1389,7 @@
         "h": 205,
         "kind": "falling",
         "period": 4.1,
-        "phase": 0.0
+        "phase": 0
       },
       {
         "id": "s8-h2",
@@ -1764,7 +1751,7 @@
       "health": 6,
       "arenaStart": 18670,
       "arenaEnd": 20190,
-      "period": 4.0,
+      "period": 4,
       "switchIds": [
         "s8-s1",
         "s8-s2",

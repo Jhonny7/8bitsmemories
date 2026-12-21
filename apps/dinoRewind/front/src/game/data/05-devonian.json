@@ -27,7 +27,6 @@
     "chase": null,
     "waterLevel": null,
     "power": "bubble",
-    "powers": null,
     "platforms": [
       {
         "id": "s1-p1",
@@ -1004,81 +1003,139 @@
     ],
     "enemies": [
       {
-        "id": "s2-e1",
-        "x": 3191,
-        "y": 190,
+        "id": "s5-enemy1",
         "species": "cladoselache",
         "kind": "swimmer",
+        "x": 1532,
+        "y": 190,
         "patrol": 75,
         "speed": 25,
         "period": 3.3,
-        "harmless": false
+        "attack": {
+          "projectile": "bubble",
+          "period": 3.7,
+          "speed": 75
+        }
       },
       {
-        "id": "s2-e2",
-        "x": 3786,
-        "y": 190,
-        "species": "cladoselache",
+        "id": "s5-enemy2",
+        "species": "dunkleosteus",
         "kind": "swimmer",
-        "patrol": 75,
-        "speed": 25,
-        "period": 3.6999999999999997,
-        "harmless": false
+        "x": 3064,
+        "y": 199,
+        "patrol": 67,
+        "speed": 44,
+        "period": 3.5,
+        "attack": {
+          "projectile": "bubble",
+          "period": 4.2,
+          "speed": 87
+        }
       },
       {
-        "id": "s3-e1",
-        "x": 5689,
-        "y": 190,
-        "species": "cladoselache",
+        "id": "s5-enemy3",
+        "species": "tiktaalik",
         "kind": "swimmer",
-        "patrol": 75,
-        "speed": 25,
-        "period": 3.3,
-        "harmless": false
+        "x": 4595,
+        "y": 208,
+        "patrol": 79,
+        "speed": 53,
+        "period": 3.8000000000000003
       },
       {
-        "id": "s3-e2",
-        "x": 6960,
-        "y": 190,
-        "species": "cladoselache",
+        "id": "s5-enemy4",
+        "species": "eusthenopteron",
         "kind": "swimmer",
-        "patrol": 75,
-        "speed": 25,
-        "period": 3.6999999999999997,
-        "harmless": false
+        "x": 6127,
+        "y": 190,
+        "patrol": 55,
+        "speed": 62,
+        "period": 4.1,
+        "attack": {
+          "projectile": "bubble",
+          "period": 3.7,
+          "speed": 111
+        }
       },
       {
-        "id": "s5-e1",
-        "x": 10781,
-        "y": 190,
-        "species": "cladoselache",
+        "id": "s5-enemy5",
+        "species": "bothriolepis",
         "kind": "swimmer",
-        "patrol": 75,
-        "speed": 25,
-        "period": 3.3,
-        "harmless": false
+        "x": 7659,
+        "y": 199,
+        "patrol": 67,
+        "speed": 35,
+        "period": 3.2,
+        "attack": {
+          "projectile": "bubble",
+          "period": 4.2,
+          "speed": 75
+        }
       },
       {
-        "id": "s6-e1",
-        "x": 13168,
-        "y": 190,
-        "species": "cladoselache",
+        "id": "s5-enemy6",
+        "species": "hyneria",
         "kind": "swimmer",
-        "patrol": 75,
-        "speed": 25,
-        "period": 3.3,
-        "harmless": false
+        "x": 9191,
+        "y": 208,
+        "patrol": 79,
+        "speed": 44,
+        "period": 3.5
       },
       {
-        "id": "s6-e2",
-        "x": 13848,
-        "y": 190,
-        "species": "cladoselache",
+        "id": "s5-enemy7",
+        "species": "ichthyostega",
         "kind": "swimmer",
-        "patrol": 75,
-        "speed": 25,
-        "period": 3.6999999999999997,
-        "harmless": false
+        "x": 10723,
+        "y": 190,
+        "patrol": 55,
+        "speed": 53,
+        "period": 3.8000000000000003,
+        "attack": {
+          "projectile": "bubble",
+          "period": 3.7,
+          "speed": 99
+        }
+      },
+      {
+        "id": "s5-enemy8",
+        "species": "coccosteus",
+        "kind": "swimmer",
+        "x": 12255,
+        "y": 199,
+        "patrol": 67,
+        "speed": 62,
+        "period": 4.1,
+        "attack": {
+          "projectile": "bubble",
+          "period": 4.2,
+          "speed": 111
+        }
+      },
+      {
+        "id": "s5-enemy9",
+        "species": "placoderm",
+        "kind": "swimmer",
+        "x": 13786,
+        "y": 208,
+        "patrol": 79,
+        "speed": 35,
+        "period": 3.2
+      },
+      {
+        "id": "s5-enemy10",
+        "species": "goniatite",
+        "kind": "swimmer",
+        "x": 15318,
+        "y": 190,
+        "patrol": 55,
+        "speed": 44,
+        "period": 3.5,
+        "attack": {
+          "projectile": "bubble",
+          "period": 3.7,
+          "speed": 87
+        }
       }
     ],
     "hazards": [],

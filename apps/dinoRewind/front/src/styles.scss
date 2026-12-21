@@ -1323,6 +1323,100 @@ h3 {
   gap: 12px;
 }
 
+.maker-editor {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #38534d;
+  border-radius: 8px;
+  background: #0b232c;
+}
+
+.maker-tool-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.maker-tool-row button {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid #476255;
+  border-radius: 5px;
+  background: #102f37;
+  color: #c8d7c7;
+  font-size: 0.62rem;
+}
+
+.maker-tool-row button.selected {
+  border-color: #e3c67e;
+  background: #354338;
+  color: #ffe6a0;
+}
+
+.maker-tool-row .game-icon {
+  font-size: 17px;
+}
+
+.maker-stage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid #527265;
+  border-radius: 4px;
+  touch-action: none;
+  user-select: none;
+}
+
+.maker-stage-platform,
+.maker-stage-enemy,
+.maker-stage-checkpoint,
+.maker-stage-marker {
+  cursor: grab;
+}
+
+.maker-stage-platform:active,
+.maker-stage-enemy:active,
+.maker-stage-checkpoint:active,
+.maker-stage-marker:active {
+  cursor: grabbing;
+}
+
+.maker-stage text {
+  fill: #f7edc8;
+  font-family: monospace;
+  font-size: 7px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: #19313a;
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.maker-stage text.maker-stage-coordinate {
+  fill: #c9d9c6;
+  font-size: 8px;
+  font-weight: 400;
+}
+
+.maker-camera {
+  display: grid;
+  gap: 4px;
+  color: #cbd4c2;
+  font-size: 0.68rem;
+}
+
+.maker-camera input {
+  width: 100%;
+  accent-color: #e2c074;
+}
+
 .maker-section {
   padding: 16px 0;
   border-bottom: 1px solid var(--border);
@@ -1887,6 +1981,60 @@ h3 {
 .touch-controls {
   position: absolute;
   inset: 0;
+  pointer-events: none;
+}
+
+.virtual-joystick {
+  position: absolute;
+  left: max(22px, env(safe-area-inset-left));
+  bottom: max(26px, env(safe-area-inset-bottom));
+  width: 118px;
+  height: 118px;
+  border: 1px solid #ffffff29;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #ffffff1a, #ffffff08);
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.virtual-joystick.is-active {
+  border-color: #f2a54180;
+}
+
+.virtual-joystick-cross {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  background: #ffffff14;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.virtual-joystick-cross.horizontal {
+  width: 70%;
+  height: 1px;
+}
+
+.virtual-joystick-cross.vertical {
+  width: 1px;
+  height: 70%;
+}
+
+.virtual-joystick-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 54px;
+  height: 54px;
+  border: 1px solid #ffffff33;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #3a3442, #241f2c);
+  box-shadow: 0 6px 16px #0006;
+  transform: translate(-50%, -50%);
   pointer-events: none;
 }
 

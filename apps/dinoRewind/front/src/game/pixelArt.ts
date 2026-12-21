@@ -1,4 +1,5 @@
 import type { BossKind, EnemyState, GameSnapshot, Mission, Platform, Rect, WorldDefinition } from "./types";
+import { enemySpeciesForWorld } from "./catalog";
 import { hazardActive } from "./simulation";
 
 function shade(hex: string, amount: number): string {
@@ -18,6 +19,7 @@ export class PixelArt {
   private background: HTMLImageElement | null = null;
   private heroSheet: HTMLImageElement | null = null;
   private creatureSheet: HTMLImageElement | null = null;
+  private enemySheet: HTMLImageElement | null = null;
   private frameBounds = new Map<string, Rect>();
 
   constructor(canvas: HTMLCanvasElement) {
@@ -30,9 +32,10 @@ export class PixelArt {
     this.background = image;
   }
 
-  setSprites(hero: HTMLImageElement | null, creatures: HTMLImageElement | null): void {
+  setSprites(hero: HTMLImageElement | null, creatures: HTMLImageElement | null, enemies: HTMLImageElement | null = null): void {
     this.heroSheet = hero;
     this.creatureSheet = creatures;
+    this.enemySheet = enemies;
     this.frameBounds.clear();
   }
 
@@ -130,14 +133,37 @@ export class PixelArt {
     this.portal(mission, state);
     if (state.difficulty === "adventure") this.adventureHints(mission, state, t);
     for (const enemy of state.enemies) {
-      if (enemy.alive && enemy.x > camera - 80 && enemy.x < camera + 560) this.enemy(enemy, t);
+      if (enemy.alive && enemy.x > camera - 80 && enemy.x < camera + 560) this.enemy(enemy, t, world.id);
     }
     if (state.boss) this.boss(state.boss.kind, state.boss.x, state.boss.y, state.boss.facing, state.boss.phase, t);
     for (const shot of state.projectiles) {
-      c.fillStyle = shot.kind === "rock" ? "#bb7d59" : "#a6eaff";
       if (shot.kind === "wave") {
+        c.fillStyle = "#a6eaff";
         for (let i = 0; i < 4; i++) c.fillRect(shot.x - i * 3, shot.y - i * 3, 3, i * 3 + 3);
-      } else c.fillRect(shot.x - 4, shot.y - 4, 8, 8);
+      } else if (shot.kind === "branch") {
+        c.fillStyle = "#72553b";
+        c.fillRect(shot.x - 8, shot.y - 1, 16, 3);
+        c.fillStyle = "#76a05b";
+        c.fillRect(shot.x - 3, shot.y - 5, 5, 3);
+        c.fillRect(shot.x + 3, shot.y + 2, 5, 3);
+      } else if (shot.kind === "bubble") {
+        c.fillStyle = "rgba(108, 218, 236, 0.8)";
+        c.beginPath();
+        c.arc(shot.x, shot.y, 5, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = "#e3ffff";
+        c.fillRect(shot.x - 2, shot.y - 3, 2, 2);
+      } else if (shot.kind === "fossil") {
+        c.fillStyle = "#e7d49c";
+        c.fillRect(shot.x - 6, shot.y - 2, 12, 4);
+        c.fillRect(shot.x - 7, shot.y - 4, 3, 3);
+        c.fillRect(shot.x + 4, shot.y + 1, 3, 3);
+        c.fillStyle = "#987a53";
+        c.fillRect(shot.x - 1, shot.y - 3, 2, 6);
+      } else {
+        c.fillStyle = shot.kind === "rock" ? "#bb7d59" : "#a6eaff";
+        c.fillRect(shot.x - 4, shot.y - 4, 8, 8);
+      }
     }
     const p = state.player;
     if (p.invulnerable <= 0 || Math.floor(t * 15) % 2 === 0) {
@@ -349,11 +375,14 @@ export class PixelArt {
     c.scale(facing, 1);
     if (pose === "dead") c.rotate(0.5);
     if (this.heroSheet) {
-      const frame = pose === "run" ? 1 + Math.floor(time * 10) % 3 : pose === "jump" ? 4 : pose === "swim" ? 5 : pose === "attack" ? 6 : pose === "hurt" || pose === "dead" ? 7 : 0;
-      const bounds = this.spriteBounds(this.heroSheet, "hero", frame, 4, 2);
-      const reference = this.spriteBounds(this.heroSheet, "hero", 0, 4, 2);
+      const frame = this.heroFrame(pose, time);
+      const bounds = this.spriteBounds(this.heroSheet, "hero", frame, 4, 3);
+      const reference = this.spriteBounds(this.heroSheet, "hero", 0, 4, 3);
       const scale = 34 / reference.h;
-      c.drawImage(this.heroSheet, bounds.x, bounds.y, bounds.w, bounds.h, -bounds.w * scale * 0.63, 12 - bounds.h * scale, bounds.w * scale, bounds.h * scale);
+      const height = pose === "crouch" ? 25 : 34;
+      const tilt = pose === "lookUp" ? -0.08 : 0;
+      c.rotate(tilt);
+      c.drawImage(this.heroSheet, bounds.x, bounds.y, bounds.w, bounds.h, -bounds.w * scale * 0.63, 12 - height, bounds.w * scale, height);
       if (pose === "attack") {
         c.strokeStyle = "#ffe3a0";
         c.lineWidth = 1;
@@ -371,7 +400,7 @@ export class PixelArt {
       c.restore();
       return;
     }
-    const stride = pose === "run" || pose === "swim" ? Math.round(Math.sin(time * 19) * 3) : 0;
+    const stride = pose === "walk" || pose === "run" || pose === "swim" ? Math.round(Math.sin(time * 19) * 3) : 0;
     const bob = pose === "idle" ? Math.round(Math.sin(time * 3) * 0.8) : 0;
     c.translate(0, bob);
     c.fillStyle = "#173b3e";
@@ -428,6 +457,23 @@ export class PixelArt {
     c.restore();
   }
 
+  private heroFrame(pose: string, time: number): number {
+    const sequences: Record<string, { start: number; length: number; rate: number }> = {
+      idle: { start: 0, length: 4, rate: 4 },
+      walk: { start: 0, length: 4, rate: 8 },
+      run: { start: 4, length: 4, rate: 13 },
+      jump: { start: 8, length: 1, rate: 1 },
+      swim: { start: 8, length: 4, rate: 7 },
+      crouch: { start: 9, length: 1, rate: 1 },
+      lookUp: { start: 10, length: 1, rate: 1 },
+      attack: { start: 11, length: 1, rate: 1 },
+      hurt: { start: 11, length: 1, rate: 1 },
+      dead: { start: 11, length: 1, rate: 1 },
+    };
+    const sequence = sequences[pose] ?? sequences.idle;
+    return sequence.start + Math.floor(time * sequence.rate) % sequence.length;
+  }
+
   private fossil(): void {
     const c = this.ctx;
     c.fillStyle = "#563d45";
@@ -467,12 +513,28 @@ export class PixelArt {
     c.fill();
   }
 
-  private enemy(enemy: EnemyState, time: number): void {
+  private enemy(enemy: EnemyState, time: number, worldId: number): void {
     const c = this.ctx;
     c.save();
     c.translate(Math.round(enemy.x), Math.round(enemy.y));
     c.scale(enemy.facing, 1);
     const species = enemy.species.toLowerCase();
+    const periodSpecies = enemySpeciesForWorld(worldId);
+    const periodFrame = periodSpecies.indexOf(species);
+    if (this.enemySheet && periodFrame !== -1) {
+      const bounds = this.spriteBounds(this.enemySheet, `enemy-${worldId}`, periodFrame, 4, 4);
+      const h = enemy.kind === "swimmer" ? 24 : enemy.kind === "flyer" ? 29 : 30;
+      const w = bounds.w / bounds.h * h;
+      const bob = enemy.kind === "flyer" ? Math.sin(time * 12) * 2 : Math.sin(time * 7) * 1;
+      c.drawImage(this.enemySheet, bounds.x, bounds.y, bounds.w, bounds.h, -w / 2, -h / 2 + bob, w, h);
+      if (enemy.warning) {
+        c.fillStyle = "#ffe6a0";
+        c.fillRect(-1, -h / 2 - 12, 2, 6);
+        c.fillRect(-1, -h / 2 - 4, 2, 2);
+      }
+      c.restore();
+      return;
+    }
     const atlasSpecies = ["anomalocaris", "orthoceratida", "pterygotus", "dunkleosteus", "arthropleura", "inostrancevia", "postosuchus", "allosaurus", "utahraptor", "trex", "gastornis", "kelenken", "smilodon", "trilobite", "meganeura", "mammuthus"];
     const frame = atlasSpecies.indexOf(species);
     if (this.creatureSheet && frame !== -1) {

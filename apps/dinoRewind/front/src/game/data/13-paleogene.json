@@ -27,7 +27,6 @@
     "chase": null,
     "waterLevel": null,
     "power": "slow",
-    "powers": null,
     "platforms": [
       {
         "id": "s1-p1",
@@ -619,8 +618,8 @@
         "motion": {
           "axis": "y",
           "distance": 12,
-          "period": 5.0,
-          "phase": 3.0
+          "period": 5,
+          "phase": 3
         }
       },
       {
@@ -1184,114 +1183,135 @@
     ],
     "enemies": [
       {
-        "id": "s1-e1",
-        "x": 1270,
-        "y": 226,
+        "id": "s13-enemy1",
         "species": "propalaeotherium",
-        "kind": "walker",
+        "kind": "jumper",
+        "x": 1856,
+        "y": 222,
         "patrol": 55,
         "speed": 37,
         "period": 3.3,
-        "harmless": false
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 75
+        }
       },
       {
-        "id": "s1-e2",
-        "x": 1997,
-        "y": 226,
+        "id": "s13-enemy2",
         "species": "lophiodon",
         "kind": "walker",
+        "x": 3713,
+        "y": 222,
         "patrol": 65,
         "speed": 18,
         "period": 3.6999999999999997,
         "harmless": true
       },
       {
-        "id": "s2-e1",
-        "x": 3925,
-        "y": 226,
-        "species": "propalaeotherium",
-        "kind": "walker",
-        "patrol": 55,
-        "speed": 37,
-        "period": 3.3,
-        "harmless": false
-      },
-      {
-        "id": "s3-e1",
-        "x": 5868,
-        "y": 226,
+        "id": "s13-enemy3",
         "species": "gastornis",
-        "kind": "ambusher",
+        "kind": "flyer",
+        "x": 5569,
+        "y": 222,
         "patrol": 45,
         "speed": 40,
-        "period": 3.3,
-        "harmless": false
+        "period": 3.3
       },
       {
-        "id": "s3-e2",
-        "x": 6582,
-        "y": 226,
-        "species": "lophiodon",
+        "id": "s13-enemy4",
+        "species": "ambulocetus",
         "kind": "walker",
-        "patrol": 65,
-        "speed": 18,
-        "period": 3.6999999999999997,
-        "harmless": true
-      },
-      {
-        "id": "s4-e1",
-        "x": 9184,
-        "y": 226,
-        "species": "propalaeotherium",
-        "kind": "walker",
+        "x": 7425,
+        "y": 222,
         "patrol": 55,
-        "speed": 37,
-        "period": 3.3,
-        "harmless": false
+        "speed": 62,
+        "period": 4.1,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 111
+        }
       },
       {
-        "id": "s5-e1",
-        "x": 11186,
-        "y": 226,
-        "species": "gastornis",
-        "kind": "charger",
-        "patrol": 90,
-        "speed": 38,
-        "period": 3.3,
-        "harmless": false
+        "id": "s13-enemy5",
+        "species": "basilosaurus",
+        "kind": "swimmer",
+        "x": 9282,
+        "y": 222,
+        "patrol": 67,
+        "speed": 35,
+        "period": 3.2,
+        "attack": {
+          "projectile": "fossil",
+          "period": 4.2,
+          "speed": 75
+        }
       },
       {
-        "id": "s5-e2",
-        "x": 11868,
-        "y": 226,
-        "species": "propalaeotherium",
+        "id": "s13-enemy6",
+        "species": "hyaenodon",
         "kind": "walker",
-        "patrol": 55,
-        "speed": 37,
-        "period": 3.6999999999999997,
-        "harmless": false
+        "x": 11138,
+        "y": 222,
+        "patrol": 79,
+        "speed": 44,
+        "period": 3.5
       },
       {
-        "id": "s6-e1",
-        "x": 14485,
-        "y": 226,
-        "species": "propalaeotherium",
+        "id": "s13-enemy7",
+        "species": "arsinoitherium",
         "kind": "walker",
+        "x": 12995,
+        "y": 222,
         "patrol": 55,
-        "speed": 37,
-        "period": 3.3,
-        "harmless": false
+        "speed": 53,
+        "period": 3.8000000000000003,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 99
+        }
       },
       {
-        "id": "s7-e1",
-        "x": 17318,
-        "y": 226,
-        "species": "propalaeotherium",
+        "id": "s13-enemy8",
+        "species": "uintatherium",
         "kind": "walker",
+        "x": 14851,
+        "y": 222,
+        "patrol": 67,
+        "speed": 62,
+        "period": 4.1,
+        "attack": {
+          "projectile": "fossil",
+          "period": 4.2,
+          "speed": 111
+        }
+      },
+      {
+        "id": "s13-enemy9",
+        "species": "andrewsarchus",
+        "kind": "jumper",
+        "x": 16707,
+        "y": 222,
+        "patrol": 79,
+        "speed": 35,
+        "period": 3.2
+      },
+      {
+        "id": "s13-enemy10",
+        "species": "megacerops",
+        "kind": "walker",
+        "x": 18564,
+        "y": 222,
         "patrol": 55,
-        "speed": 37,
-        "period": 3.3,
-        "harmless": false
+        "speed": 44,
+        "period": 3.5,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 87
+        }
       }
     ],
     "hazards": [

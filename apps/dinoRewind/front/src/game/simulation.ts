@@ -24,7 +24,7 @@ const JUMP_SPEED = 310;
 const COYOTE = 0.1;
 const JUMP_BUFFER = 0.12;
 
-type Projectile = Point & { id: number; vx: number; vy: number; kind: "wave" | "rock" | "jet"; ttl: number };
+type Projectile = Point & { id: number; vx: number; vy: number; kind: "wave" | "rock" | "jet" | "branch" | "bubble" | "fossil"; ttl: number };
 
 export function intersects(a: Rect, b: Rect): boolean {
   return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
@@ -122,6 +122,7 @@ export class Simulation {
       warning: false,
       originX: enemy.x,
       originY: enemy.y,
+      attackCooldown: enemy.attack ? enemy.attack.period * 0.35 : 0,
     }));
     this.platforms = mission.platforms.map((platform) => platformPosition(platform, 0));
     this.boss = mission.boss ? {
@@ -403,7 +404,8 @@ export class Simulation {
     } else this.oxygen = Math.min(12, this.oxygen + dt * 9);
 
     this.runTime = Math.abs(this.input.axis) > 0.1 ? this.runTime + dt : 0;
-    const speed = water ? 115 : material === "mud" ? 102 : this.runTime > 0.65 ? 195 : 155;
+    const crouching = p.grounded && this.input.vertical > 0.5 && !water;
+    const speed = water ? 115 : crouching ? 72 : material === "mud" ? 102 : this.runTime > 0.65 ? 195 : 155;
     const acceleration = water ? 650 : material === "ice" ? 300 : 1450;
     const target = this.input.axis * speed;
     const friction = this.input.axis === 0 ? material === "ice" ? 130 : 1600 : acceleration;
@@ -477,7 +479,13 @@ export class Simulation {
         p.vy = 0;
       }
     }
-    p.pose = p.invulnerable > 0.9 ? "hurt" : p.attack > 0 ? "attack" : p.swimming ? "swim" : !p.grounded ? "jump" : Math.abs(p.vx) > 20 ? "run" : "idle";
+    p.pose = p.invulnerable > 0.9 ? "hurt"
+      : p.attack > 0 ? "attack"
+        : p.swimming ? "swim"
+          : !p.grounded ? "jump"
+            : this.input.vertical > 0.5 ? "crouch"
+              : this.input.vertical < -0.5 ? "lookUp"
+                : Math.abs(p.vx) > 20 ? this.runTime > 0.65 ? "run" : "walk" : "idle";
   }
 
   private updateEnemies(dt: number): void {
@@ -505,6 +513,19 @@ export class Simulation {
         if (phase >= enemy.period * 0.68) enemy.x += enemy.facing * enemy.speed * 2.5 * dt;
         else if (!enemy.warning) enemy.x += clamp(enemy.originX - enemy.x, -enemy.speed * dt, enemy.speed * dt);
         enemy.x = clamp(enemy.x, enemy.originX - enemy.patrol, enemy.originX + enemy.patrol);
+      }
+      if (enemy.attack) {
+        enemy.attackCooldown = Math.max(0, enemy.attackCooldown - dt);
+        const distance = Math.abs(enemy.x - this.player.x);
+        enemy.warning = distance < 390 && enemy.attackCooldown < 0.55;
+        if (distance < 390 && enemy.attackCooldown === 0) {
+          enemy.facing = this.player.x < enemy.x ? -1 : 1;
+          const vy = enemy.attack.projectile === "bubble"
+            ? clamp((this.player.y - enemy.y) * 0.22, -24, 24)
+            : enemy.attack.projectile === "fossil" ? -28 : 0;
+          this.fire(enemy.x, enemy.y - 4, enemy.facing * enemy.attack.speed, vy, enemy.attack.projectile);
+          enemy.attackCooldown = enemy.attack.period;
+        }
       }
       if (!enemy.warning && Math.abs(enemy.x - oldX) > 0.01) enemy.facing = enemy.x < oldX ? -1 : 1;
 
@@ -600,7 +621,7 @@ export class Simulation {
     for (const projectile of this.projectiles) {
       projectile.x += projectile.vx * dt;
       projectile.y += projectile.vy * dt;
-      if (projectile.kind === "rock") projectile.vy += 140 * dt;
+      if (projectile.kind === "rock" || projectile.kind === "fossil") projectile.vy += 140 * dt;
       projectile.ttl -= dt;
       if (intersects(body(this.player), body(projectile, 12, projectile.kind === "wave" ? 12 : 10))) {
         this.damage();

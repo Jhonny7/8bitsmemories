@@ -2,22 +2,34 @@ import { useCallback, useEffect, useRef } from "react";
 import type { GameRuntime } from "../game/bridge";
 
 export type InputAction = "left" | "right" | "up" | "down" | "jump" | "attack" | "power";
+type InputVector = { axis: number; vertical: number };
 
 export function useGameInput(runtime: React.RefObject<GameRuntime | null>, enabled: boolean, onPause: () => void) {
   const held = useRef(new Map<string, InputAction>());
+  const vectors = useRef(new Map<string, InputVector>());
   const flush = useCallback(() => {
     const actions = new Set(held.current.values());
-    runtime.current?.command({ type: "axis", value: Number(actions.has("right")) - Number(actions.has("left")) });
-    runtime.current?.command({ type: "vertical", value: Number(actions.has("down")) - Number(actions.has("up")) });
+    const vector = [...vectors.current.values()].reduce((total, value) => ({
+      axis: total.axis + value.axis,
+      vertical: total.vertical + value.vertical,
+    }), { axis: 0, vertical: 0 });
+    runtime.current?.command({ type: "axis", value: Math.max(-1, Math.min(1, Number(actions.has("right")) - Number(actions.has("left")) + vector.axis)) });
+    runtime.current?.command({ type: "vertical", value: Math.max(-1, Math.min(1, Number(actions.has("down")) - Number(actions.has("up")) + vector.vertical)) });
     for (const type of ["jump", "attack", "power"] as const) runtime.current?.command({ type, active: actions.has(type) });
   }, [runtime]);
   const release = useCallback(() => {
     held.current.clear();
+    vectors.current.clear();
     flush();
   }, [flush]);
   const press = useCallback((action: InputAction, source: string, active: boolean) => {
     if (active) held.current.set(source, action);
     else held.current.delete(source);
+    flush();
+  }, [flush]);
+  const setVector = useCallback((source: string, axis: number, vertical: number) => {
+    if (Math.abs(axis) < 0.01 && Math.abs(vertical) < 0.01) vectors.current.delete(source);
+    else vectors.current.set(source, { axis: Math.max(-1, Math.min(1, axis)), vertical: Math.max(-1, Math.min(1, vertical)) });
     flush();
   }, [flush]);
 
@@ -56,5 +68,5 @@ export function useGameInput(runtime: React.RefObject<GameRuntime | null>, enabl
     };
   }, [enabled, onPause, press, release]);
 
-  return { press, release };
+  return { press, release, setVector };
 }

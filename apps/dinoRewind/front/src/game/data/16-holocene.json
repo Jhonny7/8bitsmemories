@@ -27,7 +27,6 @@
     "chase": null,
     "waterLevel": null,
     "power": "slow",
-    "powers": null,
     "platforms": [
       {
         "id": "s1-p1",
@@ -832,8 +831,8 @@
         "motion": {
           "axis": "y",
           "distance": 12,
-          "period": 5.0,
-          "phase": 3.0
+          "period": 5,
+          "phase": 3
         }
       },
       {
@@ -1221,7 +1220,143 @@
         "surface": "wood"
       }
     ],
-    "enemies": [],
+    "enemies": [
+      {
+        "id": "s16-enemy1",
+        "species": "wolf",
+        "kind": "ambusher",
+        "x": 1981,
+        "y": 222,
+        "patrol": 55,
+        "speed": 35,
+        "period": 3.2,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 75
+        }
+      },
+      {
+        "id": "s16-enemy2",
+        "species": "brown_bear",
+        "kind": "charger",
+        "x": 3962,
+        "y": 222,
+        "patrol": 67,
+        "speed": 44,
+        "period": 3.5,
+        "attack": {
+          "projectile": "fossil",
+          "period": 4.2,
+          "speed": 87
+        }
+      },
+      {
+        "id": "s16-enemy3",
+        "species": "wild_boar",
+        "kind": "walker",
+        "x": 5943,
+        "y": 222,
+        "patrol": 79,
+        "speed": 53,
+        "period": 3.8000000000000003
+      },
+      {
+        "id": "s16-enemy4",
+        "species": "european_bison",
+        "kind": "walker",
+        "x": 7924,
+        "y": 222,
+        "patrol": 55,
+        "speed": 62,
+        "period": 4.1,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 111
+        }
+      },
+      {
+        "id": "s16-enemy5",
+        "species": "lynx",
+        "kind": "jumper",
+        "x": 9905,
+        "y": 222,
+        "patrol": 67,
+        "speed": 35,
+        "period": 3.2,
+        "attack": {
+          "projectile": "fossil",
+          "period": 4.2,
+          "speed": 75
+        }
+      },
+      {
+        "id": "s16-enemy6",
+        "species": "beaver",
+        "kind": "walker",
+        "x": 11885,
+        "y": 222,
+        "patrol": 79,
+        "speed": 44,
+        "period": 3.5
+      },
+      {
+        "id": "s16-enemy7",
+        "species": "red_fox",
+        "kind": "walker",
+        "x": 13866,
+        "y": 222,
+        "patrol": 55,
+        "speed": 53,
+        "period": 3.8000000000000003,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 99
+        }
+      },
+      {
+        "id": "s16-enemy8",
+        "species": "red_deer",
+        "kind": "walker",
+        "x": 15847,
+        "y": 222,
+        "patrol": 67,
+        "speed": 62,
+        "period": 4.1,
+        "attack": {
+          "projectile": "fossil",
+          "period": 4.2,
+          "speed": 111
+        }
+      },
+      {
+        "id": "s16-enemy9",
+        "species": "roe_deer",
+        "kind": "jumper",
+        "x": 17828,
+        "y": 222,
+        "patrol": 79,
+        "speed": 35,
+        "period": 3.2
+      },
+      {
+        "id": "s16-enemy10",
+        "species": "aurochs",
+        "kind": "walker",
+        "x": 19809,
+        "y": 222,
+        "patrol": 55,
+        "speed": 44,
+        "period": 3.5,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 87
+        }
+      }
+    ],
     "hazards": [
       {
         "id": "s4-h1",
@@ -1231,7 +1366,7 @@
         "h": 205,
         "kind": "falling",
         "period": 4.1,
-        "phase": 0.0
+        "phase": 0
       },
       {
         "id": "s4-h2",
@@ -1261,7 +1396,7 @@
         "h": 205,
         "kind": "falling",
         "period": 4.1,
-        "phase": 0.0
+        "phase": 0
       },
       {
         "id": "s8-h2",

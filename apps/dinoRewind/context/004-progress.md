@@ -69,3 +69,11 @@ No se ejecutaron pruebas unitarias, compilaciones nativas, pruebas en dispositiv
 - Maker local: borradores validados, control de longitud/reloj, edición de plataformas y checkpoints, exportación JSON, prueba sin afectar progreso y controles de checkpoint durante el juego.
 - Build actual: `npm run build` completó TypeScript y Vite.
 - Pendiente: partidas humanas para comprobar que cada recorrido dura al menos 4–5 minutos; la configuración del reloj es 300 s pero no demuestra ese tiempo de finalización. Ejecutar la suite ajustada a la campaña de 16 niveles.
+
+## Editor visual, controles y personaje
+
+- Maker aparece directamente en la navegación. El escenario desplazable permite colocar plataformas/checkpoints y arrastrar plataformas, checkpoints, inicio y meta; conserva guardado local, exportación JSON y prueba de misión.
+- Chrono sigue usando su hoja original `front/public/art/dino.png`; no se sustituyó por el personaje de referencia. La simulación expone las poses de agacharse y mirar arriba; agacharse reduce la velocidad de movimiento en suelo.
+- Cada una de las 16 misiones tiene diez especies distintas compatibles con su época y un spritesheet transparente organizado en `front/public/assets/enemies/<worldKey>/spritesheet.png`. Maker permite añadir/mover enemigos, elegir especie y comportamiento, y configurar proyectiles de rama, burbuja o fósil.
+- Controles táctiles: joystick de 8 direcciones para desplazamiento, subida/bajada, agacharse y mirar arriba; botones separados para salto, ataque y poder.
+- `front npm run build`: correcto tras estos cambios. No se ejecutó la suite unitaria.

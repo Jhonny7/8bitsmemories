@@ -3,13 +3,12 @@ import { useTranslation } from "react-i18next";
 import { useGame } from "../context/GameContext";
 import type { InputAction } from "../presenters/useGameInput";
 import { GameIcon } from "./GameIcon";
+import { VirtualJoystick } from "./VirtualJoystick";
 
 export function TouchControls() {
   const { input } = useGame();
   const { t } = useTranslation();
   const actions: { action: InputAction; icon: string; key?: string }[] = [
-    { action: "left", icon: "chevron_left" }, { action: "right", icon: "chevron_right" },
-    { action: "up", icon: "keyboard_arrow_up" }, { action: "down", icon: "keyboard_arrow_down" },
     { action: "power", icon: "bolt", key: "L" }, { action: "attack", icon: "flash_on", key: "J" },
     { action: "jump", icon: "arrow_upward", key: "K" }
   ];
@@ -18,7 +17,7 @@ export function TouchControls() {
     if (active) event.currentTarget.setPointerCapture(event.pointerId);
     input.press(action, `pointer-${event.pointerId}`, active);
   };
-  return <div className="touch-controls">{actions.map(({ action, icon, key }) => <button
+  return <div className="touch-controls"><VirtualJoystick />{actions.map(({ action, icon, key }) => <button
     key={action}
     className={`touch-button touch-${action}`}
     aria-label={t(`game.${action}`)}

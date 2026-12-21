@@ -197,6 +197,7 @@
     "time": "Time remaining",
     "health": "Health",
     "energy": "Energy",
+    "joystick": "Movement joystick",
     "left": "Move left",
     "right": "Move right",
     "up": "Swim up",
@@ -254,7 +255,24 @@
   "maker": {
     "title": "Maker mode",
     "open": "Open maker mode",
-    "intro": "Edit an epoch, extend the route, and place platforms and checkpoints. Drafts stay on this device.",
+    "intro": "Build an epoch visually, place platforms and checkpoints, move the start and goal, and test each change. Drafts stay on this device.",
+    "tools": "Editor tools",
+    "tool": {
+      "select": "Move",
+      "platform": "Platform",
+      "checkpoint": "Checkpoint",
+      "enemy": "Enemy"
+    },
+    "toolHint": {
+      "select": "Drag platforms, checkpoints, the start, or the goal to shape the route.",
+      "platform": "Tap the stage to place a platform at the configured width.",
+      "checkpoint": "Tap a stable platform to place a checkpoint.",
+      "enemy": "Tap the stage to place the selected period-native species."
+    },
+    "canvas": "Visual route editor",
+    "start": "START",
+    "goal": "GOAL",
+    "pan": "Scroll stage",
     "epoch": "Epoch",
     "duration": "Mission timer",
     "length": "Route length",
@@ -295,6 +313,26 @@
     },
     "seconds": "seconds",
     "pixels": "pixels",
-    "checkpointError": "Place the checkpoint on a stable platform, away from other checkpoints."
+    "checkpointError": "Place the checkpoint on a stable platform, away from other checkpoints.",
+    "enemies": "Enemies in this epoch",
+    "enemySpecies": "Species",
+    "enemyBehavior": "Behavior",
+    "enemyProjectile": "Projectile",
+    "enemyPeriod": "The catalog has {{count}} species native to this epoch.",
+    "removeEnemy": "Remove enemy {{number}}",
+    "enemyKinds": {
+      "walker": "Walk",
+      "swimmer": "Swim",
+      "flyer": "Fly",
+      "charger": "Charge",
+      "jumper": "Jump",
+      "ambusher": "Ambush"
+    },
+    "projectiles": {
+      "none": "None",
+      "branch": "Branch",
+      "bubble": "Water bubble",
+      "fossil": "Fossil"
+    }
   }
 }

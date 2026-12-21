@@ -197,6 +197,7 @@
     "time": "Tiempo restante",
     "health": "Vida",
     "energy": "Energía",
+    "joystick": "Joystick de movimiento",
     "left": "Mover a la izquierda",
     "right": "Mover a la derecha",
     "up": "Nadar arriba",
@@ -254,7 +255,24 @@
   "maker": {
     "title": "Modo maker",
     "open": "Abrir modo maker",
-    "intro": "Edita una época, alarga el recorrido, coloca plataformas y checkpoints. Los borradores se guardan solo en este dispositivo.",
+    "intro": "Construye visualmente una época, coloca plataformas y checkpoints, mueve el inicio y la meta, y prueba cada cambio. Los borradores se guardan solo en este dispositivo.",
+    "tools": "Herramientas de edición",
+    "tool": {
+      "select": "Mover",
+      "platform": "Plataforma",
+      "checkpoint": "Checkpoint",
+      "enemy": "Enemigo"
+    },
+    "toolHint": {
+      "select": "Arrastra plataformas, checkpoints, inicio o meta para ajustar la ruta.",
+      "platform": "Toca el escenario para colocar una plataforma del ancho configurado.",
+      "checkpoint": "Toca una plataforma estable para colocar un checkpoint.",
+      "enemy": "Toca el escenario para colocar la especie histórica seleccionada."
+    },
+    "canvas": "Editor visual del recorrido",
+    "start": "INICIO",
+    "goal": "META",
+    "pan": "Desplazar escenario",
     "epoch": "Época",
     "duration": "Tiempo de misión",
     "length": "Longitud del recorrido",
@@ -295,6 +313,26 @@
     },
     "seconds": "segundos",
     "pixels": "píxeles",
-    "checkpointError": "El checkpoint debe quedar sobre una plataforma estable y separado de los demás."
+    "checkpointError": "El checkpoint debe quedar sobre una plataforma estable y separado de los demás.",
+    "enemies": "Enemigos de esta época",
+    "enemySpecies": "Especie",
+    "enemyBehavior": "Comportamiento",
+    "enemyProjectile": "Proyectil",
+    "enemyPeriod": "El catálogo ofrece {{count}} especies propias de esta época.",
+    "removeEnemy": "Eliminar enemigo {{number}}",
+    "enemyKinds": {
+      "walker": "Caminar",
+      "swimmer": "Nadar",
+      "flyer": "Volar",
+      "charger": "Cargar",
+      "jumper": "Saltar",
+      "ambusher": "Emboscar"
+    },
+    "projectiles": {
+      "none": "Sin proyectil",
+      "branch": "Rama",
+      "bubble": "Burbuja de agua",
+      "fossil": "Fósil"
+    }
   }
 }

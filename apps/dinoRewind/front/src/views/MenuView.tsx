@@ -29,6 +29,7 @@ export function MenuView() {
         <button className="nav-item" onClick={() => game.openSheet("museum")}><GameIcon name="pets" /><span>{t("menu.museum")}</span></button>
         <div className="nav-divider" />
         <button className="nav-item" onClick={() => game.openSheet("settings")}><GameIcon name="tune" /><span>{t("menu.settings")}</span></button>
+        <button className="nav-item" onClick={() => game.openSheet("maker")}><GameIcon name="build" /><span>{t("maker.title")}</span></button>
         <button className="nav-item" onClick={() => game.openSheet("help")}><GameIcon name="help_outline" /><span>{t("menu.help")}</span></button>
         <div className="nav-footer"><span className="pixel-spark" /><span>{t("menu.saved")}</span></div>
       </nav>

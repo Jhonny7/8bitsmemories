@@ -27,7 +27,6 @@
     "chase": null,
     "waterLevel": null,
     "power": "slow",
-    "powers": null,
     "platforms": [
       {
         "id": "s1-p1",
@@ -1189,92 +1188,139 @@
     ],
     "enemies": [
       {
-        "id": "s1-e1",
-        "x": 1255,
-        "y": 226,
+        "id": "s7-enemy1",
         "species": "scutosaurus",
-        "kind": "walker",
+        "kind": "jumper",
+        "x": 1799,
+        "y": 222,
         "patrol": 55,
         "speed": 32,
         "period": 3.3,
-        "harmless": false
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 75
+        }
       },
       {
-        "id": "s2-e1",
-        "x": 3880,
-        "y": 226,
-        "species": "scutosaurus",
-        "kind": "walker",
-        "patrol": 55,
-        "speed": 32,
-        "period": 3.3,
-        "harmless": false
-      },
-      {
-        "id": "s3-e1",
-        "x": 5792,
-        "y": 226,
+        "id": "s7-enemy2",
         "species": "inostrancevia",
-        "kind": "ambusher",
+        "kind": "charger",
+        "x": 3598,
+        "y": 222,
         "patrol": 45,
         "speed": 40,
         "period": 3.3,
-        "harmless": false
+        "attack": {
+          "projectile": "fossil",
+          "period": 4.2,
+          "speed": 87
+        }
       },
       {
-        "id": "s3-e2",
-        "x": 6386,
-        "y": 226,
-        "species": "scutosaurus",
+        "id": "s7-enemy3",
+        "species": "dimetrodon",
         "kind": "walker",
-        "patrol": 55,
-        "speed": 32,
-        "period": 3.6999999999999997,
-        "harmless": false
+        "x": 5397,
+        "y": 222,
+        "patrol": 79,
+        "speed": 53,
+        "period": 3.8000000000000003
       },
       {
-        "id": "s4-e1",
-        "x": 9065,
-        "y": 226,
-        "species": "scutosaurus",
+        "id": "s7-enemy4",
+        "species": "moschops",
         "kind": "walker",
+        "x": 7196,
+        "y": 222,
         "patrol": 55,
-        "speed": 32,
-        "period": 3.3,
-        "harmless": false
+        "speed": 62,
+        "period": 4.1,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 111
+        }
       },
       {
-        "id": "s5-e1",
-        "x": 11577,
-        "y": 226,
-        "species": "scutosaurus",
-        "kind": "walker",
-        "patrol": 55,
-        "speed": 32,
-        "period": 3.3,
-        "harmless": false
+        "id": "s7-enemy5",
+        "species": "estemmenosuchus",
+        "kind": "jumper",
+        "x": 8995,
+        "y": 222,
+        "patrol": 67,
+        "speed": 35,
+        "period": 3.2,
+        "attack": {
+          "projectile": "fossil",
+          "period": 4.2,
+          "speed": 75
+        }
       },
       {
-        "id": "s6-e1",
-        "x": 14127,
-        "y": 226,
-        "species": "scutosaurus",
+        "id": "s7-enemy6",
+        "species": "biarmosuchus",
         "kind": "walker",
-        "patrol": 55,
-        "speed": 32,
-        "period": 3.3,
-        "harmless": false
+        "x": 10795,
+        "y": 222,
+        "patrol": 79,
+        "speed": 44,
+        "period": 3.5
       },
       {
-        "id": "s7-e1",
-        "x": 16694,
-        "y": 226,
-        "species": "scutosaurus",
+        "id": "s7-enemy7",
+        "species": "cotylorhynchus",
         "kind": "walker",
+        "x": 12594,
+        "y": 222,
         "patrol": 55,
-        "speed": 32,
-        "period": 3.3,
-        "harmless": false
+        "speed": 53,
+        "period": 3.8000000000000003,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 99
+        }
+      },
+      {
+        "id": "s7-enemy8",
+        "species": "gorgonops",
+        "kind": "charger",
+        "x": 14393,
+        "y": 222,
+        "patrol": 67,
+        "speed": 62,
+        "period": 4.1,
+        "attack": {
+          "projectile": "fossil",
+          "period": 4.2,
+          "speed": 111
+        }
+      },
+      {
+        "id": "s7-enemy9",
+        "species": "pareiasaurus",
+        "kind": "jumper",
+        "x": 16192,
+        "y": 222,
+        "patrol": 79,
+        "speed": 35,
+        "period": 3.2
+      },
+      {
+        "id": "s7-enemy10",
+        "species": "helicoprion",
+        "kind": "swimmer",
+        "x": 17991,
+        "y": 222,
+        "patrol": 55,
+        "speed": 44,
+        "period": 3.5,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 87
+        }
       }
     ],
     "hazards": [
@@ -1326,7 +1372,7 @@
         "h": 36,
         "kind": "gas",
         "period": 3.8,
-        "phase": 0.0
+        "phase": 0
       },
       {
         "id": "s6-h2",
@@ -1376,7 +1422,7 @@
         "h": 205,
         "kind": "falling",
         "period": 4.1,
-        "phase": 0.0
+        "phase": 0
       },
       {
         "id": "s7-h2",
@@ -1406,7 +1452,7 @@
         "h": 36,
         "kind": "gas",
         "period": 3.8,
-        "phase": 0.0
+        "phase": 0
       },
       {
         "id": "s7-h5",

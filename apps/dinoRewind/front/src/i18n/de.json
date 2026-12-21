@@ -197,6 +197,7 @@
     "time": "Verbleibende Zeit",
     "health": "Leben",
     "energy": "Energie",
+    "joystick": "Bewegungsjoystick",
     "left": "Nach links",
     "right": "Nach rechts",
     "up": "Hochschwimmen",
@@ -254,7 +255,24 @@
   "maker": {
     "title": "Maker-Modus",
     "open": "Maker-Modus öffnen",
-    "intro": "Bearbeite ein Erdzeitalter, verlängere die Strecke und platziere Plattformen und Checkpoints. Entwürfe bleiben auf diesem Gerät.",
+    "intro": "Gestalte ein Erdzeitalter visuell, platziere Plattformen und Checkpoints, verschiebe Start und Ziel und teste jede Änderung. Entwürfe bleiben auf diesem Gerät.",
+    "tools": "Editorwerkzeuge",
+    "tool": {
+      "select": "Verschieben",
+      "platform": "Plattform",
+      "checkpoint": "Checkpoint",
+      "enemy": "Gegner"
+    },
+    "toolHint": {
+      "select": "Ziehe Plattformen, Checkpoints, Start oder Ziel, um die Strecke anzupassen.",
+      "platform": "Tippe auf die Bühne, um eine Plattform in der eingestellten Breite zu platzieren.",
+      "checkpoint": "Tippe auf eine stabile Plattform, um einen Checkpoint zu platzieren.",
+      "enemy": "Tippe auf die Bühne, um die ausgewählte zeittypische Art zu platzieren."
+    },
+    "canvas": "Visueller Streckeneditor",
+    "start": "START",
+    "goal": "ZIEL",
+    "pan": "Bühne verschieben",
     "epoch": "Erdzeitalter",
     "duration": "Missionszeit",
     "length": "Streckenlänge",
@@ -295,6 +313,26 @@
     },
     "seconds": "Sekunden",
     "pixels": "Pixel",
-    "checkpointError": "Platziere den Checkpoint auf einer stabilen Plattform mit Abstand zu anderen Checkpoints."
+    "checkpointError": "Platziere den Checkpoint auf einer stabilen Plattform mit Abstand zu anderen Checkpoints.",
+    "enemies": "Gegner dieses Erdzeitalters",
+    "enemySpecies": "Art",
+    "enemyBehavior": "Verhalten",
+    "enemyProjectile": "Projektil",
+    "enemyPeriod": "Der Katalog enthält {{count}} Arten aus diesem Erdzeitalter.",
+    "removeEnemy": "Gegner {{number}} entfernen",
+    "enemyKinds": {
+      "walker": "Laufen",
+      "swimmer": "Schwimmen",
+      "flyer": "Fliegen",
+      "charger": "Angreifen",
+      "jumper": "Springen",
+      "ambusher": "Auflauern"
+    },
+    "projectiles": {
+      "none": "Keins",
+      "branch": "Ast",
+      "bubble": "Wasserblase",
+      "fossil": "Fossil"
+    }
   }
 }

@@ -197,6 +197,7 @@
     "time": "Tempo restante",
     "health": "Vida",
     "energy": "Energia",
+    "joystick": "Controle de movimento",
     "left": "Mover à esquerda",
     "right": "Mover à direita",
     "up": "Nadar para cima",
@@ -254,7 +255,24 @@
   "maker": {
     "title": "Modo maker",
     "open": "Abrir modo maker",
-    "intro": "Edite uma época, amplie o percurso e coloque plataformas e checkpoints. Os rascunhos ficam neste dispositivo.",
+    "intro": "Monte uma época visualmente, coloque plataformas e checkpoints, mova o início e a meta e teste cada mudança. Os rascunhos ficam neste dispositivo.",
+    "tools": "Ferramentas do editor",
+    "tool": {
+      "select": "Mover",
+      "platform": "Plataforma",
+      "checkpoint": "Checkpoint",
+      "enemy": "Inimigo"
+    },
+    "toolHint": {
+      "select": "Arraste plataformas, checkpoints, início ou meta para ajustar o percurso.",
+      "platform": "Toque no cenário para colocar uma plataforma com a largura configurada.",
+      "checkpoint": "Toque em uma plataforma estável para colocar um checkpoint.",
+      "enemy": "Toque no cenário para colocar a espécie histórica selecionada."
+    },
+    "canvas": "Editor visual do percurso",
+    "start": "INÍCIO",
+    "goal": "META",
+    "pan": "Deslocar cenário",
     "epoch": "Época",
     "duration": "Tempo da missão",
     "length": "Comprimento do percurso",
@@ -295,6 +313,26 @@
     },
     "seconds": "segundos",
     "pixels": "pixels",
-    "checkpointError": "Coloque o checkpoint em uma plataforma estável, longe dos outros."
+    "checkpointError": "Coloque o checkpoint em uma plataforma estável, longe dos outros.",
+    "enemies": "Inimigos desta época",
+    "enemySpecies": "Espécie",
+    "enemyBehavior": "Comportamento",
+    "enemyProjectile": "Projétil",
+    "enemyPeriod": "O catálogo oferece {{count}} espécies próprias desta época.",
+    "removeEnemy": "Remover inimigo {{number}}",
+    "enemyKinds": {
+      "walker": "Andar",
+      "swimmer": "Nadar",
+      "flyer": "Voar",
+      "charger": "Investir",
+      "jumper": "Pular",
+      "ambusher": "Emboscar"
+    },
+    "projectiles": {
+      "none": "Nenhum",
+      "branch": "Galho",
+      "bubble": "Bolha de água",
+      "fossil": "Fóssil"
+    }
   }
 }

@@ -31,7 +31,6 @@
     },
     "waterLevel": null,
     "power": "slow",
-    "powers": null,
     "platforms": [
       {
         "id": "s1-p1",
@@ -1197,136 +1196,135 @@
     ],
     "enemies": [
       {
-        "id": "s1-e1",
-        "x": 651,
-        "y": 226,
+        "id": "s9-enemy1",
+        "species": "ceratosaurus",
+        "kind": "jumper",
+        "x": 1815,
+        "y": 222,
+        "patrol": 55,
+        "speed": 34,
+        "period": 3.6999999999999997,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 75
+        }
+      },
+      {
+        "id": "s9-enemy2",
         "species": "stegosaurus",
         "kind": "walker",
+        "x": 3631,
+        "y": 222,
         "patrol": 65,
         "speed": 18,
         "period": 3.3,
         "harmless": true
       },
       {
-        "id": "s1-e2",
-        "x": 1283,
-        "y": 226,
-        "species": "ceratosaurus",
+        "id": "s9-enemy3",
+        "species": "diplodocus",
         "kind": "walker",
+        "x": 5446,
+        "y": 222,
+        "patrol": 79,
+        "speed": 53,
+        "period": 3.8000000000000003
+      },
+      {
+        "id": "s9-enemy4",
+        "species": "allosaurus",
+        "kind": "charger",
+        "x": 7262,
+        "y": 222,
         "patrol": 55,
-        "speed": 34,
-        "period": 3.6999999999999997,
-        "harmless": false
-      },
-      {
-        "id": "s2-e1",
-        "x": 2890,
-        "y": 226,
-        "species": "stegosaurus",
-        "kind": "walker",
-        "patrol": 50,
-        "speed": 22,
-        "period": 3.3,
-        "harmless": true
-      },
-      {
-        "id": "s2-e2",
-        "x": 3087,
-        "y": 226,
-        "species": "stegosaurus",
-        "kind": "walker",
-        "patrol": 50,
-        "speed": 22,
-        "period": 3.6999999999999997,
-        "harmless": true
-      },
-      {
-        "id": "s2-e3",
-        "x": 3283,
-        "y": 226,
-        "species": "stegosaurus",
-        "kind": "walker",
-        "patrol": 50,
-        "speed": 22,
+        "speed": 62,
         "period": 4.1,
-        "harmless": true
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 111
+        }
       },
       {
-        "id": "s2-e4",
-        "x": 3903,
-        "y": 226,
-        "species": "ceratosaurus",
-        "kind": "walker",
-        "patrol": 55,
-        "speed": 34,
-        "period": 3.3,
-        "harmless": false
-      },
-      {
-        "id": "s2-e5",
-        "x": 4589,
-        "y": 226,
-        "species": "stegosaurus",
-        "kind": "walker",
-        "patrol": 65,
-        "speed": 18,
-        "period": 3.6999999999999997,
-        "harmless": true
-      },
-      {
-        "id": "s3-e1",
-        "x": 6240,
-        "y": 226,
-        "species": "ceratosaurus",
-        "kind": "walker",
-        "patrol": 120,
+        "id": "s9-enemy5",
+        "species": "brachiosaurus",
+        "kind": "jumper",
+        "x": 9077,
+        "y": 222,
+        "patrol": 67,
         "speed": 35,
-        "period": 3.3,
-        "harmless": false
+        "period": 3.2,
+        "attack": {
+          "projectile": "fossil",
+          "period": 4.2,
+          "speed": 75
+        }
       },
       {
-        "id": "s4-e1",
-        "x": 8978,
-        "y": 226,
-        "species": "ceratosaurus",
+        "id": "s9-enemy6",
+        "species": "compsognathus",
         "kind": "walker",
-        "patrol": 55,
-        "speed": 34,
-        "period": 3.3,
-        "harmless": false
+        "x": 10893,
+        "y": 222,
+        "patrol": 79,
+        "speed": 44,
+        "period": 3.5
       },
       {
-        "id": "s5-e1",
-        "x": 11545,
-        "y": 226,
-        "species": "ceratosaurus",
-        "kind": "walker",
+        "id": "s9-enemy7",
+        "species": "archaeopteryx",
+        "kind": "flyer",
+        "x": 12708,
+        "y": 222,
         "patrol": 55,
-        "speed": 34,
-        "period": 3.3,
-        "harmless": false
+        "speed": 53,
+        "period": 3.8000000000000003,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 99
+        }
       },
       {
-        "id": "s6-e1",
-        "x": 14177,
-        "y": 226,
-        "species": "ceratosaurus",
+        "id": "s9-enemy8",
+        "species": "megalosaurus",
         "kind": "walker",
-        "patrol": 55,
-        "speed": 34,
-        "period": 3.3,
-        "harmless": false
+        "x": 14524,
+        "y": 222,
+        "patrol": 67,
+        "speed": 62,
+        "period": 4.1,
+        "attack": {
+          "projectile": "fossil",
+          "period": 4.2,
+          "speed": 111
+        }
       },
       {
-        "id": "s7-e1",
-        "x": 16930,
-        "y": 226,
-        "species": "ceratosaurus",
+        "id": "s9-enemy9",
+        "species": "plesiosaurus",
+        "kind": "swimmer",
+        "x": 16339,
+        "y": 222,
+        "patrol": 79,
+        "speed": 35,
+        "period": 3.2
+      },
+      {
+        "id": "s9-enemy10",
+        "species": "dilophosaurus",
         "kind": "walker",
+        "x": 18155,
+        "y": 222,
         "patrol": 55,
-        "speed": 34,
-        "period": 3.3,
-        "harmless": false
+        "speed": 44,
+        "period": 3.5,
+        "attack": {
+          "projectile": "branch",
+          "period": 3.7,
+          "speed": 87
+        }
       }
     ],
     "hazards": [
@@ -1338,7 +1336,7 @@
         "h": 205,
         "kind": "falling",
         "period": 4.1,
-        "phase": 0.0
+        "phase": 0
       },
       {
         "id": "s5-h2",
@@ -1368,7 +1366,7 @@
         "h": 205,
         "kind": "falling",
         "period": 4.1,
-        "phase": 0.0
+        "phase": 0
       },
       {
         "id": "s8-h2",
