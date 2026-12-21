@@ -965,15 +965,20 @@ h3 {
 }
 
 .game-drawer.story-drawer.MuiDrawer-paper {
-  width: min(1280px, calc(100% - 24px));
-  max-height: 96svh;
-  padding: 0 40px max(28px, env(safe-area-inset-bottom));
-  border-radius: 34px 34px 0 0;
+  width: 100vw;
+  height: 100svh;
+  min-height: 100svh;
+  max-height: 100svh;
+  margin: 0;
+  padding: max(18px, env(safe-area-inset-top)) max(40px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(40px, env(safe-area-inset-left));
+  border: 0;
+  border-radius: 0;
   background: radial-gradient(at 92% 0, #21443d 0, transparent 34%), #102c35;
 }
 
 .story-drawer .drawer-header {
-  padding-top: 12px;
+  min-height: 70px;
+  padding-top: 0;
   padding-bottom: 18px;
 }
 
@@ -982,13 +987,35 @@ h3 {
 }
 
 .story-drawer .drawer-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
   padding-top: 20px;
+  overflow: hidden;
+}
+
+.story-skip-button {
+  min-width: 112px;
+  min-height: 50px;
+  padding: 0 18px;
+  border: 1px solid #688c7b;
+  border-radius: 12px;
+  background: #173b41;
+  color: var(--cream);
+  font-weight: 800;
+}
+
+.story-skip-button:hover {
+  background: #28574f;
 }
 
 .story-dialogue {
   display: flex;
+  flex: 1;
   flex-direction: column;
+  justify-content: space-between;
   gap: 20px;
+  min-height: 0;
 }
 
 .story-stage {
@@ -1012,30 +1039,6 @@ h3 {
   z-index: -1;
   inset: 0;
   background: linear-gradient(180deg, rgba(5, 20, 26, 0.08), rgba(5, 20, 26, 0.04) 44%, rgba(5, 20, 26, 0.76));
-}
-
-.story-stage-meteor {
-  position: absolute;
-  top: 24px;
-  right: 25%;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: #ffdc83;
-  box-shadow: 0 0 16px 8px #ffb34d, 0 0 54px 26px #e7673d88;
-}
-
-.story-stage-meteor::after {
-  position: absolute;
-  top: 10px;
-  right: 12px;
-  width: 180px;
-  height: 10px;
-  content: "";
-  transform: rotate(-35deg);
-  transform-origin: right center;
-  background: linear-gradient(90deg, transparent, #ff9f4a99, #fff0b2);
-  filter: blur(3px);
 }
 
 .story-stage-chrono {
@@ -1138,6 +1141,11 @@ h3 {
   image-rendering: pixelated;
 }
 
+.story-portrait-family img {
+  object-fit: contain;
+  padding: 5px;
+}
+
 .story-portrait .game-icon {
   font-size: 58px;
 }
@@ -1213,9 +1221,10 @@ h3 {
 @media (max-width: 600px) {
   .game-drawer.story-drawer.MuiDrawer-paper {
     width: 100%;
+    padding-top: max(14px, env(safe-area-inset-top));
     padding-right: 18px;
     padding-left: 18px;
-    border-radius: 24px 24px 0 0;
+    border-radius: 0;
   }
 
   .story-dialogue {

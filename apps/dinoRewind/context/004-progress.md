@@ -182,6 +182,6 @@ Las épocas que comparten ilustración siguen compartiéndola; no se generó art
 
 - Añadido un prólogo RPG global de siete turnos después de comenzar desde el título y una escena de tres turnos antes de la primera misión de cada uno de los 16 mundos por sesión.
 - Los parlamentos incluyen a Chrono, su madre, el eco temporal y guardianes de mundo. Los textos están en los siete idiomas y los mundos reutilizan el resumen de época existente para mantener coherencia con la campaña.
-- El drawer casi llena la pantalla; cada turno presenta el fondo de época, a Chrono en escena y el retrato del hablante. La madre y el eco temporal tienen retratos pixel art propios en `front/public/art/chrono-mother-portrait.png` y `front/public/art/temporal-echo-portrait.png`; los guardianes usan sprites de época.
+- La escena narrada ocupa pantalla completa y presenta «Omitir» arriba a la derecha. Cada turno muestra fondo de época y no duplica a Chrono cuando habla; los retratos de la madre y el eco temporal acompañan sus sprites de escena y los guardianes usan sprites de época.
 - `voices.mp3` acompaña cada turno. «No volver a mostrar» guarda de forma local e independiente el prólogo global y la historia de cada mundo.
 - Validación: `npm run build`, comprobación de 7 líneas globales y 16 × 3 líneas en cada idioma, y `npx cap sync` en Android, iOS y web.

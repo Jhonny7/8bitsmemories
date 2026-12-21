@@ -122,7 +122,7 @@ npx cap sync
 ## Diálogos RPG de campaña
 
 - Tras pulsar comenzar, el título abre el prólogo global en un `SwipeableDrawer` inferior. Antes de entrar por primera vez a cada mundo de una sesión se presenta su diálogo; al terminar se inicia la misión seleccionada.
-- El drawer narrativo ocupa casi todo el ancho y alto disponible. Cada turno muestra una escena de fondo tomada del atlas de esa época, Chrono en escena, retrato del hablante, nombre y texto traducido, con avance y «No volver a mostrar» al estilo de la referencia RPG.
+- El drawer narrativo ocupa la pantalla completa con «Omitir» arriba a la derecha. Cada turno muestra una escena de fondo tomada del atlas de esa época, Chrono y el hablante una sola vez en escena, retrato, nombre y texto traducido, con avance y «No volver a mostrar» al estilo de la referencia RPG.
 - Chrono usa su sprite; los antagonistas usan el sprite de jefe del mundo (con fauna de época en mundos sin jefe). La madre y el eco temporal tienen retratos pixel art transparentes en `public/art/chrono-mother-portrait.png` y `public/art/temporal-echo-portrait.png`. `voices.mp3` acompaña cada turno.
 - «No volver a mostrar» se guarda en una preferencia local independiente: una clave para la historia global y una por mundo. Los diálogos también se marcan como vistos durante la sesión para que reintentos y navegación no los repitan.
 - Los textos viven en `src/i18n/*.json` para es, en, pt, de, ja, zh e hi. Las líneas por mundo se apoyan en el catálogo traducido existente y conectan los núcleos, las épocas y sus guardianes con la trama de Chrono.

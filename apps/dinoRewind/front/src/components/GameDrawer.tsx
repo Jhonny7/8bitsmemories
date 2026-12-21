@@ -24,10 +24,12 @@ export function GameDrawer() {
     disableDiscovery
     PaperProps={{ className: `game-drawer ${game.sheet === "missions" || game.sheet === "museum" || game.sheet === "maker" ? "drawer-wide" : ""} ${game.sheet === "story" ? "story-drawer" : ""}`, role: "dialog", "aria-modal": true, "aria-labelledby": "drawer-title" }}
   >
-    <div className="drawer-grip" />
+    {game.sheet !== "story" && <div className="drawer-grip" />}
     <header className="drawer-header">
       <h2 id="drawer-title">{game.sheet && t(titles[game.sheet])}</h2>
-      <button className="icon-button" onClick={game.closeSheet} disabled={game.busy} aria-label={t("app.close")}><GameIcon name="close" /></button>
+      {game.sheet === "story"
+        ? <button className="story-skip-button" onClick={game.skipStory}>{t("dialogue.skip")}</button>
+        : <button className="icon-button" onClick={game.closeSheet} disabled={game.busy} aria-label={t("app.close")}><GameIcon name="close" /></button>}
     </header>
     <div className="drawer-body">
       {game.sheet === "missions" && <CampaignView />}

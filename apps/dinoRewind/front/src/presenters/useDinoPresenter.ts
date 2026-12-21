@@ -190,6 +190,17 @@ export function useDinoPresenter() {
     setSheet(null);
     if (story.targetMission !== null) launchMission(story.targetMission);
   };
+  const skipStory = () => {
+    if (!story) return;
+    shownStories.current.add(story.id);
+    setStory(null);
+    if (story.worldId === null) {
+      menu();
+      return;
+    }
+    setSheet(null);
+    if (story.targetMission !== null) launchMission(story.targetMission);
+  };
   const testMakerMission = (draftMission: Mission) => {
     input.release();
     setMission(draftMission);
@@ -311,7 +322,7 @@ export function useDinoPresenter() {
     profile, screen, sheet, mission, snapshot, result, sync, busy, message, storageError, nextMission, makerTest, makerDraftMission, story,
     metrics: campaignMetrics(profile.progress, profile.preferences.difficulty),
     input, attachRuntime, preferences, start, menu, enter, finishIntroVideo, completeIntroTransition, hideIntroVideo, pause, openSheet, closeSheet,
-    register, restore, backup, deleteAccount, checkpoint, selectPower, testMakerMission, addMakerCheckpoint, jumpMakerCheckpoint, returnToMaker, advanceStory,
+    register, restore, backup, deleteAccount, checkpoint, selectPower, testMakerMission, addMakerCheckpoint, jumpMakerCheckpoint, returnToMaker, advanceStory, skipStory,
     retrySync: () => setSyncRetry((value) => value + 1)
   };
 }

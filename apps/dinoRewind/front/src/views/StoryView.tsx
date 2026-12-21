@@ -58,11 +58,10 @@ export function StoryView() {
   const worldKey = world?.key || "lateCretaceous";
 
   return <section className="story-dialogue" aria-live="polite">
-    <div className={`story-stage ${world ? "" : "story-stage-global"}`} aria-hidden="true">
+    <div className="story-stage" aria-hidden="true">
       <WorldBackdrop worldKey={worldKey} />
       <div className="story-stage-shade" />
-      {!world && <span className="story-stage-meteor" />}
-      {portrait === "chrono" && <span className="story-stage-chrono" />}
+      {portrait !== "chrono" && <span className="story-stage-chrono" />}
       <div className={`story-stage-speaker story-stage-speaker-${portrait}`}>
         <CharacterArt portrait={portrait} source={source} failed={portraitFailed} onError={() => setPortraitFailed(true)} />
       </div>
