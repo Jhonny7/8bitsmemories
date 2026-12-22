@@ -7,6 +7,7 @@ import type { Difficulty, GameCommand, Mission, Point } from "./types";
 import { PixelArt } from "./pixelArt";
 import { pixelWordmark } from "./pixelWordmark";
 import { Simulation } from "./simulation";
+import { ENVIRONMENT_ATLAS_PATH } from "./environmentSprites";
 
 let textureSequence = 0;
 
@@ -134,6 +135,7 @@ export function createGameRuntime(host: HTMLElement, options: RuntimeOptions): G
     }
 
     preload(): void {
+      if (!this.textures.exists("environment-atlas")) this.load.image("environment-atlas", asset(ENVIRONMENT_ATLAS_PATH));
       if (!this.textures.exists("world-backgrounds")) this.load.image("world-backgrounds", asset("art/world-backgrounds.png"));
       if (!this.textures.exists("chrono-player")) this.load.image("chrono-player", asset("art/dino-frames.png"));
       if (!this.textures.exists("creature-atlas")) this.load.image("creature-atlas", asset("art/creature-atlas.png"));
@@ -151,6 +153,7 @@ export function createGameRuntime(host: HTMLElement, options: RuntimeOptions): G
       this.texture = this.textures.createCanvas(this.textureKey, 480, 270);
       if (!this.texture) throw new Error("CANVAS_TEXTURE_UNAVAILABLE");
       this.painter = new PixelArt(this.texture.getCanvas());
+      if (this.textures.exists("environment-atlas")) this.painter.setEnvironment(this.textures.get("environment-atlas").getSourceImage() as HTMLImageElement);
       if (this.textures.exists("world-backgrounds")) this.painter.setBackground(this.textures.get("world-backgrounds").getSourceImage() as HTMLImageElement);
       const enemySheets = new Map<string, HTMLImageElement>();
       for (const [species, key] of this.enemySheetKeys) {
@@ -179,6 +182,7 @@ export function createGameRuntime(host: HTMLElement, options: RuntimeOptions): G
       if (!simulation || this.paused || this.settled) return;
       simulation.advance(delta / 1000);
       simulation.drainSounds().forEach(playSound);
+      if (simulation.drainDamageEvents() > 0) options.onPlayerHurt?.();
       setMusicScene("mission", simulation.mission.world, Boolean(simulation.boss?.active && simulation.boss.health > 0));
       this.draw();
       this.hudTime += delta;

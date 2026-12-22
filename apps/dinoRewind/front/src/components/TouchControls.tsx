@@ -18,7 +18,7 @@ export function TouchControls() {
     input.press(action, `pointer-${event.pointerId}`, active);
   };
   return <div className="touch-controls"><VirtualJoystick />{actions.map(({ action, icon, key }) => {
-    const label = action === "jump" && snapshot?.player.swimming ? "game.swim" : `game.${action}`;
+    const label = action === "jump" && snapshot?.attachedVine ? "game.releaseVine" : action === "jump" && snapshot?.player.swimming ? "game.swim" : `game.${action}`;
     return <button
     key={action}
     className={`touch-button touch-${action}`}

@@ -17,6 +17,7 @@ import {
   type WaterZone,
 } from "./types";
 import { enemyBounds } from "./spriteCatalog";
+import { splitAtGaps, terrainPlatforms, vinePoint } from "./terrain";
 
 const STEP = 1 / 60;
 const HALF_WIDTH = 9;
@@ -95,6 +96,11 @@ export class Simulation {
   private lastBossPhase = "idle";
   private projectiles: Projectile[] = [];
   private projectileId = 0;
+  private damageEvents = 0;
+  private cloudContact = new Map<string, number>();
+  private attachedVine: string | null = null;
+  private vineDistance = 0;
+  private vineCooldown = 0;
 
   constructor(mission: Mission, difficulty: Difficulty = "classic") {
     this.mission = mission;
@@ -127,7 +133,7 @@ export class Simulation {
       originY: enemy.y,
       attackCooldown: enemy.attack ? enemy.attack.period * 0.35 : 0,
     }));
-    this.platforms = mission.platforms.map((platform) => platformPosition(platform, 0));
+    this.platforms = terrainPlatforms(mission).map((platform) => platformPosition(platform, 0));
     this.boss = mission.boss ? {
       x: mission.boss.x,
       y: mission.boss.y,
@@ -167,6 +173,7 @@ export class Simulation {
     this.phase = "playing";
     this.reason = null;
     this.standingPlatform = null;
+    this.attachedVine = null;
     this.clearInput();
     return true;
   }
@@ -198,6 +205,7 @@ export class Simulation {
     this.player.pose = this.player.swimming ? "swim" : "idle";
     this.oxygen = 12;
     this.standingPlatform = null;
+    this.attachedVine = null;
     this.checkpoint = index + 1;
     this.clearInput();
     return true;
@@ -230,6 +238,8 @@ export class Simulation {
       enemies: this.enemies.map((enemy) => ({ ...enemy })),
       boss: this.boss ? { ...this.boss } : null,
       platforms: this.platforms,
+      cloudContact: Object.fromEntries(this.cloudContact),
+      attachedVine: this.attachedVine,
       collected: [...this.collected],
       activated: [...this.activated],
       broken: [...this.broken],
@@ -265,6 +275,12 @@ export class Simulation {
 
   drainSounds(): SoundEvent[] {
     return this.sounds.splice(0);
+  }
+
+  drainDamageEvents(): number {
+    const count = this.damageEvents;
+    this.damageEvents = 0;
+    return count;
   }
 
   private fossilIds(): string[] {
@@ -310,6 +326,7 @@ export class Simulation {
     this.updatePlatforms();
     this.updateMovables(dt);
     this.movePlayer(dt);
+    this.updateClouds(dt);
     this.updateBreakables();
     this.updateEnemies(environmentDt);
     this.updateBoss(environmentDt);
@@ -339,8 +356,8 @@ export class Simulation {
   }
 
   private updatePlatforms(): void {
-    const previous = this.platforms.find((platform) => platform.id === this.standingPlatform);
-    this.platforms = this.mission.platforms
+    const previous = this.platforms.find((platform) => platform.id === this.standingPlatform && this.player.x >= platform.x && this.player.x <= platform.x + platform.w);
+    this.platforms = terrainPlatforms(this.mission)
       .filter((platform) => !this.broken.has(platform.id))
       .map((platform) => platformPosition(platform, this.environmentTime));
     for (const [id, start] of this.crumbleTimes) {
@@ -351,11 +368,25 @@ export class Simulation {
       }
     }
     if (previous) {
-      const current = this.platforms.find((platform) => platform.id === previous.id);
+      const current = this.platforms.find((platform) => platform.id === previous.id && platform.w === previous.w && platform.kind === "moving");
       if (current) {
         this.player.x += current.x - previous.x;
         this.player.y += current.y - previous.y;
       }
+    }
+  }
+
+  private updateClouds(dt: number): void {
+    const cloud = this.platforms.find((platform) => platform.id === this.standingPlatform && platform.kind === "cloud");
+    if (!cloud) return;
+    const contact = (this.cloudContact.get(cloud.id) ?? 0) + dt;
+    this.cloudContact.set(cloud.id, contact);
+    if (contact >= 3 - 0.00001) {
+      this.broken.add(cloud.id);
+      this.platforms = this.platforms.filter((platform) => platform.id !== cloud.id);
+      this.player.grounded = false;
+      this.standingPlatform = null;
+      this.sounds.push("break");
     }
   }
 
@@ -401,6 +432,7 @@ export class Simulation {
       ? Math.sin(this.environmentTime * Math.PI * 2 / this.mission.waterLevel.period) * this.mission.waterLevel.amplitude
       : 0;
     return this.mission.waters
+      .flatMap((zone) => splitAtGaps(zone, this.mission.gaps ?? []))
       .map((zone) => ({ ...zone, y: zone.y + shift, h: zone.h - shift }))
       .find((zone) => this.player.x > zone.x && this.player.x < zone.x + zone.w
         && this.player.y + HALF_HEIGHT / 2 > zone.y && this.player.y - HALF_HEIGHT < zone.y + zone.h);
@@ -423,6 +455,7 @@ export class Simulation {
 
   private movePlayer(dt: number): void {
     const p = this.player;
+    if (this.moveOnVine(dt)) return;
     const previousBody = body(p);
     const water = this.waterAtPlayer();
     p.swimming = Boolean(water);
@@ -519,6 +552,62 @@ export class Simulation {
             : this.input.vertical > 0.5 ? "crouch"
               : this.input.vertical < -0.5 ? "lookUp"
                 : Math.abs(p.vx) > 20 ? this.runTime > 0.65 ? "run" : "walk" : "idle";
+  }
+
+  private moveOnVine(dt: number): boolean {
+    const p = this.player;
+    this.vineCooldown = Math.max(0, this.vineCooldown - dt);
+    const vines = this.mission.vines ?? [];
+    if (!this.attachedVine && this.vineCooldown === 0 && (this.input.vertical < -0.35 || this.input.attack && !this.lastInput.attack)) {
+      const mouth = { x: p.x + p.facing * 12, y: p.y - 7 };
+      for (const vine of vines) {
+        const end = vinePoint(vine, this.environmentTime);
+        const dx = end.x - vine.x;
+        const dy = end.y - vine.y;
+        const fraction = clamp(((mouth.x - vine.x) * dx + (mouth.y - vine.y) * dy) / (vine.length * vine.length), 0.16, 1);
+        const grip = vinePoint(vine, this.environmentTime, fraction * vine.length);
+        if (Math.hypot(mouth.x - grip.x, mouth.y - grip.y) > 20) continue;
+        this.attachedVine = vine.id;
+        this.vineDistance = fraction * vine.length;
+        this.jumpBuffer = 0;
+        this.sounds.push("attack");
+        break;
+      }
+    }
+    const vine = vines.find((item) => item.id === this.attachedVine);
+    if (!vine) return false;
+    if (this.input.jump && !this.lastInput.jump || this.powerActive > 0 && this.power === "dash" || p.invulnerable > 1.2) {
+      const previous = vinePoint(vine, this.environmentTime - dt, this.vineDistance);
+      const now = vinePoint(vine, this.environmentTime, this.vineDistance);
+      this.attachedVine = null;
+      this.vineCooldown = 0.4;
+      p.vx = clamp((now.x - previous.x) / dt + this.input.axis * 150, -240, 240);
+      p.vy = this.input.jump ? -280 : 0;
+      this.jumpBuffer = 0;
+      this.coyote = 0;
+      if (this.input.jump) this.sounds.push("jump");
+      return false;
+    }
+    this.vineDistance = clamp(this.vineDistance + this.input.vertical * 65 * dt, 18, vine.length);
+    const grip = vinePoint(vine, this.environmentTime, this.vineDistance);
+    const next = { x: grip.x - p.facing * 12, y: grip.y + 7 };
+    const blocked = next.x < HALF_WIDTH || next.x > this.mission.width - HALF_WIDTH
+      || this.blockers().some((platform) => platform.kind === "solid" && intersects(body(next), platform));
+    if (blocked || this.vineDistance >= vine.length && this.input.vertical > 0.5) {
+      this.attachedVine = null;
+      this.vineCooldown = 0.4;
+      return false;
+    }
+    p.vx = (next.x - p.x) / dt;
+    p.vy = (next.y - p.y) / dt;
+    p.x = next.x;
+    p.y = next.y;
+    p.grounded = false;
+    this.standingPlatform = null;
+    p.swimming = Boolean(this.waterAtPlayer());
+    this.updateBreathing(dt, this.waterAtPlayer());
+    p.pose = "climb";
+    return true;
   }
 
   private updateEnemies(dt: number): void {
@@ -741,6 +830,7 @@ export class Simulation {
     if (this.player.shield) this.player.shield = false;
     else this.player.health -= 1;
     this.player.invulnerable = 1.35;
+    this.damageEvents++;
     this.sounds.push("hurt");
     if (this.player.health <= 0) this.lose("health");
   }

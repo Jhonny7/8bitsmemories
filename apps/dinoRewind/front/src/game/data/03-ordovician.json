@@ -39,7 +39,7 @@
         "w": 90,
         "h": 12,
         "kind": "oneWay",
-        "surface": "rock"
+        "surface": "flatRock"
       },
       {
         "id": "s1-p2",

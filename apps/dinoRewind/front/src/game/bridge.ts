@@ -16,6 +16,7 @@ export interface RuntimeOptions {
   onBootComplete(): void;
   onSnapshot(snapshot: GameSnapshot): void;
   onResult(result: GameResult): void;
+  onPlayerHurt?(): void;
   onReady?(): void;
   reducedMotion: boolean;
 }

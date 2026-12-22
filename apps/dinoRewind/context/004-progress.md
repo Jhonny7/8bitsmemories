@@ -185,3 +185,16 @@ Las épocas que comparten ilustración siguen compartiéndola; no se generó art
 - La escena narrada ocupa pantalla completa y presenta «Omitir» arriba a la derecha. Cada turno muestra fondo de época y no duplica a Chrono cuando habla; los retratos de la madre y el eco temporal acompañan sus sprites de escena y los guardianes usan sprites de época.
 - `voices.mp3` acompaña cada turno. «No volver a mostrar» guarda de forma local e independiente el prólogo global y la historia de cada mundo.
 - Validación: `npm run build`, comprobación de 7 líneas globales y 16 × 3 líneas en cada idioma, y `npx cap sync` en Android, iOS y web.
+
+## Entorno con sprites y vibración (22 de diciembre de 2026)
+
+- Atlas transparente de 30 sprites y catálogo de recortes; render de plantas, materiales, plataformas, roca plana, nubes, objetos, obstáculos, checkpoints y portal compartido entre juego y Maker. Las texturas de plataformas se repiten conservando extremos; las plantas mantienen proporciones. Balanceo y brillo desactivables mediante movimiento reducido.
+- Nubes que desaparecen a los 3 segundos acumulados de pisadas; lianas con posición física de péndulo, mordida, trepa y salto para soltar; huecos que recortan suelo y agua sin borrar plataformas originales ni puentes altos. Nuevos datos opcionales `vines` y `gaps` compatibles con misiones y borradores anteriores.
+- Maker con lianas, huecos y objetos adicionales, edición por píxel, controles de longitud/balanceo/periodo de lianas, y catálogo por época. Los puntos seguros no admiten huecos. Corregido el foco que volvía a seleccionar una plataforma al colocar otra pieza sobre ella.
+- La campaña muestra rocas planas y, en épocas terrestres compatibles, nubes opcionales, lianas, hongos y hierba. Los recursos nuevos están guardados en la aplicación y sus coordenadas viven en los JSON.
+- `@capacitor/haptics` añade vibración en golpes recibidos y escudo; el presenter respeta preferencias. El evento es distinto al sonido de daño de jefes. En web se usa Vibration API cuando está disponible.
+- Traducciones nuevas en los siete idiomas. Corregida la clave faltante `dialogue.characters.enemy` de los cinco idiomas que no la tenían.
+- `npm test`: 50 pruebas, 48 pasan y siguen las dos fallas de puntuación previamente documentadas (`completion awards stars...` y `cloud and local progress merge...`). Las ocho regresiones nuevas de entorno pasan.
+- `node tests/environment-browser.mjs`: pasó colocación, filtrado por época, guardado/prueba de nubes/lianas/huecos/escudo, anchura móvil, render animado, agarre y vibración web mediante doble. Capturas revisadas en `front/artifacts/environment/`.
+- Corregida una regla CSS heredada que imponía 65 px a los recortes SVG internos de la paleta y mostraba sprites vecinos en las miniaturas. El estilo se limita al SVG exterior; el smoke de Chrome cubre este caso.
+- `npm run build`: pasó. `npx cap sync`: pasó en Android, iOS y web; ambos proyectos nativos incluyen Capacitor Haptics 7.0.5 y el atlas coincide con el recurso fuente. Pendiente comprobar vibración física en Android/iOS; la API web no está disponible en todos los navegadores.

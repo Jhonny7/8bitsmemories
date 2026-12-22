@@ -5,16 +5,18 @@ export type Point = { x: number; y: number };
 export type Rect = Point & { w: number; h: number };
 export type Difficulty = "adventure" | "classic" | "expert";
 export type WorldKind = "ediacaran" | "cambrian" | "ordovician" | "silurian" | "devonian" | "carboniferous" | "permian" | "triassic" | "jurassic" | "earlyCretaceous" | "middleCretaceous" | "lateCretaceous" | "paleogene" | "neogene" | "quaternary" | "holocene";
-export type Surface = "rock" | "sand" | "wood" | "mud" | "ice" | "hot";
-export type DecorationKind = "algae" | "bush" | "tree" | "fern" | "conifer" | "reed" | "coral" | "frond";
+export type Surface = "rock" | "sand" | "wood" | "mud" | "ice" | "hot" | "flatRock";
+export type DecorationKind = "algae" | "bush" | "tree" | "fern" | "conifer" | "reed" | "coral" | "frond" | "grass" | "mushroom";
 export type Decoration = Rect & { id: string; kind: DecorationKind };
 export type Platform = Rect & {
   id: string;
-  kind: "solid" | "oneWay" | "moving" | "crumble";
+  kind: "solid" | "oneWay" | "moving" | "crumble" | "cloud";
   surface: Surface;
   motion?: { axis: "x" | "y"; distance: number; period: number; phase: number };
   delay?: number;
 };
+export type Vine = Point & { id: string; length: number; amplitude: number; period: number; phase: number };
+export type Gap = { id: string; x: number; w: number };
 export type Enemy = Point & {
   id: string;
   species: string;
@@ -75,6 +77,8 @@ export type Mission = {
   movables?: Movable[];
   breakables?: Breakable[];
   decorations?: Decoration[];
+  vines?: Vine[];
+  gaps?: Gap[];
 };
 export type WorldDefinition = {
   id: number;
@@ -95,7 +99,7 @@ export type MissionProgress = {
   core: boolean;
 };
 export type CampaignProgress = Record<string, Partial<Record<Difficulty, MissionProgress>>>;
-export type PlayerState = Point & { vx: number; vy: number; facing: -1 | 1; grounded: boolean; swimming: boolean; health: number; maxHealth: number; shield: boolean; invulnerable: number; attack: number; attackKind: "bite" | "tail"; pose: "idle" | "walk" | "run" | "jump" | "swim" | "attack" | "crouch" | "lookUp" | "hurt" | "dead" };
+export type PlayerState = Point & { vx: number; vy: number; facing: -1 | 1; grounded: boolean; swimming: boolean; health: number; maxHealth: number; shield: boolean; invulnerable: number; attack: number; attackKind: "bite" | "tail"; pose: "idle" | "walk" | "run" | "jump" | "swim" | "attack" | "climb" | "crouch" | "lookUp" | "hurt" | "dead" };
 export type EnemyState = Enemy & { alive: boolean; facing: -1 | 1; warning: boolean; originX: number; originY: number; attackCooldown: number };
 export type BossState = Point & { health: number; maxHealth: number; phase: "idle" | "warning" | "attack" | "recover" | "defeated"; facing: -1 | 1; kind: BossKind; active: boolean };
 export type GameSnapshot = {
@@ -109,6 +113,8 @@ export type GameSnapshot = {
   enemies: EnemyState[];
   boss: BossState | null;
   platforms: Platform[];
+  cloudContact: Record<string, number>;
+  attachedVine: string | null;
   collected: string[];
   activated: string[];
   broken: string[];

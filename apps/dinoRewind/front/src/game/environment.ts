@@ -1,6 +1,6 @@
-import type { DecorationKind } from "./types";
+import type { DecorationKind, Surface } from "./types";
 
-export const DECORATION_KINDS: readonly DecorationKind[] = ["algae", "bush", "tree", "fern", "conifer", "reed", "coral", "frond"];
+export const DECORATION_KINDS: readonly DecorationKind[] = ["algae", "bush", "tree", "fern", "conifer", "reed", "coral", "frond", "grass", "mushroom"];
 
 const periodPlants: readonly (readonly DecorationKind[])[] = [
   ["algae", "frond"],
@@ -22,7 +22,20 @@ const periodPlants: readonly (readonly DecorationKind[])[] = [
 ];
 
 export function decorationKindsForWorld(world: number): readonly DecorationKind[] {
-  return periodPlants[world - 1] ?? [];
+  const plants = periodPlants[world - 1] ?? [];
+  return [...plants, ...(world >= 6 ? ["mushroom" as const] : []), ...(world >= 13 ? ["grass" as const] : [])];
+}
+
+export function supportsVines(world: number): boolean {
+  return [6, 9, 10, 11, 12, 13, 14, 16].includes(world);
+}
+
+export function supportsClouds(world: number): boolean {
+  return world >= 4 && world <= 16;
+}
+
+export function surfacesForWorld(world: number): Surface[] {
+  return ["rock", "sand", "mud", "hot", "flatRock", ...(world >= 6 ? ["wood" as const] : []), ...([3, 7, 15, 16].includes(world) ? ["ice" as const] : [])];
 }
 
 export function defaultDecorationSize(kind: DecorationKind): { w: number; h: number } {
@@ -35,5 +48,7 @@ export function defaultDecorationSize(kind: DecorationKind): { w: number; h: num
     case "coral": return { w: 48, h: 36 };
     case "fern": return { w: 48, h: 36 };
     case "bush": return { w: 48, h: 24 };
+    case "grass": return { w: 24, h: 16 };
+    case "mushroom": return { w: 24, h: 24 };
   }
 }

@@ -18,3 +18,5 @@ No modificar `doctorTiempo` ni aplicaciones de referencia. Leer `../../AGENTS.md
 Estado: campaña de 16 misiones/épocas con vegetación JSON; Maker con paleta visual, cuadrícula de 24 px, arrastre, redimensionado y deshacer/rehacer; sprites completos con escalas por especie; natación por pulsaciones y respiración. Recuperación e integración verificadas en navegador, build web y Capacitor. Pendientes manuales y resultados completos en `004-progress.md`.
 
 Último ajuste: fondos con paralaje continuo y miniaturas del escenario, todos los enemigos dañan por contacto y brazadas de nado más suaves.
+
+22 de diciembre: atlas de 30 sprites de entorno/objetos compartido por Maker y juego, plataformas de roca plana y nubes de 3 segundos, lianas con mordida/trepa/balanceo, huecos editables y vibración al recibir daño. Catálogo y controles del Maker filtrados por época. Reglas y comandos en `003-frontend.md`; pruebas y pendientes físicos en `004-progress.md`.

@@ -39,7 +39,7 @@
         "w": 110,
         "h": 12,
         "kind": "oneWay",
-        "surface": "rock"
+        "surface": "flatRock"
       },
       {
         "id": "s1-p2",
@@ -1191,6 +1191,15 @@
         "w": 1085,
         "h": 30,
         "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "cloud-alternate-1",
+        "x": 410,
+        "y": 174,
+        "w": 48,
+        "h": 18,
+        "kind": "cloud",
         "surface": "rock"
       }
     ],
@@ -2429,6 +2438,25 @@
         "y": 144,
         "w": 48,
         "h": 96
+      },
+      {
+        "id": "new-mushroom-1",
+        "kind": "mushroom",
+        "x": 96,
+        "y": 216,
+        "w": 24,
+        "h": 24
+      }
+    ],
+    "vines": [
+      {
+        "id": "vine-overlook-1",
+        "x": 175,
+        "y": 65,
+        "length": 158,
+        "amplitude": 38,
+        "period": 4,
+        "phase": 0
       }
     ]
   }

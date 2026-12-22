@@ -19,7 +19,7 @@ apps/dinoRewind/
 ├── front/                    React + Vite + Phaser + Capacitor
 │   ├── src/game/             contrato, catálogo, simulación, render y runtime
 │   ├── src/models/           métricas y perfil de usuario
-│   ├── src/services/         API, almacenamiento y audio
+│   ├── src/services/         API, almacenamiento, audio y háptica
 │   ├── src/presenters/       coordinación de partida e input
 │   ├── src/views/            pantallas, HUD, menús y hojas de detalle
 │   ├── src/i18n/             textos de interfaz en 7 idiomas

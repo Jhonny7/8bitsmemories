@@ -1184,6 +1184,15 @@
         "h": 30,
         "kind": "solid",
         "surface": "sand"
+      },
+      {
+        "id": "cloud-alternate-1",
+        "x": 410,
+        "y": 174,
+        "w": 48,
+        "h": 18,
+        "kind": "cloud",
+        "surface": "rock"
       }
     ],
     "enemies": [
@@ -2518,6 +2527,14 @@
         "y": 204,
         "w": 48,
         "h": 36
+      },
+      {
+        "id": "new-mushroom-1",
+        "kind": "mushroom",
+        "x": 96,
+        "y": 216,
+        "w": 24,
+        "h": 24
       }
     ]
   }

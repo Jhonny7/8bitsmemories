@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useGame } from "../context/GameContext";
 import { enemySpeciesForWorld, MISSIONS, validateMissionCatalog } from "../game/catalog";
-import { decorationKindsForWorld } from "../game/environment";
-import type { Enemy, Mission, Platform, Point, Surface } from "../game/types";
+import { decorationKindsForWorld, surfacesForWorld, supportsClouds } from "../game/environment";
+import type { Enemy, Mission, Platform, Point, Surface, Vine } from "../game/types";
 import {
   builderBounds, builderPoint, canDeleteBuilderItem, createMissionDraft, deleteBuilderItem,
   loadMissionDrafts, minimumBuilderWidth, moveBuilderItem, placeBuilderItem, resizeBuilderItem,
@@ -29,6 +29,7 @@ export function useMakerPresenter() {
   const [future, setFuture] = useState<Mission[]>([]);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState(false);
+  const [placementError, setPlacementError] = useState(false);
 
   useEffect(() => {
     const live = game.makerDraftMission?.id === missionId ? { missionId, mission: structuredClone(game.makerDraftMission), updatedAt: Date.now() } : null;
@@ -41,6 +42,7 @@ export function useMakerPresenter() {
     setCameraX(0);
     setSaved(Boolean(stored));
     setError(false);
+    setPlacementError(false);
   }, [game.makerDraftMission, missionId]);
 
   useEffect(() => {
@@ -66,6 +68,7 @@ export function useMakerPresenter() {
   const place = (point: Point) => {
     if (!mission) return;
     const result = placeBuilderItem(mission, brush, snapBuilderPoint(point, snap));
+    setPlacementError(result.mission === mission);
     commit(result.mission);
     setSelected(result.selected);
   };
@@ -151,6 +154,7 @@ export function useMakerPresenter() {
   };
   const setPlatformKind = (kind: Platform["kind"]) => {
     if (!mission || selected?.type !== "platform") return;
+    if (kind === "cloud" && !supportsClouds(mission.world)) return;
     update({ platforms: mission.platforms.map((platform, index) => {
       if (index !== selected.index) return platform;
       const { motion: _motion, delay: _delay, ...plain } = platform;
@@ -159,15 +163,27 @@ export function useMakerPresenter() {
   };
   const setPlatformSurface = (surface: Surface) => {
     if (!mission || selected?.type !== "platform") return;
+    if (!surfacesForWorld(mission.world).includes(surface)) return;
     update({ platforms: mission.platforms.map((platform, index) => index === selected.index ? { ...platform, surface } : platform) });
+  };
+  const setVine = (change: Partial<Pick<Vine, "amplitude" | "period">>) => {
+    if (!mission || selected?.type !== "vine") return;
+    update({ vines: (mission.vines ?? []).map((vine, index) => {
+      if (index !== selected.index) return vine;
+      return {
+        ...vine,
+        amplitude: Math.max(0, Math.min(change.amplitude ?? vine.amplitude, 100, vine.length * 0.8, vine.x - 12, mission.width - vine.x - 12)),
+        period: Math.max(1, Math.min(20, change.period ?? vine.period)),
+      };
+    }) });
   };
   return {
     mission, missionId, selectMission, brush, setBrush, selected, setSelected, cameraX,
     setCameraX: (x: number) => setCameraX(Math.max(0, Math.min((mission?.width ?? 480) - 480, x))),
-    snap, setSnap, saved, error, place, move, moveExact, resize, remove, update, undo, redo,
+    snap, setSnap, saved, error, placementError, place, move, moveExact, resize, remove, update, undo, redo,
     canUndo: past.length > 0, canRedo: future.length > 0, save, exportDraft, test,
     bounds, selectedPoint, canRemove: Boolean(mission && selected && canDeleteBuilderItem(mission, selected)),
     minimumWidth: mission ? minimumBuilderWidth(mission) : 1500,
-    setEnemyKind, setEnemyProjectile, setPlatformKind, setPlatformSurface,
+    setEnemyKind, setEnemyProjectile, setPlatformKind, setPlatformSurface, setVine,
   };
 }

@@ -1,4 +1,5 @@
 import "./catalog.test";
+import "./environment.test";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { MISSIONS } from "../src/game/catalog";

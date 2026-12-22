@@ -150,7 +150,7 @@
         "w": 96,
         "h": 12,
         "kind": "oneWay",
-        "surface": "rock"
+        "surface": "flatRock"
       },
       {
         "id": "s1-p13",
@@ -1374,6 +1374,15 @@
         "h": 30,
         "kind": "solid",
         "surface": "rock"
+      },
+      {
+        "id": "cloud-alternate-1",
+        "x": 410,
+        "y": 174,
+        "w": 48,
+        "h": 18,
+        "kind": "cloud",
+        "surface": "rock"
       }
     ],
     "enemies": [
@@ -2459,6 +2468,25 @@
         "y": 120,
         "w": 72,
         "h": 120
+      },
+      {
+        "id": "new-mushroom-1",
+        "kind": "mushroom",
+        "x": 96,
+        "y": 216,
+        "w": 24,
+        "h": 24
+      }
+    ],
+    "vines": [
+      {
+        "id": "vine-overlook-1",
+        "x": 175,
+        "y": 65,
+        "length": 158,
+        "amplitude": 38,
+        "period": 4,
+        "phase": 0
       }
     ]
   }

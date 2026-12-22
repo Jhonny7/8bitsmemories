@@ -20,6 +20,7 @@ export function GameView() {
     </header>
     {state?.boss?.active && state.boss.health > 0 && <div className="boss-bar" role="meter" aria-label={t("game.boss", { name: t(`species.${state.boss.kind}`) })} aria-valuemin={0} aria-valuemax={state.boss.maxHealth} aria-valuenow={state.boss.health}><span>{t(`species.${state.boss.kind}`)}</span><div><span style={{ width: `${state.boss.health / state.boss.maxHealth * 100}%` }} /></div></div>}
     <div className="game-objective"><span />{t(game.mission.objectiveKey)}</div>
+    {state?.attachedVine && <div className="game-climb-hint" role="status">{t("game.climbHint")}</div>}
     <div className="game-meters">
       <div className="energy-meter" aria-label={t("game.energy")}><GameIcon name="bolt" /><div><span style={{ width: `${Math.max(0, Math.min(100, (state?.energy || 0) * 100))}%` }} /></div></div>
       {powers.length > 1 && <div className="power-selector" role="group" aria-label={t("game.selectPower")}><span>{t("game.power")}</span>{powers.map((power) => <button key={power} type="button" aria-pressed={currentPower === power} className={currentPower === power ? "selected" : ""} onClick={() => game.selectPower(power)}>{t(`game.powers.${power}`)}</button>)}</div>}

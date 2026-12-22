@@ -121,6 +121,22 @@ h3 {
   isolation: isolate;
 }
 
+.game-climb-hint {
+  position: fixed;
+  top: max(100px, 18svh);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 80vw;
+  padding: 8px 14px;
+  border: 1px solid #82ad83;
+  border-radius: 12px;
+  background: #102c35e8;
+  color: #f5eed8;
+  font-size: 0.8rem;
+  text-align: center;
+  pointer-events: none;
+}
+
 .canvas-host {
   position: fixed;
   inset: 0;

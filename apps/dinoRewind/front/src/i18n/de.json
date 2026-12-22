@@ -214,7 +214,9 @@
       "dash": "Sprint"
     },
     "swim": "Schwimmen",
-    "breathe": "Hole Luft!"
+    "breathe": "Hole Luft!",
+    "releaseVine": "Liane loslassen",
+    "climbHint": "Oben/unten: klettern · Sprung: loslassen"
   },
   "result": {
     "win": "Ein historischer Moment.",
@@ -271,7 +273,10 @@
       "decoration": "Natur",
       "water": "Wasser",
       "air": "Luft",
-      "hazard": "Stacheln"
+      "hazard": "Stacheln",
+      "vine": "Liane",
+      "gap": "Abgrund",
+      "collectible": "Sammelobjekt"
     },
     "toolHint": {
       "select": "Wähle ein Teil zum Bewegen oder Vergrößern.",
@@ -280,7 +285,9 @@
       "enemy": "Tippe auf die Bühne, um die ausgewählte zeittypische Art zu platzieren.",
       "water": "Tippe, um Wasser ab dieser Höhe bis zum Boden hinzuzufügen. Ziehe den Rand oder bearbeite die Maße. Tippe zum Hochschwimmen; ohne Tippen sinkst du.",
       "air": "Platziere eine Lufttasche unter Wasser, damit Chrono Sauerstoff erhält.",
-      "hazard": "Platziere eine Stachelreihe. Wähle die Länge vorher oder ziehe danach am Rand."
+      "hazard": "Platziere eine Stachelreihe. Wähle die Länge vorher oder ziehe danach am Rand.",
+      "vine": "Liane am Anker platzieren. Oben oder Beißen zum Greifen, oben/unten zum Klettern, Sprung zum Loslassen.",
+      "gap": "Schneide eine Lücke in Boden und Wasser. Start, Ziel und Kontrollpunkte müssen außerhalb bleiben."
     },
     "canvas": "Visueller Streckeneditor",
     "start": "START",
@@ -316,7 +323,8 @@
       "solid": "Fest",
       "oneWay": "Einweg",
       "moving": "Beweglich",
-      "crumble": "Zerbrechlich"
+      "crumble": "Zerbrechlich",
+      "cloud": "Zeitwolke"
     },
     "surfaces": {
       "rock": "Fels",
@@ -324,7 +332,8 @@
       "wood": "Holz",
       "mud": "Schlamm",
       "ice": "Eis",
-      "hot": "Heiß"
+      "hot": "Heiß",
+      "flatRock": "Flacher Fels"
     },
     "seconds": "Sekunden",
     "pixels": "Pixel",
@@ -383,7 +392,9 @@
       "conifer": "Nadelbaum",
       "reed": "Schilf",
       "coral": "Koralle",
-      "frond": "Wedel"
+      "frond": "Wedel",
+      "grass": "Gras",
+      "mushroom": "Leuchtpilze"
     },
     "selectionTypes": {
       "platform": "Plattform",
@@ -394,14 +405,28 @@
       "hazard": "Gefahr",
       "checkpoint": "Checkpoint",
       "start": "Start",
-      "goal": "Ziel"
-    }
+      "goal": "Ziel",
+      "vine": "Liane",
+      "gap": "Abgrund",
+      "collectible": "Sammelobjekt"
+    },
+    "cloudHint": "Die Wolke verschwindet nach insgesamt 3 Sekunden Fußkontakt. Oberhalb des Wassers platzieren.",
+    "placementBlocked": "Hier nicht möglich: Epoche, Wasser und sichere Punkte prüfen.",
+    "collectibles": {
+      "clock5": "Uhr +5 s",
+      "clock10": "Uhr +10 s",
+      "shield": "Schild",
+      "energy": "Zeitenergie"
+    },
+    "vineAmplitude": "Schwingweite",
+    "vinePeriod": "Dauer (s)"
   },
   "dialogue": {
     "characters": {
       "chrono": "Chrono",
       "family": "Chronos Mutter",
-      "anomaly": "Zeit-Echo"
+      "anomaly": "Zeit-Echo",
+      "enemy": "Wächter"
     },
     "title": "Der erste Sprung",
     "worldTitle": "Begegnung in dieser Welt",

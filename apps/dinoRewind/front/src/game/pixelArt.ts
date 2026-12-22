@@ -4,6 +4,8 @@ import { hazardActive } from "./simulation";
 import { enemyVisual, enemyFrameBounds } from "./spriteCatalog";
 import { drawEnvironmentDecoration } from "./environmentArt";
 import { backdropTiles, worldBackdropFrame } from "./backdropCatalog";
+import { drawEnvironmentSprite, platformPatches, platformSprite, type EnvironmentSprite } from "./environmentSprites";
+import { decorationOverGap, splitAtGaps, vinePoint } from "./terrain";
 
 function shade(hex: string, amount: number): string {
   const value = Number.parseInt(hex.replace("#", ""), 16);
@@ -26,6 +28,7 @@ export function dinoFrameForPose(pose: string, time: number): number {
     crouch: { row: 0, rate: 2 },
     lookUp: { row: 0, rate: 3 },
     attack: { row: 3, rate: 12 },
+    climb: { row: 3, rate: 5 },
     hurt: { row: 3, rate: 4 },
     dead: { row: 4, rate: 1 },
   };
@@ -85,6 +88,8 @@ export class PixelArt {
   private creatureSheet: HTMLImageElement | null = null;
   private enemySheets: ReadonlyMap<string, HTMLImageElement> = new Map();
   private frameBounds = new Map<string, Rect>();
+  private environmentAtlas: HTMLImageElement | null = null;
+  private reducedMotion = false;
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
@@ -96,6 +101,10 @@ export class PixelArt {
     this.background = image;
   }
 
+  setEnvironment(image: HTMLImageElement): void {
+    this.environmentAtlas = image;
+  }
+
   setSprites(hero: HTMLImageElement | null, creatures: HTMLImageElement | null, enemies: ReadonlyMap<string, HTMLImageElement> = new Map()): void {
     this.heroSheet = hero;
     this.creatureSheet = creatures;
@@ -104,6 +113,7 @@ export class PixelArt {
   }
 
   draw(mission: Mission, world: WorldDefinition, state: GameSnapshot, reducedMotion: boolean): void {
+    this.reducedMotion = reducedMotion;
     const c = this.ctx;
     const camera = Math.floor(state.cameraX);
     const t = state.elapsed;
@@ -116,9 +126,26 @@ export class PixelArt {
     c.translate(-camera, 0);
 
     for (const decoration of mission.decorations ?? []) {
+      if (decorationOverGap(mission, decoration)) continue;
       if (decoration.x + decoration.w >= camera && decoration.x <= camera + 480) {
-        drawEnvironmentDecoration(c, decoration, t, reducedMotion);
+        if (this.environmentAtlas) drawEnvironmentDecoration(c, this.environmentAtlas, decoration, t, reducedMotion);
       }
+    }
+
+    for (const gap of mission.gaps ?? []) {
+      c.fillStyle = "rgba(2, 11, 22, 0.9)";
+      c.fillRect(gap.x, mission.groundY, gap.w, 270 - mission.groundY);
+    }
+    for (const vine of mission.vines ?? []) {
+      const end = vinePoint(vine, state.environmentTime);
+      if (Math.max(vine.x, end.x) < camera - 24 || Math.min(vine.x, end.x) > camera + 504) continue;
+      c.save();
+      c.translate(vine.x, vine.y);
+      c.rotate(-Math.atan2(end.x - vine.x, end.y - vine.y));
+      for (let y = 0; y < vine.length; y += 20) {
+        this.itemSprite("vine", { x: -5, y, w: 10, h: Math.min(22, vine.length - y) }, t, reducedMotion);
+      }
+      c.restore();
     }
 
     for (const platform of state.platforms) this.platform(platform, world, state, camera);
@@ -132,6 +159,10 @@ export class PixelArt {
       }
     }
     for (const movable of state.movables) {
+      if (this.environmentAtlas) {
+        this.itemSprite("boulder", movable, t, reducedMotion);
+        continue;
+      }
       c.fillStyle = "#47595b";
       c.fillRect(movable.x, movable.y, movable.w, movable.h);
       c.fillStyle = "#b5b995";
@@ -143,6 +174,10 @@ export class PixelArt {
     }
     for (const item of mission.breakables ?? []) {
       if (state.broken.includes(item.id)) continue;
+      if (this.environmentAtlas) {
+        this.itemSprite(item.kind === "rock" ? "boulder" : "crate", item, t, reducedMotion);
+        continue;
+      }
       const x = Math.round(item.x);
       const y = Math.round(item.y);
       if (item.kind === "crate") {
@@ -164,6 +199,10 @@ export class PixelArt {
     }
     for (let index = 0; index < mission.checkpoints.length; index++) {
       const point = mission.checkpoints[index];
+      if (this.environmentAtlas) {
+        this.itemSprite("checkpoint", { x: point.x - 7, y: point.y - 18, w: 20, h: 30 }, t, reducedMotion);
+        continue;
+      }
       c.fillStyle = index < state.checkpoint ? "#90ddbc" : "#a3b0ad";
       c.fillRect(point.x - 1, point.y - 19, 2, 30);
       c.fillRect(point.x + 1, point.y - 19, 9, 6);
@@ -174,7 +213,8 @@ export class PixelArt {
       const bob = reducedMotion ? 0 : Math.round(Math.sin(t * 3 + collectible.x) * 2);
       c.save();
       c.translate(Math.round(collectible.x), Math.round(collectible.y) + bob);
-      if (collectible.kind === "fossil") this.fossil();
+      if (this.environmentAtlas) this.itemSprite(collectible.kind, { x: -8, y: -9, w: 16, h: 18 }, t, reducedMotion);
+      else if (collectible.kind === "fossil") this.fossil();
       else if (collectible.kind === "clock5" || collectible.kind === "clock10") this.clock(collectible.kind === "clock10");
       else if (collectible.kind === "shield") {
         c.fillStyle = "#6bd9f4";
@@ -190,6 +230,10 @@ export class PixelArt {
     }
     for (const item of mission.switches) {
       const active = state.activated.includes(item.id);
+      if (this.environmentAtlas) {
+        this.itemSprite("switch", item, active ? 0 : t, reducedMotion);
+        continue;
+      }
       c.fillStyle = "#142e3b";
       c.fillRect(item.x, item.y, item.w, item.h);
       c.fillStyle = active ? "#80dfb2" : "#ffbf61";
@@ -238,6 +282,11 @@ export class PixelArt {
     const p = state.player;
     if (p.invulnerable <= 0 || Math.floor(t * 15) % 2 === 0) {
       this.chrono(Math.round(p.x), Math.round(p.y), p.facing, p.pose, t, p.shield || state.powerActive > 0);
+      if (state.attachedVine) {
+        c.fillStyle = "#fff2c5";
+        c.fillRect(p.x + p.facing * 12 - 2, p.y - 8, 4, 2);
+        c.fillRect(p.x + p.facing * 12 - 1, p.y - 5, 3, 1);
+      }
     }
     this.water(mission, state.environmentTime);
     if (mission.chase && state.chaseX > camera - 80) this.chase(mission.chase.kind, state.chaseX, t);
@@ -322,50 +371,43 @@ export class PixelArt {
     }
   }
 
+  private itemSprite(key: EnvironmentSprite, bounds: Rect, time: number, reducedMotion: boolean): void {
+    if (!this.environmentAtlas) return;
+    const c = this.ctx;
+    c.save();
+    if (!reducedMotion) {
+      c.shadowColor = key === "energy" || key === "portal" ? "#bca7ff" : "#ffd887";
+      c.shadowBlur = 1.5 + Math.sin(time * 2.3 + bounds.x) * 1.2;
+    }
+    drawEnvironmentSprite(c, this.environmentAtlas, key, bounds);
+    c.restore();
+  }
+
   private platform(platform: Platform, world: WorldDefinition, state: GameSnapshot, camera: number): void {
     if (platform.x + platform.w < camera - 50 || platform.x > camera + 530) return;
     const c = this.ctx;
-    const colors = {
-      rock: world.palette.ground,
-      sand: "#c6a36d",
-      wood: "#79533c",
-      ice: "#86bcd1",
-      mud: "#70604c",
-      hot: "#863c37",
-    };
-    const color = colors[platform.surface];
-    const x = Math.floor(platform.x);
-    const y = Math.floor(platform.y);
-    c.fillStyle = shade(color, -35);
-    c.fillRect(x, y, platform.w, platform.h);
-    c.fillStyle = color;
-    c.fillRect(x, y, platform.w, Math.min(platform.h, 9));
-    c.fillStyle = platform.surface === "ice" ? "#ddf8f6" : shade(color, 38);
-    c.fillRect(x, y, platform.w, 2);
-    if (platform.kind === "crumble") {
-      c.fillStyle = "#342d37";
-      for (let dx = 12; dx < platform.w; dx += 23) {
-        c.fillRect(x + dx, y + 3, 2, platform.h - 3);
-        c.fillRect(x + dx - 3, y + 5, 4, 2);
-      }
+    if (!this.environmentAtlas) {
+      c.fillStyle = world.palette.ground;
+      c.fillRect(platform.x, platform.y, platform.w, platform.h);
+      return;
     }
-    const start = Math.max(0, Math.floor((camera - x) / 13));
-    const end = Math.min(platform.w / 13, (camera + 500 - x) / 13);
-    for (let i = start; i < end; i++) {
-      c.fillStyle = shade(color, -12 + Math.floor(seeded(i * 5 + x) * 30));
-      const dx = x + i * 13;
-      c.fillRect(dx + 2, y + 6, Math.min(8, platform.w - i * 13 - 2), 2);
-      if (platform.h > 14) c.fillRect(dx + 5, y + 16, 5, 3);
+    c.save();
+    if (platform.kind === "cloud") {
+      const remaining = Math.max(0, 1 - (state.cloudContact[platform.id] ?? 0) / 3);
+      c.globalAlpha = 0.3 + remaining * 0.7;
     }
-    if (platform.surface === "hot") {
-      c.fillStyle = "#ffa85a";
-      for (let dx = 8; dx < platform.w; dx += 27) c.fillRect(x + dx, y + 2, 5, 2);
+    for (const patch of platformPatches(platformSprite(platform), platform, { x: camera - 8, w: 496 })) {
+      const s = patch.source;
+      const d = patch.target;
+      c.drawImage(this.environmentAtlas, s.x, s.y, s.w, s.h, d.x, d.y, d.w, d.h);
     }
-    if (platform.kind === "moving") {
-      c.fillStyle = "#e5d894";
-      c.fillRect(x + 3, y + 3, 3, 3);
-      c.fillRect(x + platform.w - 6, y + 3, 3, 3);
+    if (!this.reducedMotion) {
+      const left = Math.max(platform.x, camera);
+      const right = Math.min(platform.x + platform.w, camera + 480);
+      c.fillStyle = `rgba(236, 248, 210, ${0.13 + Math.sin(state.elapsed * 2 + platform.x) * 0.08})`;
+      for (let x = left + (state.elapsed * 12 % 65); x < right - 5; x += 65) c.fillRect(x, platform.y + 1, 5, 1);
     }
+    c.restore();
   }
 
   private hazards(mission: Mission, state: GameSnapshot): void {
@@ -377,7 +419,9 @@ export class PixelArt {
       const y = hazard.kind === "falling" ? (state.environmentTime + hazard.phase) % hazard.period / hazard.period * 300 - hazard.h : hazard.y;
       c.fillStyle = hazard.kind === "gas" ? "#adc767" : hazard.kind === "geyser" ? "#a5e9f3" : hazard.kind === "lava" ? "#ff9457" : "#c4cbd1";
       if (hazard.kind === "spikes") {
-        for (let dx = 0; dx < hazard.w; dx += 10) {
+        if (this.environmentAtlas) {
+          for (let dx = 0; dx < hazard.w; dx += 18) this.itemSprite("spikes", { x: hazard.x + dx, y, w: Math.min(18, hazard.w - dx), h: hazard.h }, state.elapsed, this.reducedMotion);
+        } else for (let dx = 0; dx < hazard.w; dx += 10) {
           c.fillRect(hazard.x + dx + 4, y, 2, hazard.h);
           c.fillRect(hazard.x + dx + 2, y + hazard.h / 2, 6, hazard.h / 2);
         }
@@ -393,7 +437,7 @@ export class PixelArt {
 
   private water(mission: Mission, time: number): void {
     const c = this.ctx;
-    for (const zone of mission.waters) {
+    for (const zone of mission.waters.flatMap((water) => splitAtGaps(water, mission.gaps ?? []))) {
       const shift = mission.waterLevel ? Math.sin(time * Math.PI * 2 / mission.waterLevel.period) * mission.waterLevel.amplitude : 0;
       c.fillStyle = "rgba(52, 164, 190, 0.23)";
       c.fillRect(zone.x, zone.y + shift, zone.w, zone.h - shift);
@@ -421,6 +465,13 @@ export class PixelArt {
     const open = (!state.boss || state.boss.health <= 0) && mission.switches.every((item) => state.activated.includes(item.id));
     const x = mission.goal.x;
     const y = mission.goal.y - 12;
+    if (this.environmentAtlas) {
+      c.save();
+      if (!open) c.globalAlpha = 0.45;
+      this.itemSprite("portal", { x: x - 20, y: y - 29, w: 40, h: 58 }, state.elapsed, this.reducedMotion);
+      c.restore();
+      return;
+    }
     c.fillStyle = "#151d35";
     c.beginPath();
     c.ellipse(x, y, 18, 29, 0, 0, Math.PI * 2);

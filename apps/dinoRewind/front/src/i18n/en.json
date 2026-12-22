@@ -214,7 +214,9 @@
       "dash": "Dash"
     },
     "swim": "Swim",
-    "breathe": "Find air!"
+    "breathe": "Find air!",
+    "releaseVine": "Release vine",
+    "climbHint": "Up/down: climb · Jump: release"
   },
   "result": {
     "win": "A moment in history.",
@@ -271,7 +273,10 @@
       "decoration": "Nature",
       "water": "Water",
       "air": "Air",
-      "hazard": "Spikes"
+      "hazard": "Spikes",
+      "vine": "Vine",
+      "gap": "Gap",
+      "collectible": "Collectible"
     },
     "toolHint": {
       "select": "Select a piece to move or resize it.",
@@ -280,7 +285,9 @@
       "enemy": "Tap the stage to place the selected period-native species.",
       "water": "Tap to add water from this height to the bottom. Drag its edge or edit the dimensions. Tap Swim to rise; release to sink.",
       "air": "Place an air pocket underwater so Chrono can refill oxygen.",
-      "hazard": "Place a row of spikes. Choose its length before placing it or drag its edge afterwards."
+      "hazard": "Place a row of spikes. Choose its length before placing it or drag its edge afterwards.",
+      "vine": "Place the vine by its anchor. Up or bite to grab, up/down to climb and jump to release.",
+      "gap": "Cut a gap through the ground and water. Keep the start, goal and checkpoints outside it."
     },
     "canvas": "Visual route editor",
     "start": "START",
@@ -316,7 +323,8 @@
       "solid": "Solid",
       "oneWay": "One way",
       "moving": "Moving",
-      "crumble": "Crumbling"
+      "crumble": "Crumbling",
+      "cloud": "Temporary cloud"
     },
     "surfaces": {
       "rock": "Rock",
@@ -324,7 +332,8 @@
       "wood": "Wood",
       "mud": "Mud",
       "ice": "Ice",
-      "hot": "Hot"
+      "hot": "Hot",
+      "flatRock": "Flat rock"
     },
     "seconds": "seconds",
     "pixels": "pixels",
@@ -383,7 +392,9 @@
       "conifer": "Conifer",
       "reed": "Reeds",
       "coral": "Coral",
-      "frond": "Fronds"
+      "frond": "Fronds",
+      "grass": "Grass",
+      "mushroom": "Glowing mushrooms"
     },
     "selectionTypes": {
       "platform": "Platform",
@@ -394,8 +405,21 @@
       "hazard": "Hazard",
       "checkpoint": "Checkpoint",
       "start": "Start",
-      "goal": "Goal"
-    }
+      "goal": "Goal",
+      "vine": "Vine",
+      "gap": "Gap",
+      "collectible": "Collectible"
+    },
+    "cloudHint": "The cloud disappears after 3 seconds of accumulated foot contact. Place it above water.",
+    "placementBlocked": "Cannot place here: check the period, water and safe points.",
+    "collectibles": {
+      "clock5": "Clock +5 s",
+      "clock10": "Clock +10 s",
+      "shield": "Shield",
+      "energy": "Temporal energy"
+    },
+    "vineAmplitude": "Swing distance",
+    "vinePeriod": "Period (s)"
   },
   "dialogue": {
     "characters": {

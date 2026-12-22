@@ -12,6 +12,7 @@ import { playSound, playVoice, setAudioPreferences, stopVoice, unlockAudio } fro
 import i18n from "../i18n";
 import { campaignMetrics } from "../models/campaignMetrics";
 import { useGameInput } from "./useGameInput";
+import { vibrateOnDamage } from "../services/haptics";
 
 export function useDinoPresenter() {
   const [profile, setProfile] = useState(loadProfile);
@@ -64,6 +65,9 @@ export function useDinoPresenter() {
         setSheet("result");
         if (value.won && !makerTestRef.current) setProfile((current) => ({ ...current, progress: completeMission(current.progress, value) }));
         if (profileRef.current.preferences.vibration && navigator.vibrate) navigator.vibrate(value.won ? [70, 60, 70] : 130);
+      },
+      onPlayerHurt() {
+        if (profileRef.current.preferences.vibration) void vibrateOnDamage();
       }
     });
     return () => {

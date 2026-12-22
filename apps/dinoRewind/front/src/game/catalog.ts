@@ -16,7 +16,7 @@ import quaternary from "./data/15-quaternary.json";
 import holocene from "./data/16-holocene.json";
 import worldDefinitions from "./data/worlds.json";
 import english from "./locales/en.json";
-import { decorationKindsForWorld } from "./environment";
+import { decorationKindsForWorld, supportsClouds, supportsVines } from "./environment";
 import type {
   CampaignProgress,
   Difficulty,
@@ -38,7 +38,7 @@ const bossKinds = [
 ];
 const bossMissions = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15];
 const difficulties: Difficulty[] = ["adventure", "classic", "expert"];
-const surfaces = ["rock", "sand", "wood", "mud", "ice", "hot"];
+const surfaces = ["rock", "sand", "wood", "mud", "ice", "hot", "flatRock"];
 const nativeSpecies = [
   ["dickinsonia", "spriggina", "kimberella", "tribrachidium", "charniodiscus", "pteridinium", "rangea", "yorgia", "ikaria", "parvancorina"],
   ["anomalocaris", "hallucigenia", "opabinia", "pikaia", "wiwaxia", "marrella", "trilobite", "sidneyia", "leanchoilia", "ottoia"],
@@ -206,8 +206,13 @@ export function validateMissionCatalog(input: unknown): string[] {
     array("platforms", (entry, p) => {
       require(rectangle(entry, width), p, "invalid rectangle");
       require(typeof entry.id === "string", `${p}.id`, "required");
-      require(enumValue(entry.kind, ["solid", "oneWay", "moving", "crumble"]), `${p}.kind`, "unknown platform");
+      require(enumValue(entry.kind, ["solid", "oneWay", "moving", "crumble", ...(supportsClouds(wi) ? ["cloud"] : [])]), `${p}.kind`, "unknown or incompatible platform");
       require(enumValue(entry.surface, surfaces), `${p}.surface`, "unknown surface");
+      if (entry.kind === "cloud" && Array.isArray(value.waters)) {
+        require(!value.waters.filter(isRecord).some((water) => Number(entry.x) < Number(water.x) + Number(water.w)
+          && Number(entry.x) + Number(entry.w) > Number(water.x) && Number(entry.y) >= Number(water.y)
+          && Number(entry.y) < Number(water.y) + Number(water.h)), p, "cloud must be above water");
+      }
       if (entry.kind === "moving") {
         require(isRecord(entry.motion), `${p}.motion`, "required");
         if (isRecord(entry.motion)) {
@@ -282,6 +287,23 @@ export function validateMissionCatalog(input: unknown): string[] {
       require(typeof entry.id === "string", `${p}.id`, "required");
       require(enumValue(entry.kind, decorationKindsForWorld(wi)), `${p}.kind`, "plant incompatible with period");
       require(within(entry.w, 4, 240) && within(entry.h, 4, 240), p, "outside decoration size range");
+    }, true);
+    array("gaps", (entry, p) => {
+      require(typeof entry.id === "string", `${p}.id`, "required");
+      require(within(entry.x, 0, width) && within(entry.w, 12, width)
+        && Number(entry.x) + Number(entry.w) <= width, p, "invalid gap");
+      const safePoints = [value.playerStart, value.goal, ...checkpoints].filter(isRecord);
+      require(safePoints.every((location) => Number(location.x) + 18 < Number(entry.x)
+        || Number(location.x) - 18 > Number(entry.x) + Number(entry.w)), p, "gap overlaps a safe point");
+    }, true);
+    array("vines", (entry, p) => {
+      require(supportsVines(wi), p, "vines incompatible with period");
+      require(typeof entry.id === "string" && point(entry, width), p, "invalid vine anchor");
+      require(within(entry.length, 24, 240) && Number(entry.y) + Number(entry.length) <= 270, `${p}.length`, "invalid vine length");
+      require(within(entry.amplitude, 0, Math.min(100, Number(entry.length) * 0.8))
+        && Number(entry.x) - Number(entry.amplitude) >= 12
+        && Number(entry.x) + Number(entry.amplitude) <= width - 12, `${p}.amplitude`, "swing exceeds bounds");
+      require(within(entry.period, 1, 20) && within(entry.phase, 0, 30), p, "invalid swing timing");
     }, true);
     if (isBoss) {
       require(isRecord(value.boss), "boss", "required world guardian");

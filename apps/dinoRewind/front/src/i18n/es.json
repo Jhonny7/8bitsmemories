@@ -214,7 +214,9 @@
       "dash": "Impulso"
     },
     "swim": "Nadar",
-    "breathe": "¡Busca aire!"
+    "breathe": "¡Busca aire!",
+    "releaseVine": "Soltar liana",
+    "climbHint": "Arriba/abajo: trepar · Salto: soltar"
   },
   "result": {
     "win": "Un momento para la historia.",
@@ -271,7 +273,10 @@
       "decoration": "Naturaleza",
       "water": "Agua",
       "air": "Aire",
-      "hazard": "Espinas"
+      "hazard": "Espinas",
+      "vine": "Liana",
+      "gap": "Vacío",
+      "collectible": "Coleccionable"
     },
     "toolHint": {
       "select": "Selecciona una pieza para moverla o cambiar su largo.",
@@ -280,7 +285,9 @@
       "enemy": "Toca el escenario para colocar la especie histórica seleccionada.",
       "water": "Toca para colocar agua desde esa altura hasta el fondo. Arrastra sus extremos o edita las medidas. En el agua, pulsa Nadar para subir; sin pulsar te hundes.",
       "air": "Coloca una bolsa de aire dentro del agua para que Chrono recupere oxígeno.",
-      "hazard": "Coloca una hilera de espinas. Ajusta el largo antes de colocarla o arrastra su extremo después."
+      "hazard": "Coloca una hilera de espinas. Ajusta el largo antes de colocarla o arrastra su extremo después.",
+      "vine": "Coloca la liana desde su punto de anclaje. Arriba o mordida para agarrar, arriba/abajo para trepar y salto para soltar.",
+      "gap": "Abre un hueco en el suelo y el agua. El inicio, la meta y los checkpoints deben quedar fuera."
     },
     "canvas": "Editor visual del recorrido",
     "start": "INICIO",
@@ -316,7 +323,8 @@
       "solid": "Sólida",
       "oneWay": "De un sentido",
       "moving": "Móvil",
-      "crumble": "Desmoronable"
+      "crumble": "Desmoronable",
+      "cloud": "Nube temporal"
     },
     "surfaces": {
       "rock": "Roca",
@@ -324,7 +332,8 @@
       "wood": "Madera",
       "mud": "Barro",
       "ice": "Hielo",
-      "hot": "Caliente"
+      "hot": "Caliente",
+      "flatRock": "Roca plana"
     },
     "seconds": "segundos",
     "pixels": "píxeles",
@@ -383,7 +392,9 @@
       "conifer": "Conífera",
       "reed": "Juncos",
       "coral": "Coral",
-      "frond": "Frondas"
+      "frond": "Frondas",
+      "grass": "Hierba",
+      "mushroom": "Hongos luminosos"
     },
     "selectionTypes": {
       "platform": "Plataforma",
@@ -394,8 +405,21 @@
       "hazard": "Peligro",
       "checkpoint": "Checkpoint",
       "start": "Inicio",
-      "goal": "Meta"
-    }
+      "goal": "Meta",
+      "vine": "Liana",
+      "gap": "Vacío",
+      "collectible": "Coleccionable"
+    },
+    "cloudHint": "La nube desaparece después de acumular 3 segundos de pisadas. No se coloca bajo el agua.",
+    "placementBlocked": "No se puede colocar aquí: revisa la época, el agua y los puntos seguros.",
+    "collectibles": {
+      "clock5": "Reloj +5 s",
+      "clock10": "Reloj +10 s",
+      "shield": "Escudo",
+      "energy": "Energía temporal"
+    },
+    "vineAmplitude": "Balanceo",
+    "vinePeriod": "Periodo (s)"
   },
   "dialogue": {
     "characters": {

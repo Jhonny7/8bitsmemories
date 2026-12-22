@@ -1,15 +1,14 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { worldById } from "../game/catalog";
-import { decorationPaths } from "../game/environmentArt";
+import { EnvironmentDrawing, PlatformDrawing } from "../components/EnvironmentDrawing";
+import { decorationOverGap, splitAtGaps, terrainPlatforms } from "../game/terrain";
 import { enemyDrawBounds, enemyFrameBounds, ENEMY_FRAME_HEIGHT, ENEMY_FRAME_WIDTH, SPRITE_TILE_SIZE } from "../game/spriteCatalog";
 import type { DecorationKind, Mission, Point, Rect } from "../game/types";
 import { builderBounds, builderPoint, moveBuilderItem, resizeBuilderItem, snapBuilderPoint, snapBuilderTargetPoint, type BuilderSelection, type BuilderTool } from "../models/missionMaker";
 
 export function DecorationDrawing({ kind, bounds }: { kind: DecorationKind; bounds: Rect }) {
-  return <g transform={`translate(${bounds.x} ${bounds.y}) scale(${bounds.w / 48} ${bounds.h / 72})`}>
-    {decorationPaths(kind).map((path, index) => <path key={index} d={path.d} fill={path.fill} />)}
-  </g>;
+  return <EnvironmentDrawing sprite={kind} bounds={bounds} />;
 }
 
 export function EnemyDrawing({ worldKey, species, bounds }: { worldKey: string; species: string; bounds: Rect }) {
@@ -102,13 +101,13 @@ export function MissionBuilderCanvas({ mission, cameraX, tool, snap, selected, o
     onMove(selected, { x: point.x + delta.x * step, y: point.y + delta.y * step });
   };
   const selectedBounds = selected ? builderBounds(displayed, selected) : null;
-  const editableRect = selected && ["platform", "water", "air", "decoration", "hazard"].includes(selected.type);
+  const editableRect = selected && ["platform", "water", "air", "decoration", "hazard", "gap"].includes(selected.type);
   const targetProps = (target: BuilderSelection) => {
     const bounds = builderBounds(displayed, target);
     const visible = bounds && bounds.x + bounds.w >= cameraX && bounds.x <= cameraX + 480;
     return {
       onPointerDown: (event: PointerEvent<SVGGElement>) => begin(event, target),
-      onFocus: () => onSelect(target),
+      onFocus: () => { if (tool === "select") onSelect(target); },
       role: "button",
       tabIndex: visible ? 0 : -1,
       "aria-label": `${t(`maker.selectionTypes.${target.type}`)} ${target.index + 1}`,
@@ -123,20 +122,26 @@ export function MissionBuilderCanvas({ mission, cameraX, tool, snap, selected, o
       <pattern id="maker-grid-pattern" width={SPRITE_TILE_SIZE} height={SPRITE_TILE_SIZE} patternUnits="userSpaceOnUse"><path d={`M ${SPRITE_TILE_SIZE} 0 H 0 V ${SPRITE_TILE_SIZE}`} fill="none" stroke="#ffffff" strokeOpacity="0.18" strokeWidth="0.5" /></pattern>
     </defs>
     <rect x={cameraX} width="480" height="270" fill={palette.sky} />
-    <rect x={cameraX} y={displayed.groundY} width="480" height={270 - displayed.groundY} fill={palette.ground} />
-    {displayed.waters.map((water, index) => <g key={`water-${index}`} {...targetProps({ type: "water", index })}><rect x={water.x} y={water.y} width={water.w} height={water.h} fill={palette.water} fillOpacity="0.6" stroke="#72e5ec" strokeWidth="0.7" /></g>)}
+    {displayed.waters.map((water, index) => <g key={`water-${index}`} {...targetProps({ type: "water", index })}>{splitAtGaps(water, displayed.gaps ?? []).map((piece, i) => <rect key={i} x={piece.x} y={piece.y} width={piece.w} height={piece.h} fill={palette.water} fillOpacity="0.6" stroke="#72e5ec" strokeWidth="0.7" />)}</g>)}
     {displayed.airPockets.map((air, index) => <g key={`air-${index}`} {...targetProps({ type: "air", index })}><rect x={air.x} y={air.y} width={air.w} height={air.h} rx="10" fill="#e6ffff" fillOpacity="0.24" stroke="#d0fffa" strokeDasharray="3 2" /><text x={air.x + 4} y={air.y + 10}>{t("maker.airShort")}</text></g>)}
-    {(displayed.decorations ?? []).map((item, index) => <g key={item.id} {...targetProps({ type: "decoration", index })}><DecorationDrawing kind={item.kind} bounds={item} /></g>)}
+    {(displayed.decorations ?? []).map((item, index) => <g key={item.id} opacity={decorationOverGap(displayed, item) ? 0.2 : 1} {...targetProps({ type: "decoration", index })}><DecorationDrawing kind={item.kind} bounds={item} /></g>)}
+    {(displayed.gaps ?? []).map((item, index) => <g key={item.id} {...targetProps({ type: "gap", index })}><rect x={item.x} y={displayed.groundY} width={item.w} height={270 - displayed.groundY} fill="#030d1c" stroke="#e2ad83" strokeDasharray="4 3" /><text x={item.x + item.w / 2} y={displayed.groundY + 18} textAnchor="middle">{t("maker.tool.gap")}</text></g>)}
+    {(displayed.vines ?? []).map((item, index) => <g key={item.id} {...targetProps({ type: "vine", index })}>
+      <path d={`M ${item.x - item.amplitude} ${item.y + item.length} Q ${item.x} ${item.y + item.length + 12} ${item.x + item.amplitude} ${item.y + item.length}`} fill="none" stroke="#d4eaa4" strokeDasharray="3 3" />
+      <rect x={item.x - 8} y={item.y} width="16" height={item.length} fill="transparent" />
+      {Array.from({ length: Math.ceil(item.length / 20) }, (_, i) => <EnvironmentDrawing key={i} sprite="vine" bounds={{ x: item.x - 5, y: item.y + i * 20, w: 10, h: Math.min(22, item.length - i * 20) }} />)}
+    </g>)}
     {displayed.platforms.map((platform, index) => <g key={platform.id} {...targetProps({ type: "platform", index })}>
-      <rect x={platform.x} y={platform.y} width={platform.w} height={platform.h} fill={platform.surface === "ice" ? "#9bd6e4" : platform.surface === "wood" ? "#92613f" : palette.ground} stroke="#ded7ac" strokeWidth="0.5" strokeDasharray={platform.kind === "oneWay" ? "5 3" : undefined} />
-      <rect x={platform.x} y={platform.y} width={platform.w} height="3" fill={platform.surface === "wood" ? "#d7a368" : palette.accent} />
+      {terrainPlatforms(displayed, [platform]).map((piece, i) => <PlatformDrawing key={i} platform={piece} visible={{ x: cameraX, w: 480 }} />)}
       {platform.kind === "moving" && <path d={`M ${platform.x + 4} ${platform.y - 5} h 20 m -4 -3 l 4 3 l -4 3`} fill="none" stroke="#fff1b9" />}
       {platform.kind === "crumble" && <path d={`M ${platform.x + 10} ${platform.y} l -4 5 l 5 4 l -3 3`} fill="none" stroke="#3a2b20" />}
     </g>)}
-    {displayed.hazards.map((hazard, index) => <g key={hazard.id} {...targetProps({ type: "hazard", index })}><rect x={hazard.x} y={hazard.y} width={hazard.w} height={hazard.h} fill="#7c3733" fillOpacity="0.4" />{Array.from({ length: Math.ceil(hazard.w / 8) }, (_, item) => <path key={item} d={`M ${hazard.x + item * 8} ${hazard.y + hazard.h} l 4 ${-hazard.h} l 4 ${hazard.h} z`} fill="#ead8a7" />)}</g>)}
+    {displayed.hazards.map((hazard, index) => <g key={hazard.id} {...targetProps({ type: "hazard", index })}>{hazard.kind === "spikes"
+      ? Array.from({ length: Math.ceil(hazard.w / 18) }, (_, i) => <EnvironmentDrawing key={i} sprite="spikes" bounds={{ x: hazard.x + i * 18, y: hazard.y, w: Math.min(18, hazard.w - i * 18), h: hazard.h }} />)
+      : <rect x={hazard.x} y={hazard.y} width={hazard.w} height={hazard.h} fill="#d87853" fillOpacity="0.65" />}</g>)}
     {displayed.enemies.map((enemy, index) => <g key={enemy.id} {...targetProps({ type: "enemy", index })}><EnemyDrawing species={enemy.species} worldKey={mission.worldKey} bounds={enemyDrawBounds(enemy)} /></g>)}
-    {displayed.checkpoints.map((point, index) => <g key={`checkpoint-${index}`} {...targetProps({ type: "checkpoint", index })}><rect x={point.x - 8} y={point.y - 28} width="26" height="30" fill="transparent" /><path d={`M ${point.x} ${point.y} v -26 l 16 5 l -16 5`} fill="#f3c470" stroke="#f8e8a6" strokeWidth="2" /></g>)}
-    {displayed.collectibles.map((item) => <circle key={item.id} cx={item.x} cy={item.y} r="3" fill="#f0d779" pointerEvents="none" />)}
+    {displayed.checkpoints.map((point, index) => <g key={`checkpoint-${index}`} {...targetProps({ type: "checkpoint", index })}><rect x={point.x - 8} y={point.y - 28} width="26" height="30" fill="transparent" /><EnvironmentDrawing sprite="checkpoint" bounds={{ x: point.x - 7, y: point.y - 18, w: 20, h: 30 }} /></g>)}
+    {displayed.collectibles.map((item, index) => <g key={item.id} {...targetProps({ type: "collectible", index })}><EnvironmentDrawing sprite={item.kind} bounds={{ x: item.x - 8, y: item.y - 9, w: 16, h: 18 }} /></g>)}
     {[{ type: "start", point: displayed.playerStart }, { type: "goal", point: displayed.goal }].map(({ type, point }) => <g key={type} {...targetProps({ type: type as "start" | "goal", index: 0 })}><circle cx={point.x} cy={point.y} r="9" fill={type === "start" ? "#6be4b1" : "#c4a4fb"} /><text x={point.x} y={point.y - 14} textAnchor="middle">{t(`maker.${type}`)}</text></g>)}
     {snap && <rect x={cameraX} width="480" height="270" fill="url(#maker-grid-pattern)" pointerEvents="none" />}
     {selectedBounds && <g><rect x={selectedBounds.x - 2} y={selectedBounds.y - 2} width={selectedBounds.w + 4} height={selectedBounds.h + 4} fill="none" stroke="#ffe48e" strokeWidth="1" pointerEvents="none" />{editableRect && selected && <rect role="button" tabIndex={0} aria-label={t("maker.resizeHandle")} x={selectedBounds.x + selectedBounds.w - 5} y={selectedBounds.y + selectedBounds.h / 2 - 6} width="12" height="12" rx="2" fill="#ffe48e" stroke="#23383c" className="maker-resize" onPointerDown={(event) => begin(event, selected, true)} onKeyDown={(event) => {

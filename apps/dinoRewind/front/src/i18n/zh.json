@@ -214,7 +214,9 @@
       "dash": "冲刺"
     },
     "swim": "游泳",
-    "breathe": "快去换气！"
+    "breathe": "快去换气！",
+    "releaseVine": "松开藤蔓",
+    "climbHint": "上下：攀爬 · 跳跃：松开"
   },
   "result": {
     "win": "历史性的一刻。",
@@ -271,7 +273,10 @@
       "decoration": "自然",
       "water": "水",
       "air": "空气",
-      "hazard": "尖刺"
+      "hazard": "尖刺",
+      "vine": "藤蔓",
+      "gap": "深坑",
+      "collectible": "收集物"
     },
     "toolHint": {
       "select": "选择要移动或调整长度的部件。",
@@ -280,7 +285,9 @@
       "enemy": "点击场景以放置所选时代的物种。",
       "water": "点击后从该高度到水底添加水域。拖动边缘或编辑尺寸。点击游泳上浮，松开下沉。",
       "air": "在水中放置空气区，让克洛诺恢复氧气。",
-      "hazard": "放置一排尖刺。放置前选择长度，或放置后拖动边缘。"
+      "hazard": "放置一排尖刺。放置前选择长度，或放置后拖动边缘。",
+      "vine": "放置藤蔓的锚点。按上或咬住以抓取，上下攀爬，跳跃松开。",
+      "gap": "在地面和水域中开出空隙。避开起点、终点和检查点。"
     },
     "canvas": "路线可视化编辑器",
     "start": "起点",
@@ -316,7 +323,8 @@
       "solid": "固定",
       "oneWay": "单向",
       "moving": "移动",
-      "crumble": "易碎"
+      "crumble": "易碎",
+      "cloud": "限时云朵"
     },
     "surfaces": {
       "rock": "岩石",
@@ -324,7 +332,8 @@
       "wood": "木头",
       "mud": "泥地",
       "ice": "冰面",
-      "hot": "灼热"
+      "hot": "灼热",
+      "flatRock": "平坦岩石"
     },
     "seconds": "秒",
     "pixels": "像素",
@@ -383,7 +392,9 @@
       "conifer": "针叶树",
       "reed": "芦苇",
       "coral": "珊瑚",
-      "frond": "叶状体"
+      "frond": "叶状体",
+      "grass": "草丛",
+      "mushroom": "发光蘑菇"
     },
     "selectionTypes": {
       "platform": "平台",
@@ -394,14 +405,28 @@
       "hazard": "危险物",
       "checkpoint": "检查点",
       "start": "起点",
-      "goal": "终点"
-    }
+      "goal": "终点",
+      "vine": "藤蔓",
+      "gap": "深坑",
+      "collectible": "收集物"
+    },
+    "cloudHint": "云朵在累计踩踏3秒后消失。请放在水面上方。",
+    "placementBlocked": "此处无法放置：请检查时代、水域和安全点。",
+    "collectibles": {
+      "clock5": "时钟 +5秒",
+      "clock10": "时钟 +10秒",
+      "shield": "护盾",
+      "energy": "时间能量"
+    },
+    "vineAmplitude": "摆动幅度",
+    "vinePeriod": "周期（秒）"
   },
   "dialogue": {
     "characters": {
       "chrono": "Chrono",
       "family": "Chrono的母亲",
-      "anomaly": "时间回声"
+      "anomaly": "时间回声",
+      "enemy": "守卫"
     },
     "title": "第一次跃迁",
     "worldTitle": "这个世界的遭遇",

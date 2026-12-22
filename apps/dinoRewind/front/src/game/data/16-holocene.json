@@ -1218,6 +1218,15 @@
         "h": 12,
         "kind": "oneWay",
         "surface": "wood"
+      },
+      {
+        "id": "cloud-alternate-1",
+        "x": 410,
+        "y": 174,
+        "w": 48,
+        "h": 18,
+        "kind": "cloud",
+        "surface": "rock"
       }
     ],
     "enemies": [
@@ -2463,6 +2472,33 @@
         "y": 204,
         "w": 48,
         "h": 36
+      },
+      {
+        "id": "new-mushroom-1",
+        "kind": "mushroom",
+        "x": 96,
+        "y": 216,
+        "w": 24,
+        "h": 24
+      },
+      {
+        "id": "new-grass-1",
+        "kind": "grass",
+        "x": 124,
+        "y": 224,
+        "w": 24,
+        "h": 16
+      }
+    ],
+    "vines": [
+      {
+        "id": "vine-overlook-1",
+        "x": 175,
+        "y": 65,
+        "length": 158,
+        "amplitude": 38,
+        "period": 4,
+        "phase": 0
       }
     ]
   }

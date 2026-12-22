@@ -441,6 +441,12 @@ server {
         default_type application/json;
     }
 
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/html/ar-sa.com.mx;
+        default_type text/plain;
+        try_files $uri =404;
+    }
+
     location / {
         # Landing Angular compilada. Las rutas legacy conservan el root del servidor.
         root /var/www/html/ar-sa.com.mx/arsa-site/dist/arsa-landing/browser;
@@ -1578,6 +1584,12 @@ server {
     location = /.well-known/assetlinks.json {
         alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/cardsStudio/backend/public/.well-known/assetlinks.json;
         default_type application/json;
+    }
+
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/html/ar-sa.com.mx;
+        default_type text/plain;
+        try_files $uri =404;
     }
 
     location / {

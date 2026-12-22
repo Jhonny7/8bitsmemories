@@ -187,7 +187,7 @@
     overflow-wrap: anywhere;
   }
 
-  .maker-asset svg {
+  .maker-asset > svg {
     display: block;
     width: 100%;
     height: 65px;
@@ -327,6 +327,27 @@
 
   .maker-mission-settings[open] summary {
     margin-bottom: 12px;
+  }
+}
+
+.maker-asset > svg {
+  image-rendering: pixelated;
+  animation: maker-sprite-glow 3.8s ease-in-out infinite alternate;
+}
+
+@keyframes maker-sprite-glow {
+  from {
+    filter: drop-shadow(0 0 1px #b9d89422);
+  }
+
+  to {
+    filter: drop-shadow(0 0 4px #b9d89477);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maker-asset > svg {
+    animation: none;
   }
 }
 
