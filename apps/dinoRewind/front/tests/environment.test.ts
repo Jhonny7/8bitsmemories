@@ -145,6 +145,23 @@ test("Maker gaps preserve safe points and support move, resize and delete withou
   assert.equal(moveBuilderItem(result.mission, { type: "start", index: 0 }, { x: 260, y: 228 }), result.mission);
 });
 
+test("Maker water can move above the stage and submerge the player without a surface to breathe", () => {
+  const mission = fixture({ waters: [{ x: 0, y: 60, w: 1000, h: 210, currentX: 0, currentY: 0 }] });
+  const submerged = moveBuilderItem(mission, { type: "water", index: 0 }, { x: 0, y: -30 });
+  assert.equal(submerged.waters[0].y, -30);
+  assert.equal(submerged.waters[0].h, 300);
+  assert.equal(submerged.waters[0].y + submerged.waters[0].h, 270);
+
+  const simulation = new Simulation(submerged);
+  frames(simulation, 1);
+  assert.equal(simulation.player.swimming, true);
+  assert.ok(simulation.oxygen < 12);
+
+  const missions = structuredClone(MISSIONS);
+  missions[0].waters = [{ x: 0, y: -30, w: missions[0].width, h: 300, currentX: 0, currentY: 0 }];
+  assert.ok(!validateMissionCatalog(missions).some((issue) => issue.includes("waters")));
+});
+
 test("Maker and imported catalogs reject vines, clouds and plants in incompatible periods", () => {
   assert.equal(supportsVines(1), false);
   assert.equal(supportsVines(9), true);

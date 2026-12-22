@@ -137,10 +137,10 @@ export function MakerView() {
             <div className="maker-inspector-heading"><h3>{selectedEnemy ? t(`species.${selectedEnemy.species}`) : t(`maker.selectionTypes.${selected.type}`)}</h3><button type="button" onClick={() => brushChange({ tool: "select" })}><GameIcon name="open_with" />{t("maker.tool.select")}</button><button type="button" disabled={!editor.canRemove} onClick={editor.remove}><GameIcon name="delete_outline" />{t("maker.delete")}</button></div>
             <div className="maker-inspector-fields">
               <MakerNumberField label={t("maker.x")} value={Math.round(selectedPoint.x)} min={0} max={mission.width} onChange={(x) => editor.moveExact(selected, { ...selectedPoint, x })} />
-              {selected.type !== "gap" && <MakerNumberField label={t("maker.y")} value={Math.round(selectedPoint.y)} min={0} max={270} onChange={(y) => editor.moveExact(selected, { ...selectedPoint, y })} />}
+              {selected.type !== "gap" && <MakerNumberField label={t("maker.y")} value={Math.round(selectedPoint.y)} min={selected.type === "water" ? -270 : 0} max={270} onChange={(y) => editor.moveExact(selected, { ...selectedPoint, y })} />}
               {canResize && <>
                 {selected.type !== "vine" && <MakerNumberField label={t("maker.lengthPixels")} value={bounds.w} min={selected.type === "platform" ? 24 : 12} max={mission.width - bounds.x} onChange={(length) => editor.resize(selected, length, bounds.h)} />}
-                {selected.type !== "gap" && <MakerNumberField label={t("maker.height")} value={bounds.h} min={selectedVine ? Math.ceil(Math.max(24, selectedVine.amplitude / 0.8)) : 8} max={270 - bounds.y} onChange={(height) => editor.resize(selected, bounds.w, height)} />}
+                {selected.type !== "gap" && <MakerNumberField label={t("maker.height")} value={bounds.h} min={selected.type === "water" ? 1 : selectedVine ? Math.ceil(Math.max(24, selectedVine.amplitude / 0.8)) : 8} max={(selected.type === "water" ? 300 : 270) - bounds.y} onChange={(height) => editor.resize(selected, bounds.w, height)} />}
               </>}
             </div>
             {selectedVine && <div className="maker-inspector-fields">

@@ -95,6 +95,13 @@ function rectangle(value: unknown, width: number): value is DataRecord {
     && Number(value.y) + Number(value.h) <= 300;
 }
 
+function waterRectangle(value: unknown, width: number): value is DataRecord {
+  return isRecord(value) && within(value.x, 0, width) && within(value.y, -270, 270)
+    && within(value.w, 1, width) && within(value.h, 1, 570)
+    && Number(value.x) + Number(value.w) <= width
+    && Number(value.y) + Number(value.h) <= 300;
+}
+
 function strings(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((entry) => typeof entry === "string")
     && new Set(value).size === value.length;
@@ -245,7 +252,7 @@ export function validateMissionCatalog(input: unknown): string[] {
       require(within(entry.period, 0.5, 30) && within(entry.phase, 0, 30), p, "invalid hazard timing");
     });
     array("waters", (entry, p) => {
-      require(rectangle(entry, width), p, "invalid rectangle");
+      require(waterRectangle(entry, width), p, "invalid rectangle");
       require(within(entry.currentX, -65, 65) && within(entry.currentY, -65, 65), p, "current overwhelms swimming");
     });
     array("airPockets", (entry, p) => require(rectangle(entry, width), p, "invalid rectangle"));

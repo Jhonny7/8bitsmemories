@@ -198,3 +198,9 @@ Las épocas que comparten ilustración siguen compartiéndola; no se generó art
 - `node tests/environment-browser.mjs`: pasó colocación, filtrado por época, guardado/prueba de nubes/lianas/huecos/escudo, anchura móvil, render animado, agarre y vibración web mediante doble. Capturas revisadas en `front/artifacts/environment/`.
 - Corregida una regla CSS heredada que imponía 65 px a los recortes SVG internos de la paleta y mostraba sprites vecinos en las miniaturas. El estilo se limita al SVG exterior; el smoke de Chrome cubre este caso.
 - `npm run build`: pasó. `npx cap sync`: pasó en Android, iOS y web; ambos proyectos nativos incluyen Capacitor Haptics 7.0.5 y el atlas coincide con el recurso fuente. Pendiente comprobar vibración física en Android/iOS; la API web no está disponible en todos los navegadores.
+# Agua por encima del escenario (22 de diciembre de 2026)
+
+- El campo Y del agua en Maker admite valores desde -270 px. Al mover el agua mantiene el borde inferior y aumenta su alto; esto permite cubrir la superficie desde fuera de pantalla y dejar al personaje siempre sumergido.
+- El catálogo valida rectángulos de agua por separado: admite Y negativo y mayor altura dentro de límites, sin ampliar el rango de las demás piezas.
+- Prueba focal cubre movimiento, borde inferior, validación de misión y reducción normal de oxígeno bajo el agua.
+

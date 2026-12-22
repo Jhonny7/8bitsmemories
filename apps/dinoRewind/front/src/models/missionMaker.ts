@@ -167,9 +167,24 @@ export function moveBuilderItem(mission: Mission, selected: BuilderSelection, po
     if (!location || !outsideGaps(mission, location)) return mission;
     return { ...mission, checkpoints: mission.checkpoints.map((item, itemIndex) => itemIndex === index ? location : item) };
   }
+  if (selected.type === "water") {
+    return {
+      ...mission,
+      waters: mission.waters.map((item, itemIndex) => {
+        if (itemIndex !== index) return item;
+        const bottom = item.y + item.h;
+        const y = clamp(point.y, -270, Math.min(270, bottom - 1));
+        return {
+          ...item,
+          x: clamp(point.x, 0, mission.width - item.w),
+          y,
+          h: bottom - y,
+        };
+      }),
+    };
+  }
   const move = <T extends Rect>(items: T[]): T[] => items.map((item, itemIndex) => itemIndex === index ? { ...item, x: clamp(point.x, 0, mission.width - item.w), y: clamp(point.y, 0, 270 - item.h) } : item);
   if (selected.type === "platform") return { ...mission, platforms: move(mission.platforms) };
-  if (selected.type === "water") return { ...mission, waters: move(mission.waters) };
   if (selected.type === "air") return { ...mission, airPockets: move(mission.airPockets) };
   if (selected.type === "hazard") return { ...mission, hazards: move(mission.hazards) };
   return { ...mission, decorations: move(mission.decorations ?? []) };
@@ -187,7 +202,14 @@ export function resizeBuilderItem(mission: Mission, selected: BuilderSelection, 
   if (selected.type === "vine") return { ...mission, vines: (mission.vines ?? []).map((item, i) => i === selected.index ? { ...item, length: clamp(height, Math.max(24, item.amplitude / 0.8), Math.min(240, 270 - item.y)) } : item) };
   const resize = <T extends Rect>(items: T[]): T[] => items.map((item, index) => index === selected.index ? { ...item, w: clamp(width, selected.type === "platform" ? 24 : 12, mission.width - item.x), h: clamp(height, 8, 270 - item.y) } : item);
   if (selected.type === "platform") return { ...mission, platforms: resize(mission.platforms) };
-  if (selected.type === "water") return { ...mission, waters: resize(mission.waters) };
+  if (selected.type === "water") {
+    return {
+      ...mission,
+      waters: mission.waters.map((item, index) => index === selected.index
+        ? { ...item, w: clamp(width, 12, mission.width - item.x), h: clamp(height, 1, 300 - item.y) }
+        : item),
+    };
+  }
   if (selected.type === "air") return { ...mission, airPockets: resize(mission.airPockets) };
   if (selected.type === "hazard") return { ...mission, hazards: resize(mission.hazards) };
   if (selected.type === "decoration") return { ...mission, decorations: resize(mission.decorations ?? []) };
