@@ -75,7 +75,7 @@ function MakerNumberField({
 const basePlatformKinds: Platform["kind"][] = ["solid", "oneWay", "moving", "crumble"];
 const enemyKinds: Enemy["kind"][] = ["walker", "swimmer", "flyer", "charger", "jumper", "ambusher"];
 const tools: { tool: BuilderTool; icon: string }[] = [
-  { tool: "select", icon: "touch_app" }, { tool: "enemy", icon: "pets" }, { tool: "platform", icon: "view_agenda" },
+  { tool: "select", icon: "touch_app" }, { tool: "enemy", icon: "pets" }, { tool: "charge", icon: "bolt" }, { tool: "platform", icon: "view_agenda" },
   { tool: "decoration", icon: "forest" }, { tool: "water", icon: "water" }, { tool: "air", icon: "bubble_chart" },
   { tool: "hazard", icon: "warning_amber" }, { tool: "checkpoint", icon: "flag" },
   { tool: "gap", icon: "border_clear" }, { tool: "vine", icon: "gesture" }, { tool: "collectible", icon: "auto_awesome" },
@@ -103,14 +103,18 @@ export function MakerView() {
     <div className="maker-workbench">
       <aside className="maker-palette" aria-label={t("maker.palette")}>
         <div className="maker-palette-tabs" role="group" aria-label={t("maker.tools")}>
-          {tools.filter(({ tool }) => tool !== "vine" || supportsVines(mission.world)).map(({ tool, icon }) => <button type="button" key={tool} className={brush.tool === tool ? "selected" : ""} aria-pressed={brush.tool === tool} onClick={() => brushChange({ tool })}><GameIcon name={icon} />{t(`maker.tool.${tool}`)}</button>)}
+          {tools.filter(({ tool }) => tool !== "vine" || supportsVines(mission.world)).map(({ tool, icon }) => <button type="button" key={tool} className={brush.tool === tool ? "selected" : ""} aria-pressed={brush.tool === tool} onClick={() => brushChange({ tool, ...(tool === "charge" ? { enemyKind: "charger" as const } : {}) })}><GameIcon name={icon} />{t(`maker.tool.${tool}`)}</button>)}
         </div>
-        {brush.tool === "enemy" && <div className="maker-palette-content">
+        {(brush.tool === "enemy" || brush.tool === "charge") && <div className="maker-palette-content">
           <h3>{t("maker.enemies")}</h3>
           <div className="maker-asset-grid">{enemySpeciesForWorld(mission.world).map((species) => <button type="button" key={species} className={`maker-asset ${brush.enemySpecies === species ? "selected" : ""}`} aria-pressed={brush.enemySpecies === species} onClick={() => brushChange({ enemySpecies: species })}>
             <svg viewBox="0 0 112 72" aria-hidden="true"><EnemyDrawing worldKey={mission.worldKey} species={species} bounds={{ x: 2, y: 2, w: 108, h: 68 }} /></svg><span>{t(`species.${species}`)}</span><small>{t("maker.tilesHigh", { count: enemyVisual(species).tilesHigh })}</small>
           </button>)}</div>
-          <label>{t("maker.enemyBehavior")}<select value={brush.enemyKind} onChange={(event) => brushChange({ enemyKind: event.target.value as Enemy["kind"] })}>{enemyKinds.map((kind) => <option key={kind} value={kind}>{t(`maker.enemyKinds.${kind}`)}</option>)}</select></label>
+          {brush.tool === "enemy" && <label>{t("maker.enemyBehavior")}<select value={brush.enemyKind} onChange={(event) => brushChange({ enemyKind: event.target.value as Enemy["kind"] })}>{enemyKinds.map((kind) => <option key={kind} value={kind}>{t(`maker.enemyKinds.${kind}`)}</option>)}</select></label>}
+          {(brush.tool === "charge" || brush.enemyKind === "charger") && <>
+            <label>{t("maker.chargeDirection")}<select value={brush.chargeDirection} onChange={(event) => brushChange({ chargeDirection: Number(event.target.value) as -1 | 1 })}><option value={-1}>{t("maker.directions.left")}</option><option value={1}>{t("maker.directions.right")}</option></select></label>
+            <p>{t("maker.chargerGroupHint")}</p>
+          </>}
           <label>{t("maker.enemyProjectile")}<select value={brush.projectile} onChange={(event) => brushChange({ projectile: event.target.value as typeof brush.projectile })}>{(["", "branch", "bubble", "fossil"] as const).map((value) => <option key={value} value={value}>{t(`maker.projectiles.${value || "none"}`)}</option>)}</select></label>
         </div>}
         {brush.tool === "platform" && <div className="maker-palette-content">
@@ -123,7 +127,7 @@ export function MakerView() {
         {brush.tool === "collectible" && <div className="maker-palette-content"><div className="maker-asset-grid">{(["clock5", "clock10", "shield", "energy"] as const).map((kind) => <button type="button" key={kind} className={`maker-asset ${(brush.collectibleKind ?? "clock5") === kind ? "selected" : ""}`} aria-pressed={(brush.collectibleKind ?? "clock5") === kind} onClick={() => brushChange({ collectibleKind: kind })}><svg viewBox="0 0 48 48" aria-hidden="true"><EnvironmentDrawing sprite={kind} bounds={{ x: 6, y: 6, w: 36, h: 36 }} /></svg><span>{t(`maker.collectibles.${kind}`)}</span></button>)}</div></div>}
         {brush.tool === "decoration" && <div className="maker-palette-content"><h3>{t("maker.nature")}</h3><div className="maker-asset-grid">{decorationKindsForWorld(mission.world).map((kind) => <button key={kind} type="button" className={`maker-asset ${brush.decorationKind === kind ? "selected" : ""}`} aria-pressed={brush.decorationKind === kind} onClick={() => brushChange({ decorationKind: kind })}><svg viewBox="0 0 48 72" aria-hidden="true"><DecorationDrawing kind={kind} bounds={{ x: 0, y: 0, w: 48, h: 72 }} /></svg><span>{t(`maker.decorations.${kind}`)}</span></button>)}</div><p>{t("maker.natureHint")}</p></div>}
         {["platform", "water", "air", "hazard", "gap", "vine"].includes(brush.tool) && <div className="maker-brush-length"><label htmlFor="maker-brush-length">{t("maker.lengthTiles", { count: brush.widthTiles })}<input id="maker-brush-length" type="range" min="1" max="20" step="1" value={brush.widthTiles} onChange={(event) => brushChange({ widthTiles: Number(event.target.value) })} /></label><div className="maker-size-presets">{[2, 4, 8, 12].map((size) => <button type="button" key={size} aria-pressed={brush.widthTiles === size} onClick={() => brushChange({ widthTiles: size })}>{t("maker.tiles", { count: size })}</button>)}</div></div>}
-        {["select", "water", "air", "hazard", "checkpoint", "gap", "vine"].includes(brush.tool) && <p className="maker-palette-hint">{t(`maker.toolHint.${brush.tool}`)}</p>}
+        {["select", "water", "air", "hazard", "checkpoint", "gap", "vine", "charge"].includes(brush.tool) && <p className="maker-palette-hint">{t(`maker.toolHint.${brush.tool}`)}</p>}
       </aside>
       <div className="maker-stage-column">
         <div className="maker-editor">
@@ -147,7 +151,7 @@ export function MakerView() {
               <MakerNumberField label={t("maker.vineAmplitude")} value={selectedVine.amplitude} min={0} max={Math.floor(Math.min(100, selectedVine.length * 0.8, selectedVine.x - 12, mission.width - selectedVine.x - 12))} onChange={(amplitude) => editor.setVine({ amplitude })} />
               <MakerNumberField label={t("maker.vinePeriod")} value={selectedVine.period} min={1} max={20} onChange={(period) => editor.setVine({ period })} />
             </div>}
-            {selectedEnemy && <div className="maker-inspector-fields"><label>{t("maker.enemyBehavior")}<select value={selectedEnemy.kind} onChange={(event) => editor.setEnemyKind(event.target.value as Enemy["kind"])}>{enemyKinds.map((kind) => <option key={kind} value={kind}>{t(`maker.enemyKinds.${kind}`)}</option>)}</select></label><label>{t("maker.enemyProjectile")}<select value={selectedEnemy.attack?.projectile ?? ""} onChange={(event) => editor.setEnemyProjectile(event.target.value as typeof brush.projectile)}>{(["", "branch", "bubble", "fossil"] as const).map((value) => <option key={value} value={value}>{t(`maker.projectiles.${value || "none"}`)}</option>)}</select></label></div>}
+            {selectedEnemy && <div className="maker-inspector-fields"><label>{t("maker.enemyBehavior")}<select value={selectedEnemy.kind} onChange={(event) => editor.setEnemyKind(event.target.value as Enemy["kind"])}>{enemyKinds.map((kind) => <option key={kind} value={kind}>{t(`maker.enemyKinds.${kind}`)}</option>)}</select></label><label>{t("maker.enemyProjectile")}<select value={selectedEnemy.attack?.projectile ?? ""} onChange={(event) => editor.setEnemyProjectile(event.target.value as typeof brush.projectile)}>{(["", "branch", "bubble", "fossil"] as const).map((value) => <option key={value} value={value}>{t(`maker.projectiles.${value || "none"}`)}</option>)}</select></label>{selectedEnemy.kind === "charger" && <label>{t("maker.chargeDirection")}<select value={selectedEnemy.chargeDirection ?? 1} onChange={(event) => editor.setEnemyChargeDirection(Number(event.target.value) as -1 | 1)}><option value={-1}>{t("maker.directions.left")}</option><option value={1}>{t("maker.directions.right")}</option></select></label>}</div>}
             {selectedPlatform && <div className="maker-inspector-fields"><label>{t("maker.kind")}<select value={selectedPlatform.kind} onChange={(event) => editor.setPlatformKind(event.target.value as Platform["kind"])}>{platformKinds.map((kind) => <option key={kind} value={kind}>{t(`maker.platformKinds.${kind}`)}</option>)}</select></label><label>{t("maker.surface")}<select value={selectedPlatform.surface} onChange={(event) => editor.setPlatformSurface(event.target.value as Surface)}>{surfaces.map((surface) => <option key={surface} value={surface}>{t(`maker.surfaces.${surface}`)}</option>)}</select></label></div>}
             {!editor.canRemove && <p className="muted compact-note">{t("maker.requiredPiece")}</p>}
           </> : <p className="muted">{t("maker.selectHint")}</p>}

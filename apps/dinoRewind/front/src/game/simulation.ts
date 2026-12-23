@@ -127,7 +127,7 @@ export class Simulation {
     this.enemies = mission.enemies.map((enemy) => ({
       ...enemy,
       alive: true,
-      facing: -1,
+      facing: enemy.chargeDirection ?? -1,
       warning: false,
       originX: enemy.x,
       originY: enemy.y,
@@ -455,7 +455,10 @@ export class Simulation {
 
   private movePlayer(dt: number): void {
     const p = this.player;
-    if (this.moveOnVine(dt)) return;
+    if (this.moveOnVine(dt)) {
+      this.constrainPlayerToTopEdge();
+      return;
+    }
     const previousBody = body(p);
     const water = this.waterAtPlayer();
     p.swimming = Boolean(water);
@@ -538,6 +541,7 @@ export class Simulation {
         p.vy = 0;
       }
     }
+    this.constrainPlayerToTopEdge();
     if (water && water.y + water.h >= 270 && p.y + HALF_HEIGHT > 270) {
       p.y = 270 - HALF_HEIGHT;
       p.vy = Math.min(0, p.vy);
@@ -552,6 +556,13 @@ export class Simulation {
             : this.input.vertical > 0.5 ? "crouch"
               : this.input.vertical < -0.5 ? "lookUp"
                 : Math.abs(p.vx) > 20 ? this.runTime > 0.65 ? "run" : "walk" : "idle";
+  }
+
+  private constrainPlayerToTopEdge(): void {
+    if (this.player.y >= HALF_HEIGHT) return;
+    this.player.y = HALF_HEIGHT;
+    this.player.vy = Math.max(0, this.player.vy);
+    this.attachedVine = null;
   }
 
   private moveOnVine(dt: number): boolean {
@@ -631,7 +642,14 @@ export class Simulation {
         enemy.x = enemy.originX + Math.sin(t * enemy.speed / Math.max(1, enemy.patrol)) * enemy.patrol;
         enemy.y = enemy.originY - Math.max(0, Math.sin(phase / enemy.period * Math.PI * 2)) * 62;
       }
-      if (enemy.kind === "charger" || enemy.kind === "ambusher") {
+      if (enemy.kind === "charger" && enemy.chargeDirection !== undefined) {
+        if (phase >= enemy.period * 0.68) {
+          enemy.x += enemy.chargeDirection * enemy.speed * 2.5 * dt;
+          const halfWidth = enemyBounds(enemy).w / 2;
+          if (enemy.chargeDirection > 0 && enemy.x - halfWidth > this.mission.width) enemy.x = -halfWidth;
+          if (enemy.chargeDirection < 0 && enemy.x + halfWidth < 0) enemy.x = this.mission.width + halfWidth;
+        }
+      } else if (enemy.kind === "charger" || enemy.kind === "ambusher") {
         if (enemy.warning) enemy.facing = this.player.x < enemy.x ? -1 : 1;
         if (phase >= enemy.period * 0.68) enemy.x += enemy.facing * enemy.speed * 2.5 * dt;
         else if (!enemy.warning) enemy.x += clamp(enemy.originX - enemy.x, -enemy.speed * dt, enemy.speed * dt);

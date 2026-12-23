@@ -342,6 +342,12 @@
     "enemySpecies": "Art",
     "enemyBehavior": "Verhalten",
     "enemyProjectile": "Projektil",
+    "chargeDirection": "Ansturmrichtung",
+    "chargerGroupHint": "Beim Platzieren eines anstürmenden Gegners erscheinen 3, die in diese Richtung durch das Level laufen.",
+    "directions": {
+      "left": "Links",
+      "right": "Rechts"
+    },
     "enemyPeriod": "Der Katalog enthält {{count}} Arten aus diesem Erdzeitalter.",
     "removeEnemy": "Gegner {{number}} entfernen",
     "enemyKinds": {

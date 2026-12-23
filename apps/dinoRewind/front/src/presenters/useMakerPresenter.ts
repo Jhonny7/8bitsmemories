@@ -13,7 +13,7 @@ function initialBrush(world: number): BuilderBrush {
   return {
     tool: "select", platformKind: "oneWay", surface: world <= 5 ? "rock" : "wood", widthTiles: 4,
     enemySpecies: enemySpeciesForWorld(world)[0] ?? "", enemyKind: world <= 5 ? "swimmer" : "walker",
-    projectile: "", decorationKind: decorationKindsForWorld(world)[0],
+    chargeDirection: 1, projectile: "", decorationKind: decorationKindsForWorld(world)[0],
   };
 }
 
@@ -139,7 +139,15 @@ export function useMakerPresenter() {
   const selectedPoint = mission && selected ? builderPoint(mission, selected) : null;
   const setEnemyKind = (kind: Enemy["kind"]) => {
     if (!mission || selected?.type !== "enemy") return;
-    update({ enemies: mission.enemies.map((enemy, index) => index === selected.index ? { ...enemy, kind } : enemy) });
+    update({ enemies: mission.enemies.map((enemy, index) => {
+      if (index !== selected.index) return enemy;
+      const { chargeDirection: _chargeDirection, ...plain } = enemy;
+      return { ...plain, kind, ...(kind === "charger" ? { chargeDirection: enemy.chargeDirection ?? brush.chargeDirection } : {}) };
+    }) });
+  };
+  const setEnemyChargeDirection = (chargeDirection: -1 | 1) => {
+    if (!mission || selected?.type !== "enemy") return;
+    update({ enemies: mission.enemies.map((enemy, index) => index === selected.index && enemy.kind === "charger" ? { ...enemy, chargeDirection } : enemy) });
   };
   const setEnemyProjectile = (projectile: BuilderBrush["projectile"]) => {
     if (!mission || selected?.type !== "enemy") return;
@@ -184,6 +192,6 @@ export function useMakerPresenter() {
     canUndo: past.length > 0, canRedo: future.length > 0, save, exportDraft, test,
     bounds, selectedPoint, canRemove: Boolean(mission && selected && canDeleteBuilderItem(mission, selected)),
     minimumWidth: mission ? minimumBuilderWidth(mission) : 1500,
-    setEnemyKind, setEnemyProjectile, setPlatformKind, setPlatformSurface, setVine,
+    setEnemyKind, setEnemyChargeDirection, setEnemyProjectile, setPlatformKind, setPlatformSurface, setVine,
   };
 }

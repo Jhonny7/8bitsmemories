@@ -342,6 +342,12 @@
     "enemySpecies": "生物種",
     "enemyBehavior": "動き",
     "enemyProjectile": "飛び道具",
+    "chargeDirection": "突進方向",
+    "chargerGroupHint": "突進する敵を置くと、この方向へステージを進む敵が3体現れます。",
+    "directions": {
+      "left": "左",
+      "right": "右"
+    },
     "enemyPeriod": "この時代に生息した{{count}}種から選べます。",
     "removeEnemy": "敵{{number}}を削除",
     "enemyKinds": {

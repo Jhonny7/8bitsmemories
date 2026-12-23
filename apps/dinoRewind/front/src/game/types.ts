@@ -24,6 +24,7 @@ export type Enemy = Point & {
   patrol: number;
   speed: number;
   period: number;
+  chargeDirection?: -1 | 1;
   attack?: { projectile: "branch" | "bubble" | "fossil"; period: number; speed: number };
 };
 export type Hazard = Rect & {

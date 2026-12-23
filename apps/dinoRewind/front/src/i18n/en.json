@@ -342,6 +342,12 @@
     "enemySpecies": "Species",
     "enemyBehavior": "Behavior",
     "enemyProjectile": "Projectile",
+    "chargeDirection": "Charge direction",
+    "chargerGroupHint": "Placing a charger adds 3 enemies that rush through the level in this direction.",
+    "directions": {
+      "left": "Left",
+      "right": "Right"
+    },
     "enemyPeriod": "The catalog has {{count}} species native to this epoch.",
     "removeEnemy": "Remove enemy {{number}}",
     "enemyKinds": {

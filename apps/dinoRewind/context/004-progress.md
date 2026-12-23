@@ -202,5 +202,12 @@ Las épocas que comparten ilustración siguen compartiéndola; no se generó art
 
 - El campo Y del agua en Maker admite valores desde -270 px. Al mover el agua mantiene el borde inferior y aumenta su alto; esto permite cubrir la superficie desde fuera de pantalla y dejar al personaje siempre sumergido.
 - El catálogo valida rectángulos de agua por separado: admite Y negativo y mayor altura dentro de límites, sin ampliar el rango de las demás piezas.
-- Prueba focal cubre movimiento, borde inferior, validación de misión y reducción normal de oxígeno bajo el agua.
+- El borde superior de la simulación mantiene al personaje dentro de la pantalla incluso con corrientes ascendentes o al trepar lianas; el agua que lo cubre sigue consumiendo oxígeno.
+- Prueba focal cubre movimiento del agua, borde inferior, validación de misión, límite superior y reducción normal de oxígeno bajo el agua.
+
+# Grupos de embestida del Maker (22 de diciembre de 2026)
+
+- Al elegir el comportamiento de embestida, el Maker coloca tres enemigos nativos de la época espaciados y con dirección izquierda/derecha configurable.
+- `Enemy.chargeDirection` conserva el sentido en borradores y exportaciones. La simulación muestra el aviso de carga y desplaza al grupo a través del nivel, reingresando desde el extremo contrario al salir.
+- Las pruebas cubren el grupo de tres, su orden espacial, las dos direcciones y el movimiento en runtime.
 

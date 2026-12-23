@@ -342,6 +342,12 @@
     "enemySpecies": "物种",
     "enemyBehavior": "行为",
     "enemyProjectile": "投射物",
+    "chargeDirection": "冲锋方向",
+    "chargerGroupHint": "放置冲锋敌人时会出现3只，并按此方向穿过关卡。",
+    "directions": {
+      "left": "向左",
+      "right": "向右"
+    },
     "enemyPeriod": "目录中有{{count}}种属于本时代的物种。",
     "removeEnemy": "移除敌人{{number}}",
     "enemyKinds": {

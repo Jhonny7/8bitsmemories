@@ -28,7 +28,7 @@ function frames(simulation: Simulation, seconds: number) {
 
 const brush: BuilderBrush = {
   tool: "gap", widthTiles: 4, platformKind: "oneWay", surface: "rock", enemySpecies: "allosaurus",
-  enemyKind: "walker", projectile: "", decorationKind: "fern",
+  enemyKind: "walker", chargeDirection: 1, projectile: "", decorationKind: "fern",
 };
 
 test("damage emits one haptic event per received hit, respects immunity and includes shield absorption", () => {
@@ -146,16 +146,20 @@ test("Maker gaps preserve safe points and support move, resize and delete withou
 });
 
 test("Maker water can move above the stage and submerge the player without a surface to breathe", () => {
-  const mission = fixture({ waters: [{ x: 0, y: 60, w: 1000, h: 210, currentX: 0, currentY: 0 }] });
+  const mission = fixture({ waters: [{ x: 0, y: 60, w: 1000, h: 210, currentX: 0, currentY: -65 }] });
   const submerged = moveBuilderItem(mission, { type: "water", index: 0 }, { x: 0, y: -30 });
   assert.equal(submerged.waters[0].y, -30);
   assert.equal(submerged.waters[0].h, 300);
   assert.equal(submerged.waters[0].y + submerged.waters[0].h, 270);
 
   const simulation = new Simulation(submerged);
-  frames(simulation, 1);
+  simulation.player.y = 20;
+  simulation.player.vy = -80;
+  simulation.oxygen = 6;
+  frames(simulation, 0.2);
   assert.equal(simulation.player.swimming, true);
-  assert.ok(simulation.oxygen < 12);
+  assert.equal(simulation.player.y, 12, "upward movement and current must stop at the top of the visible play area");
+  assert.ok(simulation.oxygen < 6, "remaining against the water surface must not restore oxygen");
 
   const missions = structuredClone(MISSIONS);
   missions[0].waters = [{ x: 0, y: -30, w: missions[0].width, h: 300, currentX: 0, currentY: 0 }];
@@ -179,6 +183,32 @@ test("Maker and imported catalogs reject vines, clouds and plants in incompatibl
   assert.ok(validateMissionCatalog(missions).some((issue) => issue.includes("platforms")));
   const atBottom = placeBuilderItem(fixture(), { ...brush, tool: "vine" }, { x: 240, y: 269 });
   assert.ok(atBottom.mission.vines!.at(-1)!.y + atBottom.mission.vines!.at(-1)!.length <= 270);
+});
+
+test("Maker places a three-enemy charger group in its configured direction", () => {
+  const mission = fixture();
+  const rightward = placeBuilderItem(mission, {
+    ...brush,
+    tool: "enemy",
+    enemySpecies: "allosaurus",
+    enemyKind: "charger",
+    chargeDirection: 1,
+  }, { x: 400, y: 228 });
+  const group = rightward.mission.enemies.slice(-3);
+  assert.equal(group.length, 3);
+  assert.deepEqual(group.map((enemy) => enemy.chargeDirection), [1, 1, 1]);
+  assert.ok(group[0].x < group[1].x && group[1].x < group[2].x);
+
+  const leftward = placeBuilderItem(mission, {
+    ...brush,
+    tool: "enemy",
+    enemySpecies: "allosaurus",
+    enemyKind: "charger",
+    chargeDirection: -1,
+  }, { x: 400, y: 228 });
+  const leftGroup = leftward.mission.enemies.slice(-3);
+  assert.deepEqual(leftGroup.map((enemy) => enemy.chargeDirection), [-1, -1, -1]);
+  assert.ok(leftGroup[0].x > leftGroup[1].x && leftGroup[1].x > leftGroup[2].x);
 });
 
 test("sprite patches cover resized platforms without extending beyond target or atlas frames", () => {

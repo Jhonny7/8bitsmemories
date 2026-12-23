@@ -102,6 +102,22 @@ test("patrolling enemies move and ranged enemies launch their configured project
   assert.ok(simulation.snapshot().projectiles.some((projectile) => projectile.kind === "fossil"));
 });
 
+test("configured charger groups keep their direction while crossing the level", () => {
+  const make = (chargeDirection: -1 | 1) => new Simulation(fixture({
+    playerStart: { x: 40, y: 228 },
+    enemies: [{ id: `charge-${chargeDirection}`, species: "allosaurus", kind: "charger", x: 400, y: 228, patrol: 48, speed: 72, period: 4, chargeDirection }],
+  }));
+  const rightward = make(1);
+  const leftward = make(-1);
+  const initialX = 400;
+  frames(rightward, 3.8);
+  frames(leftward, 3.8);
+  assert.ok(rightward.enemies[0].x > initialX);
+  assert.ok(leftward.enemies[0].x < initialX);
+  assert.equal(rightward.enemies[0].facing, 1);
+  assert.equal(leftward.enemies[0].facing, -1);
+});
+
 test("the simulation is deterministic at the fixed timestep across rendering rates", () => {
   const a = new Simulation(fixture());
   const b = new Simulation(fixture());
@@ -428,6 +444,7 @@ test("visual mission editing places and resizes pieces without mutating the camp
     widthTiles: 4,
     enemySpecies: "dickinsonia",
     enemyKind: "swimmer",
+    chargeDirection: 1,
     projectile: "",
     decorationKind: "algae",
   };
@@ -461,7 +478,7 @@ test("Maker checkpoints require stable support or water before insertion and mov
   });
   const brush: BuilderBrush = {
     tool: "checkpoint", platformKind: "solid", surface: "rock", widthTiles: 4,
-    enemySpecies: "dickinsonia", enemyKind: "swimmer", projectile: "", decorationKind: "algae",
+    enemySpecies: "dickinsonia", enemyKind: "swimmer", chargeDirection: 1, projectile: "", decorationKind: "algae",
   };
   const unsupported = { x: 360, y: 120 };
   const rejected = placeBuilderItem(mission, brush, unsupported);

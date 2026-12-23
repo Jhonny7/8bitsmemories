@@ -342,6 +342,12 @@
     "enemySpecies": "प्रजाति",
     "enemyBehavior": "व्यवहार",
     "enemyProjectile": "प्रक्षेप्य",
+    "chargeDirection": "दौड़ की दिशा",
+    "chargerGroupHint": "दौड़ने वाला दुश्मन रखने पर 3 दुश्मन इस दिशा में पूरे स्तर से गुजरेंगे।",
+    "directions": {
+      "left": "बाएँ",
+      "right": "दाएँ"
+    },
     "enemyPeriod": "सूची में इस युग की {{count}} प्रजातियाँ हैं।",
     "removeEnemy": "दुश्मन {{number}} हटाएँ",
     "enemyKinds": {

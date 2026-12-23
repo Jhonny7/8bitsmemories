@@ -55,7 +55,7 @@ export function createMissionDraft(missionId: number): MissionDraft | null {
   return { missionId, mission: structuredClone(mission), updatedAt: Date.now() };
 }
 
-export type BuilderTool = "select" | "platform" | "checkpoint" | "enemy" | "decoration" | "water" | "air" | "hazard" | "vine" | "gap" | "collectible";
+export type BuilderTool = "select" | "platform" | "checkpoint" | "enemy" | "charge" | "decoration" | "water" | "air" | "hazard" | "vine" | "gap" | "collectible";
 export type BuilderSelection = { type: Exclude<BuilderTool, "select"> | "start" | "goal"; index: number };
 export type BuilderBrush = {
   tool: BuilderTool;
@@ -64,6 +64,7 @@ export type BuilderBrush = {
   widthTiles: number;
   enemySpecies: string;
   enemyKind: Enemy["kind"];
+  chargeDirection: -1 | 1;
   projectile: "" | "branch" | "bubble" | "fossil";
   decorationKind: DecorationKind;
   collectibleKind?: Exclude<Collectible["kind"], "fossil">;
@@ -255,9 +256,27 @@ export function placeBuilderItem(mission: Mission, brush: BuilderBrush, point: P
         || mission.waters.some((water) => location.x < water.x + water.w && location.x + width > water.x && location.y >= water.y))) return { mission, selected: null };
     next.platforms.push({ id, ...location, w: width, h: brush.platformKind === "cloud" ? 18 : 12, kind: brush.platformKind, surface: brush.surface, ...(brush.platformKind === "moving" ? { motion: { axis: "x", distance: 24, period: 4, phase: 0 } as const } : {}), ...(brush.platformKind === "crumble" ? { delay: 1.1 } : {}) });
     selected = { type: "platform", index: next.platforms.length - 1 };
-  } else if (brush.tool === "enemy") {
-    const enemyY = brush.enemyKind === "swimmer" || brush.enemyKind === "flyer" ? location.y : location.y - 12;
-    next.enemies.push({ id, ...location, y: enemyY, species: brush.enemySpecies, kind: brush.enemyKind, patrol: 48, speed: 30, period: 4, ...(brush.projectile ? { attack: { projectile: brush.projectile, period: 4, speed: 90 } } : {}) });
+  } else if (brush.tool === "enemy" || brush.tool === "charge") {
+    const enemyKind = brush.tool === "charge" ? "charger" : brush.enemyKind;
+    const count = enemyKind === "charger" ? 3 : 1;
+    const spacing = enemyVisual(brush.enemySpecies).w + 24;
+    const enemyY = enemyKind === "swimmer" || enemyKind === "flyer" ? location.y : location.y - 12;
+    for (let enemyIndex = 0; enemyIndex < count; enemyIndex++) {
+      const offset = enemyKind === "charger" ? (1 - enemyIndex) * spacing * brush.chargeDirection : 0;
+      const enemyX = clamp(location.x - offset, 12, mission.width - 12);
+      next.enemies.push({
+        id: `${id}-${enemyIndex + 1}`,
+        x: enemyX,
+        y: enemyY,
+        species: brush.enemySpecies,
+        kind: enemyKind,
+        patrol: 48,
+        speed: enemyKind === "charger" ? 72 : 30,
+        period: 4,
+        ...(enemyKind === "charger" ? { chargeDirection: brush.chargeDirection } : {}),
+        ...(brush.projectile ? { attack: { projectile: brush.projectile, period: 4, speed: 90 } } : {}),
+      });
+    }
     selected = { type: "enemy", index: next.enemies.length - 1 };
   } else if (brush.tool === "checkpoint") {
     const checkpoint = checkpointLocation(mission, point);

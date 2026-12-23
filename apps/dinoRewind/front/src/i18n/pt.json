@@ -342,6 +342,12 @@
     "enemySpecies": "Espécie",
     "enemyBehavior": "Comportamento",
     "enemyProjectile": "Projétil",
+    "chargeDirection": "Sentido da investida",
+    "chargerGroupHint": "Ao colocar um inimigo em investida, aparecem 3 que atravessam a fase nesse sentido.",
+    "directions": {
+      "left": "Esquerda",
+      "right": "Direita"
+    },
     "enemyPeriod": "O catálogo oferece {{count}} espécies próprias desta época.",
     "removeEnemy": "Remover inimigo {{number}}",
     "enemyKinds": {

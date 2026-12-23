@@ -342,6 +342,12 @@
     "enemySpecies": "Especie",
     "enemyBehavior": "Comportamiento",
     "enemyProjectile": "Proyectil",
+    "chargeDirection": "Sentido de embestida",
+    "chargerGroupHint": "Al colocar un enemigo en embestida aparecen 3 que cruzan el nivel en este sentido.",
+    "directions": {
+      "left": "Izquierda",
+      "right": "Derecha"
+    },
     "enemyPeriod": "El catálogo ofrece {{count}} especies propias de esta época.",
     "removeEnemy": "Eliminar enemigo {{number}}",
     "enemyKinds": {
