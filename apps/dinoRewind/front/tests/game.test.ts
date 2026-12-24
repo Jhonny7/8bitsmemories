@@ -105,13 +105,13 @@ test("patrolling enemies move and ranged enemies launch their configured project
 test("configured charger groups keep their direction while crossing the level", () => {
   const make = (chargeDirection: -1 | 1) => new Simulation(fixture({
     playerStart: { x: 40, y: 228 },
-    enemies: [{ id: `charge-${chargeDirection}`, species: "allosaurus", kind: "charger", x: 400, y: 228, patrol: 48, speed: 72, period: 4, chargeDirection }],
+    enemies: [{ id: `maker-enemy-12345678901234567890-${chargeDirection}`, species: "allosaurus", kind: "charger", x: 400, y: 228, patrol: 48, speed: 72, period: 4, chargeDirection }],
   }));
   const rightward = make(1);
   const leftward = make(-1);
   const initialX = 400;
-  frames(rightward, 3.8);
-  frames(leftward, 3.8);
+  frames(rightward, 1.2);
+  frames(leftward, 1.2);
   assert.ok(rightward.enemies[0].x > initialX);
   assert.ok(leftward.enemies[0].x < initialX);
   assert.equal(rightward.enemies[0].facing, 1);

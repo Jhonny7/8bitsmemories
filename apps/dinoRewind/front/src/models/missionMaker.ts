@@ -261,9 +261,10 @@ export function placeBuilderItem(mission: Mission, brush: BuilderBrush, point: P
     const count = enemyKind === "charger" ? 3 : 1;
     const spacing = enemyVisual(brush.enemySpecies).w + 24;
     const enemyY = enemyKind === "swimmer" || enemyKind === "flyer" ? location.y : location.y - 12;
+    const groupX = enemyKind === "charger" ? clamp(location.x, 12 + spacing, mission.width - 12 - spacing) : location.x;
     for (let enemyIndex = 0; enemyIndex < count; enemyIndex++) {
       const offset = enemyKind === "charger" ? (1 - enemyIndex) * spacing * brush.chargeDirection : 0;
-      const enemyX = clamp(location.x - offset, 12, mission.width - 12);
+      const enemyX = groupX - offset;
       next.enemies.push({
         id: `${id}-${enemyIndex + 1}`,
         x: enemyX,

@@ -276,7 +276,8 @@
       "hazard": "Espinas",
       "vine": "Liana",
       "gap": "Vacío",
-      "collectible": "Coleccionable"
+      "collectible": "Coleccionable",
+      "charge": "Embestida"
     },
     "toolHint": {
       "select": "Selecciona una pieza para moverla o cambiar su largo.",
@@ -287,7 +288,8 @@
       "air": "Coloca una bolsa de aire dentro del agua para que Chrono recupere oxígeno.",
       "hazard": "Coloca una hilera de espinas. Ajusta el largo antes de colocarla o arrastra su extremo después.",
       "vine": "Coloca la liana desde su punto de anclaje. Arriba o mordida para agarrar, arriba/abajo para trepar y salto para soltar.",
-      "gap": "Abre un hueco en el suelo y el agua. El inicio, la meta y los checkpoints deben quedar fuera."
+      "gap": "Abre un hueco en el suelo y el agua. El inicio, la meta y los checkpoints deben quedar fuera.",
+      "charge": "Coloca un grupo de tres enemigos de la época que embisten en el sentido elegido."
     },
     "canvas": "Editor visual del recorrido",
     "start": "INICIO",
@@ -354,7 +356,7 @@
       "walker": "Caminar",
       "swimmer": "Nadar",
       "flyer": "Volar",
-      "charger": "Cargar",
+      "charger": "Embestida",
       "jumper": "Saltar",
       "ambusher": "Emboscar"
     },
@@ -425,7 +427,8 @@
       "energy": "Energía temporal"
     },
     "vineAmplitude": "Balanceo",
-    "vinePeriod": "Periodo (s)"
+    "vinePeriod": "Periodo (s)",
+    "testFromMarker": "Probar desde esta marca"
   },
   "dialogue": {
     "characters": {

@@ -164,7 +164,7 @@ export function MakerView() {
     </div><p className="muted compact-note">{t("maker.lengthHint")}</p></details>
     {editor.error && <p className="error-message" role="alert">{t("maker.saveError")}</p>}
     {editor.placementError && <p className="error-message" role="status">{t("maker.placementBlocked")}</p>}
-    <div className="maker-actions"><button type="button" className="button button-primary" onClick={editor.save}><GameIcon name="save" />{t(editor.saved ? "maker.savedShort" : "maker.save")}</button><button type="button" className="button button-secondary" onClick={editor.exportDraft}><GameIcon name="download" />{t("maker.export")}</button><button type="button" className="button button-secondary" onClick={editor.test}><GameIcon name="play_arrow" />{t("maker.test")}</button></div>
+    <div className="maker-actions"><button type="button" className="button button-primary" onClick={editor.save}><GameIcon name="save" />{t(editor.saved ? "maker.savedShort" : "maker.save")}</button><button type="button" className="button button-secondary" onClick={editor.exportDraft}><GameIcon name="download" />{t("maker.export")}</button>{selected?.type === "checkpoint" && <button type="button" className="button button-secondary" onClick={editor.testFromSelectedCheckpoint}><GameIcon name="flag" />{t("maker.testFromMarker")}</button>}<button type="button" className="button button-secondary" onClick={() => editor.test()}><GameIcon name="play_arrow" />{t("maker.test")}</button></div>
     <p className="muted compact-note" role="status">{t(editor.saved ? "maker.saved" : "maker.unsaved")}</p>
   </div>;
 }

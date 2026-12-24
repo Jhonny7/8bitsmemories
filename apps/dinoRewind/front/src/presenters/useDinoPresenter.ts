@@ -4,7 +4,7 @@ import { App as NativeApp } from "@capacitor/app";
 import { createGameRuntime } from "../game/runtime";
 import type { GameRuntime } from "../game/bridge";
 import { completeMission, isUnlocked, mergeProgress, MISSIONS, missionById, progressForMission, worldById } from "../game/catalog";
-import type { GameResult, GameSnapshot, Mission, TemporalPower } from "../game/types";
+import type { GameResult, GameSnapshot, Mission, Point, TemporalPower } from "../game/types";
 import { type Account, type Preferences, type Screen, type Sheet, type SyncState } from "../models/profile";
 import { hasHiddenIntroVideo, hasHiddenStory, hideIntroVideo as persistHiddenIntroVideo, hideStory as persistHiddenStory, loadProfile, saveProfile } from "../services/storage";
 import { api } from "../services/api";
@@ -205,9 +205,10 @@ export function useDinoPresenter() {
     setSheet(null);
     if (story.targetMission !== null) launchMission(story.targetMission);
   };
-  const testMakerMission = (draftMission: Mission) => {
+  const testMakerMission = (draftMission: Mission, startAt?: Point) => {
     input.release();
-    setMission(draftMission);
+    const testMission = startAt ? { ...draftMission, playerStart: { ...startAt } } : draftMission;
+    setMission(testMission);
     setSnapshot(null);
     setResult(null);
     setMakerTest(true);
@@ -215,7 +216,7 @@ export function useDinoPresenter() {
     setSheet(null);
     setScreen("playing");
     void unlockAudio().catch(() => undefined);
-    runtime.current?.start(draftMission, profileRef.current.preferences.difficulty);
+    runtime.current?.start(testMission, profileRef.current.preferences.difficulty);
     (document.activeElement as HTMLElement | null)?.blur();
   };
   const addMakerCheckpoint = () => runtime.current?.addCheckpointAtPlayer() ?? null;

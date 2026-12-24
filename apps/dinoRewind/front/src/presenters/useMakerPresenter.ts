@@ -125,7 +125,7 @@ export function useMakerPresenter() {
     anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
-  const test = () => {
+  const test = (startAt?: Point) => {
     if (!mission) return;
     const candidates = [...MISSIONS];
     candidates[missionId - 1] = mission;
@@ -133,7 +133,11 @@ export function useMakerPresenter() {
       setError(true);
       return;
     }
-    game.testMakerMission(mission);
+    game.testMakerMission(mission, startAt);
+  };
+  const testFromSelectedCheckpoint = () => {
+    if (!mission || selected?.type !== "checkpoint") return;
+    test(mission.checkpoints[selected.index]);
   };
   const bounds = mission && selected ? builderBounds(mission, selected) : null;
   const selectedPoint = mission && selected ? builderPoint(mission, selected) : null;
@@ -189,7 +193,7 @@ export function useMakerPresenter() {
     mission, missionId, selectMission, brush, setBrush, selected, setSelected, cameraX,
     setCameraX: (x: number) => setCameraX(Math.max(0, Math.min((mission?.width ?? 480) - 480, x))),
     snap, setSnap, saved, error, placementError, place, move, moveExact, resize, remove, update, undo, redo,
-    canUndo: past.length > 0, canRedo: future.length > 0, save, exportDraft, test,
+    canUndo: past.length > 0, canRedo: future.length > 0, save, exportDraft, test, testFromSelectedCheckpoint,
     bounds, selectedPoint, canRemove: Boolean(mission && selected && canDeleteBuilderItem(mission, selected)),
     minimumWidth: mission ? minimumBuilderWidth(mission) : 1500,
     setEnemyKind, setEnemyChargeDirection, setEnemyProjectile, setPlatformKind, setPlatformSurface, setVine,

@@ -189,9 +189,9 @@ test("Maker places a three-enemy charger group in its configured direction", () 
   const mission = fixture();
   const rightward = placeBuilderItem(mission, {
     ...brush,
-    tool: "enemy",
+    tool: "charge",
     enemySpecies: "allosaurus",
-    enemyKind: "charger",
+    enemyKind: "walker",
     chargeDirection: 1,
   }, { x: 400, y: 228 });
   const group = rightward.mission.enemies.slice(-3);
@@ -201,9 +201,9 @@ test("Maker places a three-enemy charger group in its configured direction", () 
 
   const leftward = placeBuilderItem(mission, {
     ...brush,
-    tool: "enemy",
+    tool: "charge",
     enemySpecies: "allosaurus",
-    enemyKind: "charger",
+    enemyKind: "walker",
     chargeDirection: -1,
   }, { x: 400, y: 228 });
   const leftGroup = leftward.mission.enemies.slice(-3);

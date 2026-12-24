@@ -46,6 +46,12 @@ function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
 }
 
+function enemyPhaseOffset(id: string, period: number): number {
+  let hash = 0;
+  for (let index = 0; index < id.length; index++) hash = (Math.imul(hash, 31) + id.charCodeAt(index)) >>> 0;
+  return hash / 0x100000000 * period;
+}
+
 export function platformPosition(platform: Platform, time: number): Platform {
   if (!platform.motion) return platform;
   const motion = platform.motion;
@@ -132,6 +138,7 @@ export class Simulation {
       originX: enemy.x,
       originY: enemy.y,
       attackCooldown: enemy.attack ? enemy.attack.period * 0.35 : 0,
+      phaseOffset: enemyPhaseOffset(enemy.id, enemy.period),
     }));
     this.platforms = terrainPlatforms(mission).map((platform) => platformPosition(platform, 0));
     this.boss = mission.boss ? {
@@ -625,7 +632,7 @@ export class Simulation {
     const t = this.environmentTime;
     for (const enemy of this.enemies) {
       if (!enemy.alive) continue;
-      const phase = (t + Number.parseInt(enemy.id.replace(/\D/g, ""), 10) * 0.19 || t) % enemy.period;
+      const phase = (t + enemy.phaseOffset) % enemy.period;
       enemy.warning = (enemy.kind === "charger" || enemy.kind === "ambusher")
         && phase > enemy.period * 0.52 && phase < enemy.period * 0.68;
       const oldX = enemy.x;
@@ -643,7 +650,7 @@ export class Simulation {
         enemy.y = enemy.originY - Math.max(0, Math.sin(phase / enemy.period * Math.PI * 2)) * 62;
       }
       if (enemy.kind === "charger" && enemy.chargeDirection !== undefined) {
-        if (phase >= enemy.period * 0.68) {
+        if (!enemy.warning) {
           enemy.x += enemy.chargeDirection * enemy.speed * 2.5 * dt;
           const halfWidth = enemyBounds(enemy).w / 2;
           if (enemy.chargeDirection > 0 && enemy.x - halfWidth > this.mission.width) enemy.x = -halfWidth;

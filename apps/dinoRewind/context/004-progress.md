@@ -210,4 +210,6 @@ Las épocas que comparten ilustración siguen compartiéndola; no se generó art
 - Al elegir el comportamiento de embestida, el Maker coloca tres enemigos nativos de la época espaciados y con dirección izquierda/derecha configurable.
 - `Enemy.chargeDirection` conserva el sentido en borradores y exportaciones. La simulación muestra el aviso de carga y desplaza al grupo a través del nivel, reingresando desde el extremo contrario al salir.
 - Las pruebas cubren el grupo de tres, su orden espacial, las dos direcciones y el movimiento en runtime.
+- La paleta separa la herramienta **Embestida** de Fauna. Al seleccionar un checkpoint aparece **Probar desde esta marca**, que inicia la prueba desde el punto seleccionado sin sobrescribir el inicio guardado del borrador.
+- Se corrigió la fase de embestida para IDs largos aleatorios del Maker: el desfase ahora usa un hash acotado en vez de convertir todos los dígitos del ID en un número grande. El grupo avanza todo el tiempo salvo durante el aviso breve previo a la carga.
 

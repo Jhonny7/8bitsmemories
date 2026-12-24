@@ -276,7 +276,8 @@
       "hazard": "Spikes",
       "vine": "Vine",
       "gap": "Gap",
-      "collectible": "Collectible"
+      "collectible": "Collectible",
+      "charge": "Charge wave"
     },
     "toolHint": {
       "select": "Select a piece to move or resize it.",
@@ -287,7 +288,8 @@
       "air": "Place an air pocket underwater so Chrono can refill oxygen.",
       "hazard": "Place a row of spikes. Choose its length before placing it or drag its edge afterwards.",
       "vine": "Place the vine by its anchor. Up or bite to grab, up/down to climb and jump to release.",
-      "gap": "Cut a gap through the ground and water. Keep the start, goal and checkpoints outside it."
+      "gap": "Cut a gap through the ground and water. Keep the start, goal and checkpoints outside it.",
+      "charge": "Place a group of three native enemies that rush across the level in the chosen direction."
     },
     "canvas": "Visual route editor",
     "start": "START",
@@ -425,7 +427,8 @@
       "energy": "Temporal energy"
     },
     "vineAmplitude": "Swing distance",
-    "vinePeriod": "Period (s)"
+    "vinePeriod": "Period (s)",
+    "testFromMarker": "Test from this marker"
   },
   "dialogue": {
     "characters": {
