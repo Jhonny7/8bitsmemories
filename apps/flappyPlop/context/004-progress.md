@@ -9,6 +9,18 @@ Fecha: 24 de diciembre de 2026. Aplicación nueva `apps/flappyPlop/`. DinoRewind
 - Comer mantiene el sonido original de comida; acertar a una persona ahora usa el efecto corto de combo al actualizar el contador.
 - Build web ejecutado tras los cambios. No se generaron paquetes nativos.
 
+## Campaña para progresar sin cuenta
+
+- Se quitó el nombre Práctica de la interfaz. Campaña inicia la simulación solitaria sin perfil/usuario y mantiene un progreso local separado del competitivo: 25 XP por partida finalizada, 12 por acierto, niveles cada 250 XP, con aves que requieren nivel y aciertos y destinos que requieren nivel.
+- XP, total de aciertos y partidas quedan en `localStorage`; abandonar antes del fin no otorga experiencia. La selección de aves y ciudades refleja sus desbloqueos. El panel principal muestra nivel/avance. La explicación del progreso está en “Cómo jugar”, no junto al rating.
+- Traducciones de modo, resultado e instrucciones actualizadas en los siete idiomas. Build web pasó. No se ejecutaron pruebas ni se generaron APK/IPA.
+
+## Sonidos de disparo e impacto
+
+- El evento `plop` usa directamente `public/audio/pedito.mp3`; el evento `hit` usa el efecto existente `public/audio/impact.wav`, y el tercer acierto seguido además conserva el cue `combo`.
+- Solicité a Sound un efecto original breve para el impacto. La herramienta devolvió un enlace de descarga que respondió 403 al materializar el archivo; no sustituí ni regeneré esa salida. Quedó conectado el `impact.wav` original existente.
+- Build web correcto. No se ejecutaron pruebas ni empaquetado nativo.
+
 ## Revisión visual actual
 
 Solicitud actual: corregir fragmentos del spritesheet, proporciones y paso de peatones; conservar el estilo artístico. No se generaron APK ni IPA, ni se ejecutó `cap sync` o Gradle durante esta revisión. Los registros nativos posteriores en este documento corresponden a la entrega anterior y no incluyen estas correcciones.

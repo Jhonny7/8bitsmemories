@@ -500,6 +500,47 @@ h3 {
   border-radius: 4px;
 }
 
+.level-progress {
+  margin-top: 18px;
+  padding-right: 4px;
+}
+
+.level-progress > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.level-progress > div:first-child strong {
+  color: var(--yellow);
+  font-size: 0.72rem;
+}
+
+.level-progress-track {
+  height: 9px;
+  margin-top: 6px;
+  overflow: hidden;
+  border: 1px solid #ffffff91;
+  border-radius: 8px;
+  background: #092b3480;
+}
+
+.level-progress-track > span {
+  display: block;
+  height: 100%;
+  background: var(--yellow);
+  transition: width 0.25s ease;
+}
+
+.level-progress p {
+  margin-top: 7px;
+  max-width: 34ch;
+  font-size: 0.67rem;
+  line-height: 1.45;
+}
+
 .menu-nav {
   padding: 9px 12px;
 }

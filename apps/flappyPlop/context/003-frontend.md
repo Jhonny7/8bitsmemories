@@ -12,7 +12,7 @@ Cada partida dura 60 segundos después de los tres segundos de cuenta regresiva.
 
 ## Menús
 
-Menú compacto de arcade, selección de ave y ciudad, aviario animado, diez escenarios, mejoras, clasificación filtrada y paginada, logros, perfil y configuración. Antes de entrar a matchmaking y dentro de salas privadas se muestra un aviario sobre cables con selección visible de especie. Solo permite seleccionar contenido desbloqueado. Los detalles muestran estadísticas base/finales y siguiente mejora. Ranking no inventa jugadores ni resultados; maneja carga, vacío, error y reintento.
+Menú compacto de arcade, selección de ave y ciudad, aviario animado, diez escenarios, mejoras, clasificación filtrada y paginada, logros, perfil y configuración. Campaña es el modo solitario sin cuenta y guarda XP, nivel, aciertos y partidas en localStorage; cada partida terminada da 25 XP más 12 por acierto. Nivel 1 más cada 250 XP. Aves exigen nivel y aciertos acumulados; ciudades exigen nivel. Antes de entrar a matchmaking y dentro de salas privadas se muestra un aviario sobre cables con selección visible de especie. Online y privadas solo permiten seleccionar contenido desbloqueado en el perfil del servidor. Los detalles muestran estadísticas base/finales y siguiente mejora. Ranking no inventa jugadores ni resultados; maneja carga, vacío, error y reintento.
 
 Los siete JSON `src/i18n/{es,en,pt,de,ja,zh,hi}.json` contienen textos visibles, descripciones humorísticas de las aves, ciudades, controles, errores y etiquetas accesibles. Se detecta idioma del navegador/dispositivo, con fallback inglés; idioma y tamaño global de texto persisten y se sincronizan con el perfil cuando la API responde. Música, efectos y vibración tienen controles independientes.
 
@@ -23,6 +23,8 @@ POST `/api/auth/anonymous` recibe UUID privado, alias e idioma. Se conserva sesi
 ## Sonido y assets
 
 Recursos originales en `public/art` y `public/audio`. `audio/manifest.json` registra cues con archivo opcional por efecto, música y ambientación por ciudad. El audio se desbloquea después de interacción, se ajusta por categoría y se suspende al ocultarse la aplicación. No se genera música ni audio mediante síntesis de código.
+
+El lanzamiento del proyectil usa `public/audio/pedito.mp3` y el evento `hit` usa `public/audio/impact.wav`; ambos cues se disparan desde los eventos recibidos del motor. El cue de combo conserva su activación al tercer impacto consecutivo.
 
 Las hojas de personajes tienen posiciones irregulares; no se dividen en una grilla uniforme. `src/game/data/character-frames.json` registra límites, máscaras y pivotes de cada personaje. `characterFrames.ts` comparte esos datos entre Phaser y `PixelBird`. Phaser prepara atlas Canvas en memoria y los menús alternan ocho grupos SVG recortados, sin desplazar un fondo CSS por cuadros intermedios. El modo de movimiento reducido conserva un solo fotograma visible. Los PNG originales permanecen intactos. `npm run assets:geometry` regenera los metadatos si cambia el arte; exige al menos seis cuadros completos por especie y evita cuadros que contienen dos personajes unidos.
 

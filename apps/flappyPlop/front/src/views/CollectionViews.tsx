@@ -11,7 +11,7 @@ export function BirdView() {
   const bird = BIRDS.find((entry) => entry.id === game.selectedBird)!;
   const current = upgradedStats(bird.id, game.profile?.upgrades[bird.id] || {});
   return <><p className="drawer-intro">{t("birds.lore")}</p><div className="aviary-grid">{BIRDS.map((entry) => {
-    const unlocked = entry.id === BIRDS[0].id || game.profile?.unlockedBirds.includes(entry.id);
+    const unlocked = entry.id === BIRDS[0].id || Boolean(game.profile?.unlockedBirds.includes(entry.id) || game.campaignBirds.includes(entry.id));
     return <button key={entry.id} className={`bird-perch ${entry.id === bird.id ? "perch-selected" : ""} ${!unlocked ? "perch-locked" : ""}`} onClick={() => game.selectBird(entry.id)} disabled={!unlocked} aria-pressed={entry.id === bird.id}><PixelBird id={entry.id} locked={!unlocked} /><strong>{t(entry.nameKey)}</strong><span>{unlocked ? t(entry.id === bird.id ? "common.selected" : "common.select") : t("common.level", { level: entry.unlockLevel })}{!unlocked && <GameIcon name="lock" />}</span>{!unlocked && <small>{t("birds.unlock", { level: entry.unlockLevel, hits: entry.unlockHits })}</small>}</button>;
   })}</div><section className="bird-details"><div className="bird-detail-heading"><PixelBird id={bird.id} large /><div><h3>{t(bird.nameKey)}</h3><p>{t(bird.descriptionKey)}</p></div></div><div className="bird-stat-grid">{UPGRADE_STATS.map((stat) => <div key={stat}><span>{t(`stats.${stat}`)}</span><strong>{formatStat(current[stat])}</strong><meter min={0} max={stat === "flap" ? 400 : stat === "speed" ? 240 : stat === "capacity" ? 3 : 1.6} value={current[stat]} /></div>)}</div><button className="button button-primary" onClick={() => game.openSheet("upgrades")}><GameIcon name="construction" />{t("menu.upgrades")}</button></section></>;
 }
@@ -24,7 +24,7 @@ export function WorldView() {
   const game = useGame();
   const { t } = useTranslation();
   return <><p className="drawer-intro">{t("world.lore")}</p><div className="world-grid">{SCENARIOS.map((entry, index) => {
-    const unlocked = entry.id === SCENARIOS[0].id || game.profile?.unlockedScenarios.includes(entry.id);
+    const unlocked = entry.id === SCENARIOS[0].id || Boolean(game.profile?.unlockedScenarios.includes(entry.id) || game.campaignWorlds.includes(entry.id));
     return <button key={entry.id} disabled={!unlocked} aria-pressed={entry.id === game.selectedWorld} className={`world-card ${entry.id === game.selectedWorld ? "world-selected" : ""} ${!unlocked ? "world-locked" : ""}`} onClick={() => game.selectWorld(entry.id)}><div className="world-card-art"><WorldArt id={entry.id} /><span className="city-number">{String(index + 1).padStart(2, "0")}</span>{!unlocked && <span className="city-lock"><GameIcon name="lock" /></span>}</div><div className="world-card-copy"><h3>{t(entry.nameKey)}</h3><p>{t(entry.descriptionKey)}</p><small>{unlocked ? t(entry.id === game.selectedWorld ? "common.selected" : "common.select") : t("world.unlock", { level: entry.unlockLevel })}</small></div></button>;
   })}</div></>;
 }

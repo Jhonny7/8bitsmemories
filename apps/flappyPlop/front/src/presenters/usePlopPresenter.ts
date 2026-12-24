@@ -10,6 +10,7 @@ import { api } from "../services/api";
 import { anonymousUuid, clearSession, loadCredential, loadPreferences, loadSession, save, saveCredential, type RecoveryCredential } from "../services/storage";
 import { birdSound, configureAudio, playSound, setAmbience, unlockAudio } from "../services/audio";
 import { MultiplayerService } from "../services/multiplayer";
+import { campaignBirds, campaignLevel, campaignRewards, campaignWorlds, loadCampaign, saveCampaign } from "../services/campaign";
 import { initializeNative, setGameMode } from "../services/native";
 import { showVerifiedRewardedAd, supportsRewardedAds } from "../services/rewardedAds";
 import i18n from "../i18n";
@@ -20,6 +21,7 @@ export function usePlopPresenter() {
   const [preferences, setPreferences] = useState(loadPreferences);
   const [session, setSession] = useState<Session | null>(loadSession);
   const [profile, setProfile] = useState<PlayerProfile | null>(null);
+  const [campaign, setCampaign] = useState(loadCampaign);
   const [sheet, setSheet] = useState<Sheet>(null);
   const [screen, setScreen] = useState<"menu" | "game">("menu");
   const [mode, setMode] = useState<"practice" | "online">("practice");
@@ -57,6 +59,7 @@ export function usePlopPresenter() {
   const runtime = useRef<GameRuntime | null>(null);
   const sequence = useRef(0);
   const lastEvent = useRef(0);
+  const campaignAwardedSeed = useRef<number | null>(null);
   const localId = useRef(session?.player.id || "practice");
   const busyRef = useRef(false);
   const previousSecond = useRef<number | null>(null);
@@ -126,9 +129,10 @@ export function usePlopPresenter() {
     for (const event of next.events) {
       if (event.id <= lastEvent.current) continue;
       if (event.playerId === localId.current) {
-        const sound = { flap: "flap", eat: "food", ready: "full", plop: "plop", hit: "combo", miss: "npc", stun: "npc", start: "tick", finish: "unlock" }[event.type];
+        const sound = { flap: "flap", eat: "food", ready: "full", plop: "plop", hit: "impact", miss: "npc", stun: "npc", start: "tick", finish: "unlock" }[event.type];
         playSound(sound);
         if (event.type === "hit" && preferencesRef.current.vibration) void Haptics.impact({ style: ImpactStyle.Light }).catch(() => undefined);
+        if (event.type === "hit" && next.players.find((player) => player.id === localId.current)?.combo === 3) playSound("combo");
       }
       lastEvent.current = event.id;
     }
@@ -250,6 +254,13 @@ export function usePlopPresenter() {
       const next = takeSnapshot(practice.current);
       applySnapshot(next);
       if (next.phase === "finished") {
+        if (campaignAwardedSeed.current !== next.seed) {
+          campaignAwardedSeed.current = next.seed;
+          const hits = next.players.find((player) => player.id === localId.current)?.hits ?? 0;
+          const updated = campaignRewards(loadCampaign(), hits);
+          setCampaign(updated);
+          if (!saveCampaign(updated)) setStorageError(true);
+        }
         setSheet("results");
         practice.current = null;
       }
@@ -511,13 +522,13 @@ export function usePlopPresenter() {
   };
 
   const selectBird = (id: string) => {
-    if (id !== BIRDS[0].id && !profile?.unlockedBirds.includes(id)) return;
+    if (id !== BIRDS[0].id && !profile?.unlockedBirds.includes(id) && !campaignBirds(campaign).includes(id)) return;
     setSelectedBird(id);
     void unlockAudio().then(() => birdSound(id));
   };
 
   const selectWorld = (id: string) => {
-    if (id !== SCENARIOS[0].id && !profile?.unlockedScenarios.includes(id)) return;
+    if (id !== SCENARIOS[0].id && !profile?.unlockedScenarios.includes(id) && !campaignWorlds(campaign).includes(id)) return;
     setSelectedWorld(id);
     playSound("menu");
   };
@@ -535,7 +546,7 @@ export function usePlopPresenter() {
   });
 
   return {
-    preferences, session, profile, sheet, screen, mode, selectedBird, selectedWorld, state, result, busy, message, connection, offline, storageError, paused,
+    preferences, session, profile, campaign, campaignLevel: campaignLevel(campaign), campaignBirds: campaignBirds(campaign), campaignWorlds: campaignWorlds(campaign), sheet, screen, mode, selectedBird, selectedWorld, state, result, busy, message, connection, offline, storageError, paused,
     roomCode, joinCode, queueStatus, aliasDraft, aliasStatus, restoreToken, rankingQuery, ranking, rankingLoading, rankingError, rewardConfig, rewardStat,
     localPlayer: state?.players.find((player) => player.id === localId.current),
     rivalPlayer: state?.players.find((player) => player.id !== localId.current),

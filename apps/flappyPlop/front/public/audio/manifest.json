@@ -66,13 +66,14 @@
       "duration": 1.8
     },
     "plop": {
-      "start": 26,
-      "duration": 1.6
+      "file": "pedito.mp3",
+      "start": 0,
+      "duration": 1.5
     },
     "impact": {
       "file": "impact.wav",
       "start": 0,
-      "duration": 1.7
+      "duration": 1
     },
     "npc": {
       "start": 30,

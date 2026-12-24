@@ -38,6 +38,7 @@ export function mountGame(host: HTMLElement, options: RuntimeOptions = {}): Game
     private decorations: Phaser.GameObjects.Image[] = [];
     private trees: Phaser.GameObjects.Image[] = [];
     private rain!: Phaser.GameObjects.Graphics;
+    private aimGuides!: Phaser.GameObjects.Graphics;
     private birds = new Map<string, Phaser.GameObjects.Sprite>();
     private shadows = new Map<string, Phaser.GameObjects.Ellipse>();
     private npcPool!: SpritePool;
@@ -84,6 +85,7 @@ export function mountGame(host: HTMLElement, options: RuntimeOptions = {}): Game
       this.dirtPool = new SpritePool(this, "effects", 6);
       for (let index = 0; index < 18; index++) this.effectSprites.push(this.add.sprite(0, 0, "effects").setVisible(false).setDepth(10));
       this.rain = this.add.graphics().setDepth(12);
+      this.aimGuides = this.add.graphics().setDepth(8.5).setAlpha(0.32);
       options.onReady?.();
     }
 
@@ -117,6 +119,7 @@ export function mountGame(host: HTMLElement, options: RuntimeOptions = {}): Game
         decoration.y = GROUND_Y + 19;
       }
       this.renderWeather(time, scenario.weather);
+      this.renderAimGuides(state.players, state.projectiles);
       this.renderPlayers(state.players, time, delta);
       this.npcPool.sync(state.npcs, (sprite, npc) => {
         const age = state.timeMs - npc.hitAt;
@@ -163,7 +166,7 @@ export function mountGame(host: HTMLElement, options: RuntimeOptions = {}): Game
         sprite.setAngle(0).setAlpha(food.grounded ? 1 : 0.92);
       });
       this.projectilePool.sync(state.projectiles, (sprite, projectile) => {
-        sprite.stop().setFrame("2-1").setDisplaySize(17, 22);
+        sprite.stop().setFrame("2-1").setDisplaySize(28, 34).setTint(0xffd96b).setAlpha(1);
         sprite.x = projectile.x;
         sprite.y = approach(sprite.y || projectile.y, projectile.y, delta);
         sprite.setAngle(0);
@@ -227,6 +230,28 @@ export function mountGame(host: HTMLElement, options: RuntimeOptions = {}): Game
         this.birds.delete(id);
         this.shadows.get(id)?.destroy();
         this.shadows.delete(id);
+      }
+    }
+
+    private renderAimGuides(players: PlayerState[], projectiles: MatchSnapshot["projectiles"]): void {
+      this.aimGuides.clear();
+      const targets = projectiles.map((projectile) => ({ x: projectile.x, startY: projectile.y }));
+      for (const player of players) {
+        if (player.energy < 100 || player.animation === "stunned") continue;
+        const bird = birdById(player.birdId);
+        targets.push({ x: player.x - player.facing * bird.radius * 0.7, startY: player.y + bird.radius * 0.4 });
+      }
+      for (const target of targets) {
+        const x = Phaser.Math.Clamp(target.x, 12, WORLD_WIDTH - 12);
+        const startY = Phaser.Math.Clamp(target.startY, 12, GROUND_Y - 10);
+        this.aimGuides.lineStyle(2, 0xffefbd, 0.78);
+        for (let y = startY + 12; y < GROUND_Y - 18; y += 13) {
+          this.aimGuides.lineBetween(x, y, x, Math.min(y + 5, GROUND_Y - 16));
+        }
+        this.aimGuides.lineStyle(2, 0xffefbd, 0.92);
+        this.aimGuides.strokeCircle(x, GROUND_Y - 11, 9);
+        this.aimGuides.fillStyle(0xffefbd, 0.8);
+        this.aimGuides.fillCircle(x, GROUND_Y - 11, 2);
       }
     }
 

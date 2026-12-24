@@ -15,11 +15,11 @@ export function GameView() {
   const seconds = Math.ceil((game.state?.remainingMs ?? 60000) / 1000);
   const countdown = Math.ceil(-(game.state?.timeMs ?? 0) / 1000);
 
-  return <main className="game-screen" aria-label={t(game.mode === "practice" ? "game.practice" : "game.online")}>
+  return <main className="game-screen" aria-label={t(game.mode === "practice" ? "game.campaign" : "game.online")}>
     <div className="canvas-host" ref={game.attachCanvas} />
     <div className="game-hud">
       <div className="score-card local-score"><PixelBird id={player?.birdId || game.selectedBird} /><div><span>{player?.alias || t("common.you")}</span><strong>{player?.hits ?? 0}</strong></div></div>
-      <div className={`match-timer ${seconds <= 5 ? "timer-urgent" : ""}`}><small>{t(game.mode === "practice" ? "game.practice" : "game.online")}</small><strong>{seconds}</strong></div>
+      <div className={`match-timer ${seconds <= 5 ? "timer-urgent" : ""}`}><small>{t(game.mode === "practice" ? "game.campaign" : "game.online")}</small><strong>{seconds}</strong></div>
       {rival ? <div className="score-card rival-score"><div><span>{rival.alias}</span><strong>{rival.hits}</strong></div><PixelBird id={rival.birdId} /></div> : <button className="icon-button pause-button" onClick={game.pause} aria-label={t("game.pause")}><GameIcon name="pause" /></button>}
       {rival && <button className="icon-button pause-button" onClick={game.pause} aria-label={t("game.pause")}><GameIcon name="pause" /></button>}
     </div>

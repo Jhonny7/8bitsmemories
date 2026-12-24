@@ -19,6 +19,9 @@ export function MenuView() {
   const { t } = useTranslation();
   const bird = BIRDS.find((entry) => entry.id === game.selectedBird)!;
   const world = SCENARIOS.find((entry) => entry.id === game.selectedWorld)!;
+  const experience = game.profile?.experience ?? game.campaign.experience;
+  const level = game.profile?.level ?? game.campaignLevel;
+  const experienceInLevel = experience % 250;
 
   return <main className="menu-screen">
     <header className="topbar">
@@ -39,23 +42,23 @@ export function MenuView() {
           </div>
           <div className="play-actions">
             <button className="button button-primary online-button" onClick={() => void game.startOnline()} disabled={game.busy || Boolean(game.session && !game.connection)}><GameIcon name="sports_esports" />{t("menu.online")}<GameIcon name="arrow_forward" /></button>
-            <div className="secondary-actions"><button className="button button-secondary" onClick={game.startPractice}><GameIcon name="flight" />{t("menu.practice")}</button><button className="button button-secondary" onClick={() => game.openSheet("private")}><GameIcon name="group_add" />{t("menu.private")}</button></div>
+            <div className="secondary-actions"><button className="button button-secondary" onClick={game.startPractice}><GameIcon name="flight" />{t("menu.campaign")}</button><button className="button button-secondary" onClick={() => game.openSheet("private")}><GameIcon name="group_add" />{t("menu.private")}</button></div>
           </div>
           <p className="flight-rule">{t("menu.rule")}</p>
         </section>
         <aside className="league-panel">
-          <div className="league-stat"><div><GameIcon name="military_tech" /><span>{t("stats.rating")}</span></div><strong>{game.profile?.rating ?? 1000}</strong><small>{t("common.level", { level: game.profile?.level ?? 1 })}</small></div>
+          <div className="league-stat"><div><GameIcon name="military_tech" /><span>{t("stats.rating")}</span></div><strong>{game.profile?.rating ?? 1000}</strong><small>{t("common.level", { level })}</small><div className="level-progress"><div><span>{t("stats.xp")}</span><strong>{experienceInLevel} / 250</strong></div><div className="level-progress-track"><span style={{ width: `${experienceInLevel / 2.5}%` }} /></div></div></div>
           <nav className="menu-nav" aria-label={t("app.title")}>{NAV_ITEMS.map(([name, icon]) => <button key={name} onClick={() => game.openSheet(name)}><GameIcon name={icon} /><span>{t(`menu.${name}`)}</span><GameIcon name="chevron_right" /></button>)}</nav>
           <p className="unlock-note"><GameIcon name="lock_open" />{t("menu.unlock")}</p>
         </aside>
       </div>
       <div className="tour-heading"><h2>{t("menu.world")}</h2><button className="text-button" onClick={() => game.openSheet("world")}>{t("common.all")}<GameIcon name="arrow_forward" /></button></div>
       <div className="tour-strip">{SCENARIOS.slice(0, 5).map((scenario) => {
-        const unlocked = scenario.id === SCENARIOS[0].id || game.profile?.unlockedScenarios.includes(scenario.id);
+        const unlocked = scenario.id === SCENARIOS[0].id || Boolean(game.profile?.unlockedScenarios.includes(scenario.id) || game.campaignWorlds.includes(scenario.id));
         return <button key={scenario.id} className={`tour-stop ${game.selectedWorld === scenario.id ? "tour-selected" : ""}`} onClick={() => { if (unlocked) game.selectWorld(scenario.id); else game.openSheet("world"); }}><WorldArt id={scenario.id} /><span>{t(scenario.nameKey)}{!unlocked && <GameIcon name="lock" />}</span></button>;
       })}</div>
       {game.storageError && <p role="alert" className="message message-error">{t("errors.STORAGE")}</p>}
     </div>
-    <footer className="menu-footer"><span>{t("app.studio")}</span><small>{t("menu.practiceNote")}</small><button onClick={() => game.openSheet("help")}><GameIcon name="help_outline" />{t("menu.help")}</button></footer>
+    <footer className="menu-footer"><span>{t("app.studio")}</span><small>{t("menu.campaignNote")}</small><button onClick={() => game.openSheet("help")}><GameIcon name="help_outline" />{t("menu.help")}</button></footer>
   </main>;
 }
