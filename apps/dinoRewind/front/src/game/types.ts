@@ -102,7 +102,7 @@ export type MissionProgress = {
 export type CampaignProgress = Record<string, Partial<Record<Difficulty, MissionProgress>>>;
 export type PlayerState = Point & { vx: number; vy: number; facing: -1 | 1; grounded: boolean; swimming: boolean; health: number; maxHealth: number; shield: boolean; invulnerable: number; attack: number; attackKind: "bite" | "tail"; pose: "idle" | "walk" | "run" | "jump" | "swim" | "attack" | "climb" | "crouch" | "lookUp" | "hurt" | "dead" };
 export type EnemyState = Enemy & { alive: boolean; facing: -1 | 1; warning: boolean; originX: number; originY: number; attackCooldown: number };
-export type BossState = Point & { health: number; maxHealth: number; phase: "idle" | "warning" | "attack" | "recover" | "defeated"; facing: -1 | 1; kind: BossKind; active: boolean };
+export type BossState = Point & { health: number; maxHealth: number; phase: "idle" | "warning" | "attack" | "recover" | "defeated"; phaseProgress: number; hurt: number; facing: -1 | 1; kind: BossKind; active: boolean };
 export type GameSnapshot = {
   phase: "playing" | "won" | "lost";
   reason: "time" | "health" | "fall" | "chase" | null;

@@ -68,6 +68,15 @@ export function useDinoPresenter() {
       },
       onPlayerHurt() {
         if (profileRef.current.preferences.vibration) void vibrateOnDamage();
+      },
+      onBossEncounter(worldId) {
+        const id = `boss-${worldId}`;
+        if (makerTestRef.current || hasHiddenStory(id)) {
+          runtime.current?.pause(false);
+          return;
+        }
+        setStory({ id, worldId, targetMission: null, line: 0 });
+        setSheet("story");
       }
     });
     return () => {
@@ -169,7 +178,7 @@ export function useDinoPresenter() {
     const current = profileRef.current;
     if (!next || !isUnlocked(current.progress, id, current.preferences.difficulty)) return;
     const storyId = `world-${next.world}`;
-    if (!makerTestRef.current && !shownStories.current.has(storyId) && !hasHiddenStory(storyId)) {
+    if (!next.boss && !makerTestRef.current && !shownStories.current.has(storyId) && !hasHiddenStory(storyId)) {
       setStory({ id: storyId, worldId: next.world, targetMission: id, line: 0 });
       setSheet("story");
       void unlockAudio().catch(() => undefined);
@@ -193,6 +202,7 @@ export function useDinoPresenter() {
     }
     setSheet(null);
     if (story.targetMission !== null) launchMission(story.targetMission);
+    else runtime.current?.pause(false);
   };
   const skipStory = () => {
     if (!story) return;
@@ -204,6 +214,7 @@ export function useDinoPresenter() {
     }
     setSheet(null);
     if (story.targetMission !== null) launchMission(story.targetMission);
+    else runtime.current?.pause(false);
   };
   const testMakerMission = (draftMission: Mission) => {
     input.release();

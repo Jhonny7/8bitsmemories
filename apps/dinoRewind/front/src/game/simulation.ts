@@ -91,8 +91,9 @@ export class Simulation {
   private standingPlatform: string | null = null;
   private platforms: Platform[];
   private sounds: SoundEvent[] = [];
-  private bossCycle = -1;
+  private bossTime = 0;
   private bossInvulnerability = 0;
+  private bossSwitchHits = new Set<string>();
   private lastBossPhase = "idle";
   private projectiles: Projectile[] = [];
   private projectileId = 0;
@@ -137,10 +138,12 @@ export class Simulation {
     this.boss = mission.boss ? {
       x: mission.boss.x,
       y: mission.boss.y,
-      health: mission.boss.health,
-      maxHealth: mission.boss.health,
+      health: Math.ceil(mission.boss.health * (difficulty === "adventure" ? 0.85 : difficulty === "expert" ? 1.25 : 1)),
+      maxHealth: Math.ceil(mission.boss.health * (difficulty === "adventure" ? 0.85 : difficulty === "expert" ? 1.25 : 1)),
       kind: mission.boss.kind,
       phase: "idle",
+      phaseProgress: 0,
+      hurt: 0,
       facing: -1,
       active: false,
     } : null;
@@ -303,6 +306,7 @@ export class Simulation {
     this.player.attack = Math.max(0, this.player.attack - dt);
     this.attackCooldown = Math.max(0, this.attackCooldown - dt);
     this.bossInvulnerability = Math.max(0, this.bossInvulnerability - dt);
+    if (this.boss) this.boss.hurt = Math.max(0, this.boss.hurt - dt);
     this.powerActive = Math.max(0, this.powerActive - dt);
     this.powerCooldown = Math.max(0, this.powerCooldown - dt);
     this.energy = Math.min(1, this.energy + dt * 0.075);
@@ -685,40 +689,61 @@ export class Simulation {
     const definition = this.mission.boss;
     if (!boss || !definition || boss.health <= 0) return;
     if (!boss.active && this.player.x < definition.arenaStart - 110) return;
-    if (!boss.active) this.sounds.push("roar");
+    if (!boss.active) {
+      this.sounds.push("roar");
+      this.bossTime = 0;
+      boss.facing = this.player.x < boss.x ? -1 : 1;
+    }
     boss.active = true;
-    const t = this.environmentTime;
-    const cycle = Math.floor(t / definition.period);
-    const phase = t % definition.period / definition.period;
-    boss.phase = phase < 0.3 ? "idle" : phase < 0.48 ? "warning" : phase < 0.76 ? "attack" : "recover";
-    if (boss.phase === "warning") boss.facing = this.player.x < boss.x ? -1 : 1;
-    if (boss.phase === "warning" && this.lastBossPhase !== "warning") this.sounds.push("warning");
+    this.bossTime += dt;
+    const t = this.bossTime;
+    const enraged = boss.health <= boss.maxHealth * 0.5;
+    const period = Math.max(3.2, definition.period);
+    const idleDuration = period * 0.25;
+    const warningDuration = Math.max(0.65, period * 0.2);
+    const attackDuration = period * 0.28;
+    const recoveryDuration = Math.max(0.85, period - idleDuration - warningDuration - attackDuration);
+    const cycleDuration = idleDuration + warningDuration + attackDuration + recoveryDuration;
+    const phaseTime = t % cycleDuration;
+    const warningStart = idleDuration;
+    const attackStart = warningStart + warningDuration;
+    const recoveryStart = attackStart + attackDuration;
+    boss.phase = phaseTime < warningStart ? "idle" : phaseTime < attackStart ? "warning" : phaseTime < recoveryStart ? "attack" : "recover";
+    const phaseStart = boss.phase === "idle" ? 0 : boss.phase === "warning" ? warningStart : boss.phase === "attack" ? attackStart : recoveryStart;
+    const phaseDuration = boss.phase === "idle" ? idleDuration : boss.phase === "warning" ? warningDuration : boss.phase === "attack" ? attackDuration : recoveryDuration;
+    boss.phaseProgress = clamp((phaseTime - phaseStart) / phaseDuration, 0, 1);
+    if (boss.phase === "warning" && this.lastBossPhase !== "warning") {
+      boss.facing = this.player.x < boss.x ? -1 : 1;
+      this.sounds.push("warning");
+    }
     if (boss.phase === "attack" && this.lastBossPhase !== "attack") this.bossAttack(boss, t);
     this.lastBossPhase = boss.phase;
-    if (this.bossCycle !== cycle) {
-      this.bossCycle = cycle;
-      if (["inostrancevia", "smilodon"].includes(boss.kind)) boss.x = cycle % 2 ? definition.arenaEnd - 24 : definition.arenaStart + 30;
-    }
     const charging = boss.phase === "attack";
-    const speed = ["kelenken", "smilodon", "postosuchus"].includes(boss.kind) ? 200 : ["trex", "arthropleura", "gastornis"].includes(boss.kind) ? 75 : 135;
-    if (charging) boss.x += boss.facing * speed * dt;
+    const speed = ["kelenken", "smilodon", "postosuchus"].includes(boss.kind) ? 200 : ["trex", "arthropleura", "gastornis"].includes(boss.kind) ? 90 : 140;
+    if (charging) boss.x += boss.facing * speed * (enraged ? 1.15 : 1) * dt;
+    if (boss.phase === "idle" && Math.abs(this.player.x - boss.x) > 100) {
+      boss.facing = this.player.x < boss.x ? -1 : 1;
+      boss.x += boss.facing * speed * 0.7 * dt;
+    }
     boss.x = clamp(boss.x, definition.arenaStart + 20, definition.arenaEnd - 20);
-    if (boss.kind === "anomalocaris") boss.y = definition.y + Math.sin(t * 1.5) * 36;
-    else if (["allosaurus", "utahraptor"].includes(boss.kind)) boss.y = definition.y - (charging ? Math.sin((phase - 0.48) / 0.28 * Math.PI) * (boss.kind === "utahraptor" ? 75 : 40) : 0);
-    else if (boss.kind === "orthocone") boss.y = definition.y + Math.sin(t * 0.5) * 12;
+    if (boss.kind === "anomalocaris") boss.y = definition.y + Math.sin(t * 1.5) * 30;
+    else if (["allosaurus", "utahraptor", "smilodon", "inostrancevia"].includes(boss.kind)) {
+      const leap = boss.kind === "utahraptor" ? 65 : boss.kind === "allosaurus" ? 38 : 22;
+      boss.y = definition.y - (charging ? Math.sin(boss.phaseProgress * Math.PI) * leap : 0);
+    } else if (boss.kind === "orthocone") boss.y = definition.y + Math.sin(t * 0.5) * 12;
     else boss.y = definition.y;
 
     const hitbox = this.attackBox();
     if (hitbox && boss.phase === "recover" && intersects(hitbox, body(boss, boss.kind === "arthropleura" ? 68 : 38, 32)) && !this.attackHits.has("boss")) {
       this.attackHits.add("boss");
-      this.hitBoss(1);
+      this.hitBoss(this.player.attackKind === "tail" ? 1.25 : 1);
     }
     if (intersects(body(this.player), body(boss, boss.kind === "arthropleura" ? 68 : 38, 32)) && boss.phase !== "recover") this.damage();
   }
 
   private bossAttack(boss: BossState, t: number): void {
     const facing = boss.facing;
-    const groundY = 229;
+    const groundY = this.mission.groundY - 11;
     if (boss.kind === "trex") {
       this.fire(boss.x, groundY, facing * 150, 0, "wave");
       this.fire(boss.x, groundY, -facing * 150, 0, "wave");
@@ -775,7 +800,8 @@ export class Simulation {
   private hitBoss(amount: number): void {
     if (!this.boss || this.boss.health <= 0 || this.bossInvulnerability > 0) return;
     this.boss.health = Math.max(0, this.boss.health - amount);
-    this.bossInvulnerability = 0.3;
+    this.bossInvulnerability = 0.5;
+    this.boss.hurt = 0.2;
     this.sounds.push("hurt");
     if (this.boss.health === 0) {
       this.boss.phase = "defeated";
@@ -812,9 +838,10 @@ export class Simulation {
         const wasActive = this.activated.has(item.id);
         this.activated.add(item.id);
         if (!wasActive) this.sounds.push("switch");
-        if (!wasActive && this.mission.boss?.switchIds.includes(item.id) && this.boss) {
+        if (!wasActive && !this.bossSwitchHits.has(item.id) && this.mission.boss?.switchIds.includes(item.id) && this.boss) {
+          this.bossSwitchHits.add(item.id);
           this.bossInvulnerability = 0;
-          this.hitBoss(this.boss.maxHealth / this.mission.boss.switchIds.length);
+          this.hitBoss(this.boss.maxHealth * 0.4 / this.mission.boss.switchIds.length);
         }
       } else if (item.latching === false) this.activated.delete(item.id);
     }

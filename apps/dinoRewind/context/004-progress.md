@@ -1,5 +1,15 @@
 # Progreso Dino Rewind
 
+## Revisión de narrativa y combate — 24 diciembre 2026
+
+- Diálogos como escenas de pantalla completa, escenario regional, personajes enfrentados, retrato ampliado y caja pixelada inferior. Prólogo basado en las specs con objetivo explícito de reunir núcleos, reconstruir el portal y proteger a la manada. Siete idiomas.
+- Diálogos de jefe al llegar a la arena, con pausa real de reloj/simulación y continuación sin reiniciar la misión. Maker los omite y se conserva la preferencia de omitir una historia.
+- Trece jefes con ciclo local, entrada segura, avisos, dirección bloqueada al atacar, desplazamientos/saltos por especie y recuperación; vida base progresiva 10–17 en JSON y ajuste por dificultad. Invulnerabilidad entre golpes, daño de mordida 1 y coletazo 1,25; interruptores ayudan hasta 40 % de vida. Animación con hojas regionales y estados de impacto.
+- `npm run build`: correcto. `npm test`: 54/56 correctas; pasan las cuatro pruebas de combate, incluidas las trece especies. Dos fallos anteriores de estrellas/progreso en `catalog.test.ts` esperan 2 estrellas y reciben 1; no se modificó ese modelo ni esas pruebas. La suite completa no se considera aprobada.
+- `node tests/dialogue-browser.mjs`: correcto en Chrome: escena completa, caja inferior, dos personajes, móvil sin overflow, un encuentro y reloj pausado. Sin excepciones de JavaScript. Capturas en `front/artifacts/dialogue/`. No se realizaron pruebas en dispositivo físico ni se generaron paquetes nativos.
+
+Archivos de esta revisión: `front/src/views/StoryView.tsx`, `front/src/styles.scss`, `front/src/presenters/useDinoPresenter.ts`, `front/src/game/{bridge,runtime,pixelArt,simulation,types}.ts`, JSON de misiones con jefes y siete archivos de traducción; `front/tests/{game.test.ts,dialogue-browser.mjs}`; contexto 003/004/006 y capturas. No hubo Git, escrituras a bases de datos ni cambios en otras aplicaciones. El balance cuenta con pruebas de reglas; la dificultad percibida requiere jugar los recorridos completos.
+
 ## Estado general
 
 Implementación del frontend web/Capacitor rediseñada a 16 misiones largas en 16 mundos, con simulación determinista, combate direccional, mecanismos, rompibles, bloques movibles, jefes, checkpoints, poderes, museo, campaña por actos, internacionalización completa y backend NestJS de identidad/progreso. Los proyectos nativos Android e iOS están generados y sincronizados.

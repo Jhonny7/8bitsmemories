@@ -1728,7 +1728,7 @@
       "kind": "gastornis",
       "x": 20000,
       "y": 214,
-      "health": 6,
+      "health": 16,
       "arenaStart": 18690,
       "arenaEnd": 20240,
       "period": 3.92,

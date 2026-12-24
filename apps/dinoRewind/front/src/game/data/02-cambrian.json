@@ -1542,7 +1542,7 @@
       "kind": "anomalocaris",
       "x": 15920,
       "y": 194,
-      "health": 6,
+      "health": 10,
       "arenaStart": 14870,
       "arenaEnd": 16160,
       "period": 4.72,

@@ -1,0 +1,12 @@
+{
+  "layout": {
+    "full": true,
+    "bottom": true,
+    "characters": 2
+  },
+  "gate": {
+    "encounters": 1,
+    "paused": true
+  },
+  "errors": []
+}
