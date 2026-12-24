@@ -1,0 +1,110 @@
+{
+  "pigeon": {
+    "name": "music-2s-81e50136487e.wav",
+    "kind": "effect"
+  },
+  "sparrow": {
+    "name": "music-2s-21e77528dbd1.wav",
+    "kind": "effect"
+  },
+  "dove": {
+    "name": "music-2s-5040ef5b7a1d.wav",
+    "kind": "effect"
+  },
+  "gull": {
+    "name": "music-2s-3963393a3578.wav",
+    "kind": "effect"
+  },
+  "duck": {
+    "name": "music-2s-c84bf5eeb5cb.wav",
+    "kind": "effect"
+  },
+  "raven": {
+    "name": "music-2s-4d8a7f745bba.wav",
+    "kind": "effect"
+  },
+  "parrot": {
+    "name": "music-2s-6db3e73fd669.wav",
+    "kind": "effect"
+  },
+  "owl": {
+    "name": "music-2s-4dd700bd9f28.wav",
+    "kind": "effect"
+  },
+  "falcon": {
+    "name": "music-2s-df8a78e85ca5.wav",
+    "kind": "effect"
+  },
+  "eagle": {
+    "name": "music-2s-c579d8354d48.wav",
+    "kind": "effect"
+  },
+  "tick": {
+    "name": "music-2s-4cd1cb669d2f.wav",
+    "kind": "effect"
+  },
+  "menu": {
+    "name": "music-2s-66f8a51ac701.wav",
+    "kind": "effect"
+  },
+  "unlock": {
+    "name": "music-2s-9a4ff2b3ec8d.wav",
+    "kind": "effect"
+  },
+  "effects": {
+    "name": "music-40s-4a93ca0b40b6.wav",
+    "kind": "effects"
+  },
+  "music": {
+    "name": "music-50s-ac36910ab3cc.wav",
+    "kind": "music"
+  },
+  "flap": {
+    "name": "music-2s-d9789f5369fe.wav",
+    "kind": "effect"
+  },
+  "impact": {
+    "name": "music-2s-b670612b0853.wav",
+    "kind": "effect"
+  },
+  "ambient-mexico": {
+    "name": "music-6s-09791566bd23.wav",
+    "kind": "ambient"
+  },
+  "ambient-paris": {
+    "name": "music-6s-7bcdb345470c.wav",
+    "kind": "ambient"
+  },
+  "ambient-netherlands": {
+    "name": "music-6s-77373472bd99.wav",
+    "kind": "ambient"
+  },
+  "ambient-giza": {
+    "name": "music-6s-cb37b8105c16.wav",
+    "kind": "ambient"
+  },
+  "ambient-rome": {
+    "name": "music-6s-088e9599d38d.wav",
+    "kind": "ambient"
+  },
+  "ambient-london": {
+    "name": "music-6s-0c4e4c56424b.wav",
+    "kind": "ambient"
+  },
+  "ambient-tokyo": {
+    "name": "music-6s-5690bf261761.wav",
+    "kind": "ambient"
+  },
+  "ambient-rio": {
+    "name": "music-6s-69315de47d8a.wav",
+    "kind": "ambient"
+  },
+  "ambient-sydney": {
+    "name": "music-6s-5a672b617218.wav",
+    "kind": "ambient"
+  },
+  "ambient-newyork": {
+    "name": "music-6s-38f9343daa64.wav",
+    "kind": "ambient"
+  }
+}

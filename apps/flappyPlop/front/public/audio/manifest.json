@@ -1,0 +1,113 @@
+{
+  "file": "effects.wav",
+  "music": "music.wav",
+  "cues": {
+    "pigeon": {
+      "file": "pigeon.wav",
+      "start": 0,
+      "duration": 1.8
+    },
+    "sparrow": {
+      "file": "sparrow.wav",
+      "start": 0,
+      "duration": 1.8
+    },
+    "dove": {
+      "file": "dove.wav",
+      "start": 0,
+      "duration": 1.8
+    },
+    "gull": {
+      "file": "gull.wav",
+      "start": 0,
+      "duration": 1.8
+    },
+    "duck": {
+      "file": "duck.wav",
+      "start": 0,
+      "duration": 1.8
+    },
+    "raven": {
+      "file": "raven.wav",
+      "start": 0,
+      "duration": 1.8
+    },
+    "parrot": {
+      "file": "parrot.wav",
+      "start": 0,
+      "duration": 1.8
+    },
+    "owl": {
+      "file": "owl.wav",
+      "start": 0,
+      "duration": 1.8
+    },
+    "falcon": {
+      "file": "falcon.wav",
+      "start": 0,
+      "duration": 1.8
+    },
+    "eagle": {
+      "file": "eagle.wav",
+      "start": 0,
+      "duration": 1.8
+    },
+    "flap": {
+      "file": "flap.wav",
+      "start": 0,
+      "duration": 1.5
+    },
+    "food": {
+      "start": 22,
+      "duration": 1.5
+    },
+    "full": {
+      "start": 24,
+      "duration": 1.8
+    },
+    "plop": {
+      "start": 26,
+      "duration": 1.6
+    },
+    "impact": {
+      "file": "impact.wav",
+      "start": 0,
+      "duration": 1.7
+    },
+    "npc": {
+      "start": 30,
+      "duration": 1.8
+    },
+    "combo": {
+      "start": 32,
+      "duration": 1.8
+    },
+    "tick": {
+      "file": "tick.wav",
+      "start": 0,
+      "duration": 1.8
+    },
+    "menu": {
+      "file": "menu.wav",
+      "start": 0,
+      "duration": 1.8
+    },
+    "unlock": {
+      "file": "unlock.wav",
+      "start": 0,
+      "duration": 1.8
+    }
+  },
+  "ambience": {
+    "mexico": "ambient-mexico.wav",
+    "paris": "ambient-paris.wav",
+    "netherlands": "ambient-netherlands.wav",
+    "giza": "ambient-giza.wav",
+    "rome": "ambient-rome.wav",
+    "london": "ambient-london.wav",
+    "tokyo": "ambient-tokyo.wav",
+    "rio": "ambient-rio.wav",
+    "sydney": "ambient-sydney.wav",
+    "newyork": "ambient-newyork.wav"
+  }
+}
