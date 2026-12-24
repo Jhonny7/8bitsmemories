@@ -98,3 +98,9 @@ El sandbox bloqueó npm/red, IPC de tsx y Chrome/Gradle. Los comandos necesarios
 ## Archivos creados/modificados
 
 Todo el trabajo está bajo `apps/flappyPlop/`: README y .gitignore; `shared/{types,catalog,simulation,input,physics,spawn,events,random,index}.ts`, datos y pruebas; `backend/src/{auth,arena,database,profile,rewards,shared}` y módulos/entradas; configuraciones, lockfile, scripts de desarrollo/despliegue y pruebas; `front/src/{models,services,presenters,context,views,components,game,i18n}`, estilos, entradas, configuración Vite/Capacitor/Playwright, package/lockfile, scripts de audio y verificación; `front/public/{art,audio,fonts}`, recursos fuente y proyecto Android generado con sus recursos; documentación `context/001` a `007` y SQL `001` a `003`.
+# Intro de marca 8 Bits Memories (24 de diciembre de 2026)
+
+- Se añadió una pantalla de marca al inicio de FlappyPlop, antes del menú. La animación pixelada se cierra sola tras 2.6 segundos y puede omitirse con toque o botón.
+- Etiquetas traducidas en es/en/pt/de/ja/zh/hi; soporte de movimiento reducido y área segura inferior para el control de omisión.
+- Validación: build web de producción ejecutado; no se generó APK ni IPA.
+

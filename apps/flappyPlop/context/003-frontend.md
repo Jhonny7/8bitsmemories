@@ -12,6 +12,8 @@ Cada partida dura 60 segundos después de los tres segundos de cuenta regresiva.
 
 ## Menús
 
+Al abrir la aplicación se presenta una cortinilla breve de 8 Bits Memories antes del menú. Usa una composición pixelada animada, se cierra automáticamente y puede omitirse tocando la pantalla o el botón traducido. No se guarda preferencia: aparece al iniciar cada sesión de la aplicación.
+
 Menú compacto de arcade, selección de ave y ciudad, aviario animado, diez escenarios, mejoras, clasificación filtrada y paginada, logros, perfil y configuración. Campaña es el modo solitario sin cuenta y guarda XP, nivel, aciertos y partidas en localStorage; cada partida terminada da 25 XP más 12 por acierto. Nivel 1 más cada 250 XP. Aves exigen nivel y aciertos acumulados; ciudades exigen nivel. Antes de entrar a matchmaking y dentro de salas privadas se muestra un aviario sobre cables con selección visible de especie. Online y privadas solo permiten seleccionar contenido desbloqueado en el perfil del servidor. Los detalles muestran estadísticas base/finales y siguiente mejora. Ranking no inventa jugadores ni resultados; maneja carga, vacío, error y reintento.
 
 Los siete JSON `src/i18n/{es,en,pt,de,ja,zh,hi}.json` contienen textos visibles, descripciones humorísticas de las aves, ciudades, controles, errores y etiquetas accesibles. Se detecta idioma del navegador/dispositivo, con fallback inglés; idioma y tamaño global de texto persisten y se sincronizan con el perfil cuando la API responde. Música, efectos y vibración tienen controles independientes.

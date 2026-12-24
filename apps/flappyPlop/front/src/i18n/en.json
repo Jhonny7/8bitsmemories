@@ -266,5 +266,9 @@
   "online.chooseBird": "Choose your bird before finding a rival. Your flock is waiting on the league wires.",
   "profile.backupCopy": "Copy private recovery code",
   "profile.backupCopied": "Recovery code copied. Save it somewhere private.",
-  "errors.BACKUP_FAILED": "Could not copy the code. Try again before changing devices."
+  "errors.BACKUP_FAILED": "Could not copy the code. Try again before changing devices.",
+  "intro": {
+    "presents": "PRESENTS",
+    "skip": "Skip intro"
+  }
 }

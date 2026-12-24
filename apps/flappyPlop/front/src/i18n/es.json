@@ -266,5 +266,9 @@
   "online.chooseBird": "Elige tu ave antes de buscar rival. Las aves esperan sobre los cables de la liga.",
   "profile.backupCopy": "Copiar código privado de recuperación",
   "profile.backupCopied": "Código de recuperación copiado. Guárdalo en un lugar privado.",
-  "errors.BACKUP_FAILED": "No pudimos copiar el código. Inténtalo de nuevo antes de cambiar de dispositivo."
+  "errors.BACKUP_FAILED": "No pudimos copiar el código. Inténtalo de nuevo antes de cambiar de dispositivo.",
+  "intro": {
+    "presents": "PRESENTA",
+    "skip": "Omitir intro"
+  }
 }

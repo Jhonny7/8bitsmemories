@@ -266,5 +266,9 @@
   "online.chooseBird": "対戦相手を探す前に鳥を選ぼう。仲間たちは電線で待っています。",
   "profile.backupCopy": "復元用コードをコピー",
   "profile.backupCopied": "復元コードをコピーしました。非公開の場所に保存してください。",
-  "errors.BACKUP_FAILED": "コピーできませんでした。端末を変える前に再試行してください。"
+  "errors.BACKUP_FAILED": "コピーできませんでした。端末を変える前に再試行してください。",
+  "intro": {
+    "presents": "プレゼンツ",
+    "skip": "イントロをスキップ"
+  }
 }

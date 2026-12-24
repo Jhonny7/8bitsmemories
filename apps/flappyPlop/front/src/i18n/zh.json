@@ -266,5 +266,9 @@
   "online.chooseBird": "匹配前先选择鸟儿，伙伴们正在联赛电线上等候。",
   "profile.backupCopy": "复制私人恢复代码",
   "profile.backupCopied": "恢复代码已复制，请保密保存。",
-  "errors.BACKUP_FAILED": "无法复制代码，请在更换设备前重试。"
+  "errors.BACKUP_FAILED": "无法复制代码，请在更换设备前重试。",
+  "intro": {
+    "presents": "呈现",
+    "skip": "跳过片头"
+  }
 }
