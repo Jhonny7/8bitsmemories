@@ -6,10 +6,10 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "npm run build && node --watch dist/backend/src/main.js",
+    "dev": "npm run build && node --env-file-if-exists=.env scripts/dev.mjs",
     "build": "tsc -p tsconfig.json",
-    "start": "node dist/backend/src/main.js",
-    "start:prod": "NODE_ENV=production node dist/backend/src/main.js",
+    "start": "node --env-file-if-exists=.env dist/backend/src/main.js",
+    "start:prod": "NODE_ENV=production node --env-file-if-exists=.env dist/backend/src/main.js",
     "test": "tsx --test test/*.test.ts",
     "lint": "tsc --noEmit --incremental false",
     "test:server": "npm run build && NODE_ENV=test FLAPPY_TEST_SERVER=true node dist/backend/src/test-server.js"

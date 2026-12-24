@@ -6,13 +6,12 @@ export const BIRDS: readonly BirdDefinition[] = birds;
 export const SCENARIOS: readonly ScenarioDefinition[] = scenarios;
 export const UPGRADE_STATS: readonly UpgradeStat[] = ["flap", "speed", "stability", "glide", "digestion", "capacity", "maneuver", "windResistance"];
 export const STAT_KEYS = UPGRADE_STATS;
-export const MATCH_DURATION_MS = 50000;
+export const MATCH_DURATION_MS = 60000;
 export const COUNTDOWN_MS = 3000;
 export const TICK_MS = 20;
 export const WORLD_WIDTH = 960;
 export const WORLD_HEIGHT = 540;
 export const GROUND_Y = 460;
-export const SCROLL_SPEED = 180;
 export const MAX_UPGRADE_LEVEL = 5;
 
 export function birdById(id: string): BirdDefinition {

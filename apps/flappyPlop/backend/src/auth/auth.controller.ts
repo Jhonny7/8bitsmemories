@@ -1,11 +1,12 @@
-import { Body, Controller, Delete, Get, Post, Query, Req, UseGuards } from '@nestjs/common';
+import { Body, ConflictException, Controller, Delete, Get, Post, Query, Req, UseGuards } from '@nestjs/common';
 import { PlayerRepository, type PlayerProfile } from '../database/contracts';
 import { AuthGuard } from './auth.guard';
 import { AnonymousDto } from './dto/anonymous.dto';
+import { ArenaService } from '../arena/arena.service';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly repository: PlayerRepository) {}
+  constructor(private readonly repository: PlayerRepository, private readonly arena: ArenaService) {}
 
   @Get('alias-availability')
   async available(@Query('alias') alias: string) {
@@ -28,6 +29,8 @@ export class AuthController {
   @Delete('account')
   @UseGuards(AuthGuard)
   async remove(@Req() request: { player: PlayerProfile }) {
+    if (this.arena.hasActiveMatch(request.player.id)) throw new ConflictException('MATCH_ACTIVE');
+    this.arena.leaveQueue(request.player.id);
     await this.repository.delete(request.player.id);
     return { data: { deleted: true } };
   }

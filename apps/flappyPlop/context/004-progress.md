@@ -1,0 +1,88 @@
+# Entrega y evidencia
+
+Fecha: 24 de diciembre de 2026. Aplicación nueva `apps/flappyPlop/`. DinoRewind, MrOhLimpia y HammerRush se consultaron como referencia; no se modificaron. No se ejecutaron operaciones de Git ni scripts, migraciones, seeds o escrituras contra bases reales.
+
+## Ajuste de duración, alimento y sonidos
+
+- Partidas de 60 segundos tras countdown, compartido por práctica y online. Traducidos el contador y las reglas en los siete idiomas. La restricción de duración del esquema para una instalación nueva y la migración numerada para instalaciones existentes aceptan 60 000 ms.
+- Cada alimento entrega al menos dos cargas de disparo, con capacidad mínima de dos para todas las aves. Comida ampliada y resaltada en escena.
+- Comer mantiene el sonido original de comida; acertar a una persona ahora usa el efecto corto de combo al actualizar el contador.
+- Build web ejecutado tras los cambios. No se generaron paquetes nativos.
+
+## Revisión visual actual
+
+Solicitud actual: corregir fragmentos del spritesheet, proporciones y paso de peatones; conservar el estilo artístico. No se generaron APK ni IPA, ni se ejecutó `cap sync` o Gradle durante esta revisión. Los registros nativos posteriores en este documento corresponden a la entrega anterior y no incluyen estas correcciones.
+
+- Se aislaron 336 cuadros de cinco hojas originales mediante límites y máscaras reales, compartidos por las animaciones de Phaser y los SVG del menú. Se corrigieron filas no uniformes, recortes de pies/alas, dibujos vecinos y cuadros intermedios del fondo CSS.
+- Pivotes normalizados; escalado uniforme de peatones, ciclistas y señoras sentadas, con altura visible de referencia 72/64/64. Sin estiramientos a cuadros cuadrados.
+- Macetas y obstáculos opacos delante de la calle peatonal; bancas detrás del tránsito. Desapareció el marcador de semillas flotante. La salida física de semillas se bajó a la altura de las manos.
+- `npm run build`: TypeScript y Vite correctos. `npm test`: 15/15 pruebas correctas, incluyendo semillas cada tres segundos, suelo y trayectoria vertical.
+- `node verification/sprites.mjs`: correcto; límites de 336 cuadros, mínimo seis cuadros distintos por fila, un solo cuadro visible en los ocho pasos del menú, movimiento reducido y comparación real de píxeles de una maceta frente a los once tipos de peatones. Chrome sin errores de JavaScript.
+- `npm run test:browser -- --grep 'mobile preferences|practice countdown'`: 2/2 correctas con el código final; preferencias, navegación móvil, countdown, pausa, 50 segundos exactos y regreso al menú. Duración aproximada de un minuto.
+- `node verification/visual.mjs`: correcto; menú móvil/escritorio y partida capturados, cuatro acciones Comer llevan la energía a 100 y lanzar la deja en 0; Chrome sin errores de JavaScript. Esta comprobación precedió al último ajuste de altura de salida de semillas.
+- Inspección visual de los cinco atlas aislados y del escenario: aves completas, bancas completas, sin fragmentos de personajes vecinos. Evidencia en `front/artifacts/browser/sprites/`.
+
+El sandbox impidió iniciar Chrome, Vite e IPC de tsx en los primeros intentos. Las mismas validaciones se ejecutaron con permisos revisados y finalizaron correctamente; no fueron fallos del código. No se detectaron errores preexistentes en el área modificada. Los pendientes de servicios, certificados, tiendas y dispositivos de la entrega anterior permanecen sin cambios.
+
+Archivos de esta revisión: `front/src/components/PixelBird.tsx`, `front/src/styles.scss`, `front/src/game/{animation,runtime,characterFrames}.ts`, `front/src/game/data/character-frames.json`, `front/tools/character-geometry.mjs`, `front/verification/sprites.mjs`, `front/package.json`, `shared/spawn.ts`, contexto 003/004/005 y capturas de navegador. No se modificó el backend ni la configuración nativa.
+
+## Funcionalidad implementada
+
+- React/Phaser con MVP, menús arcade, perfil, ajustes, aviario previo al online, mapa de diez ciudades, ranking filtrado/paginado, logros, resultados y mejoras por especie.
+- Diez aves con físicas propias, personajes cómicos y hojas de aleteo/poses. Once diseños de peatones, velocidades, direcciones, ciclistas, corredores y skater.
+- Escenario fijo, árboles regionales y objetos delante del fondo, dos mujeres regionales en bancas que mueven la mano y arrojan semillas cada tres segundos.
+- Semillas físicas que caen al suelo, sin flotación ni recolección automática. Botón Comer/picoteo para cargar digestión; joystick exclusivamente horizontal; aleteo para altura; liberación de movimiento al soltar, pausar o perder foco.
+- Deposición vertical nacida en la cola, sin desplazamiento horizontal. Carga completa obligatoria, cooldowns, objetivos distintos, alimentadores excluidos, combos y colisiones no letales.
+- Nest/Socket.IO autoritativo: matchmaking por rating/mejoras, salas privadas, tres segundos de cuenta regresiva, 50 segundos competitivos, snapshots comunes, reconexión de 15 segundos, abandono, revancha y resultado después de persistencia.
+- Repositorio PostgreSQL con identidad en core.users, perfiles, sesiones hash, transacciones e idempotencia de resultados/recompensas. SQL manual y configuración de producción preparados.
+- AdMob nativo con consentimiento y callback SSV validado por servidor. Prueba explícita de desarrollo separada; no hay recompensas simuladas en producción.
+- Siete JSON de idioma, preferencias globales persistentes, eliminación confirmada y recuperación privada JSON/renovación de sesión.
+- Arte y audio originales mediante ImageGen y Sound, diez llamadas de ave, efectos, diez ambientes y música con volúmenes independientes.
+- Android generado y sincronizado: logo/splash nuevos centrados sin recorte, iconos adaptativos, orientación horizontal en partida, manejo propio de barras/recortes/teclado y APK de depuración.
+
+## Verificaciones ejecutadas
+
+| Área | Comando/evidencia | Resultado |
+| --- | --- | --- |
+| Motor | `front/npm test` | 15 pruebas correctas: reloj, determinismo, entrada inválida, comer explícito, semillas cada 3 s y suelo, mundo fijo, joystick acotado, caída vertical desde cola, objetivos, empate, abandono, colisiones, diez especies/escenarios y upgrades |
+| Backend | `backend/npm test` | 10 pruebas correctas: recuperación anónima, credenciales/eliminación, Elo/idempotencia, empates/abandono, recompensas y firmas SSV |
+| Tipos/compilación backend | `npm run lint`, `npm run build` | Correctos |
+| Frontend | `npm run build` | TypeScript y Vite correctos |
+| Navegador móvil | Playwright `mobile preferences...` | Correcto: alias inválido, fuente 1,3, cambio/restauración japonés, todos los paneles y ausencia de overflow |
+| Navegador práctica | Playwright `practice countdown...`, reejecución final | Correcto: countdown, bloqueo de carga vacía, pausa, final a cero, controles bloqueados y regreso al menú; 55,6 s incluyendo pausa y navegación |
+| Navegador identidad | Playwright con `FLAPPY_BROWSER_ONLINE=true` | Correcto: alias real contra servidor aislado, perfil, preferencias y eliminación |
+| Alimentación por UI | `node verification/visual.mjs` | Chrome sin errores; cuatro pulsaciones Comer llevan a 100 y lanzar deja energía en 0 |
+| Segunda partida | `node verification/replay.mjs` | Correcto: movimiento horizontal responde también después de terminar/iniciar otra práctica y vuelve a cero al soltar; reloj local acelerado solo para esta comprobación |
+| Duelo de dos clientes | `npm run test:online` | Correcto: 53 015 ms incluyendo countdown, 527 snapshots idénticos y resultado oficial 11–5 recibido por ambos; 15 lanzamientos por jugador, estadísticas/ranking, revancha y abandono |
+| Ciclo online | `node verification/lifecycle.mjs` | Correcto: queue pública, reconexión sin reiniciar reloj, rechazo de puntuación falsa, rechazo de eliminación activa, abandono y credencial inválida tras borrar |
+| Assets | Inspección visual y metadata PNG/WAV | Atlas registrados por dimensiones reales; alimentadoras con fondo limpiado, aproximadamente 48 % de píxeles completamente transparentes; audio decodifica y conserva duración |
+| Capacitor | `npm run android:nopen` | Build y sync correctos; siete plugins Android |
+| Android | `./gradlew --no-daemon --max-workers=2 assembleDebug` con Java 21/SDK 35 | BUILD SUCCESSFUL; APK en `front/android/app/build/outputs/apk/debug/app-debug.apk` |
+| Scripts | `node --check scripts/dev.mjs`, `bash -n scripts/deploy-vps.sh` | Sintaxis correcta; no se ejecutó despliegue |
+
+Las verificaciones online y de identidad usaron exclusivamente el servidor Nest de prueba con repositorio en memoria y health.testMode=true. Los scripts rechazan un destino que no anuncie ese modo antes de crear usuarios de prueba. Esto acredita comunicación real entre clientes, no persistencia PostgreSQL de producción.
+
+Empaquetado previo a la revisión visual: BUILD SUCCESSFUL en 10 s, con 276 tareas Gradle, 24 ejecutadas y 252 reutilizadas. APK de depuración de aproximadamente 45 MB, con joystick, botón Comer, atlas ampliados y recursos nativos de logo/splash centrado. No incluye la revisión visual actual y no se regeneró.
+
+Capturas: `front/artifacts/browser/menu-desktop.png`, `menu-mobile.png`, `game-landscape.png`. Las grabaciones originales y su correspondencia están en `front/artifacts/audio/`; los archivos privados de continuación no se distribuyen en la web ni Android.
+
+## Correcciones encontradas durante validación
+
+Se corrigieron el tipo KeyboardResize del config Capacitor, narrowing de fase en TypeScript, el icono de perfil oculto en móvil, recorte de la segunda fila de navegación, proporciones de personas, transparencia del atlas de señoras, reloj local medido por tiempo real y reinicio del control horizontal entre partidas. Se cambió el splash de un recorte de imagen completa a una composición centrada para ambas orientaciones.
+
+Dos fallos de pruebas correspondían a localizadores: el label implícito del select incluía opciones y el drawer ocultaba el fondo a accesibilidad. Se ajustaron a role combobox y consulta explícita del control oculto; las comprobaciones finales pasaron. Un test inicial se ejecutó mientras HMR cambiaba el presenter; la repetición con fuentes congeladas confirmó el flujo completo. No se encontraron errores preexistentes porque la aplicación se creó en una carpeta nueva y no se auditó ni modificó código de los otros juegos.
+
+El sandbox bloqueó npm/red, IPC de tsx y Chrome/Gradle. Los comandos necesarios se ejecutaron después de la revisión de permisos. Un primer Gradle recibió SIGTERM sin error de código; la compilación con dos trabajadores finalizó correctamente. Permanecen advertencias de dependencias transitivas/flatDir y APIs nativas obsoletas; no impiden el build.
+
+## Pendientes manuales reales
+
+1. Configurar DATABASE_URL de olamsys, IDs core válidos, TLS y orígenes. Autorizar y aplicar SQL al destino concreto; probar transacciones, concurrencia y persistencia tras reinicio de PostgreSQL. No se realizaron esas operaciones.
+2. Publicar API y sockets por HTTPS, adaptar Nginx/PM2 y compilar Android con VITE_API_URL/VITE_SOCKET_URL del servidor real. El APK local incluye práctica funcional; una API relativa no conecta por sí sola un teléfono con el backend del desarrollador.
+3. Configurar IDs AdMob propios y callback SSV en la consola; validar consentimiento, reproducción y recompensa real en dispositivo. Ninguna prueba local simula un anuncio de producción exitoso.
+4. Firmar release con keystore del propietario, completar ficha/políticas de tienda e instalar en dispositivos para verificar barras, teclado, multitouch, vibración y orientación. Se compiló APK; no se hizo prueba física ni publicación.
+5. Revisar auditivamente el audio en dispositivo. El entorno permitió generar, decodificar y medir niveles, pero no escuchar. Los estados secundarios de aves usan poses raster y transformaciones; no se atribuye un ciclo raster independiente de 4–8 cuadros a cada estado.
+6. Para más de una instancia del backend o recuperación de partidas activas tras reinicio abrupto, añadir coordinación y persistencia de salas. Los resultados ya finalizados se escriben transaccionalmente; las partidas activas aún residen en memoria del servidor.
+
+## Archivos creados/modificados
+
+Todo el trabajo está bajo `apps/flappyPlop/`: README y .gitignore; `shared/{types,catalog,simulation,input,physics,spawn,events,random,index}.ts`, datos y pruebas; `backend/src/{auth,arena,database,profile,rewards,shared}` y módulos/entradas; configuraciones, lockfile, scripts de desarrollo/despliegue y pruebas; `front/src/{models,services,presenters,context,views,components,game,i18n}`, estilos, entradas, configuración Vite/Capacitor/Playwright, package/lockfile, scripts de audio y verificación; `front/public/{art,audio,fonts}`, recursos fuente y proyecto Android generado con sus recursos; documentación `context/001` a `007` y SQL `001` a `003`.

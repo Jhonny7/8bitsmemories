@@ -2,6 +2,7 @@ module.exports = {
   apps: [{
     name: 'flappy-plop-backend',
     script: 'dist/backend/src/main.js',
+    node_args: '--env-file-if-exists=.env',
     instances: 1,
     exec_mode: 'fork',
     env: { NODE_ENV: 'production' },

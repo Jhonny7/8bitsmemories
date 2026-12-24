@@ -7,6 +7,7 @@ import { ApiExceptionFilter } from './api-exception.filter';
 
 export async function bootstrap() {
   const app = await NestFactory.create(AppModule, { bodyParser: false });
+  app.getHttpAdapter().getInstance().set('trust proxy', 'loopback');
   app.use(json({ limit: '32kb' }));
   app.setGlobalPrefix('api');
   const origins = String(process.env.ALLOWED_ORIGINS || '').split(',').map((v) => v.trim()).filter(Boolean);

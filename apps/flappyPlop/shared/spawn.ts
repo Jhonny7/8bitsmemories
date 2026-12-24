@@ -1,81 +1,83 @@
-import { GROUND_Y, scenarioById } from "./catalog";
+import { GROUND_Y, scenarioById, WORLD_WIDTH } from "./catalog";
 import { between, random } from "./random";
 import type { MatchState } from "./types";
 
-export function spawnNpc(state: MatchState, x = 1010, feeder = false): void {
+export function spawnNpc(state: MatchState, x?: number, feeder = false): void {
   const scenario = scenarioById(state.scenarioId);
-  const type = feeder ? 3 : Math.floor(random(state) * 3);
   const direction = random(state) > 0.5 ? 1 : -1;
-  const speed = scenario.npcSpeed * (type === 2 ? 1.85 : type === 1 ? 1.35 : 1);
+  const type = feeder ? 0 : Math.floor(random(state) * 11);
+  const fast = [2, 5, 6, 10].includes(type);
+  const speed = scenario.npcSpeed * (fast ? 2.2 : 1.45);
   state.npcs.push({
     id: state.nextEntityId++,
-    x,
-    y: GROUND_Y - 23,
+    x: x ?? (direction > 0 ? -45 : WORLD_WIDTH + 45),
+    y: GROUND_Y - (feeder ? 30 : 24 + (state.nextEntityId % 2) * 7),
     vx: feeder ? 0 : direction * speed,
     type,
     feeder,
     hitBy: null,
     hitAt: -10000,
-    radius: type === 2 ? 24 : 19,
+    radius: [2, 10].includes(type) ? 24 : 19,
   });
 }
 
-export function spawnFood(state: MatchState, x = 1010): void {
+export function spawnFood(state: MatchState, feederX?: number): void {
   const scenario = scenarioById(state.scenarioId);
-  const type = random(state) > 0.7 ? Math.floor(random(state) * 8) : scenario.foodType;
-  let feeder = state.npcs.filter((npc) => npc.feeder).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0];
-  if (!feeder || Math.abs(feeder.x - x) > 420) {
-    spawnNpc(state, x, true);
-    feeder = state.npcs[state.npcs.length - 1];
+  const feeders = state.npcs.filter((npc) => npc.feeder);
+  for (const feeder of feeders) {
+    if (feederX !== undefined && Math.abs(feeder.x - feederX) > 1) continue;
+    const direction = feeder.x < WORLD_WIDTH / 2 ? 1 : -1;
+    const type = [2, 0, 1, 1, 0, 1, 5, 1, 6, 1][scenario.spriteIndex];
+    for (let index = 0; index < 4; index++) {
+      state.food.push({
+        id: state.nextEntityId++,
+        x: feeder.x + direction * 24,
+        y: GROUND_Y - 34,
+        type,
+        value: 200,
+        takenBy: [],
+        feederId: feeder.id,
+        vy: -between(state, 110, 160),
+        vx: direction * between(state, 65, 110),
+        grounded: false,
+        createdAt: state.timeMs,
+      });
+    }
   }
-  const targetY = between(state, 205, 365);
-  state.food.push({
-    id: state.nextEntityId++,
-    x,
-    y: feeder.y - 36,
-    type,
-    value: [24, 28, 32, 38, 30, 22, 40, 45][type],
-    takenBy: [],
-    feederId: feeder.id,
-    targetY,
-    vy: -360,
-  });
 }
 
 export function spawnObstacle(state: MatchState): void {
   const scenario = scenarioById(state.scenarioId);
-  const type = Math.floor(random(state) * 4);
-  const height = type === 1 ? 92 : type === 2 ? 116 : 145;
-  state.obstacles.push({
-    id: state.nextEntityId++,
-    x: 1050,
-    y: GROUND_Y - height,
-    width: scenario.id === "rome" ? 42 : 28,
-    height,
-    type,
-  });
+  const count = scenario.spriteIndex >= 6 ? 2 : 1;
+  for (let index = 0; index < count; index++) {
+    const type = (scenario.spriteIndex + index) % 4;
+    const height = type === 1 ? 48 : type === 2 ? 96 : 128;
+    state.obstacles.push({
+      id: state.nextEntityId++,
+      x: 390 + index * 180 + (scenario.spriteIndex % 3) * 15,
+      y: GROUND_Y - height,
+      width: type === 1 ? 42 : 20,
+      height,
+      type,
+    });
+  }
 }
 
 export function populateWorld(state: MatchState): void {
-  for (const x of [280, 455, 640, 820]) spawnNpc(state, x);
-  spawnNpc(state, 270, true);
-  spawnNpc(state, 710, true);
-  for (const x of [220, 340, 440, 550, 660, 780, 900]) spawnFood(state, x);
+  for (const x of [70, 340, 610, 890]) spawnNpc(state, x);
+  spawnNpc(state, 145, true);
+  spawnNpc(state, 815, true);
+  spawnObstacle(state);
 }
 
 export function updateSpawns(state: MatchState): void {
   const scenario = scenarioById(state.scenarioId);
   while (state.timeMs >= state.nextNpcAt) {
-    const feeder = Math.floor(state.nextNpcAt / scenario.npcIntervalMs) % 8 === 0;
-    spawnNpc(state, 1010, feeder);
-    state.nextNpcAt += scenario.npcIntervalMs;
+    if (state.npcs.filter((npc) => !npc.feeder).length < 14) spawnNpc(state);
+    state.nextNpcAt += Math.max(1100, scenario.npcIntervalMs * 1.8);
   }
   while (state.timeMs >= state.nextFoodAt) {
     spawnFood(state);
-    state.nextFoodAt += scenario.foodIntervalMs;
-  }
-  while (state.timeMs >= state.nextObstacleAt) {
-    spawnObstacle(state);
-    state.nextObstacleAt += scenario.obstacleIntervalMs;
+    state.nextFoodAt += 3000;
   }
 }

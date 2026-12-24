@@ -72,6 +72,9 @@ export interface PlayerState extends PlayerConfig {
   lastFlapAt: number;
   lastPlopAt: number;
   lastSeq: number;
+  moveX: number;
+  facing: -1 | 1;
+  lastEatAt: number;
 }
 
 export interface NpcState {
@@ -96,6 +99,9 @@ export interface FoodState {
   feederId?: number;
   targetY?: number;
   vy?: number;
+  vx?: number;
+  grounded?: boolean;
+  createdAt?: number;
 }
 
 export interface ProjectileState {
@@ -158,5 +164,6 @@ export interface MatchState extends MatchSnapshot {
 
 export interface PlayerInput {
   seq: number;
-  action: "flap" | "plop";
+  action: "flap" | "plop" | "eat" | "move";
+  value?: number;
 }

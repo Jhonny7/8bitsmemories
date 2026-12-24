@@ -12,7 +12,7 @@ export function GameView() {
   const capacity = player?.stats.capacity ?? 1;
   const charges = Math.floor(energy / 100);
   const active = game.state?.phase === "playing" && !game.sheet && !game.paused;
-  const seconds = Math.ceil((game.state?.remainingMs ?? 50000) / 1000);
+  const seconds = Math.ceil((game.state?.remainingMs ?? 60000) / 1000);
   const countdown = Math.ceil(-(game.state?.timeMs ?? 0) / 1000);
 
   return <main className="game-screen" aria-label={t(game.mode === "practice" ? "game.practice" : "game.online")}>
@@ -33,8 +33,22 @@ export function GameView() {
       {(player?.combo ?? 0) > 1 && <strong className="combo-label">{t("game.combo", { value: player!.combo })}</strong>}
     </div>
     <div className="touch-controls">
+      <div className="horizontal-joystick"><span>{t("game.move")}</span><div className={`joystick-track ${!active ? "joystick-disabled" : ""}`} role="slider" tabIndex={active ? 0 : -1} aria-label={t("game.move")} aria-valuemin={-1} aria-valuemax={1} aria-valuenow={player?.moveX || 0} aria-orientation="horizontal" onPointerDown={(event) => {
+        if (!active) return;
+        event.preventDefault();
+        event.currentTarget.setPointerCapture(event.pointerId);
+        const rect = event.currentTarget.getBoundingClientRect();
+        game.input("move", Math.max(-1, Math.min(1, (event.clientX - rect.left - rect.width / 2) / (rect.width / 2))));
+      }} onPointerMove={(event) => {
+        if (!active || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
+        const rect = event.currentTarget.getBoundingClientRect();
+        game.input("move", Math.max(-1, Math.min(1, (event.clientX - rect.left - rect.width / 2) / (rect.width / 2))));
+      }} onPointerUp={(event) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId); game.input("move", 0); }} onPointerCancel={() => game.input("move", 0)} onLostPointerCapture={() => game.input("move", 0)}><GameIcon name="chevron_left" /><i style={{ left: `${50 + (player?.moveX || 0) * 29}%` }} /><GameIcon name="chevron_right" /></div><small>{t("controls.move")}</small></div>
+      <div className="flight-action-controls">
       <button className="touch-button flap-button" disabled={!active} onPointerDown={(event) => { event.preventDefault(); game.input("flap"); }} onClick={(event) => { if (event.detail === 0) game.input("flap"); }} aria-label={t("game.flap")}><GameIcon name="flight" /><span>{t("game.flap")}</span><kbd>{t("controls.space")}</kbd></button>
+      <button className="touch-button eat-button" disabled={!active} onPointerDown={(event) => { event.preventDefault(); game.input("eat"); }} onClick={(event) => { if (event.detail === 0) game.input("eat"); }} aria-label={t("game.eat")}><GameIcon name="restaurant" /><span>{t("game.eat")}</span><kbd>{t("controls.e")}</kbd></button>
       <button className={`touch-button plop-button ${charges ? "plop-ready" : ""}`} disabled={!active || !charges} onPointerDown={(event) => { event.preventDefault(); game.input("plop"); }} onClick={(event) => { if (event.detail === 0) game.input("plop"); }} aria-label={t("game.plop")}><GameIcon name="water_drop" /><span>{t("game.plop")}</span><kbd>{t("controls.x")}</kbd></button>
+      </div>
     </div>
   </main>;
 }

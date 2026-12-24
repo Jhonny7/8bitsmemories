@@ -2,12 +2,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Haptics, ImpactStyle } from "@capacitor/haptics";
 import { App as NativeApp } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
-import { BIRDS, SCENARIOS, createMatch, stepMatch, applyInput, snapshot as takeSnapshot, type MatchSnapshot, type MatchState, type UpgradeStat } from "../../../shared";
+import { BIRDS, SCENARIOS, createMatch, stepMatch, applyInput, snapshot as takeSnapshot, type MatchSnapshot, type MatchState, type PlayerInput, type UpgradeStat } from "../../../shared";
 import type { GameRuntime } from "../game/bridge";
 import { mountGame } from "../game/runtime";
 import { type FoundMatch, type OfficialResult, type PlayerProfile, type Preferences, type Ranking, type RankingQuery, type Session, type Sheet } from "../models/domain";
 import { api } from "../services/api";
-import { anonymousUuid, clearSession, loadPreferences, loadSession, save } from "../services/storage";
+import { anonymousUuid, clearSession, loadCredential, loadPreferences, loadSession, save, saveCredential, type RecoveryCredential } from "../services/storage";
 import { birdSound, configureAudio, playSound, setAmbience, unlockAudio } from "../services/audio";
 import { MultiplayerService } from "../services/multiplayer";
 import { initializeNative, setGameMode } from "../services/native";
@@ -60,6 +60,7 @@ export function usePlopPresenter() {
   const localId = useRef(session?.player.id || "practice");
   const busyRef = useRef(false);
   const previousSecond = useRef<number | null>(null);
+  const lastMove = useRef({ value: 0, sentAt: 0 });
   const settingsLoaded = useRef<string | null>(null);
   sessionRef.current = session;
   preferencesRef.current = preferences;
@@ -98,14 +99,26 @@ export function usePlopPresenter() {
   const refreshProfile = useCallback(async () => {
     const current = sessionRef.current;
     if (!current) return;
-    const next = await api.profile(current.token);
+    let next: PlayerProfile;
+    try {
+      next = await api.profile(current.token);
+    } catch (cause) {
+      const credential = loadCredential();
+      const alias = current.player.alias || current.player.username;
+      if (!(cause instanceof Error) || cause.message !== "TOKEN_INVALID" || !credential || credential.alias.toLowerCase() !== alias?.toLowerCase()) throw cause;
+      const renewed = await api.anonymous(credential.uuid, credential.alias, preferencesRef.current.language);
+      if (sessionRef.current?.token !== current.token) return;
+      acceptSession(renewed);
+      setProfile(await api.profile(renewed.token));
+      return;
+    }
     if (sessionRef.current?.token !== current.token) return;
     setProfile(next);
     if (settingsLoaded.current !== next.id) {
       settingsLoaded.current = next.id;
       setPreferences((existing) => ({ ...existing, ...next.settings }));
     }
-  }, []);
+  }, [acceptSession]);
 
   const applySnapshot = useCallback((next: MatchSnapshot) => {
     setState(next);
@@ -113,10 +126,9 @@ export function usePlopPresenter() {
     for (const event of next.events) {
       if (event.id <= lastEvent.current) continue;
       if (event.playerId === localId.current) {
-        const sound = { flap: "flap", eat: "food", ready: "full", plop: "plop", hit: "impact", miss: "npc", stun: "npc", start: "tick", finish: "unlock" }[event.type];
+        const sound = { flap: "flap", eat: "food", ready: "full", plop: "plop", hit: "combo", miss: "npc", stun: "npc", start: "tick", finish: "unlock" }[event.type];
         playSound(sound);
         if (event.type === "hit" && preferencesRef.current.vibration) void Haptics.impact({ style: ImpactStyle.Light }).catch(() => undefined);
-        if (event.type === "hit" && next.players.find((player) => player.id === localId.current)?.combo === 3) playSound("combo");
       }
       lastEvent.current = event.id;
     }
@@ -128,6 +140,7 @@ export function usePlopPresenter() {
   const begin = useCallback((next: MatchSnapshot, nextMode: "practice" | "online", playerId: string) => {
     localId.current = playerId;
     lastEvent.current = 0;
+    lastMove.current = { value: 0, sentAt: 0 };
     sequence.current = next.players.find((player) => player.id === playerId)?.lastSeq || 0;
     previousSecond.current = null;
     setMode(nextMode);
@@ -227,9 +240,13 @@ export function usePlopPresenter() {
 
   useEffect(() => {
     if (screen !== "game" || mode !== "practice") return;
+    let previous = performance.now();
     const timer = window.setInterval(() => {
+      const now = performance.now();
+      const elapsed = now - previous;
+      previous = now;
       if (!practice.current || pausedRef.current) return;
-      stepMatch(practice.current, 20);
+      stepMatch(practice.current, Math.min(60000, elapsed));
       const next = takeSnapshot(practice.current);
       applySnapshot(next);
       if (next.phase === "finished") {
@@ -240,38 +257,66 @@ export function usePlopPresenter() {
     return () => clearInterval(timer);
   }, [screen, mode, applySnapshot]);
 
-  const input = useCallback((action: "flap" | "plop") => {
-    if (screenRef.current !== "game" || stateRef.current?.phase !== "playing" || sheetRef.current || pausedRef.current) return;
+  const input = useCallback((action: PlayerInput["action"], value?: number) => {
+    if (screenRef.current !== "game" || stateRef.current?.phase !== "playing") return;
+    if ((sheetRef.current || pausedRef.current) && !(action === "move" && value === 0)) return;
+    if (action === "move") {
+      const nextValue = Math.max(-1, Math.min(1, value || 0));
+      const now = performance.now();
+      if (nextValue === 0 && lastMove.current.value === 0) return;
+      if (nextValue !== 0 && (now - lastMove.current.sentAt < 100 || Math.abs(nextValue - lastMove.current.value) < 0.08)) return;
+      lastMove.current = { value: nextValue, sentAt: now };
+      value = nextValue;
+    }
     const seq = ++sequence.current;
-    if (modeRef.current === "practice" && practice.current) applyInput(practice.current, localId.current, { seq, action });
-    else multiplayer.current.input(seq, action);
+    if (modeRef.current === "practice" && practice.current) applyInput(practice.current, localId.current, { seq, action, value });
+    else multiplayer.current.input(seq, action, value);
   }, []);
 
   const pause = useCallback(() => {
     if (screenRef.current !== "game" || stateRef.current?.phase === "finished") return;
+    input("move", 0);
     setSheet("pause");
     if (modeRef.current === "practice") setPaused(true);
-  }, []);
+  }, [input]);
 
   useEffect(() => {
+    const directions = new Set<string>();
+    const direction = () => Number(directions.has("ArrowRight") || directions.has("KeyD")) - Number(directions.has("ArrowLeft") || directions.has("KeyA"));
     const keydown = (event: KeyboardEvent) => {
       if ((event.target as HTMLElement).matches("input,textarea,select")) return;
       if (event.code === "Escape") { pause(); return; }
-      if (event.code !== "Space" && event.code !== "KeyX") return;
+      if (["ArrowLeft", "ArrowRight", "KeyA", "KeyD"].includes(event.code)) {
+        if (screenRef.current !== "game") return;
+        event.preventDefault();
+        if (!event.repeat) { directions.add(event.code); input("move", direction()); }
+        return;
+      }
+      if (!["Space", "KeyX", "KeyE"].includes(event.code)) return;
       if (screenRef.current !== "game") return;
       event.preventDefault();
-      if (!event.repeat) input(event.code === "Space" ? "flap" : "plop");
+      if (!event.repeat) input(event.code === "Space" ? "flap" : event.code === "KeyE" ? "eat" : "plop");
     };
+    const keyup = (event: KeyboardEvent) => {
+      if (!directions.delete(event.code)) return;
+      input("move", direction());
+    };
+    const release = () => { directions.clear(); input("move", 0); };
     const appState = (event: Event) => {
       const active = (event as CustomEvent<{ isActive: boolean }>).detail?.isActive;
+      if (!active) release();
       if (!active && modeRef.current === "practice") pause();
     };
-    const visibility = () => { if (document.hidden && modeRef.current === "practice") pause(); };
+    const visibility = () => { if (document.hidden) { release(); if (modeRef.current === "practice") pause(); } };
     window.addEventListener("keydown", keydown);
+    window.addEventListener("keyup", keyup);
+    window.addEventListener("blur", release);
     window.addEventListener("plop:app-state", appState);
     document.addEventListener("visibilitychange", visibility);
     return () => {
       window.removeEventListener("keydown", keydown);
+      window.removeEventListener("keyup", keyup);
+      window.removeEventListener("blur", release);
       window.removeEventListener("plop:app-state", appState);
       document.removeEventListener("visibilitychange", visibility);
     };
@@ -324,6 +369,7 @@ export function usePlopPresenter() {
 
   const startOnline = async () => {
     if (!session) { openSheet("profile"); return; }
+    if (sheet !== "online") { openSheet("online"); return; }
     setQueueStatus("searching");
     setSheet("queue");
     const accepted = await run(() => multiplayer.current.request("queue:join", { birdId: selectedBird, scenarioId: selectedWorld }));
@@ -348,12 +394,30 @@ export function usePlopPresenter() {
 
   const register = async () => {
     if (aliasStatus !== "available") return;
-    const next = await run(() => api.anonymous(anonymousUuid(), aliasDraft.trim(), preferences.language));
-    if (next) { acceptSession(next); setMessage("profile.connected"); }
+    const uuid = anonymousUuid();
+    const alias = aliasDraft.trim();
+    const next = await run(() => api.anonymous(uuid, alias, preferences.language));
+    if (next) {
+      if (!saveCredential({ uuid, alias })) setStorageError(true);
+      acceptSession(next);
+      setMessage("profile.connected");
+    }
   };
 
   const restore = async () => {
     const token = restoreToken.trim();
+    if (token.startsWith("{")) {
+      const restored = await run(async () => {
+        let credential: RecoveryCredential;
+        try { credential = JSON.parse(token) as RecoveryCredential; } catch { throw new Error("TOKEN_INVALID"); }
+        if (!credential || !/^[a-f0-9-]{36}$/i.test(credential.uuid) || !/^[A-Za-z0-9_.-]{3,20}$/.test(credential.alias)) throw new Error("TOKEN_INVALID");
+        const next = await api.anonymous(credential.uuid, credential.alias, preferences.language);
+        if (!saveCredential(credential)) setStorageError(true);
+        return next;
+      });
+      if (restored) { acceptSession(restored); setRestoreToken(""); setMessage("profile.connected"); }
+      return;
+    }
     if (!/^[A-Za-z0-9._-]{32,4096}$/.test(token)) { setMessage("errors.TOKEN_INVALID"); return; }
     const player = await run(() => api.me(token));
     if (player) { acceptSession({ player, token }); setRestoreToken(""); setMessage("profile.connected"); }
@@ -361,10 +425,19 @@ export function usePlopPresenter() {
 
   const backup = () => {
     if (!session) return;
-    const url = URL.createObjectURL(new Blob([session.token], { type: "text/plain" }));
+    const credential = loadCredential();
+    const alias = session.player.alias || session.player.username;
+    const matched = credential?.alias.toLowerCase() === alias?.toLowerCase();
+    const content = matched ? JSON.stringify(credential, null, 2) : session.token;
+    if (Capacitor.isNativePlatform()) {
+      if (!navigator.clipboard) { setMessage("errors.BACKUP_FAILED"); return; }
+      void navigator.clipboard.writeText(content).then(() => setMessage("profile.backupCopied")).catch(() => setMessage("errors.BACKUP_FAILED"));
+      return;
+    }
+    const url = URL.createObjectURL(new Blob([content], { type: matched ? "application/json" : "text/plain" }));
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = "flappy-plop-account.txt";
+    anchor.download = matched ? "flappy-plop-account.json" : "flappy-plop-session.txt";
     anchor.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
@@ -470,6 +543,7 @@ export function usePlopPresenter() {
     attachCanvas, input, pause, startPractice, startOnline, openSheet, closeSheet, menu, cancelQueue, createRoom, joinRoom, register, restore, backup, deleteAccount,
     rematch, requestReward, completeTestReward, watchReward, selectBird, selectWorld,
     canWatchReward: supportsRewardedAds() && screen !== "game",
+    nativePlatform: Capacitor.isNativePlatform(),
     setJoinCode, setAliasDraft, setRestoreToken,
     changePreferences: (change: Partial<Preferences>) => setPreferences((current) => ({ ...current, ...change })),
     changeRanking: (change: Partial<RankingQuery>) => setRankingQuery((current) => ({ ...current, ...change, page: change.page ?? 1 })),

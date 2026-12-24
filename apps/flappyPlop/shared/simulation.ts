@@ -6,14 +6,14 @@ import type { MatchSnapshot, MatchState, PlayerConfig, PlayerState } from "./typ
 
 export { applyInput } from "./input";
 
-function createPlayer(config: PlayerConfig): PlayerState {
+function createPlayer(config: PlayerConfig, index: number): PlayerState {
   birdById(config.birdId);
   const upgrades = normalizeUpgrades(config.upgrades);
   return {
     ...config,
     upgrades,
     stats: upgradedStats(config.birdId, upgrades),
-    x: 240,
+    x: index === 0 ? 170 : 790,
     y: 240,
     vx: 0,
     vy: 0,
@@ -31,6 +31,9 @@ function createPlayer(config: PlayerConfig): PlayerState {
     lastFlapAt: -10000,
     lastPlopAt: -10000,
     lastSeq: 0,
+    moveX: 0,
+    facing: index === 0 ? 1 : -1,
+    lastEatAt: -10000,
   };
 }
 
@@ -60,7 +63,7 @@ export function createMatch(seed: number, scenarioId: string, players: PlayerCon
     nextEntityId: 1,
     nextEventId: 1,
     nextNpcAt: 900,
-    nextFoodAt: 350,
+    nextFoodAt: 3000,
     nextObstacleAt: 3300,
   };
   populateWorld(state);

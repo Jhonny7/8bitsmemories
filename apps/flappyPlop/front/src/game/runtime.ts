@@ -2,6 +2,8 @@ import Phaser from "phaser";
 import { birdById, GROUND_Y, scenarioById, WORLD_HEIGHT, WORLD_WIDTH } from "../../../shared";
 import type { BirdAnimation, MatchSnapshot, PlayerState } from "../../../shared";
 import { registerAnimations } from "./animation";
+import { characterGeometry, characterTexture } from "./characterFrames";
+import type { CharacterSheet } from "./characterFrames";
 import type { GameRuntime, RuntimeOptions } from "./bridge";
 import { SpritePool } from "./spritePool";
 
@@ -34,6 +36,7 @@ export function mountGame(host: HTMLElement, options: RuntimeOptions = {}): Game
     private backgroundRepeat!: Phaser.GameObjects.Image;
     private cloudSprites: Phaser.GameObjects.Image[] = [];
     private decorations: Phaser.GameObjects.Image[] = [];
+    private trees: Phaser.GameObjects.Image[] = [];
     private rain!: Phaser.GameObjects.Graphics;
     private birds = new Map<string, Phaser.GameObjects.Sprite>();
     private shadows = new Map<string, Phaser.GameObjects.Ellipse>();
@@ -52,30 +55,32 @@ export function mountGame(host: HTMLElement, options: RuntimeOptions = {}): Game
     }
 
     preload(): void {
-      for (const key of ["birds", "poses", "npcs", "effects", "worlds"]) this.load.image(key, asset(key));
+      for (const key of ["birds", "poses", "npcs", "pedestrians", "feeding-women", "trees", "effects", "worlds"]) this.load.image(key, asset(key));
       this.load.on("loaderror", () => options.onError?.("ASSET_LOAD_FAILED"));
     }
 
     create(): void {
       if (destroyed) return;
-      const missing = ["birds", "poses", "npcs", "effects", "worlds"].some((key) => !this.textures.exists(key));
+      const missing = ["birds", "poses", "npcs", "pedestrians", "feeding-women", "trees", "effects", "worlds"].some((key) => !this.textures.exists(key));
       if (missing) {
         options.onError?.("ASSET_LOAD_FAILED");
         return;
       }
       registerAnimations(this);
-      this.background = this.add.image(0, 0, "worlds", "0-0").setOrigin(0).setDisplaySize(1000, 560).setDepth(0);
-      this.backgroundRepeat = this.add.image(1000, 0, "worlds", "0-0").setOrigin(0).setDisplaySize(1000, 560).setDepth(0);
+      this.background = this.add.image(0, 0, "worlds", "0-0").setOrigin(0).setDisplaySize(WORLD_WIDTH, WORLD_HEIGHT).setDepth(0);
+      this.backgroundRepeat = this.add.image(0, 0, "worlds", "0-0").setVisible(false);
+      this.trees.push(this.add.image(-12, GROUND_Y + 4, "trees", "0-0").setOrigin(0.5, 1).setDisplaySize(230, 440).setDepth(11));
+      this.trees.push(this.add.image(WORLD_WIDTH + 12, GROUND_Y + 4, "trees", "0-0").setOrigin(0.5, 1).setDisplaySize(230, 440).setFlipX(true).setDepth(11));
       for (let index = 0; index < 5; index++) {
         this.cloudSprites.push(this.add.image(index * 230, 86 + index % 3 * 26, "effects", "3-7").setDisplaySize(102, 44).setAlpha(0.55).setDepth(1));
       }
       for (let index = 0; index < 5; index++) {
-        this.decorations.push(this.add.image(index * 260, GROUND_Y + 4, "effects", "3-3").setOrigin(0.5, 1).setDisplaySize(94, 65).setDepth(2));
+        this.decorations.push(this.add.image(index * 260, GROUND_Y + 19, "effects", "3-3").setOrigin(0.5, 1).setDisplaySize(94, 65).setDepth(7));
       }
-      this.npcPool = new SpritePool(this, "npcs", 4);
-      this.foodPool = new SpritePool(this, "effects", 7);
+      this.npcPool = new SpritePool(this, characterTexture("npcs"), 4);
+      this.foodPool = new SpritePool(this, "effects", 8);
       this.projectilePool = new SpritePool(this, "effects", 8);
-      this.obstaclePool = new SpritePool(this, "effects", 5);
+      this.obstaclePool = new SpritePool(this, "effects", 7);
       this.dirtPool = new SpritePool(this, "effects", 6);
       for (let index = 0; index < 18; index++) this.effectSprites.push(this.add.sprite(0, 0, "effects").setVisible(false).setDepth(10));
       this.rain = this.add.graphics().setDepth(12);
@@ -94,22 +99,22 @@ export function mountGame(host: HTMLElement, options: RuntimeOptions = {}): Game
         const frame = `${Math.floor(scenario.spriteIndex / 5)}-${scenario.spriteIndex % 5}`;
         this.background.setFrame(frame);
         this.backgroundRepeat.setFrame(frame);
+        const tree = [0, 1, 2, 3, 4, 1, 6, 5, 7, 1][scenario.spriteIndex];
+        for (const sprite of this.trees) sprite.setFrame(`${Math.floor(tree / 4)}-${tree % 4}`);
         this.lastScenario = scenario.id;
       }
-      const scroll = state.scroll;
-      this.background.x = -(scroll * 0.13 % 1000);
-      this.backgroundRepeat.x = this.background.x + 1000;
+      this.background.x = 0;
       for (let index = 0; index < this.cloudSprites.length; index++) {
         const cloud = this.cloudSprites[index];
-        cloud.x = ((index * 230 - scroll * 0.045) % 1200 + 1200) % 1200 - 100;
+        cloud.x = index * 230;
         cloud.setVisible(scenario.weather !== "rain" && scenario.weather !== "neon");
       }
       for (let index = 0; index < this.decorations.length; index++) {
         const decoration = this.decorations[index];
-        decoration.x = ((index * 260 - scroll * 0.5) % 1300 + 1300) % 1300 - 100;
-        const prop = scenario.weather === "fountain" ? 4 : scenario.weather === "lanterns" ? 5 : scenario.weather === "rain" ? 6 : index % 2 ? 1 : 3;
-        decoration.setFrame(`3-${prop}`).setAlpha(0.85);
-        decoration.y = GROUND_Y + 2 + (prop === 4 ? Math.sin(time / 230) * 2 : 0);
+        decoration.x = 80 + index * 200;
+        const prop = scenario.weather === "fountain" ? 4 : scenario.weather === "lanterns" ? 5 : scenario.weather === "rain" ? 0 : 1;
+        decoration.setFrame(`3-${prop}`).setAlpha(1);
+        decoration.y = GROUND_Y + 19;
       }
       this.renderWeather(time, scenario.weather);
       this.renderPlayers(state.players, time, delta);
@@ -117,17 +122,31 @@ export function mountGame(host: HTMLElement, options: RuntimeOptions = {}): Game
         const age = state.timeMs - npc.hitAt;
         const hit = npc.hitBy !== null || npc.feeder && age >= 0 && age < 1100;
         sprite.clearTint();
-        sprite.setOrigin(0.5, 1).setDisplaySize(npc.type === 2 ? 76 : 63, 85);
+        const sheet: CharacterSheet = npc.feeder ? "feeding-women" : npc.type < 3 ? "npcs" : "pedestrians";
+        const texture = characterTexture(sheet);
+        const geometry = characterGeometry[sheet];
+        const row = npc.feeder ? scenario.spriteIndex : npc.type < 3 ? npc.type : npc.type - 3;
+        if (sprite.texture.key !== texture) sprite.stop().setTexture(texture, `${row}-0`);
+        const height = npc.feeder ? 64 : [2, 10].includes(npc.type) ? 64 : 72;
+        sprite.setOrigin(geometry.originX / geometry.cellWidth, geometry.originY / geometry.cellHeight);
+        sprite.setScale(height / geometry.metrics[row].referenceHeight);
+        sprite.setDepth(npc.feeder ? 3.5 : 4 + (npc.y + 24 - GROUND_Y) / 100);
         sprite.x = approach(sprite.x || npc.x, npc.x, delta);
-        sprite.y = GROUND_Y + (hit && age < 850 ? -Math.abs(Math.sin(age / 85)) * 22 : Math.sin(time / (npc.type === 2 ? 110 : 150) + npc.id) * 2);
-        sprite.setFlipX(npc.vx < 0).setAngle(hit ? Math.sin(time / 65) * 9 : 0);
+        sprite.y = npc.y + (npc.feeder ? 30 : 24) + (hit && age < 850 ? -Math.abs(Math.sin(age / 85)) * 16 : 0);
+        sprite.setFlipX(npc.feeder ? npc.x > WORLD_WIDTH / 2 : npc.vx < 0).setAngle(hit ? Math.sin(time / 65) * 8 : 0);
         if (hit) {
-          sprite.stop().setFrame(`${npc.type}-${age < 500 ? 3 : age < 1100 ? 4 : 7}`);
+          sprite.stop().setFrame(`${row}-${age < 500 ? 3 : age < 1100 ? 4 : 7}`);
           sprite.setScale(sprite.scaleX * (1 + Math.sin(time / 80) * 0.025), sprite.scaleY * (1 - Math.sin(time / 80) * 0.025));
         } else {
-          if (!sprite.anims.isPlaying || sprite.anims.currentAnim?.key !== `npc-${npc.type}`) sprite.play(`npc-${npc.type}`);
-          if (npc.feeder) sprite.setTint(0xffe9a2);
-          else sprite.clearTint();
+          if (npc.feeder) {
+            const phase = Math.max(0, state.timeMs) % 3000;
+            const release = state.timeMs >= 3000 && phase < 450;
+            const frame = release ? Math.min(7, 5 + Math.floor(phase / 150)) : phase >= 2400 ? Math.min(4, 1 + Math.floor((phase - 2400) / 150)) : 0;
+            sprite.stop().setFrame(`${row}-${frame}`);
+          } else {
+            const animation = npc.type < 3 ? `npc-${row}` : `pedestrian-${row}`;
+            if (!sprite.anims.isPlaying || sprite.anims.currentAnim?.key !== animation) sprite.play(animation);
+          }
         }
       });
       this.dirtPool.sync(state.npcs.filter((npc) => npc.hitBy !== null && state.timeMs - npc.hitAt < 1800), (sprite, npc) => {
@@ -138,16 +157,16 @@ export function mountGame(host: HTMLElement, options: RuntimeOptions = {}): Game
         sprite.setAngle(Math.sin(time / 65) * 9);
       });
       this.foodPool.sync(state.food.filter((food) => !food.takenBy.includes(localPlayerId)), (sprite, food) => {
-        sprite.stop().setFrame(`0-${food.type}`).setDisplaySize(30, 30);
+        sprite.stop().setFrame(`0-${food.type}`).setDisplaySize(24, 18).setTint(0xffe47d);
         sprite.x = approach(sprite.x || food.x, food.x, delta);
-        sprite.y = food.y + Math.sin(time / 220 + food.id) * 4;
-        sprite.setAngle(Math.sin(time / 450 + food.id) * 8);
+        sprite.y = food.y;
+        sprite.setAngle(0).setAlpha(food.grounded ? 1 : 0.92);
       });
       this.projectilePool.sync(state.projectiles, (sprite, projectile) => {
-        sprite.stop().setFrame(`2-${Math.floor(time / 80) % 3}`).setDisplaySize(26, 26);
-        sprite.x = approach(sprite.x || projectile.x, projectile.x, delta);
+        sprite.stop().setFrame("2-1").setDisplaySize(17, 22);
+        sprite.x = projectile.x;
         sprite.y = approach(sprite.y || projectile.y, projectile.y, delta);
-        sprite.setAngle(time / 2 % 360);
+        sprite.setAngle(0);
       });
       this.obstaclePool.sync(state.obstacles, (sprite, obstacle) => {
         const prop = obstacle.type === 0 ? 0 : obstacle.type === 1 ? 1 : obstacle.type === 2 ? 2 : 5;
@@ -172,26 +191,30 @@ export function mountGame(host: HTMLElement, options: RuntimeOptions = {}): Game
         let sprite = this.birds.get(player.id);
         let shadow = this.shadows.get(player.id);
         if (!sprite) {
-          sprite = this.add.sprite(player.x, player.y, "birds", `${bird.spriteRow}-0`).setDepth(player.id === localPlayerId ? 9 : 8);
+          sprite = this.add.sprite(player.x, player.y, characterTexture("birds"), `${bird.spriteRow}-0`).setDepth(player.id === localPlayerId ? 10 : 9);
           this.birds.set(player.id, sprite);
           shadow = this.add.ellipse(player.x, GROUND_Y - 2, 36, 8, 0x19243d, 0.25).setDepth(3);
           this.shadows.set(player.id, shadow);
         }
-        const size = bird.radius * 3.2;
-        sprite.setDisplaySize(size, size);
+        const sheet = player.animation === "flap" ? "birds" : "poses";
+        const texture = characterTexture(sheet);
+        const geometry = characterGeometry[sheet];
+        if (player.animation === "flap") {
+          if (sprite.texture.key !== texture) sprite.setTexture(texture, `${bird.spriteRow}-0`);
+          if (sprite.anims.currentAnim?.key !== `${bird.id}-flap` || !sprite.anims.isPlaying) sprite.play(`${bird.id}-flap`);
+        } else {
+          sprite.stop().setTexture(texture, `${bird.spriteRow}-${POSE_COLUMN[player.animation]}`);
+        }
+        sprite.setOrigin(geometry.originX / geometry.cellWidth, geometry.originY / geometry.cellHeight);
+        sprite.setScale(bird.radius * 3.2 / characterGeometry.birds.metrics[bird.spriteRow].referenceHeight);
+        sprite.setFlipX(player.facing < 0);
         const wobble = options.reducedMotion ? 0 : Math.sin(time / 100) * 0.035;
         const squash = player.animation === "plop" ? 0.14 : player.animation === "eat" ? 0.1 : player.animation === "stunned" ? wobble * 2 : wobble;
         sprite.setScale(sprite.scaleX * (1 + squash), sprite.scaleY * (1 - squash));
         sprite.x = approach(sprite.x, player.x, delta);
-        sprite.y = approach(sprite.y, player.y, delta);
+        sprite.y = approach(sprite.y, player.y + (player.animation === "eat" ? 4 : 0), delta);
         sprite.setAlpha(player.id === localPlayerId ? 1 : 0.7);
-        sprite.setAngle(player.animation === "fall" ? 0 : player.animation === "stunned" ? Math.sin(time / 55) * 16 : Math.max(-15, Math.min(24, player.vy / 15)));
-        if (player.animation === "flap") {
-          if (sprite.texture.key !== "birds") sprite.setTexture("birds", `${bird.spriteRow}-0`);
-          if (sprite.anims.currentAnim?.key !== `${bird.id}-flap` || !sprite.anims.isPlaying) sprite.play(`${bird.id}-flap`);
-        } else {
-          sprite.stop().setTexture("poses", `${bird.spriteRow}-${POSE_COLUMN[player.animation]}`);
-        }
+        sprite.setAngle(player.animation === "eat" ? player.facing * 28 : player.animation === "stunned" ? Math.sin(time / 55) * 16 : player.facing * Math.max(-12, Math.min(16, player.vy / 25)));
         if (shadow) {
           shadow.x = sprite.x;
           shadow.setScale(0.5 + player.y / GROUND_Y * 0.6);

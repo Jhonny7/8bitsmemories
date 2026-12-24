@@ -1,6 +1,6 @@
 import { io, type Socket } from "socket.io-client";
 import type { FoundMatch, OfficialResult } from "../models/domain";
-import type { MatchSnapshot } from "../../../shared";
+import type { MatchSnapshot, PlayerInput } from "../../../shared";
 
 type Ack<T> = { ok: true; data?: T } | { ok: false; error: { code: string } };
 type Callbacks = {
@@ -52,8 +52,8 @@ export class MultiplayerService {
     });
   }
 
-  input(seq: number, action: "flap" | "plop"): void {
-    this.socket?.emit("match:input", { seq, action });
+  input(seq: number, action: PlayerInput["action"], value?: number): void {
+    this.socket?.emit("match:input", { seq, action, ...(value === undefined ? {} : { value }) });
   }
 
   disconnect(): void {

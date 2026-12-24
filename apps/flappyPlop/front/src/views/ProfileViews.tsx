@@ -33,12 +33,12 @@ export function ProfileView() {
         <button type="submit" className="button button-primary" disabled={game.busy || game.aliasStatus !== "available"}>{t(game.busy ? "common.loading" : "auth.create")}</button>
       </form>
       <p className="field-hint">{t("auth.privacy")}</p>
-      <details className="restore-section"><summary>{t("auth.restore")}</summary><label className="field"><span>{t("auth.token")}</span><input type="password" autoComplete="off" value={game.restoreToken} onChange={(event) => game.setRestoreToken(event.target.value)} /></label><button className="button button-secondary" disabled={game.busy || !game.restoreToken.trim()} onClick={() => void game.restore()}>{t("auth.restoreAction")}</button></details>
+      <details className="restore-section"><summary>{t("auth.restore")}</summary><label className="field"><span>{t("auth.token")}</span><textarea autoComplete="off" spellCheck={false} value={game.restoreToken} onChange={(event) => game.setRestoreToken(event.target.value)} /></label><button className="button button-secondary" disabled={game.busy || !game.restoreToken.trim()} onClick={() => void game.restore()}>{t("auth.restoreAction")}</button></details>
     </> : <>
       {!profile ? <button className="button button-secondary" onClick={game.retryProfile} disabled={game.busy}><GameIcon name="sync" />{t("common.retry")}</button> : <div className="profile-stat-grid">{([
         ["rating", profile.rating], ["wins", profile.wins], ["losses", profile.losses], ["draws", profile.draws], ["matches", profile.matchesPlayed], ["hits", profile.totalHits], ["best", profile.bestScore], ["combo", profile.bestCombo], ["xp", profile.experience]
       ] as const).map(([key, value]) => <div key={key}><strong>{value}</strong><span>{t(`stats.${key}`)}</span></div>)}</div>}
-      <div className="backup-section"><button className="button button-secondary" onClick={game.backup}><GameIcon name="download" />{t("profile.backup")}</button><p className="field-hint">{t("profile.backupHint")}</p></div>
+      <div className="backup-section"><button className="button button-secondary" onClick={game.backup}><GameIcon name={game.nativePlatform ? "content_copy" : "download"} />{t(game.nativePlatform ? "profile.backupCopy" : "profile.backup")}</button><p className="field-hint">{t("profile.backupHint")}</p></div>
     </>}
     <div className="section-divider" />
     <PreferencesView />

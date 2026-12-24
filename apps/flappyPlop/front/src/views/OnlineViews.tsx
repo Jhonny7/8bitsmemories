@@ -5,11 +5,26 @@ import { GameIcon } from "../components/GameIcon";
 import { PixelBird } from "../components/PixelBird";
 import type { RankingQuery } from "../models/domain";
 
+function OnlineBirdPicker() {
+  const game = useGame();
+  const { t } = useTranslation();
+  return <><p className="drawer-intro">{t("online.chooseBird")}</p><div className="online-aviary">{BIRDS.map((bird) => {
+    const unlocked = bird.id === BIRDS[0].id || game.profile?.unlockedBirds.includes(bird.id);
+    return <button className={`bird-perch ${game.selectedBird === bird.id ? "perch-selected" : ""}`} key={bird.id} disabled={!unlocked} aria-pressed={game.selectedBird === bird.id} onClick={() => game.selectBird(bird.id)}><PixelBird id={bird.id} locked={!unlocked} /><strong>{t(bird.nameKey)}</strong><span>{t(game.selectedBird === bird.id ? "common.selected" : unlocked ? "common.select" : "common.locked")}</span></button>;
+  })}</div><div className="online-selection"><PixelBird id={game.selectedBird} /><strong>{t(BIRDS.find((bird) => bird.id === game.selectedBird)!.nameKey)}</strong><span>{t(SCENARIOS.find((world) => world.id === game.selectedWorld)!.nameKey)}</span><button className="text-button" onClick={() => game.openSheet("world")}>{t("menu.world")}</button></div></>;
+}
+
+export function OnlineEntryView() {
+  const game = useGame();
+  const { t } = useTranslation();
+  return <><OnlineBirdPicker /><p className="drawer-intro">{t("menu.onlineNote")}</p><button className="button button-primary" disabled={game.busy || !game.connection} onClick={() => void game.startOnline()}><GameIcon name="sports_esports" />{t("menu.online")}</button></>;
+}
+
 export function PrivateView() {
   const game = useGame();
   const { t } = useTranslation();
   if (!game.session) return <><p className="drawer-intro">{t("private.hint")}</p><button className="button button-primary" onClick={() => game.openSheet("profile")}>{t("auth.create")}</button></>;
-  return <><p className="drawer-intro">{t("private.hint")}</p>{game.roomCode ? <div className="room-invitation"><GameIcon name="group" /><strong>{game.roomCode}</strong><p>{t("private.waiting")}</p><button className="button button-secondary" onClick={game.copyRoom}><GameIcon name="content_copy" />{t("private.copy")}</button></div> : <button className="button button-primary" disabled={game.busy || !game.connection} onClick={() => void game.createRoom()}><GameIcon name="add" />{t("private.create")}</button>}<div className="section-divider" /><form onSubmit={(event) => { event.preventDefault(); void game.joinRoom(); }}><label className="field"><span>{t("private.code")}</span><input autoCapitalize="characters" maxLength={12} value={game.joinCode} onChange={(event) => game.setJoinCode(event.target.value.toUpperCase())} /></label><button type="submit" className="button button-secondary" disabled={game.busy || game.joinCode.trim().length < 4 || !game.connection}><GameIcon name="login" />{t("private.join")}</button></form></>;
+  return <><OnlineBirdPicker /><p className="drawer-intro">{t("private.hint")}</p>{game.roomCode ? <div className="room-invitation"><GameIcon name="group" /><strong>{game.roomCode}</strong><p>{t("private.waiting")}</p><button className="button button-secondary" onClick={game.copyRoom}><GameIcon name="content_copy" />{t("private.copy")}</button></div> : <button className="button button-primary" disabled={game.busy || !game.connection} onClick={() => void game.createRoom()}><GameIcon name="add" />{t("private.create")}</button>}<div className="section-divider" /><form onSubmit={(event) => { event.preventDefault(); void game.joinRoom(); }}><label className="field"><span>{t("private.code")}</span><input autoCapitalize="characters" maxLength={12} value={game.joinCode} onChange={(event) => game.setJoinCode(event.target.value.toUpperCase())} /></label><button type="submit" className="button button-secondary" disabled={game.busy || game.joinCode.trim().length < 4 || !game.connection}><GameIcon name="login" />{t("private.join")}</button></form></>;
 }
 
 export function QueueView() {

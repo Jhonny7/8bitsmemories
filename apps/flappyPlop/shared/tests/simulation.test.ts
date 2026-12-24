@@ -64,19 +64,23 @@ test("empty energy, unknown players, malformed sequences and action flooding are
   assert.equal(state.projectiles.length, 0);
 });
 
-test("food is individually collectible by both players and energy caps at capacity", () => {
+test("ground seeds require explicit pecking, remain individual and cap energy at capacity", () => {
   const state = ready();
-  state.food = [{ id: 1000, x: 240, y: 240, type: 7, value: 1000, takenBy: [] }];
+  for (const player of state.players) { player.x = 240; player.y = 442; }
+  state.food = [{ id: 1000, x: 240, y: 455, type: 1, value: 1000, takenBy: [], grounded: true }];
   stepMatch(state, 20);
+  assert.equal(state.players[0].energy, 0);
+  assert.equal(applyInput(state, "a", { seq: 1, action: "eat" }), true);
+  assert.equal(applyInput(state, "b", { seq: 1, action: "eat" }), true);
   assert.deepEqual(state.food[0].takenBy, ["a", "b"]);
   assert.equal(state.players[0].energy, 100);
   assert.equal(state.players[1].energy, 100);
   assert.equal(state.players[0].foodConsumed, 1);
   stepMatch(state, 20);
   assert.equal(state.players[0].foodConsumed, 1);
-  assert.equal(applyInput(state, "a", { seq: 1, action: "plop" }), true);
+  assert.equal(applyInput(state, "a", { seq: 2, action: "plop" }), true);
   assert.equal(state.players[0].energy, 0);
-  assert.equal(applyInput(state, "a", { seq: 2, action: "plop" }), false);
+  assert.equal(applyInput(state, "a", { seq: 3, action: "plop" }), false);
 });
 
 test("a shared NPC awards one valid hit to the first projectile only", () => {
@@ -131,6 +135,7 @@ test("a forfeit records the opponent as winner and blocks further inputs", () =>
 
 test("obstacles stun temporarily without eliminating the bird", () => {
   const state = ready();
+  state.players[0].x = 240;
   state.obstacles = [{ id: 4000, x: 220, y: 200, width: 70, height: 100, type: 0 }];
   stepMatch(state, 20);
   assert.equal(state.phase, "playing");
@@ -150,10 +155,60 @@ test("all ten birds and scenarios run to completion with finite, bounded positio
     stepMatch(state, 53000);
     assert.equal(state.phase, "finished");
     assert.ok(Number.isFinite(state.players[0].x));
-    assert.ok(state.players[0].y >= 62 && state.players[0].y <= 405);
+    assert.ok(state.players[0].y >= 58 && state.players[0].y <= 460 - BIRDS[index].radius);
   }
   assert.notEqual(BIRDS[0].gravity, BIRDS[1].gravity);
   assert.notEqual(SCENARIOS[0].npcSpeed, SCENARIOS[9].npcSpeed);
+});
+
+test("feeders throw on three second boundaries and seeds settle on the ground", () => {
+  const state = ready();
+  assert.equal(state.food.length, 0);
+  stepMatch(state, 2980);
+  assert.equal(state.food.length, 0);
+  stepMatch(state, 20);
+  assert.equal(state.food.length, 8);
+  assert.ok(state.food.every((food) => food.feederId && !food.grounded));
+  stepMatch(state, 1000);
+  assert.ok(state.food.every((food) => food.grounded && food.y === 455));
+  const positions = state.food.map((food) => food.x);
+  stepMatch(state, 500);
+  assert.deepEqual(state.food.map((food) => food.x), positions);
+  assert.equal(state.players[0].foodConsumed, 0);
+});
+
+test("the stage stays fixed and horizontal movement requires a bounded joystick input", () => {
+  const state = ready();
+  const start = state.players[0].x;
+  const obstacles = structuredClone(state.obstacles);
+  stepMatch(state, 1000);
+  assert.equal(state.players[0].x, start);
+  assert.equal(state.scroll, 0);
+  assert.deepEqual(state.obstacles, obstacles);
+  assert.equal(applyInput(state, "a", { seq: 1, action: "move", value: 2 }), false);
+  assert.equal(applyInput(state, "a", { seq: 2, action: "move", value: 1 }), true);
+  stepMatch(state, 1000);
+  assert.ok(state.players[0].x > start + 100);
+  assert.equal(applyInput(state, "a", { seq: 3, action: "move", value: 0 }), true);
+  stepMatch(state, 1000);
+  assert.ok(Math.abs(state.players[0].vx) < 0.01);
+});
+
+test("a plop starts at the tail and drops vertically despite wind or bird motion", () => {
+  const state = ready();
+  state.players[0].energy = 100;
+  state.players[0].x = 450;
+  state.players[0].y = 100;
+  state.npcs = [];
+  state.obstacles = [];
+  assert.equal(applyInput(state, "a", { seq: 1, action: "plop" }), true);
+  const x = state.projectiles[0].x;
+  assert.ok(x < state.players[0].x);
+  state.wind = 100;
+  stepMatch(state, 300);
+  assert.equal(state.projectiles[0].x, x);
+  assert.equal(state.projectiles[0].vx, 0);
+  assert.ok(state.projectiles[0].y > 120);
 });
 
 test("upgrade levels are bounded and affect their owning physics stats", () => {

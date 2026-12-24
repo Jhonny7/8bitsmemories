@@ -31,7 +31,7 @@ CREATE TABLE flappy_plop.matches (
   seed bigint NOT NULL,
   started_at timestamptz NOT NULL,
   ended_at timestamptz NOT NULL,
-  duration_ms integer NOT NULL CHECK (duration_ms = 50000),
+  duration_ms integer NOT NULL CHECK (duration_ms = 60000),
   winner_id uuid REFERENCES flappy_plop.players(id) ON DELETE SET NULL,
   termination_reason varchar(12) NOT NULL CHECK (termination_reason IN ('time', 'forfeit')),
   result jsonb NOT NULL CHECK (jsonb_typeof(result) = 'object')

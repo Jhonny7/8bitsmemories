@@ -54,16 +54,37 @@ export function loadSession(): Session | null {
 
 export function anonymousUuid(): string {
   const existing = read("uuid");
-  if (existing) return JSON.parse(existing) as string;
+  try {
+    const parsed = existing ? JSON.parse(existing) as unknown : null;
+    if (typeof parsed === "string" && /^[a-f0-9-]{36}$/i.test(parsed)) return parsed;
+  } catch {
+    save("uuid", null);
+  }
   const uuid = crypto.randomUUID();
   save("uuid", uuid);
   return uuid;
+}
+
+export type RecoveryCredential = { uuid: string; alias: string };
+
+export function loadCredential(): RecoveryCredential | null {
+  try {
+    const value = JSON.parse(read("credential") || "null") as RecoveryCredential | null;
+    return value && /^[a-f0-9-]{36}$/i.test(value.uuid) && /^[A-Za-z0-9_.-]{3,20}$/.test(value.alias) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveCredential(credential: RecoveryCredential): boolean {
+  return save("uuid", credential.uuid) && save("credential", credential);
 }
 
 export function clearSession(): void {
   try {
     localStorage.removeItem(PREFIX + "session");
     localStorage.removeItem(PREFIX + "uuid");
+    localStorage.removeItem(PREFIX + "credential");
   } catch {
     return;
   }

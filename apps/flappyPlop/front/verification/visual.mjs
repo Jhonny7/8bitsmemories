@@ -1,5 +1,6 @@
 import { chromium } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
+import assert from 'node:assert/strict';
 
 const destination = new URL('../artifacts/browser/', import.meta.url);
 await mkdir(destination, { recursive: true });
@@ -16,10 +17,24 @@ try {
   await page.getByRole('button', { name: 'Practice', exact: true }).click();
   await page.setViewportSize({ width: 960, height: 540 });
   await page.locator('canvas').waitFor();
-  await page.waitForTimeout(4200);
+  await page.waitForTimeout(7500);
+  await page.keyboard.down('ArrowRight');
+  await page.waitForTimeout(300);
+  await page.keyboard.up('ArrowRight');
+  for (let index = 0; index < 4; index++) {
+    await page.getByRole('button', { name: 'Eat', exact: true }).click();
+    await page.waitForTimeout(280);
+  }
+  const energyBeforePlop = Number(await page.getByRole('progressbar').getAttribute('aria-valuenow'));
+  assert.equal(energyBeforePlop, 100);
   await page.keyboard.press('Space');
+  await page.waitForTimeout(250);
+  await page.keyboard.press('x');
+  await page.waitForTimeout(100);
   await page.screenshot({ path: new URL('game-landscape.png', destination).pathname });
-  console.log(JSON.stringify({ errors, canvas: await page.locator('canvas').count(), title: await page.title() }));
+  const energyAfterPlop = Number(await page.getByRole('progressbar').getAttribute('aria-valuenow'));
+  assert.equal(energyAfterPlop, 0);
+  console.log(JSON.stringify({ errors, canvas: await page.locator('canvas').count(), title: await page.title(), energyBeforePlop, energyAfterPlop }));
 } finally {
   await browser.close();
 }

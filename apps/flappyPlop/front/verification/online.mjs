@@ -63,18 +63,31 @@ function controller(socket, playerId, aggressive) {
     sequence = Math.max(sequence, player.lastSeq);
     largestCharge = Math.max(largestCharge, player.energy);
     lastShots = Math.max(lastShots, player.shots);
-    const food = state.food.filter((entry) => entry.x >= player.x - 10 && entry.x < player.x + 200 && !entry.takenBy.includes(player.id)).sort((a, b) => a.x - b.x)[0];
-    const desiredY = food?.y ?? 315;
-    if (player.y > desiredY && player.vy > -50 && state.timeMs - lastFlap > 180) {
+    const food = state.food.filter((entry) => entry.grounded && !entry.takenBy.includes(player.id)).sort((a, b) => Math.abs(a.x - player.x) - Math.abs(b.x - player.x))[0];
+    const needsFood = player.energy < 100;
+    const target = state.npcs.filter((npc) => !npc.feeder && !npc.hitBy).sort((a, b) => Math.abs(a.x - player.x) - Math.abs(b.x - player.x))[0];
+    const dropTime = Math.max(0.1, (-80 + Math.sqrt(6400 + 1300 * Math.max(0, 410 - player.y))) / 650);
+    const desiredX = needsFood ? (food?.x ?? (player.x < 480 ? 215 : 745)) - player.facing * 12 : (target ? target.x + target.vx * dropTime + player.facing * 13 : player.x);
+    const errorX = desiredX - player.x;
+    const move = Math.abs(errorX) < 8 ? 0 : Math.max(-1, Math.min(1, errorX / 55));
+    if (Math.abs(move - player.moveX) > 0.12) {
+      socket.emit("match:input", { seq: ++sequence, action: "move", value: move });
+      inputCount++;
+    }
+    if (needsFood) {
+      if (food && player.y >= 430 && state.timeMs - player.lastEatAt >= 260) {
+        socket.emit("match:input", { seq: ++sequence, action: "eat" });
+        inputCount++;
+      }
+      return;
+    }
+    if (player.y > 290 && player.vy > -50 && state.timeMs - lastFlap > 180) {
       socket.emit("match:input", { seq: ++sequence, action: "flap" });
       lastFlap = state.timeMs;
       inputCount++;
     }
-    if (player.energy < 100) return;
-    const dropTime = Math.max(0.15, (-70 + Math.sqrt(4900 + 1300 * Math.max(0, 402 - player.y))) / 650);
-    const speed = 52 + player.stats.speed * 0.23;
-    const target = state.npcs.find((npc) => !npc.feeder && !npc.hitBy && Math.abs(npc.x - (player.x - 7 + (speed - npc.vx + 180) * dropTime)) < 30);
-    if (target || aggressive) {
+    const aligned = target && Math.abs((player.x - player.facing * 13) - (target.x + target.vx * dropTime)) < 27;
+    if (player.y < 375 && (aligned || aggressive)) {
       socket.emit("match:input", { seq: ++sequence, action: "plop" });
       inputCount++;
     }

@@ -4,11 +4,11 @@ import { useGame } from "../context/GameContext";
 import { GameIcon } from "./GameIcon";
 import { BirdView, WorldView, UpgradeView, AchievementView } from "../views/CollectionViews";
 import { ProfileView, PreferencesView, DeleteView } from "../views/ProfileViews";
-import { PrivateView, QueueView, RankingView, ResultView } from "../views/OnlineViews";
+import { OnlineEntryView, PrivateView, QueueView, RankingView, ResultView } from "../views/OnlineViews";
 
 const TITLES = {
   birds: "birds.title", upgrades: "upgrades.title", world: "world.title", ranking: "ranking.title", achievements: "achievements.title", profile: "profile.title",
-  settings: "settings.title", private: "private.title", queue: "queue.title", results: "results.title", delete: "profile.delete", help: "help.title", pause: "game.paused", reward: "upgrades.watch"
+  settings: "settings.title", online: "menu.online", private: "private.title", queue: "queue.title", results: "results.title", delete: "profile.delete", help: "help.title", pause: "game.paused", reward: "upgrades.watch"
 };
 
 export function GameDrawer() {
@@ -29,6 +29,7 @@ export function GameDrawer() {
       {sheet === "settings" && <PreferencesView />}
       {sheet === "delete" && <DeleteView />}
       {sheet === "private" && <PrivateView />}
+      {sheet === "online" && <OnlineEntryView />}
       {sheet === "queue" && <QueueView />}
       {sheet === "ranking" && <RankingView />}
       {sheet === "results" && <ResultView />}

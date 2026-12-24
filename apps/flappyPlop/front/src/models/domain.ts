@@ -2,7 +2,7 @@ import type { MatchSnapshot, UpgradeStat } from "../../../shared";
 
 export const LANGUAGES = ["es", "en", "pt", "de", "ja", "zh", "hi"] as const;
 export type Language = typeof LANGUAGES[number];
-export type Sheet = "birds" | "upgrades" | "world" | "ranking" | "achievements" | "profile" | "settings" | "private" | "queue" | "results" | "delete" | "help" | "pause" | "reward" | null;
+export type Sheet = "birds" | "upgrades" | "world" | "ranking" | "achievements" | "profile" | "settings" | "online" | "private" | "queue" | "results" | "delete" | "help" | "pause" | "reward" | null;
 export type Preferences = {
   language: Language;
   fontSize: number;

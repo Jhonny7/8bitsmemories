@@ -10,8 +10,8 @@ test("mobile preferences persist globally and all navigation remains accessible"
   await page.getByLabel("Choose your alias", { exact: true }).fill("a!");
   await expect(page.locator("#alias-status")).toContainText("3–20");
   await expect(page.getByRole("button", { name: "Create my bird passport" })).toBeDisabled();
-  await page.getByLabel("Text size", { exact: true }).selectOption("1.3");
-  await page.getByLabel("Language", { exact: true }).selectOption("ja");
+  await page.getByRole("combobox", { name: "Text size", exact: true }).selectOption("1.3");
+  await page.getByRole("combobox", { name: "Language", exact: true }).selectOption("ja");
   await expect(page.getByRole("heading", { name: "鳥パスポート", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "閉じる", exact: true }).click();
   await page.reload();
@@ -19,8 +19,8 @@ test("mobile preferences persist globally and all navigation remains accessible"
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--font-scale").trim())).toBe("1.3");
   expect(await page.evaluate(() => document.documentElement.lang)).toBe("ja");
   await page.getByRole("button", { name: "設定", exact: true }).click();
-  await page.getByLabel("言語", { exact: true }).selectOption("en");
-  await page.getByLabel("Text size", { exact: true }).selectOption("1");
+  await page.getByRole("combobox", { name: "言語", exact: true }).selectOption("en");
+  await page.getByRole("combobox", { name: "Text size", exact: true }).selectOption("1");
   await page.getByRole("button", { name: "Close", exact: true }).click();
   for (const name of ["My birds", "Upgrades", "World map", "Rankings", "Achievements", "Settings"]) {
     await page.locator(".menu-nav").getByRole("button", { name, exact: true }).click();
@@ -49,7 +49,7 @@ test("practice countdown, blocked empty shot, pause and exact fifty second game"
   await expect(page.locator(".match-timer strong")).not.toHaveText(remaining!, { timeout: 2000 });
   await expect(page.getByRole("heading", { name: "PRACTICE COMPLETE", exact: true })).toBeVisible({ timeout: 55000 });
   await expect(page.locator(".match-timer strong")).toHaveText("0");
-  await expect(page.getByRole("button", { name: "Flap", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Flap", exact: true, includeHidden: true })).toBeDisabled();
   await page.getByRole("button", { name: "Main menu", exact: true }).click();
   await expect(page.getByRole("button", { name: "Practice", exact: true })).toBeVisible();
   expect(errors).toEqual([]);
@@ -67,7 +67,7 @@ test("real isolated backend anonymous account, settings and deletion", async ({ 
   await expect(page.locator("#alias-status")).toHaveText("Alias available");
   await page.getByRole("button", { name: "Create my bird passport" }).click();
   await expect(page.getByRole("button", { name: "Download private recovery token" })).toBeVisible();
-  await page.getByLabel("Text size", { exact: true }).selectOption("1.15");
+  await page.getByRole("combobox", { name: "Text size", exact: true }).selectOption("1.15");
   await page.waitForTimeout(1000);
   await page.getByRole("button", { name: "Delete account", exact: true }).click();
   await expect(page.getByText("Delete your profile, sessions, settings and personal progress permanently? This action cannot be undone.")).toBeVisible();

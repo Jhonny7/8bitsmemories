@@ -291,11 +291,20 @@ h3 {
   flex: 0 0 auto;
   width: 65px;
   height: 65px;
-  background-image: url("/art/birds.png");
-  background-size: 800% 1000%;
-  background-position: 0% calc(var(--bird-row) * 100% / 9);
   image-rendering: pixelated;
-  animation: bird-flap 1s steps(7) infinite;
+}
+
+.pixel-bird > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.pixel-bird-frame {
+  opacity: 0;
+  animation: bird-frame 800ms steps(1, end) infinite;
+  animation-delay: var(--frame-delay);
 }
 
 .bird-large {
@@ -1733,13 +1742,14 @@ h3 {
   box-shadow: 0 4px 0 #18364244;
 }
 
-@keyframes bird-flap {
-  from {
-    background-position-x: 0%;
+@keyframes bird-frame {
+  0% {
+    opacity: 1;
   }
 
-  to {
-    background-position-x: 100%;
+  12.5%,
+  100% {
+    opacity: 0;
   }
 }
 
@@ -2257,5 +2267,246 @@ h3 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .pixel-bird-frame {
+    animation: none !important;
+    opacity: 0;
+  }
+
+  .pixel-bird-frame:first-child {
+    opacity: 1;
+  }
+}
+
+.horizontal-joystick {
+  width: 154px;
+  align-self: flex-end;
+  pointer-events: auto;
+  color: var(--paper);
+  text-align: center;
+}
+
+.horizontal-joystick > span {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-shadow: 1px 1px var(--ink);
+}
+
+.horizontal-joystick > small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.5rem;
+  text-shadow: 1px 1px var(--ink);
+}
+
+.joystick-track {
+  position: relative;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5px;
+  background: #fff8e5e8;
+  border: 3px solid var(--ink);
+  border-radius: 26px;
+  color: var(--ink);
+  touch-action: none;
+  box-shadow: 0 4px 0 #183642aa;
+}
+
+.joystick-track > i {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 39px;
+  height: 39px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: inset 0 3px 0 #fff6;
+  pointer-events: none;
+}
+
+.joystick-track > .game-icon {
+  pointer-events: none;
+}
+
+.joystick-disabled {
+  opacity: 0.5;
+}
+
+.flight-action-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.flight-action-controls .touch-button {
+  width: 68px;
+  height: 68px;
+}
+
+.flight-action-controls .touch-button > .game-icon {
+  font-size: 1.45rem;
+  margin-bottom: 4px;
+}
+
+.flight-action-controls .touch-button > span:not(.game-icon) {
+  font-size: 0.57rem;
+}
+
+.eat-button {
+  background: #cde39a;
+}
+
+.game-screen .touch-controls {
+  bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+.game-screen .digestive-hud {
+  top: max(98px, calc(env(safe-area-inset-top) + 82px));
+  bottom: auto;
+  width: clamp(150px, 22vw, 220px);
+  padding: 7px 10px;
+}
+
+.game-screen .combo-label {
+  bottom: auto;
+  top: calc(100% + 7px);
+}
+
+.online-aviary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0 20px;
+}
+
+.online-aviary .bird-perch {
+  min-height: 132px;
+}
+
+.online-selection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #e5edce;
+  border: 2px solid var(--green);
+  border-radius: 8px;
+  padding: 7px 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.online-selection > strong {
+  color: var(--green);
+}
+
+.online-selection > span:not(.pixel-bird) {
+  font-size: 0.72rem;
+  margin-left: auto;
+}
+
+.field textarea {
+  width: 100%;
+  min-height: 96px;
+  border: 2px solid #aab9a4;
+  background: #fffdf3;
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 10px 12px;
+  resize: vertical;
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 650px) {
+  .online-aviary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .online-aviary .bird-perch:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .online-aviary .bird-perch strong {
+    font-size: 0.67rem;
+  }
+
+  .flight-action-controls {
+    gap: 7px;
+  }
+
+  .flight-action-controls .touch-button {
+    width: 57px;
+    height: 57px;
+  }
+
+  .horizontal-joystick {
+    width: 126px;
+  }
+
+  .joystick-track {
+    height: 43px;
+  }
+
+  .joystick-track > i {
+    width: 35px;
+    height: 35px;
+  }
+
+  .game-screen .touch-controls {
+    left: 10px;
+    right: 10px;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .flight-action-controls .touch-button {
+    width: 52px;
+    height: 52px;
+    border-width: 2px;
+  }
+
+  .flight-action-controls .touch-button > .game-icon {
+    font-size: 1.15rem;
+    margin-bottom: 2px;
+  }
+
+  .flight-action-controls .touch-button > span:not(.game-icon) {
+    font-size: 0.48rem;
+  }
+
+  .flight-action-controls .touch-button kbd {
+    display: none;
+  }
+
+  .game-screen .digestive-hud {
+    top: 72px;
+    width: 180px;
+    padding: 5px 8px;
+  }
+
+  .horizontal-joystick {
+    width: 140px;
+  }
+
+  .horizontal-joystick > span,
+  .horizontal-joystick > small {
+    display: none;
+  }
+
+  .joystick-track {
+    height: 40px;
+  }
+
+  .joystick-track > i {
+    width: 34px;
+    height: 34px;
   }
 }

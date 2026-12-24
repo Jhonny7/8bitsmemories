@@ -79,7 +79,11 @@ export class ArenaService implements OnModuleInit, OnModuleDestroy {
     this.queue.delete(playerId);
     this.removeRooms(playerId);
     const match = this.matchFor(playerId);
-    if (match && match.state.phase !== 'finished') match.disconnectedAt.set(playerId, performance.now());
+    if (match && match.state.phase !== 'finished') {
+      const player = match.state.players.find((entry) => entry.id === playerId);
+      if (player) player.moveX = 0;
+      match.disconnectedAt.set(playerId, performance.now());
+    }
   }
 
   async joinQueue(playerId: string, input: unknown): Promise<{ status: string }> {
@@ -143,7 +147,8 @@ export class ArenaService implements OnModuleInit, OnModuleDestroy {
 
   input(playerId: string, input: unknown): void {
     const body = object(input);
-    if (Object.keys(body).some((key) => key !== 'seq' && key !== 'action')) throw new Error('VALIDATION_FAILED');
+    if (Object.keys(body).some((key) => key !== 'seq' && key !== 'action' && key !== 'value')) throw new Error('VALIDATION_FAILED');
+    if (body.action !== 'move' && body.value !== undefined) throw new Error('VALIDATION_FAILED');
     const match = this.matchFor(playerId);
     if (!match || match.state.phase !== 'playing') return;
     applyInput(match.state, playerId, body as unknown as PlayerInput);
@@ -276,14 +281,14 @@ export class ArenaService implements OnModuleInit, OnModuleDestroy {
       match.lastTickAt = now;
       stepMatch(match.state, Math.min(60000, elapsed));
       for (const [playerId, disconnectedAt] of match.disconnectedAt) {
-        if (now - disconnectedAt >= 15000 && match.state.phase !== 'finished') finishMatch(match.state, playerId);
+        if (now - disconnectedAt >= 15000 && (match.state.phase as string) !== 'finished') finishMatch(match.state, playerId);
       }
-      if (now - match.lastSnapshotAt >= 90 || match.state.phase === 'finished') {
+      if (now - match.lastSnapshotAt >= 90 || (match.state.phase as string) === 'finished') {
         match.lastSnapshotAt = now;
         const view = snapshot(match.state);
         for (const entry of match.entries) this.emit(entry.profile.id, 'match:snapshot', view);
       }
-      if (match.state.phase === 'finished') void this.finalize(match);
+      if ((match.state.phase as string) === 'finished') void this.finalize(match);
     }
   }
 
