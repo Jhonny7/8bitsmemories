@@ -78,6 +78,10 @@ dist-ssr
 !apps/convoy/front/ios/
 !apps/convoy/front/ios/**
 
+# FlappyPlop conserva su proyecto Android de Capacitor en el repositorio.
+!apps/flappyPlop/front/android/
+!apps/flappyPlop/front/android/**
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

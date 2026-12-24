@@ -2,6 +2,8 @@
 
 Proyecto generado con Capacitor 7 en `front/android/`. Application ID `mx.com.ochobitsmemories.flappy.plop`; nombre Flappy Plop; SDK mínimo 23, compilación y destino 35, Java 21. Los comandos conservan el patrón de DinoRewind:
 
+El proyecto `front/android/` se conserva y puede versionarse junto con FlappyPlop. El `.gitignore` raíz exceptúa esta carpeta; cachés Gradle, `local.properties` y directorios `build/` permanecen excluidos.
+
 ```sh
 cd apps/flappyPlop/front
 npm install

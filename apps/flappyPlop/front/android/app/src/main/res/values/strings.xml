@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Flappy Plop</string>
+    <string name="title_activity_main">Flappy Plop</string>
+    <string name="package_name">mx.com.ochobitsmemories.flappy.plop</string>
+    <string name="custom_url_scheme">mx.com.ochobitsmemories.flappy.plop</string>
+</resources>
