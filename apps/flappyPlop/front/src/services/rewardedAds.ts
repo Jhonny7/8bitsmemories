@@ -1,7 +1,6 @@
 import { Capacitor } from "@capacitor/core";
 import { AdMob } from "@capacitor-community/admob";
-
-let initialized = false;
+import { initializeAds } from "./ads";
 let presenting = false;
 
 export function supportsRewardedAds(): boolean {
@@ -13,13 +12,7 @@ export async function showVerifiedRewardedAd(adUnitId: string, playerId: string,
   if (presenting) throw new Error("REWARD_IN_PROGRESS");
   presenting = true;
   try {
-    if (!initialized) {
-      let consent = await AdMob.requestConsentInfo();
-      if (consent.isConsentFormAvailable && !consent.canRequestAds) consent = await AdMob.showConsentForm();
-      if (!consent.canRequestAds) throw new Error("ADS_CONSENT_REQUIRED");
-      await AdMob.initialize({ initializeForTesting: false });
-      initialized = true;
-    }
+    await initializeAds();
     await AdMob.prepareRewardVideoAd({
       adId: adUnitId,
       isTesting: false,

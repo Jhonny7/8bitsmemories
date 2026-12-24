@@ -16,7 +16,10 @@ export default function App() {
     return () => window.clearTimeout(timeout);
   }, [showStudioIntro]);
 
-  const dismissStudioIntro = () => setShowStudioIntro(false);
+  const dismissStudioIntro = () => {
+    game.activateAudio();
+    setShowStudioIntro(false);
+  };
   return <GameContext.Provider value={game}>
     {showStudioIntro ? <main className="studio-intro" aria-label={t("intro.studio")} onClick={dismissStudioIntro}>
       <div className="studio-intro-pixels" aria-hidden="true">{Array.from({ length: 64 }, (_, index) => <i key={index} style={{ animationDelay: `${index * 8}ms` }} />)}</div>

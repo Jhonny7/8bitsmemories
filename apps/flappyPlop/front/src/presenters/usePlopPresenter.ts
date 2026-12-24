@@ -284,6 +284,14 @@ export function usePlopPresenter() {
     else multiplayer.current.input(seq, action, value);
   }, []);
 
+  const vibrateControl = useCallback(() => {
+    if (preferencesRef.current.vibration) void Haptics.impact({ style: ImpactStyle.Light }).catch(() => undefined);
+  }, []);
+
+  const activateAudio = useCallback(() => {
+    void unlockAudio().catch(() => undefined);
+  }, []);
+
   const pause = useCallback(() => {
     if (screenRef.current !== "game" || stateRef.current?.phase === "finished") return;
     input("move", 0);
@@ -551,7 +559,7 @@ export function usePlopPresenter() {
     localPlayer: state?.players.find((player) => player.id === localId.current),
     rivalPlayer: state?.players.find((player) => player.id !== localId.current),
     localPlayerId: localId.current,
-    attachCanvas, input, pause, startPractice, startOnline, openSheet, closeSheet, menu, cancelQueue, createRoom, joinRoom, register, restore, backup, deleteAccount,
+    attachCanvas, input, vibrateControl, activateAudio, pause, startPractice, startOnline, openSheet, closeSheet, menu, cancelQueue, createRoom, joinRoom, register, restore, backup, deleteAccount,
     rematch, requestReward, completeTestReward, watchReward, selectBird, selectWorld,
     canWatchReward: supportsRewardedAds() && screen !== "game",
     nativePlatform: Capacitor.isNativePlatform(),

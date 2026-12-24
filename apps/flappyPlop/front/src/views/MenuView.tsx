@@ -1,9 +1,11 @@
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { BIRDS, SCENARIOS } from "../../../shared";
 import { useGame } from "../context/GameContext";
 import { GameIcon } from "../components/GameIcon";
 import { PixelBird } from "../components/PixelBird";
 import { WorldArt } from "../components/WorldArt";
+import { showHomeBanner } from "../services/ads";
 
 const NAV_ITEMS = [
   ["birds", "flutter_dash"],
@@ -17,13 +19,14 @@ const NAV_ITEMS = [
 export function MenuView() {
   const game = useGame();
   const { t } = useTranslation();
+  useEffect(() => showHomeBanner(), []);
   const bird = BIRDS.find((entry) => entry.id === game.selectedBird)!;
   const world = SCENARIOS.find((entry) => entry.id === game.selectedWorld)!;
   const experience = game.profile?.experience ?? game.campaign.experience;
   const level = game.profile?.level ?? game.campaignLevel;
   const experienceInLevel = experience % 250;
 
-  return <main className="menu-screen">
+  return <main className={`menu-screen ${game.nativePlatform ? "menu-screen-native-ads" : ""}`}>
     <header className="topbar">
       <div className="brand"><img src={`${import.meta.env.BASE_URL}art/icon.png`} alt="" /><span><strong>{t("app.logo")}</strong><small>{t("app.subtitle")}</small></span></div>
       <div className="topbar-actions">

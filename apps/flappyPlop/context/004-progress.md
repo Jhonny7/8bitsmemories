@@ -104,3 +104,27 @@ Todo el trabajo está bajo `apps/flappyPlop/`: README y .gitignore; `shared/{typ
 - Etiquetas traducidas en es/en/pt/de/ja/zh/hi; soporte de movimiento reducido y área segura inferior para el control de omisión.
 - Validación: build web de producción ejecutado; no se generó APK ni IPA.
 
+# Banner de inicio y vibración de controles (24 de diciembre de 2026)
+
+- Añadido el banner AdMob de producción indicado para Flappy Plop, tamaño estándar, anclado abajo al centro del menú. Se oculta al pasar a intro/partida y reserva espacio inferior; no se usa modo de prueba.
+- La inicialización AdMob ahora se comparte entre banners y videos recompensados e incluye el flujo de consentimiento UMP existente.
+- Botones táctiles de aleteo, comer y plop vibran al pulsarse. El joystick vibra al cambiar entre direcciones; todo respeta la preferencia Vibración.
+- Android usa el Application ID de producción indicado como valor predeterminado, manteniendo la propiedad Gradle `FLAPPY_ADMOB_APP_ID` para sobrescribirlo.
+- Validaciones ejecutadas: `npm run build` (TypeScript y Vite), `npx cap sync android` y `./gradlew --no-daemon --max-workers=2 assembleRelease` con JDK 21; todas terminaron correctamente. El manifiesto Android mergeado contiene el Application ID de producción y permisos AD_ID.
+- El artefacto generado es `front/android/app/build/outputs/apk/release/app-release-unsigned.apk`; falta firma de distribución del propietario. No se validó carga real del anuncio ni vibración en dispositivo físico.
+- El primer intento de Gradle usó Java 17 y falló por `invalid source release: 21`; se repitió con el JDK 21 instalado y compiló correctamente.
+
+# Reproducción continua de música (24 de diciembre de 2026)
+
+- La pista principal y el ambiente por ciudad ahora usan loops de Web Audio dentro del contexto desbloqueado por la interacción. El inicio de audio desde la intro, el menú o la partida ya no depende de que `HTMLAudio.play()` sea autorizado después de una descarga asíncrona.
+- `musicVolume` controla directamente la ganancia de la pista y se actualiza mientras el usuario mueve el control de configuración. El ambiente permanece bajo el control independiente de `soundVolume`.
+- Validación: `npm run build`, `npx cap sync android` y `assembleRelease` con JDK 21 terminaron correctamente. La pista declarada `music.wav` existe y dura 50 segundos. No se realizó reproducción auditiva en dispositivo físico.
+
+# Página pública y PWA (24 de diciembre de 2026)
+
+- Se creó `front/publicidad.html` con información del juego, capturas de `front/artifacts/browser/`, aviso de privacidad e instrucciones para eliminar cuentas desde Perfil, en siete idiomas.
+- Se añadió manifest web y service worker limitado al base path de producción `/flappy-plop/`; conserva el shell y recursos visitados para reabrir el juego sin conexión.
+- `context/config.txt` contiene ubicaciones nginx para la página pública, el juego, manifest, service worker, capturas y proxies API/Socket.IO.
+- Validación: `npm run build:web` completó, los JSON de traducción y manifest parsean correctamente y existen las tres capturas referenciadas.
+- `front/dist/` coincide con la regla `**/dist/` en `apps/flappyPlop/.gitignore`. No se pudo retirar del índice de Git si hubiera archivos previamente rastreados: el entorno impidió crear `.git/index.lock` porque `.git` es de solo lectura.
+

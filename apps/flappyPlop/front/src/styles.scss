@@ -207,6 +207,10 @@ h3 {
   background-size: 24px 24px;
 }
 
+:root.has-home-ad-banner .menu-screen-native-ads {
+  padding-bottom: 56px;
+}
+
 .topbar {
   min-height: 86px;
   padding: calc(14px + env(safe-area-inset-top)) max(24px, calc((100vw - 1200px) / 2));

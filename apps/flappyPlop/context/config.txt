@@ -1,0 +1,70 @@
+# nginx de producción para ar-sa.com.mx
+# Copiar los bloques dentro del server HTTPS que atiende el dominio.
+# Publicar front/dist/ en /var/www/html/ar-sa.com.mx/delivery-aldama/apps/flappyPlop/front/dist/ antes de recargar nginx.
+
+location = /flappy-plop {
+    return 301 /flappy-plop/;
+}
+
+location = /flappy-plop/publicidad.html {
+    return 301 /flappy-plop/publicidad;
+}
+
+location = /flappy-plop/publicidad {
+    alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/flappyPlop/front/dist/publicidad.html;
+    default_type text/html;
+    add_header Cache-Control "no-cache, no-store, must-revalidate";
+}
+
+location = /flappy-plop/ {
+    alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/flappyPlop/front/dist/index.html;
+    default_type text/html;
+    add_header Cache-Control "no-cache, no-store, must-revalidate";
+}
+
+location = /flappy-plop/manifest.webmanifest {
+    alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/flappyPlop/front/dist/manifest.webmanifest;
+    default_type application/manifest+json;
+    add_header Cache-Control "no-cache";
+}
+
+location = /flappy-plop/sw.js {
+    alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/flappyPlop/front/dist/sw.js;
+    default_type application/javascript;
+    add_header Service-Worker-Allowed "/flappy-plop/";
+    add_header Cache-Control "no-cache";
+}
+
+location ^~ /flappy-plop/captures/ {
+    alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/flappyPlop/front/artifacts/browser/;
+    add_header Cache-Control "public, max-age=86400";
+}
+
+location ^~ /flappy-plop/ {
+    alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/flappyPlop/front/dist/;
+    try_files $uri $uri/ /flappy-plop/index.html;
+    add_header Cache-Control "no-cache";
+}
+
+location = /api-flappy-plop {
+    return 301 /api-flappy-plop/;
+}
+
+location ^~ /api-flappy-plop/ {
+    proxy_pass http://127.0.0.1:8115/api/;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    client_max_body_size 32k;
+}
+
+location ^~ /socket-flappy-plop.io/ {
+    proxy_pass http://127.0.0.1:8115/socket.io/;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_read_timeout 75s;
+    proxy_send_timeout 75s;
+}

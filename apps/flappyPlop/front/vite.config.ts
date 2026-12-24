@@ -1,9 +1,27 @@
+import { copyFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
+function publicLandingPage() {
+  let outputDirectory = "";
+  let sourceFile = "";
+
+  return {
+    name: "public-landing-page",
+    configResolved(config: { root: string; build: { outDir: string }; command: string }) {
+      sourceFile = resolve(config.root, "publicidad.html");
+      outputDirectory = resolve(config.root, config.build.outDir);
+    },
+    closeBundle() {
+      copyFileSync(sourceFile, resolve(outputDirectory, "publicidad.html"));
+    }
+  };
+}
+
 export default defineConfig(({ isSsrBuild }) => ({
   base: process.env.FLAPPY_BASE_PATH || "/",
-  plugins: [react()],
+  plugins: [react(), publicLandingPage()],
   server: {
     host: "0.0.0.0",
     port: 5190,

@@ -16,7 +16,9 @@ Al abrir la aplicación se presenta una cortinilla breve de 8 Bits Memories ante
 
 Menú compacto de arcade, selección de ave y ciudad, aviario animado, diez escenarios, mejoras, clasificación filtrada y paginada, logros, perfil y configuración. Campaña es el modo solitario sin cuenta y guarda XP, nivel, aciertos y partidas en localStorage; cada partida terminada da 25 XP más 12 por acierto. Nivel 1 más cada 250 XP. Aves exigen nivel y aciertos acumulados; ciudades exigen nivel. Antes de entrar a matchmaking y dentro de salas privadas se muestra un aviario sobre cables con selección visible de especie. Online y privadas solo permiten seleccionar contenido desbloqueado en el perfil del servidor. Los detalles muestran estadísticas base/finales y siguiente mejora. Ranking no inventa jugadores ni resultados; maneja carga, vacío, error y reintento.
 
-Los siete JSON `src/i18n/{es,en,pt,de,ja,zh,hi}.json` contienen textos visibles, descripciones humorísticas de las aves, ciudades, controles, errores y etiquetas accesibles. Se detecta idioma del navegador/dispositivo, con fallback inglés; idioma y tamaño global de texto persisten y se sincronizan con el perfil cuando la API responde. Música, efectos y vibración tienen controles independientes.
+Los siete JSON `src/i18n/{es,en,pt,de,ja,zh,hi}.json` contienen textos visibles, descripciones humorísticas de las aves, ciudades, controles, errores y etiquetas accesibles. Se detecta idioma del navegador/dispositivo, con fallback inglés; idioma y tamaño global de texto persisten y se sincronizan con el perfil cuando la API responde. Música, efectos y vibración tienen controles independientes. Los botones táctiles de aleteo, comer y plop vibran al pulsarse; el joystick vibra una vez al entrar en una dirección o cambiar de izquierda a derecha, sujeto a la preferencia de vibración.
+
+En Android/iOS, un banner AdMob estándar se ancla abajo al centro del menú, después del pie con “Cómo jugar” y “8 Bits Memories”. Se oculta durante la cortinilla de inicio y las partidas; el menú reserva su altura. La inicialización de anuncios y el consentimiento UMP se comparten con los videos recompensados.
 
 ## Identidad anónima y recuperación
 
@@ -24,13 +26,19 @@ POST `/api/auth/anonymous` recibe UUID privado, alias e idioma. Se conserva sesi
 
 ## Sonido y assets
 
-Recursos originales en `public/art` y `public/audio`. `audio/manifest.json` registra cues con archivo opcional por efecto, música y ambientación por ciudad. El audio se desbloquea después de interacción, se ajusta por categoría y se suspende al ocultarse la aplicación. No se genera música ni audio mediante síntesis de código.
+Recursos originales en `public/art` y `public/audio`. `audio/manifest.json` registra cues con archivo opcional por efecto, música y ambientación por ciudad. El audio se desbloquea con la primera interacción; música y ambiente usan loops de Web Audio y continúan entre el menú y la partida. Música respeta `musicVolume` en una ganancia separada; ambiente y efectos respetan `soundVolume`. El contexto se suspende al ocultarse la aplicación y se reanuda al volver. No se genera música ni audio mediante síntesis de código.
 
 El lanzamiento del proyectil usa `public/audio/pedito.mp3` y el evento `hit` usa `public/audio/impact.wav`; ambos cues se disparan desde los eventos recibidos del motor. El cue de combo conserva su activación al tercer impacto consecutivo.
 
 Las hojas de personajes tienen posiciones irregulares; no se dividen en una grilla uniforme. `src/game/data/character-frames.json` registra límites, máscaras y pivotes de cada personaje. `characterFrames.ts` comparte esos datos entre Phaser y `PixelBird`. Phaser prepara atlas Canvas en memoria y los menús alternan ocho grupos SVG recortados, sin desplazar un fondo CSS por cuadros intermedios. El modo de movimiento reducido conserva un solo fotograma visible. Los PNG originales permanecen intactos. `npm run assets:geometry` regenera los metadatos si cambia el arte; exige al menos seis cuadros completos por especie y evita cuadros que contienen dos personajes unidos.
 
 Personas de pie usan una altura de referencia de 72 unidades, ciclistas y señoras sentadas de 64, escaladas uniformemente según sus píxeles visibles. Los pies permanecen anclados entre cuadros. Las bancas/alimentadoras quedan detrás de los peatones y las macetas/obstáculos se dibujan delante del paso peatonal, con opacidad completa; las aves mantienen su capa superior. Se eliminó el marcador flotante de semillas encima de las alimentadoras. La altura física de lanzamiento se ajustó a las manos de las señoras.
+
+## Página pública e instalación web
+
+`front/publicidad.html` es la página de información pública en `/flappy-plop/publicidad`. Carga textos desde `public/marketing/i18n/{es,en,pt,de,ja,zh,hi}.json`, muestra capturas existentes de `front/artifacts/browser/` y enlaza al juego en `/flappy-plop/`. Incluye el aviso de privacidad y los pasos para eliminar una cuenta desde Perfil; el backend elimina perfil, credenciales, sesiones y progreso personal, y anonimiza resultados históricos.
+
+El manifest `front/public/manifest.webmanifest` y el service worker `front/public/sw.js` permiten instalar la versión web y conservar recursos visitados para uso sin conexión. El service worker se registra solo en producción y queda limitado al base path de Vite. Vite copia `front/publicidad.html` a `dist/publicidad.html` en cada build. Para servir la página y las capturas originales desde el VPS, aplicar `context/config.txt`; las capturas se resuelven desde `front/artifacts/browser/`. `front/dist/` está excluido por el `.gitignore` de la aplicación.
 
 ## Anuncios
 

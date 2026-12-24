@@ -7,9 +7,9 @@ android {
         applicationId "mx.com.ochobitsmemories.flappy.plop"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
-        manifestPlaceholders = [ADMOB_APP_ID: project.findProperty('FLAPPY_ADMOB_APP_ID') ?: 'ca-app-pub-3940256099942544~3347511713']
+        versionCode 10000
+        versionName "1.0.0"
+        manifestPlaceholders = [ADMOB_APP_ID: project.findProperty('FLAPPY_ADMOB_APP_ID') ?: 'ca-app-pub-3466598562541644~7755386723']
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

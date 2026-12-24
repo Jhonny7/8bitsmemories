@@ -1,4 +1,12 @@
-# Anuncios recompensados
+# Anuncios AdMob
+
+La app Android configura el Application ID de Flappy Plop `ca-app-pub-3466598562541644~7755386723`. Si no se pasa `FLAPPY_ADMOB_APP_ID` como propiedad Gradle, `android/app/build.gradle` utiliza ese ID de producción.
+
+El menú muestra un banner AdMob estándar (`BannerAdSize.BANNER`, anclado abajo al centro) con la unidad `ca-app-pub-3466598562541644/4154218918`. El banner se oculta al salir del menú y no se muestra durante la partida ni la cortinilla de marca. El menú reserva espacio inferior para evitar que el anuncio cubra el pie de página. No se habilita modo de prueba.
+
+El servicio compartido solicita consentimiento UMP antes de inicializar AdMob y lo reutilizan el banner y los anuncios recompensados. El banner solo se solicita en plataformas nativas; la web no emula publicidad.
+
+## Anuncios recompensados
 
 El cliente nativo utiliza el plugin AdMob existente en HammerRush. La recompensa es una mejora permanente de un atributo de un ave desbloqueada. Las mejoras se aplican a futuras partidas, con límite de cinco niveles por atributo. La web no muestra un anuncio nativo ni entrega recompensas simuladas.
 
@@ -27,4 +35,4 @@ Las pruebas locales utilizan claves efímeras de prueba y comprueban callbacks c
 
 ## Pendientes externos
 
-Faltan configurar los IDs propios, activar y probar el callback en la consola de AdMob, servir el endpoint por HTTPS y validar consentimiento UMP y video en dispositivo. Ninguna prueba local acredita que una unidad real entregue un anuncio o que Google llegue al callback desplegado. No hay credenciales ni servidor de producción configurados por este trabajo.
+El banner de inicio y su Application ID ya usan los IDs de producción proporcionados. Para las mejoras recompensadas aún faltan configurar una unidad propia, activar y probar el callback SSV en la consola de AdMob y servir el endpoint por HTTPS. También falta validar consentimiento UMP, entrega de banners/video y vibración en dispositivo. El build local no acredita que una unidad real entregue un anuncio ni que Google llegue al callback desplegado. No hay credenciales ni servidor de producción configurados por este trabajo.
