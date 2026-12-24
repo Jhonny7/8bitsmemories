@@ -4,6 +4,7 @@ import { useGame } from "../context/GameContext";
 import { worldById } from "../game/catalog";
 import { GameIcon } from "../components/GameIcon";
 import { WorldBackdrop } from "../components/WorldBackdrop";
+import { enemyFrameBounds } from "../game/spriteCatalog";
 
 const guardianByWorld: Record<string, string> = {
   ediacaran: "dickinsonia",
@@ -23,12 +24,21 @@ function portraitSource(portrait: string, worldKey?: string, boss?: string | nul
   return null;
 }
 
-function CharacterArt({ portrait, source, failed, onError }: {
+function CharacterArt({ portrait, source, failed, onError, closeup = false }: {
   portrait: string;
   source: string | null;
   failed: boolean;
   onError: () => void;
+  closeup?: boolean;
 }) {
+  if (closeup && portrait === "chrono") return <svg viewBox="100 12 85 95" aria-hidden="true"><image href={`${import.meta.env.BASE_URL}art/dino-frames.png`} width={1152} height={720} /></svg>;
+  if (closeup && portrait === "family" && source && !failed) return <svg viewBox="870 90 455 550" aria-hidden="true"><image href={source} width={1536} height={1024} onError={onError} /></svg>;
+  if (source && !failed && portrait === "enemy") {
+    const parts = source.split("/");
+    const species = parts.at(-1)!.replace(".png", "");
+    const frame = enemyFrameBounds(parts.at(-2)!, species);
+    return <svg viewBox={`${frame.x} ${frame.y} ${frame.w} ${frame.h}`} preserveAspectRatio="xMidYMax meet" aria-hidden="true"><image href={source} width={1280} height={192} onError={onError} /></svg>;
+  }
   if (source && !failed) return <img src={source} alt="" onError={onError} />;
   if (portrait === "chrono") {
     return <span className="story-chrono-sprite" aria-hidden="true" />;
@@ -56,22 +66,22 @@ export function StoryView() {
   const source = portraitSource(portrait, world?.key, world?.boss);
   const total = story.worldId === null ? 7 : 3;
   const worldKey = world?.key || "lateCretaceous";
+  const companion = world ? "enemy" : story.line < 3 ? "family" : "anomaly";
+  const companionSource = portraitSource(companion, world?.key, world?.boss);
 
   return <section className="story-dialogue" aria-live="polite">
     <div className="story-stage" aria-hidden="true">
       <WorldBackdrop worldKey={worldKey} />
       <div className="story-stage-shade" />
-      {portrait !== "chrono" && <span className="story-stage-chrono" />}
-      <div className={`story-stage-speaker story-stage-speaker-${portrait}`}>
-        <CharacterArt portrait={portrait} source={source} failed={portraitFailed} onError={() => setPortraitFailed(true)} />
+      <span className={`story-stage-chrono ${portrait === "chrono" ? "story-character-speaking" : ""}`} />
+      <div className={`story-stage-speaker story-stage-speaker-${companion} ${portrait !== "chrono" ? "story-character-speaking" : ""}`}>
+        <CharacterArt portrait={companion} source={companionSource} failed={portraitFailed} onError={() => setPortraitFailed(true)} />
       </div>
-      <div className="story-stage-caption">
-        {world ? <><strong>{t(world.nameKey)}</strong><span>{t(world.eraKey)} · {t(world.ageKey)}</span></> : <strong>{t("dialogue.title")}</strong>}
-      </div>
+      {world && <div className="story-stage-caption"><strong>{t(world.nameKey)}</strong><span>{t(world.eraKey)} · {t(world.ageKey)}</span></div>}
     </div>
     <div className="story-dialogue-row">
       <div className={`story-portrait story-portrait-${portrait}`}>
-        <CharacterArt portrait={portrait} source={source} failed={portraitFailed} onError={() => setPortraitFailed(true)} />
+        <CharacterArt portrait={portrait} source={source} failed={portraitFailed} closeup onError={() => setPortraitFailed(true)} />
       </div>
       <div className="story-bubble">
         <strong>{speaker}</strong>

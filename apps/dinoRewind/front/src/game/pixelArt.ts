@@ -249,7 +249,7 @@ export class PixelArt {
     for (const enemy of state.enemies) {
       if (enemy.alive && enemy.x > camera - 100 && enemy.x < camera + 580) this.enemy(enemy, t, world.id, world.key, reducedMotion);
     }
-    if (state.boss) this.boss(state.boss.kind, state.boss.x, state.boss.y, state.boss.facing, state.boss.phase, t);
+    if (state.boss) this.boss(state.boss.kind, state.boss.x, state.boss.y, state.boss.facing, state.boss.phase, reducedMotion ? 0 : t, world.key, state.boss.phaseProgress, state.boss.hurt);
     for (const shot of state.projectiles) {
       if (shot.kind === "wave") {
         c.fillStyle = "#a6eaff";
@@ -733,14 +733,43 @@ export class PixelArt {
     c.restore();
   }
 
-  private boss(kind: BossKind, x: number, y: number, facing: number, phase: string, time: number): void {
+  private boss(kind: BossKind, x: number, y: number, facing: number, phase: string, time: number, worldKey: string, progress: number, hurt: number): void {
     const c = this.ctx;
     c.save();
     c.translate(Math.floor(x), Math.floor(y));
     c.scale(facing, 1);
+    if (time > 0) {
+      const pulse = Math.sin(time * (phase === "attack" ? 18 : 4));
+      c.translate(0, pulse * (phase === "attack" ? 1.5 : 0.6));
+      c.scale(1 + pulse * 0.015, 1 - pulse * 0.015);
+      c.rotate(phase === "warning" ? -0.06 * progress : phase === "attack" ? 0.07 : 0);
+    }
+    if (hurt > 0) c.globalAlpha = 0.55 + Math.abs(Math.sin(hurt * 36)) * 0.45;
     if (phase === "defeated") {
       c.globalAlpha = 0.45;
       c.translate(0, 10);
+    }
+    const species = kind === "orthocone" ? "orthoceratida" : kind;
+    const sheet = this.enemySheets.get(species);
+    if (sheet) {
+      const marine = ["anomalocaris", "orthocone", "pterygotus", "dunkleosteus"].includes(kind);
+      const frame = time === 0 ? 0 : phase === "warning" ? 1 : phase === "attack" ? 2 + Math.floor(progress * 6) % 2 : Math.floor(time * 5) % 4;
+      const bounds = enemyFrameBounds(worldKey, species, frame);
+      const height = marine ? 54 : kind === "arthropleura" ? 38 : 70;
+      const width = Math.min(148, bounds.w / bounds.h * height);
+      c.drawImage(sheet, bounds.x, bounds.y, bounds.w, bounds.h, -width / 2, marine ? -height / 2 : 16 - height, width, height);
+      if (phase === "warning") {
+        c.fillStyle = "#fff1ac";
+        c.fillRect(-2, -height - 5, 4, 10);
+        c.fillRect(-2, -height + 8, 4, 3);
+      }
+      if (phase === "recover") {
+        c.strokeStyle = "#a5efd4";
+        c.lineWidth = 1;
+        c.strokeRect(-width / 2 - 3, marine ? -height / 2 - 3 : 13 - height, width + 6, height + 6);
+      }
+      c.restore();
+      return;
     }
     if (this.creatureSheet) {
       const kinds: BossKind[] = ["anomalocaris", "orthocone", "pterygotus", "dunkleosteus", "arthropleura", "inostrancevia", "postosuchus", "allosaurus", "utahraptor", "trex", "gastornis", "kelenken", "smilodon"];

@@ -180,7 +180,12 @@ export function createGameRuntime(host: HTMLElement, options: RuntimeOptions): G
     update(_time: number, delta: number): void {
       const simulation = this.simulation;
       if (!simulation || this.paused || this.settled) return;
+      const bossWasActive = simulation.boss?.active;
       simulation.advance(delta / 1000);
+      if (!bossWasActive && simulation.boss?.active && options.onBossEncounter) {
+        this.paused = true;
+        options.onBossEncounter(simulation.mission.world);
+      }
       simulation.drainSounds().forEach(playSound);
       if (simulation.drainDamageEvents() > 0) options.onPlayerHurt?.();
       setMusicScene("mission", simulation.mission.world, Boolean(simulation.boss?.active && simulation.boss.health > 0));

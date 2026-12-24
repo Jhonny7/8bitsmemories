@@ -1,5 +1,13 @@
 # Frontend Dino Rewind
 
+## Escenas narrativas y encuentros
+
+Los diálogos conservan `SwipeableDrawer` inferior pero ocupan la pantalla como una escena: fondo regional completo, Chrono y su interlocutor presentes y caja de texto pixelada inferior con retrato ampliado. `StoryView` recorta las hojas existentes mediante SVG, sin mostrar cuadros vecinos ni agregar arte de otras franquicias. Se respeta movimiento reducido; el texto permanece completo y desplazable en pantallas pequeñas.
+
+El prólogo mantiene siete intervenciones basadas en `specs/dino/Dino_Chronos_Especificacion.txt`: impacto, piedra temporal, núcleos y búsqueda de refugio para proteger la manada sin borrar la extinción. Las siete traducciones explican ese objetivo. Las trece misiones con jefe abren su diálogo al entrar a la arena, a través de `RuntimeOptions.onBossEncounter`; el motor pausa simulación/reloj durante la lectura y reanuda al continuar u omitir. Las regiones sin jefe conservan su introducción. Maker omite el encuentro narrativo.
+
+Balance y contrato de animación de jefes en `006-boss-combat.md`. `tests/dialogue-browser.mjs` usa el servidor Vite en 5188 y Chrome CDP en 9238, configurables mediante `DINO_TEST_URL` y `DINO_CDP_URL`. Capturas en `front/artifacts/dialogue/`.
+
 ## Stack y estructura
 
 React y React DOM 19.2.7 (versiones fijadas para coincidir con el bundle de `common-lib`), Vite 6, TypeScript estricto, Phaser 4, Material UI 7, i18next, SCSS y Capacitor 7. La app se monta desde `src/main.tsx` y `src/App.tsx` dentro de un contenedor seguro para navegador y WebView.

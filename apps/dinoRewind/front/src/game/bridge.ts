@@ -17,6 +17,7 @@ export interface RuntimeOptions {
   onSnapshot(snapshot: GameSnapshot): void;
   onResult(result: GameResult): void;
   onPlayerHurt?(): void;
+  onBossEncounter?(worldId: number): void;
   onReady?(): void;
   reducedMotion: boolean;
 }

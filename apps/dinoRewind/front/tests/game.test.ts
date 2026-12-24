@@ -502,7 +502,7 @@ test("slowdown changes environment speed without slowing down the mission clock"
   assert.ok(simulation.powerCooldown > 0);
 });
 
-test("boss mechanisms provide a nonviolent route and exit stays shut until they activate", () => {
+test("boss mechanisms remove forty percent health and cannot skip the fight", () => {
   const simulation = new Simulation(fixture({
     goal: { x: 40, y: 228 },
     boss: { kind: "anomalocaris", x: 700, y: 180, health: 6, arenaStart: 500, arenaEnd: 800, period: 4, switchIds: ["s1", "s2"] },
@@ -515,9 +515,84 @@ test("boss mechanisms provide a nonviolent route and exit stays shut until they 
   assert.equal(simulation.phase, "playing");
   simulation.command({ type: "attack", active: true });
   frames(simulation, 0.1);
-  assert.equal(simulation.boss?.health, 0);
-  assert.equal(simulation.phase, "won");
-  assert.equal(simulation.result().core, true);
+  assert.ok(Math.abs(simulation.boss!.health - 3.6) < 0.001);
+  assert.equal(simulation.phase, "playing");
+  assert.equal(simulation.result().core, false);
+});
+
+test("entering an arena starts the boss cycle safely regardless of traversal time", () => {
+  const simulation = new Simulation(fixture({
+    boss: { kind: "smilodon", x: 700, y: 228, health: 8, arenaStart: 500, arenaEnd: 800, period: 4, switchIds: [] },
+  }));
+  frames(simulation, 10.8);
+  assert.equal(simulation.boss?.active, false);
+  simulation.player.x = 500;
+  simulation.player.invulnerable = 100;
+  frames(simulation, 0.1);
+  assert.equal(simulation.boss?.phase, "idle");
+  assert.equal(simulation.snapshot().projectiles.length, 0);
+  frames(simulation, 1);
+  assert.equal(simulation.boss?.phase, "warning");
+  const facing = simulation.boss!.facing;
+  simulation.player.x = 790;
+  frames(simulation, 0.2);
+  assert.equal(simulation.boss?.phase, "warning");
+  assert.equal(simulation.boss?.facing, facing);
+  assert.ok(simulation.boss!.phaseProgress > 0);
+  frames(simulation, 0.6);
+  assert.equal(simulation.boss?.phase, "attack");
+  assert.equal(simulation.boss?.facing, facing);
+  assert.ok(simulation.snapshot().projectiles.length > 0);
+});
+
+test("boss health scales with difficulty and a held attack cannot erase its health", () => {
+  const mission = fixture({
+    boss: { kind: "trex", x: 700, y: 228, health: 8, arenaStart: 500, arenaEnd: 800, period: 4, switchIds: [] },
+  });
+  assert.equal(new Simulation(mission, "adventure").boss?.maxHealth, 7);
+  assert.equal(new Simulation(mission, "classic").boss?.maxHealth, 8);
+  assert.equal(new Simulation(mission, "expert").boss?.maxHealth, 10);
+  const simulation = new Simulation(mission);
+  simulation.player.x = 500;
+  simulation.player.invulnerable = 100;
+  frames(simulation, 3);
+  assert.equal(simulation.boss?.phase, "recover");
+  simulation.player.x = simulation.boss!.x - 22;
+  simulation.player.facing = 1;
+  simulation.command({ type: "attack", active: true });
+  frames(simulation, 0.1);
+  const healthAfterOneHit = simulation.boss!.health;
+  assert.equal(healthAfterOneHit, 7);
+  assert.ok(simulation.boss!.hurt > 0);
+  frames(simulation, 0.6);
+  assert.equal(simulation.boss!.health, healthAfterOneHit);
+});
+
+test("every boss species warns, attacks, moves and exposes a recovery window within its arena", () => {
+  const kinds = ["anomalocaris", "orthocone", "pterygotus", "dunkleosteus", "arthropleura", "inostrancevia", "postosuchus", "allosaurus", "utahraptor", "trex", "gastornis", "kelenken", "smilodon"] as const;
+  for (const kind of kinds) {
+    const mission = fixture({
+      boss: { kind, x: 700, y: 228, health: 8, arenaStart: 500, arenaEnd: 800, period: 4, switchIds: [] },
+    });
+    const before = JSON.stringify(mission);
+    const simulation = new Simulation(mission);
+    simulation.player.x = 500;
+    simulation.player.invulnerable = 100;
+    const phases = new Set<string>();
+    let moved = false;
+    for (let frame = 0; frame < 480; frame++) {
+      simulation.advance(1 / 60);
+      const boss = simulation.boss!;
+      if (boss.phase === "attack") assert.ok(phases.has("warning"), kind);
+      phases.add(boss.phase);
+      moved ||= Math.abs(boss.x - mission.boss!.x) > 30;
+      assert.ok(boss.x >= 520 && boss.x <= 780, kind);
+      assert.ok(Number.isFinite(boss.y) && boss.phaseProgress >= 0 && boss.phaseProgress <= 1, kind);
+    }
+    assert.ok(phases.has("attack") && phases.has("recover") && moved, kind);
+    assert.equal(simulation.boss?.health, 8, kind);
+    assert.equal(JSON.stringify(mission), before, kind);
+  }
 });
 
 test("difficulty sets player health and checkpoint retry restores the run", () => {

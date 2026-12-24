@@ -1743,7 +1743,7 @@
       "kind": "orthocone",
       "x": 16910,
       "y": 194,
-      "health": 6,
+      "health": 10,
       "arenaStart": 15780,
       "arenaEnd": 17150,
       "period": 4.64,
