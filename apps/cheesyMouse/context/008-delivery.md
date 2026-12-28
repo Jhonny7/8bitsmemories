@@ -166,3 +166,17 @@ El solucionador conserva Dijkstra por pasos. `shared/solver.ts` y `front/src/ser
 `front/tests/rendering.test.ts` también se actualiza para verificar tiempos de animación con un cambio de posición explícito, sin asumir que una dirección concreta está libre en el primer mapa.
 
 Entrega final de revisión 3: `artifacts/CheesyMouse-debug.apk` recompilado con Java 21, `CheesyMouse-web.zip`, `validation-summary.json`, `cheese-opening-mobile.png` y `cheese-campaign-mobile.png`. Los 108 recursos web coinciden con el APK y el ZIP. iOS queda sincronizado; no se recompiló su binario. Resultado final: 49 pruebas unitarias, 18 de Chrome y treinta soluciones certificadas aprobadas.
+
+## Revisión 4: jalar y controles permanentes
+
+- `shared/types.ts`, `engine.ts`, `validation.ts`, `level.schema.json`: regla opcional `allowPull`, acciones `pull:<dirección>` y retroceso físico de caja/ratón, sin historial de deshacer.
+- `shared/solver.ts`, `box-puzzle.ts`, `front/tools/author-campaign.ts`, `verify-levels.ts`: búsqueda con jalones, equivalencia de cajas por posición y métricas de desplazamientos físicos.
+- `front/src/presenters/AppPresenter.ts`, `views/GameView.tsx`, `styles.scss`: A/B siempre visibles, permisos por misión, toque y arrastre con A, X/Mayús, multitáctil, cancelación y distribución responsive.
+- `front/src/models/storage.ts`, `src/editor/EditorPresenter.ts`, `public/levels/level_001.json` a `level_030.json`, `solutions.json`, `puzzle-metrics.json`: campaña 4, habilidades y puntuaciones recertificadas, sin cambiar los tableros.
+- `front/src/i18n/{es,en,pt,de,ja,zh,hi}.json`, `tools/update-campaign-locales.py`: instrucciones y estados de A/B traducidos.
+- `shared/tests/pull.test.ts`, `box-puzzle.test.ts`, `engine.test.ts`, `front/tests/game.spec.ts`, `storage.test.ts`: recuperación de cajas, reglas, búsqueda, controles y migración.
+- `context/README.md`, `001-architecture.md`, `003-frontend.md`, `004-progress.md`, `005-levels.md`, `006-art.md` y este listado: documentación actualizada.
+
+El build, las copias generadas por Capacitor, el ZIP, el APK y el resumen de validaciones se actualizan con esta revisión al completar la entrega.
+
+Entrega final de revisión 4: APK Android de depuración y ZIP actualizados; 56 pruebas unitarias, 20 de Chrome y treinta soluciones aprobadas. Los 108 recursos web se verificaron también dentro del APK. iOS queda sincronizado sin recompilar. Capturas actuales: `controls-ab-mobile.png`, `controls-ab-jump-mobile.png` y `pull-recovery-mobile.png`.

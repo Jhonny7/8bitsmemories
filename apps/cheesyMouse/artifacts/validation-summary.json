@@ -1,33 +1,32 @@
 {
   "date": "2026-12-28",
-  "campaignRevision": 3,
-  "update": "Tactical crate puzzles from level 1 and a warm cheese retro identity",
+  "campaignRevision": 4,
+  "update": "Pull with A and always-visible A/B controls",
   "status": "passed",
   "unitTests": {
-    "passed": 49,
+    "passed": 56,
     "failed": 0
   },
   "browserSuite": {
-    "passed": 18,
+    "passed": 20,
     "failed": 0,
     "campaignLevelsPlayed": 30,
     "earnedStars": 90,
-    "decodedAudioFiles": 30,
-    "multitouchJump": true,
-    "localUbuntuFacesLoaded": 2,
+    "wallJammedCrateRecovery": true,
+    "continuousMultitouchPull": true,
+    "alwaysVisibleDisabledControls": true,
+    "keyboardPullXAndShiftWasd": true,
     "offlineReload": true
   },
-  "puzzleQuality": {
-    "levels": 30,
-    "cratesAndPlatesFromLevelOne": true,
-    "openingMinimumPushes": 14,
-    "minimumPushRange": [
-      10,
-      15
-    ],
-    "minimumPushAlgorithm": "BFS of crate positions and reachable mouse regions with extra mechanics relaxed",
-    "openingDeadlockTest": "Irreversible legal push sequence within the first three pushes",
-    "allThirtyOptimalStepSolutionsCertifiedAndReplayed": true
+  "levelSolutions": {
+    "certifiedAndReplayed": 30,
+    "pullEnabled": 30,
+    "jumpEnabled": 15,
+    "metric": "effective steps including new pull actions",
+    "boxMoveBounds": [
+      7,
+      14
+    ]
   },
   "builds": {
     "typescript": "passed",
@@ -35,30 +34,27 @@
     "format": "passed",
     "capacitorSync": "passed",
     "androidDebug": "passed with Java 21",
-    "iosSimulatorUnsigned": "not rebuilt in this revision"
+    "iosSimulatorUnsigned": "not rebuilt"
   },
   "distributionAssetsMatch": {
     "fileCount": 108,
     "targets": [
       "web ZIP",
-      "Android synchronized public assets",
-      "iOS synchronized public assets",
-      "Android debug APK assets/public"
+      "Android public assets",
+      "iOS public assets",
+      "Android debug APK"
     ]
   },
   "saveMigration": {
     "version": 2,
-    "campaign": 3,
-    "starsUnlocksAndPreferencesRetained": true,
-    "previousCampaignStepRecordsArchived": true
+    "campaign": 4,
+    "preferencesUnlocksAndStarsRetained": true,
+    "oldStepRecordsArchived": true
   },
   "screenshots": [
-    "cheese-opening-mobile.png",
-    "cheese-campaign-mobile.png"
-  ],
-  "resolvedTestFixtures": [
-    "Movement timing no longer assumes a specific opening move",
-    "Hazard scenarios now set their own starting point"
+    "controls-ab-mobile.png",
+    "controls-ab-jump-mobile.png",
+    "pull-recovery-mobile.png"
   ],
   "preExistingWarnings": [
     "Vite common-lib chunk approximately 579 KB",
@@ -66,7 +62,7 @@
   ],
   "manualRemaining": [
     "Physical device testing",
-    "iOS simulator build if needed",
-    "Store signing and publishing"
+    "iOS binary compilation if needed",
+    "Store signing and publication"
   ]
 }

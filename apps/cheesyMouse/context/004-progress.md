@@ -1,43 +1,32 @@
 # Estado y validaciones
 
-## Revisión 3: colocación de cajas e identidad de queso
+## Revisión 4: jalar con A y controles permanentes
 
-La campaña de treinta mapas se reconstruyó como rompecabezas de dos cajas sobre dos placas desde el nivel 1. Las compuertas en serie requieren conservar ambas posiciones y los accesos para empujar. El primer mapa tiene un límite inferior demostrado de catorce empujes; las pruebas comprueban que una secuencia corta de decisiones incorrectas puede bloquearlo. Los demás mapas exigen como mínimo entre diez y quince empujes incluso al ignorar las reglas adicionales.
+A permite jalar cajas mediante un movimiento real de retroceso. Un toque jala la caja hacia la que se apuntó; mantener A y mover el joystick alejándose de ella encadena jalones hasta soltar o encontrar un obstáculo. X o Mayús habilitan el mismo modo con flechas o WASD. Cada jalón suma un paso y resuelve mecanismos y enemigos como una jugada nueva. No restaura inventario, posiciones anteriores ni contadores; no hay deshacer.
 
-La progresión introduce interruptores, quince mapas con salto, suelo frágil en el tercer mundo, hielo en los posteriores, patrullas y portales. Se certifica cada solución con el motor real y se registra el mínimo de empujes, los empujes de la solución, los cambios de dirección y la semilla en `front/public/levels/puzzle-metrics.json`. Las estrellas siguen midiendo pasos efectivos. La dificultad no se define por longitud de recorrido.
+A y B se muestran siempre en la derecha del joystick. Cada botón aparece deshabilitado cuando su misión no permite la habilidad. Los treinta mapas actuales habilitan jalar; quince habilitan saltar. Los tableros y objetos se conservan. `rules.allowPull` es opcional y los archivos importados antiguos conservan su comportamiento si no lo incluyen. El editor habilita jalar en sus mapas nuevos.
 
-La interfaz tiene una identidad retro propia en amarillo queso, naranja y chocolate: paredes de queso, suelo oscuro, encabezado amarillo, contadores crema y pomo de joystick con agujeros. Se conserva Ubuntu local. El tablero vertical completo aprovecha la pantalla móvil, con joystick a la izquierda y B a la derecha en los mapas habilitados. Reinicio, ayuda y avance de un paso siguen en configuración. No hay deshacer jugadas.
+Los treinta mínimos de pasos y soluciones se recertificaron con los jalones. Las métricas de cajas ahora usan desplazamientos individuales por empuje o jalón (`minimumBoxMoves`, `boxMoves`), sin mezclar los antiguos mínimos de solo empujes. El guardado usa `campaign: 4`, conserva preferencias, estrellas y desbloqueos y archiva los récords anteriores.
 
-El guardado usa `campaign: 3`. Se conservan preferencias, desbloqueos y estrellas; los récords de los mapas anteriores se archivan para no compararlos con los nuevos. No hay cuentas, API ni base de datos.
-
-## Verificaciones
-
-Ejecutadas sobre los archivos definitivos el 28 de diciembre de 2026:
+## Verificaciones finales
 
 | Comando o comprobación | Resultado |
 | --- | --- |
-| `npm test` | 49 aprobadas, cero fallidas. Incluye campaña, límites de empujes y bloqueos iniciales. |
-| `node --import tsx tools/verify-levels.ts --certify` | Treinta soluciones óptimas certificadas y reproducidas; métricas y umbrales actualizados. |
-| `npm run test:browser` | 18 aprobadas, cero fallidas. Los treinta mapas completados por la interfaz, desbloqueo secuencial y noventa estrellas persistidas. |
-| Chrome: controles y regresiones | Ubuntu local, B, dos contactos simultáneos, teclado, pausa, ausencia de deshacer, configuración, editor y reacciones de los cuatro peligros aprobados. |
-| Chrome: presentación y modo offline | Tablero completo en móvil pequeño, horizontal y escritorio, texto grande, sprites, treinta WAV y recarga sin conexión aprobados. |
+| `npm test` | 56 aprobadas, cero fallidas. Incluye jalones en cuatro direcciones, recuperación de esquinas, bloqueo, placas, puentes, peligros, hielo y solvencia. |
+| `node --import tsx tools/verify-levels.ts --certify` | Treinta soluciones óptimas certificadas y reproducidas. |
+| `npm run test:browser` | 20 aprobadas, cero fallidas. Treinta niveles jugados y noventa estrellas persistidas; recuperación con A, jalado multitáctil sostenido, X, Mayús+WASD y A/B deshabilitados visibles. |
+| Chrome: regresiones | Salto B, pausa, ausencia de deshacer, preferencias, editor, fuentes locales, tamaños de pantalla, audio y modo offline aprobados. |
 | `npm run build` | TypeScript y Vite aprobados. |
 | `npm run format:check` | Aprobado. |
-| Herramientas y traducciones | Python y recursos de los siete idiomas comprobados. |
-| `npx cap sync` | Android, iOS y web sincronizados; CocoaPods completado. |
-| Gradle `assembleDebug`, Java 21 | APK de depuración compilado y actualizado en `artifacts/CheesyMouse-debug.apk`. |
-| Comparación de distribución | Los 108 archivos web coinciden byte a byte con el ZIP, ambas copias nativas y el contenido web del APK. |
+| Herramientas y traducciones | Sintaxis Python y claves de A/B presentes en los siete idiomas comprobadas. |
+| `npx cap sync` | Android, iOS y web sincronizados. |
+| Gradle `assembleDebug`, Java 21 | APK de depuración actualizado en `artifacts/CheesyMouse-debug.apk`. |
+| Comparación de distribución | Los 108 archivos de `dist` coinciden con ZIP, APK y ambas copias nativas. |
 
-El resumen actual está en `artifacts/validation-summary.json` y el informe de Chrome en `artifacts/playwright-report/`. Las capturas `cheese-opening-mobile.png` y `cheese-campaign-mobile.png` muestran el primer mapa y el nivel con salto. El listado de archivos modificados se encuentra en [008-delivery.md](008-delivery.md).
+No quedan fallos observados en las validaciones finales. Persisten las advertencias previas de Vite por el chunk de `common-lib` y de Gradle por `flatDir`; no se añadieron dependencias.
 
-Las primeras ejecuciones detectaron dos supuestos antiguos en las pruebas: un movimiento inicial fijo para medir animación y el punto de partida heredado para los escenarios de peligro. Los datos de prueba se independizaron de la campaña; las suites completas finales quedaron aprobadas. No quedan errores introducidos observados en las validaciones ejecutadas.
-
-Las primeras pruebas de contenido también detectaron combinaciones de terreno frágil que superaban el presupuesto del solucionador en mundos avanzados. El terreno frágil queda concentrado en el tercer mundo, y las soluciones definitivas de los treinta mapas fueron certificadas sin resultados indeterminados. El worker mantiene cancelación y doce segundos de límite; admite hasta 180 000 estados.
+El resumen está en `artifacts/validation-summary.json`, el informe de Chrome en `artifacts/playwright-report/` y el listado de archivos en [008-delivery.md](008-delivery.md). Las capturas `controls-ab-mobile.png`, `controls-ab-jump-mobile.png` y `pull-recovery-mobile.png` muestran los controles y la recuperación de la caja.
 
 ## Distribución y pendientes
 
-El ZIP web está en `artifacts/CheesyMouse-web.zip`. Los 108 archivos de `front/dist` coinciden byte a byte con el ZIP y los recursos sincronizados de Android/iOS. Las capturas finales y el informe de navegador se guardan dentro de `artifacts/`.
-
-Persiste la advertencia previa de Vite por el chunk de `common-lib`, aproximadamente 579 KB. No se añadieron dependencias. La auditoría histórica de dependencias se mantiene documentada en `007-dependencies.md`; no se volvió a ejecutar como parte de este cambio.
-
-El APK Android de depuración sí corresponde a esta revisión. No se recompiló el binario de simulador iOS; el proyecto iOS queda sincronizado y listo para compilar. No se realizaron pruebas en dispositivos físicos ni firma de distribución o publicación en tiendas. Para distribuir se requieren las cuentas y certificados del propietario. No hay servidores, credenciales o migraciones que configurar para jugar localmente.
+El APK Android y el ZIP web corresponden a esta revisión. El proyecto iOS está sincronizado, pero no se recompiló su binario. No se ejecutaron pruebas físicas ni firma de distribución o publicación en tiendas. No hay cuentas, servidores, credenciales o migraciones de base de datos nuevos.

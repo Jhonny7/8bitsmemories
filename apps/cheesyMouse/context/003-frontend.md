@@ -16,7 +16,7 @@ Para alojar, distribuir el contenido de `dist/` por HTTPS. No abrir `index.html`
 
 - Flechas o WASD, joystick arrastrable como dinoRewind y deslizamiento horizontal/vertical.
 - Mantener el teclado o el joystick encadena pasos al terminar cada animación; volver al centro o soltar detiene la secuencia. No hay diagonales. Cada casilla recorrida suma un paso, incluidas las automáticas.
-- B o espacio salta en los niveles habilitados; mantener B y elegir dirección permite apuntar sin caminar antes. Escape abre pausa. Z y retroceso no restauran jugadas.
+- A permite jalar, y X o Mayús lo activan en teclado. B o espacio salta en los niveles habilitados; mantener B y elegir dirección permite apuntar sin caminar antes. Escape abre pausa. Z y retroceso no restauran jugadas.
 - Los controles se detienen al perder foco, cancelar un gesto o abrir una hoja.
 - Gatos y mecanismos solo avanzan con acciones lógicas válidas.
 
@@ -24,7 +24,7 @@ Para alojar, distribuir el contenido de `dist/` por HTTPS. No abrir `index.html`
 
 Español e inglés contienen la interfaz, los 30 nombres e indicaciones completos. Se incluyen recursos para portugués, alemán, japonés, chino e hindi con interfaz principal traducida y fallback inglés para cadenas especializadas. El idioma del dispositivo se detecta al iniciar y se utiliza inglés si no está soportado. Todas las cadenas visibles pertenecen a JSON; el motor solo almacena claves.
 
-La configuración de partida contiene reinicio, ayuda y avance de un paso por gesto. No hay herramientas secundarias debajo del tablero: joystick a la izquierda y B a la derecha cuando el nivel admite salto, también en horizontal. La configuración permite idioma, tamaño global de texto, sonido, volúmenes separados, vibración opcional, reducción de efectos, duración de animación y controles. Las llaves y puertas se distinguen por color y por símbolos: rombo rojo, círculo azul, triángulo verde y cuadrado amarillo. Las imágenes del tablero tienen descripción accesible y el estado lógico se anuncia en una región viva. El editor ofrece casillas como botones accesibles al teclado.
+La configuración de partida contiene reinicio, ayuda y avance de un paso por gesto. No hay herramientas secundarias debajo del tablero: joystick a la izquierda y botones A/B siempre visibles a la derecha, también en horizontal. Los botones deshabilitados indican las habilidades que la misión no permite. La configuración permite idioma, tamaño global de texto, sonido, volúmenes separados, vibración opcional, reducción de efectos, duración de animación y controles. Las llaves y puertas se distinguen por color y por símbolos: rombo rojo, círculo azul, triángulo verde y cuadrado amarillo. Las imágenes del tablero tienen descripción accesible y el estado lógico se anuncia en una región viva. El editor ofrece casillas como botones accesibles al teclado.
 
 ## Android
 

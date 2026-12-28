@@ -7,7 +7,7 @@
 3. Seleccionar entidades para editar ID, color, conexiones, estado inicial y rutas. Los IDs se muestran debajo del tablero.
 4. Validar y buscar la ruta óptima. `impossible` demuestra imposibilidad; `indeterminate` no demuestra nada y exige reducir complejidad o analizar fuera del worker con mayor límite.
 5. Probar y observar la solución. Exportar JSON: el editor exige una solución demostrada y escribe los umbrales de estrellas.
-6. Guardar el archivo en `front/public/levels/`, añadir una entrada a `index.json` y enlazar `nextLevel` desde el nivel anterior. Añadir las traducciones a los JSON de idiomas. No se modifica el motor. `rules.allowJump: true` habilita saltos en ese mapa; si se omite conserva el comportamiento clásico. `allowUndo` se conserva por compatibilidad de formato, pero el juego nunca permite deshacer.
+6. Guardar el archivo en `front/public/levels/`, añadir una entrada a `index.json` y enlazar `nextLevel` desde el nivel anterior. Añadir las traducciones a los JSON de idiomas. No se modifica el motor. `rules.allowJump: true` habilita saltos en ese mapa; si se omite conserva el comportamiento clásico. `rules.allowPull: true` habilita jalar cajas. A y B siempre se muestran aunque la habilidad esté deshabilitada. `allowUndo` se conserva por compatibilidad de formato, pero el juego nunca permite deshacer.
 
 El catálogo no tiene un límite de treinta niveles. El último nivel de campaña usa `nextLevel: null`; para continuar la campaña se cambia esa propiedad a 31. El ID no depende de su posición en el archivo.
 
@@ -49,14 +49,12 @@ Cada entidad tiene `id`, `type`, `x`, `y`. Los tipos son `cheese`, `box`, `key`,
 
 El esquema formal comprueba campos y tipos. `validateLevel` añade dimensiones concordantes, límites, unicidad de IDs, capas, seguridad inicial, correspondencias de llaves, enlaces, rutas y accesibilidad geométrica mediante suelo y portales. La existencia de solución y el óptimo se comprueban por separado con el motor y el solver: no se confunde accesibilidad geométrica con solvencia.
 
-## Campaña de rompecabezas, revisión 3
+## Campaña de rompecabezas, revisión 4
 
-La campaña usa salas compactas diseñadas para maniobrar dos cajas sobre dos placas, con compuertas en serie que exigen mantener ambas posiciones. Los quesos y los accesos obligan a recoger antes de estacionar cajas y reservar espacio para rodearlas. La dificultad no se decide por longitud del laberinto ni por pasos mínimos estrictamente crecientes.
+Se mantienen las salas, posiciones, quesos y mecanismos de los treinta mapas de la revisión 3. Se habilita jalar con A en todos ellos para permitir recuperar cajas pegadas a paredes cuando haya espacio para retroceder. B sigue habilitado en quince mapas, y ambos botones están siempre visibles. No hay deshacer.
 
-Desde el nivel 1 ambas cajas parten al menos a tres casillas de cualquier placa y necesitan varias maniobras. Se exige un límite inferior de al menos diez empujes en los diez primeros niveles, once en los siguientes diez y doce en los finales, incluso al ignorar los demás mecanismos. La ruta certificada también debe cambiar varias veces la dirección de empuje de las cajas. La progresión introduce interruptor desde el 6, salto en quince mapas desde el 8, suelo frágil en el tercer mundo, hielo desde el cuarto, patrullas desde el quinto y portales en el sexto. Cada mundo concentra la nueva regla sobre el rompecabezas de cajas; no se acumula terreno frágil en los tres mundos finales.
+Los récords se vuelven a certificar porque los jalones pueden acortar las soluciones. `solutions.json` admite acciones `pull:up/down/left/right`; `optimalMoves` sigue midiendo pasos reales, no pulsaciones ni movimientos de caja. El guardado distingue la campaña 4 y conserva preferencias, estrellas y desbloqueos.
 
-`tools/author-campaign.ts` parte de configuraciones resueltas, desordena las cajas mediante tirones inversos válidos en la herramienta editorial y selecciona posiciones que requieren reordenar accesos. El jugador nunca puede tirar de una caja. Los tableros se orientan en vertical para aprovechar la pantalla móvil. Sus argumentos opcionales indican el primer y último nivel a regenerar; reemplaza JSON de campaña y no se debe ejecutar sobre mapas personalizados.
+`shared/box-puzzle.ts` calcula `boxMoveLowerBound` con empujes y jalones según las reglas de la misión. `puzzle-metrics.json` almacena `minimumBoxMoves`, `boxMoves`, `turns` y `seed`; no se conservan mínimos de solo empujes como si siguieran siendo válidos. El solver completo demuestra por separado los mínimos de pasos y reproduce cada solución.
 
-`shared/box-puzzle.ts` demuestra el límite inferior de empujes con una búsqueda independiente que ignora reglas adicionales. `public/levels/puzzle-metrics.json` conserva ese límite, los empujes y cambios de dirección de la solución real y la semilla editorial. `tools/verify-levels.ts --certify` actualiza puntuaciones, soluciones y métricas usando el motor completo. La puntuación sigue midiendo pasos efectivos y no se cambia ninguna regla de movimiento para fabricar dificultad.
-
-`tools/update-campaign-locales.py`, ejecutado al final de `tools/translations.py`, mantiene en los siete idiomas las instrucciones para cajas, placas, controles y salto.
+`tools/author-campaign.ts` sigue siendo una herramienta editorial que reemplaza JSON; no se ejecuta en el juego ni debe utilizarse sobre mapas personalizados. `tools/verify-levels.ts --certify` actualiza umbrales, soluciones y métricas. `tools/update-campaign-locales.py`, ejecutado al final de `tools/translations.py`, mantiene las instrucciones de A/B en los siete idiomas.

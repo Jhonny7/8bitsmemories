@@ -383,9 +383,17 @@ test("A recovers a wall-jammed crate without rewinding steps and B stays visible
     "data-busy",
     "false",
   );
+  await page.keyboard.down("Shift");
+  await page.keyboard.press("d");
+  await page.keyboard.up("Shift");
+  await expect(page.locator(".move-counter strong")).toHaveText("3");
+  await expect(page.locator(".game-view")).toHaveAttribute(
+    "data-busy",
+    "false",
+  );
   await page.keyboard.press("z");
   await page.keyboard.press("b");
-  await expect(page.locator(".move-counter strong")).toHaveText("2");
+  await expect(page.locator(".move-counter strong")).toHaveText("3");
   await page.screenshot({ path: "../artifacts/pull-recovery-mobile.png" });
 });
 

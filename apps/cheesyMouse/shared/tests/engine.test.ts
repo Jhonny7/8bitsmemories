@@ -220,7 +220,7 @@ test("a closed door blocks a mouse without its key", () => {
   assert.equal(move(level, initialState(level), "right").moved, false);
 });
 
-test("boxes push one tile, cannot be pulled, stacked or pushed through walls", () => {
+test("boxes push one tile without stacking or pushing through walls", () => {
   const level = fixture([{ id: "box", type: "box", x: 2, y: 1 }]);
   let state = move(level, initialState(level), "right").state;
   assert.deepEqual(state.boxes.box, { x: 3, y: 1 });

@@ -484,10 +484,11 @@ export class AppPresenter {
         if (!event.repeat) this.setActionHeld(action, true);
         return;
       }
-      if (!directions[event.key] || this.state.drawer) return;
+      const direction =
+        directions[event.key] ?? directions[event.key.toLowerCase()];
+      if (!direction || this.state.drawer) return;
       event.preventDefault();
-      if (!event.repeat)
-        this.setDirection(`keyboard:${event.code}`, directions[event.key]);
+      if (!event.repeat) this.setDirection(`keyboard:${event.code}`, direction);
     };
     const keyup = (event: KeyboardEvent) => {
       if (event.key.toLowerCase() === "x" || event.key === "Shift")

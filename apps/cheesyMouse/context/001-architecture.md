@@ -25,7 +25,7 @@ No se crean interfaces de red ni servicios abstractos para funcionalidades futur
 - Una acción bloqueada conserva el estado, contador e índices de gatos.
 - Los estados de entrada nunca se modifican. No existe historial de jugadas ni operación de deshacer, tampoco para niveles importados que conserven `allowUndo: true`. El historial del editor solo modifica el diseño del mapa.
 - El renderizado recibe instantáneas y eventos. Ningún fotograma cambia una regla o posición lógica.
-- El ratón solo se mueve en cuatro direcciones. `rules.allowJump` habilita saltar exactamente una casilla intermedia: no se atraviesan paredes, cajas, puertas ni compuertas; aterrizar aplica recolección, mecanismos, peligros y movimientos forzados. La casilla intermedia no activa ni recoge nada. No se empuja una caja al aterrizar. Las cajas avanzan como máximo una casilla por acción y no se pueden arrastrar ni empujar en cadena.
+- El ratón solo se mueve en cuatro direcciones. `rules.allowJump` habilita saltar exactamente una casilla intermedia: no se atraviesan paredes, cajas, puertas ni compuertas; aterrizar aplica recolección, mecanismos, peligros y movimientos forzados. La casilla intermedia no activa ni recoge nada. No se empuja una caja al aterrizar. Las cajas avanzan como máximo una casilla por acción y se pueden jalar con `allowPull` y no se empujan en cadena.
 - No hay relojes, vidas, energía ni movimientos enemigos mientras el jugador piensa.
 - La victoria exige cero quesos pendientes y estar en la salida al finalizar la acción. Un peligro tiene prioridad sobre la victoria.
 - El tablero se ajusta al espacio disponible con una sola escala uniforme y sin cámara.
@@ -41,7 +41,7 @@ No se crean interfaces de red ni servicios abstractos para funcionalidades futur
 
 ## Solucionador
 
-Dijkstra utiliza `move(..., false)` para evitar crear fotogramas durante la búsqueda. La clave de estado contiene todo lo que afecta futuras transiciones, excluyendo contador de movimientos y orientación visual. Cada arista equivale a una acción con coste igual a las casillas recorridas. El primer triunfo extraído de la cola de prioridad demuestra el mínimo de pasos; `SolveResult.steps` contiene ese coste y `solution.length` cuenta acciones. `Action` conserva las direcciones simples y agrega `jump:up`, `jump:down`, `jump:left` y `jump:right`; el solver solo explora estas últimas cuando el nivel lo permite.
+Dijkstra utiliza `move(..., false)` para evitar crear fotogramas durante la búsqueda. La clave de estado contiene todo lo que afecta futuras transiciones, excluyendo contador de movimientos y orientación visual. Cada arista equivale a una acción con coste igual a las casillas recorridas. Jalar suma un paso de retroceso y avanza los gatos como un movimiento válido. El primer triunfo extraído de la cola de prioridad demuestra el mínimo de pasos; `SolveResult.steps` contiene ese coste y `solution.length` cuenta acciones. `Action` conserva las direcciones simples y agrega `jump:up`, `jump:down`, `jump:left` y `jump:right`, además de `pull:up`, `pull:down`, `pull:left` y `pull:right`; el solver solo explora cada habilidad cuando el nivel la permite.
 
 Resultados: `solved`, `impossible` solo tras agotar todos los estados, o `indeterminate` al alcanzar tiempo/memoria. El worker usa 180 000 estados y 12 segundos. La verificación de campaña admite 180 000 estados y 25 segundos por nivel. Cancelar termina el worker y conserva el nivel.
 
@@ -59,8 +59,16 @@ Los gatos avanzan una vez por acción solicitada válida, aunque esa acción rec
 
 B o espacio mantenido permite elegir la dirección de salto sin dar un paso previo. Un toque de B salta hacia la última dirección apuntada, incluso si el intento de caminar quedó bloqueado por un hueco. El joystick y B admiten punteros independientes. Se admite un salto pendiente durante la animación actual; pausa, reinicio, cancelación global y pérdida de foco eliminan la entrada pendiente. `SequentialMovement` consulta `singleStep` para terminar después de un intento cuando esa preferencia está activa.
 
-El guardado conserva `version: 2` y utiliza `campaign: 3`. Al leer una campaña anterior conserva estrellas, desbloqueos, preferencias y estadísticas; los récords se archivan en `previousCampaignSteps` y el récord del mapa nuevo comienza como `bestSteps: null`. No se confunden mínimos de mapas distintos. `singleStep` ausente se restaura como `false`.
+El guardado conserva `version: 2` y utiliza `campaign: 4`. Al leer una campaña anterior conserva estrellas, desbloqueos, preferencias y estadísticas; los récords se archivan en `previousCampaignSteps` y el récord del mapa nuevo comienza como `bestSteps: null`. No se confunden mínimos de mapas distintos. `singleStep` ausente se restaura como `false`.
 
 ## Análisis editorial de cajas
 
-`shared/box-puzzle.ts` calcula por BFS el mínimo de empujes para cubrir las placas. Colapsa los desplazamientos libres del ratón en regiones alcanzables e ignora puertas, trampas, hielo y suelo frágil; también permite los enlaces de portales. Es un límite inferior del trabajo de colocación, independiente del número de pasos. No sustituye la certificación del motor completo ni calcula estrellas. Las pruebas verifican mínimos conocidos, esquinas sin salida y errores irreversibles durante los primeros empujes del nivel 1.
+`shared/box-puzzle.ts` calcula por BFS el límite inferior de desplazamientos individuales de cajas para cubrir las placas. Colapsa los desplazamientos libres del ratón en regiones alcanzables y permite empujes y, cuando `allowPull` lo habilita, jalones. Ignora puertas, trampas, hielo y suelo frágil, y relaja los enlaces de portales. No sustituye la certificación del motor completo ni calcula estrellas. `minimumBoxMoves` y `boxMoves` reemplazan las métricas antiguas de solo empujes.
+
+El solver identifica estados equivalentes por las posiciones ordenadas de las cajas, porque sus IDs solo identifican animaciones y no cambian reglas. Las instantáneas y el motor mantienen los IDs originales. La búsqueda sigue calculando el óptimo exacto de pasos, con presupuesto y cancelación.
+
+## Jalar y controles A/B
+
+`rules.allowPull` es booleano opcional y vale `false` si falta, para conservar el contrato de niveles importados. Los treinta mapas de campaña y los nuevos mapas del editor lo habilitan explícitamente. `pull:<dirección>` indica la dirección del retroceso del ratón: debe haber una caja adyacente al lado opuesto y espacio libre para retroceder. La caja ocupa la posición abandonada; el ratón queda mirando hacia ella. No se jala una cadena, desde un apoyo frágil ni dejando la caja sobre terreno sin soporte. Placas, puertas, recolección, peligros, hielo, portales y gatos se resuelven con el mismo turno del motor. Un intento bloqueado conserva íntegra la entrada.
+
+A y B siempre se renderizan y se deshabilitan si la misión no permite su habilidad. Un toque de A jala la caja hacia la que se apuntó; A mantenido más joystick permite retroceder jalando de forma secuencial. X o Mayús hacen la misma función en teclado, conservando WASD. B y espacio conservan el salto. Soltar, pausar o perder foco detiene los siguientes movimientos. Un jalón es una jugada nueva: no restaura pasos, inventario ni turnos anteriores.
