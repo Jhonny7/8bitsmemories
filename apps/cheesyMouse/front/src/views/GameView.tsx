@@ -4,7 +4,7 @@ import type { AppPresenter, AppSnapshot } from "../presenters/AppPresenter";
 import { BoardView } from "../components/BoardView";
 import { ArtIcon } from "../components/Art";
 import { VirtualJoystick } from "../components/VirtualJoystick";
-import { Button, IconButton, UiIcon } from "../components/UI";
+import { IconButton, UiIcon } from "../components/UI";
 
 export function GameView({
   presenter,
@@ -97,26 +97,6 @@ export function GameView({
         {t(level.descriptionKey, { defaultValue: t("game.goal") })}
       </p>
       <div className="game-controls">
-        <div className="game-tools">
-          <Button
-            variant="ghost"
-            icon="undo"
-            disabled={
-              state.busy || !state.history.length || !level.rules.allowUndo
-            }
-            onClick={() => presenter.undo()}
-          >
-            {t("game.undo")}
-          </Button>
-          <Button
-            variant="ghost"
-            icon="replay"
-            disabled={state.busy}
-            onClick={() => presenter.restart()}
-          >
-            {t("game.restart")}
-          </Button>
-        </div>
         {state.progress.settings.controls !== "swipe" ? (
           <VirtualJoystick
             presenter={presenter}
@@ -128,21 +108,26 @@ export function GameView({
             <span>{t("game.controls")}</span>
           </div>
         )}
-        <div className="game-tools game-tools-right">
-          <Button
-            variant="ghost"
-            icon="grid_view"
-            onClick={() => presenter.exitGame()}
+        {level.rules.allowJump && (
+          <button
+            className="jump-button"
+            aria-label={t("game.jump")}
+            disabled={Boolean(state.drawer) || state.game?.status !== "playing"}
+            onPointerDown={(event) => {
+              event.currentTarget.setPointerCapture(event.pointerId);
+              presenter.setJumpHeld(true);
+            }}
+            onPointerUp={() => presenter.setJumpHeld(false)}
+            onPointerCancel={() => presenter.cancelJump()}
+            onLostPointerCapture={() => presenter.cancelJump()}
+            onClick={(event) => {
+              if (event.detail === 0) presenter.jump();
+            }}
           >
-            {t(state.editorTest ? "game.returnEditor" : "game.levels")}
-          </Button>
-          <IconButton
-            icon="help_outline"
-            label={t("game.help")}
-            disabled={state.busy}
-            onClick={() => presenter.showDrawer("help")}
-          />
-        </div>
+            <strong>{t("game.jumpButton")}</strong>
+            <span>{t("game.jumpLabel")}</span>
+          </button>
+        )}
       </div>
       <span className="sr-only" aria-live="polite">
         {t("game.status", {

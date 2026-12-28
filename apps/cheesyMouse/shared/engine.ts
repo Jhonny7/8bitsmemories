@@ -1,5 +1,6 @@
 import {
   DELTAS,
+  type Action,
   type Direction,
   type Entity,
   type Frame,
@@ -101,10 +102,14 @@ export function stateKey(state: GameState): string {
 export function move(
   level: Level,
   previous: GameState,
-  requested: Direction,
+  action: Action,
   animate = true,
 ): Turn {
   if (previous.status !== "playing")
+    return { state: previous, frames: [], moved: false };
+  const jumping = action.startsWith("jump:");
+  const requested = (jumping ? action.slice(5) : action) as Direction;
+  if (jumping && !level.rules.allowJump)
     return { state: previous, frames: [], moved: false };
   const state = structuredClone(previous);
   const frames: Frame[] = [];
@@ -114,6 +119,7 @@ export function move(
   let direction = requested;
   let cues: Cue[] = [];
   let steps = 0;
+  let jumpingEntry = jumping;
   const capture = () => {
     steps++;
     if (animate)
@@ -212,7 +218,7 @@ export function move(
     }
     leave();
     if (!isPortal) {
-      state.moves++;
+      state.moves += jumpingEntry ? 2 : 1;
       cues.unshift("move");
     }
     state.mouse = next;
@@ -248,8 +254,27 @@ export function move(
   };
 
   const delta = DELTAS[direction];
-  if (!enter({ x: state.mouse.x + delta.x, y: state.mouse.y + delta.y }))
+  const distance = jumping ? 2 : 1;
+  const landing = {
+    x: state.mouse.x + delta.x * distance,
+    y: state.mouse.y + delta.y * distance,
+  };
+  const crossed = { x: state.mouse.x + delta.x, y: state.mouse.y + delta.y };
+  if (
+    jumping &&
+    (terrainAt(level, crossed) === "#" ||
+      level.entities.some(
+        (entity) =>
+          same(entity, crossed) &&
+          (entity.type === "door" || entity.type === "gate"),
+      ) ||
+      Object.values(state.boxes).some(
+        (box) => same(box, crossed) || same(box, landing),
+      ))
+  )
     return { state: previous, frames: [], moved: false };
+  if (!enter(landing)) return { state: previous, frames: [], moved: false };
+  jumpingEntry = false;
   capture();
 
   while (state.status === "playing") {

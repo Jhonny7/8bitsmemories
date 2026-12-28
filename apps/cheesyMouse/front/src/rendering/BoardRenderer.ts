@@ -137,7 +137,7 @@ export class BoardRenderer {
         Math.abs(before.x - after.x) + Math.abs(before.y - after.y);
       const from = this.position(id, before, now);
       this.motions.set(id, {
-        from: distance > 1 ? after : from,
+        from: distance > 1 && !model.effects.includes("move") ? after : from,
         to: after,
         started: now,
         duration: fresh || model.reduced ? 0 : model.speed,
@@ -288,62 +288,68 @@ export class BoardRenderer {
     const { level } = this.model;
     const key = JSON.stringify([level.theme, level.terrain]);
     if (this.terrain && this.terrainKey === key) return;
-    const image = this.assets.get("terrain")!;
-    const source = image.width / 6;
-    const theme = THEMES.indexOf(level.theme);
     const terrain = document.createElement("canvas");
     terrain.width = level.width * TILE + BORDER * 2;
     terrain.height = level.height * TILE + BORDER * 2;
     const context = terrain.getContext("2d")!;
-    context.fillStyle = "#402b1d";
-    context.beginPath();
-    context.roundRect(0, 0, terrain.width, terrain.height, 14);
-    context.fill();
-    context.strokeStyle = "#b89756";
-    context.lineWidth = 3;
-    context.strokeRect(6, 6, terrain.width - 12, terrain.height - 12);
+    const wallColors = [
+      "#3a514b",
+      "#574653",
+      "#3d5260",
+      "#42677c",
+      "#4b4a64",
+      "#554560",
+    ];
+    const wall = wallColors[THEMES.indexOf(level.theme)];
+    context.fillStyle = "#0b1424";
+    context.fillRect(0, 0, terrain.width, terrain.height);
+    context.strokeStyle = "#6c8b98";
+    context.lineWidth = 4;
+    context.strokeRect(4, 4, terrain.width - 8, terrain.height - 8);
     for (let y = 0; y < level.height; y++) {
       for (let x = 0; x < level.width; x++) {
         const tile = level.terrain[y][x];
-        const row =
+        const px = BORDER + x * TILE;
+        const py = BORDER + y * TILE;
+        context.fillStyle =
           tile === "#"
-            ? 1
-            : tile === "f"
-              ? 2
+            ? wall
+            : tile === "~"
+              ? "#060d19"
               : tile === "i"
-                ? 3
-                : tile === "~"
-                  ? 4
-                  : 0;
-        context.drawImage(
-          image,
-          theme * source + 1,
-          row * source + 1,
-          source - 2,
-          source - 2,
-          BORDER + x * TILE,
-          BORDER + y * TILE,
-          TILE + 0.5,
-          TILE + 0.5,
-        );
-        if (
-          level.theme === "garden" &&
-          tile !== "#" &&
-          tile !== "~" &&
-          tile !== "i"
-        ) {
-          const gradient = context.createRadialGradient(
-            BORDER + x * TILE + 32,
-            BORDER + y * TILE + 32,
-            4,
-            BORDER + x * TILE + 32,
-            BORDER + y * TILE + 32,
-            42,
-          );
-          gradient.addColorStop(0, "#c4af7350");
-          gradient.addColorStop(1, "#d4bd7200");
-          context.fillStyle = gradient;
-          context.fillRect(BORDER + x * TILE, BORDER + y * TILE, TILE, TILE);
+                ? "#497a95"
+                : (x + y) % 2
+                  ? "#21374c"
+                  : "#263e53";
+        context.fillRect(px, py, TILE, TILE);
+        if (tile === "#") {
+          context.fillStyle = "#101a2a";
+          context.fillRect(px, py + 28, TILE, 5);
+          context.fillRect(px + 30, py, 5, 28);
+          context.fillRect(px + 12, py + 33, 5, 31);
+          context.fillStyle = "#ffffff19";
+          context.fillRect(px + 2, py + 2, 26, 3);
+          context.fillRect(px + 36, py + 2, 26, 3);
+          context.fillRect(px + 18, py + 35, 44, 3);
+        } else {
+          context.strokeStyle = tile === "~" ? "#d18c4b" : "#ffffff0c";
+          context.lineWidth = tile === "~" ? 3 : 1;
+          context.strokeRect(px + 2, py + 2, TILE - 4, TILE - 4);
+          if (tile === "f") {
+            context.strokeStyle = "#f0bd71";
+            context.lineWidth = 4;
+            context.beginPath();
+            context.moveTo(px + 34, py + 5);
+            context.lineTo(px + 23, py + 23);
+            context.lineTo(px + 38, py + 37);
+            context.lineTo(px + 24, py + 58);
+            context.stroke();
+          }
+          if (tile === "i") {
+            context.fillStyle = "#a4e6ee";
+            context.fillRect(px + 12, py + 12, 24, 4);
+            context.fillRect(px + 32, py + 44, 20, 4);
+          }
         }
         if ("^v<>".includes(tile)) {
           context.save();
@@ -390,7 +396,7 @@ export class BoardRenderer {
       (this.canvas.height - logicalHeight * scale) / 2,
     );
     context.scale(scale, scale);
-    context.imageSmoothingEnabled = true;
+    context.imageSmoothingEnabled = false;
     context.drawImage(this.terrain!, 0, 0);
     const texture = this.assets.get("terrain")!;
     const source = texture.width / 6;
@@ -609,6 +615,18 @@ export class BoardRenderer {
           ? Math.min(1, (now - this.lossStarted) / 900)
           : 0;
       context.save();
+      const motion = this.motions.get("mouse");
+      if (
+        !reduced &&
+        motion &&
+        Math.abs(motion.to.x - motion.from.x) +
+          Math.abs(motion.to.y - motion.from.y) ===
+          2 &&
+        now < motion.started + motion.duration
+      ) {
+        const progress = (now - motion.started) / motion.duration;
+        context.translate(0, -Math.sin(progress * Math.PI) * 28);
+      }
       if (!reduced && hazardProgress && state.reason === "fall") {
         const x = BORDER + mouse.x * TILE + TILE / 2;
         const y = BORDER + mouse.y * TILE + TILE / 2;

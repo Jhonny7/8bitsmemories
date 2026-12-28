@@ -1,0 +1,94 @@
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1] / 'src' / 'i18n'
+TEXT = {
+    'es': {
+        'jump': 'Saltar una casilla (B o espacio)', 'label': 'Saltar', 'step': 'Avanzar solo un paso por gesto',
+        'help': 'Apunta con el joystick y pulsa B o espacio para saltar una casilla. No puedes saltar paredes, cajas ni puertas. Solo se activa en ciertos niveles. No hay deshacer: reinicia desde configuración.',
+        'controls': 'Joystick izquierdo para moverte. En niveles con salto, apunta y pulsa B a la derecha.',
+        'credits': 'Creado con React, TypeScript y Capacitor. Tipografía Ubuntu de Canonical bajo Ubuntu Font Licence. Material Icons de Google bajo Apache 2.0.',
+        'challenge': 'Ruta',
+        'descriptions': ['Recoge los tres quesos entre ramificaciones y calcula el regreso.', 'Busca las llaves antes de elegir qué pasillos abrir.', 'Activa la salida y planea el orden de las llaves y los quesos.', 'El suelo agrietado se rompe al salir. Decide qué recoger antes de cruzar.', 'Combina hielo, llaves y mecanismos sin perder la ruta de regreso.', 'Empuja la caja sobre la placa para mantener abierta la salida. No puedes tirar de ella.', 'Coordina caja, placa, interruptor, portales y patrulla. Cada decisión cuenta.'],
+        'jumpHint': ' Apunta y pulsa B para cruzar un hueco de una casilla.',
+        'fall': 'El aterrizaje necesita suelo firme o un puente activo.',
+    },
+    'en': {
+        'jump': 'Jump over one tile (B or Space)', 'label': 'Jump', 'step': 'Move one step per gesture',
+        'help': 'Aim with the joystick, then press B or Space to jump over one tile. Walls, boxes and doors cannot be jumped. Available on selected levels. There is no undo: restart from settings.',
+        'controls': 'Move with the left joystick. On jump levels, aim and press B on the right.',
+        'credits': 'Built with React, TypeScript and Capacitor. Ubuntu font by Canonical under the Ubuntu Font Licence. Material Icons by Google under Apache 2.0.',
+        'challenge': 'Route',
+        'descriptions': ['Collect three cheeses across branching paths and plan your return.', 'Find the keys before choosing which passages to open.', 'Activate the exit and plan the order of keys and cheeses.', 'Cracked ground breaks when you leave. Choose what to collect before crossing.', 'Combine ice, keys and mechanisms while keeping a return route.', 'Push the box onto the plate to hold the exit open. You cannot pull it.', 'Coordinate box, plate, switch, portals and patrol. Every decision counts.'],
+        'jumpHint': ' Aim and press B to cross a one-tile gap.',
+        'fall': 'Land on solid ground or an active bridge.',
+    },
+    'pt': {
+        'jump': 'Saltar uma casa (B ou espaço)', 'label': 'Saltar', 'step': 'Avançar só um passo por gesto',
+        'help': 'Aponte com o joystick e pressione B ou espaço para saltar uma casa. Não pode saltar paredes, caixas ou portas. Disponível em certos níveis. Sem desfazer: reinicie nas configurações.',
+        'controls': 'Mova com o joystick esquerdo. Nos níveis com salto, aponte e pressione B à direita.',
+        'credits': 'Criado com React, TypeScript e Capacitor. Fonte Ubuntu da Canonical sob Ubuntu Font Licence. Material Icons do Google sob Apache 2.0.',
+        'challenge': 'Rota',
+        'descriptions': ['Recolha três queijos em caminhos ramificados e planeje a volta.', 'Encontre as chaves antes de escolher quais passagens abrir.', 'Ative a saída e planeje a ordem das chaves e dos queijos.', 'O piso rachado quebra ao sair. Decida o que recolher antes de cruzar.', 'Combine gelo, chaves e mecanismos sem perder o caminho de volta.', 'Empurre a caixa sobre a placa para manter a saída aberta. Não pode puxá-la.', 'Coordene caixa, placa, interruptor, portais e patrulha. Cada decisão conta.'],
+        'jumpHint': ' Aponte e pressione B para cruzar um vão de uma casa.',
+        'fall': 'Pouse em chão firme ou em uma ponte ativa.',
+    },
+    'de': {
+        'jump': 'Ein Feld überspringen (B oder Leertaste)', 'label': 'Sprung', 'step': 'Ein Schritt pro Geste',
+        'help': 'Mit dem Joystick zielen und B oder die Leertaste drücken, um ein Feld zu überspringen. Mauern, Kisten und Türen sind zu hoch. Nur in bestimmten Leveln. Kein Rückgängigmachen: Neustart in den Einstellungen.',
+        'controls': 'Links mit dem Joystick bewegen. In Sprungleveln zielen und rechts B drücken.',
+        'credits': 'Erstellt mit React, TypeScript und Capacitor. Ubuntu von Canonical unter Ubuntu Font Licence. Material Icons von Google unter Apache 2.0.',
+        'challenge': 'Route',
+        'descriptions': ['Sammle drei Käse auf verzweigten Wegen und plane den Rückweg.', 'Finde die Schlüssel, bevor du Durchgänge öffnest.', 'Aktiviere den Ausgang und plane die Reihenfolge von Schlüsseln und Käse.', 'Rissiger Boden bricht beim Verlassen. Sammle vor dem Überqueren alles Nötige.', 'Verbinde Eis, Schlüssel und Mechanismen und halte einen Rückweg frei.', 'Schiebe die Kiste auf die Platte, um den Ausgang offen zu halten. Ziehen geht nicht.', 'Koordiniere Kiste, Platte, Schalter, Portale und Patrouille. Jede Entscheidung zählt.'],
+        'jumpHint': ' Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen.',
+        'fall': 'Lande auf festem Boden oder einer aktiven Brücke.',
+    },
+    'ja': {
+        'jump': '1マス飛び越える（Bまたはスペース）', 'label': 'ジャンプ', 'step': '1回の操作で1歩だけ進む',
+        'help': 'ジョイスティックで方向を決め、Bかスペースで1マス飛び越えます。壁・箱・扉は越えられません。一部のステージで使えます。手を戻すことはできません。設定からやり直してください。',
+        'controls': '左のジョイスティックで移動。ジャンプ可能なステージでは方向を決めて右のBを押します。',
+        'credits': 'React、TypeScript、Capacitorで制作。CanonicalのUbuntuフォント（Ubuntu Font Licence）とGoogleのMaterial Icons（Apache 2.0）を使用。',
+        'challenge': 'ルート',
+        'descriptions': ['枝分かれした道で3つのチーズを集め、帰り道を考えよう。', '通路を開く前に鍵を探そう。', '出口を作動させ、鍵とチーズを取る順番を考えよう。', 'ひび割れた床は離れると崩れます。渡る前に集める物を決めよう。', '氷、鍵、仕掛けを組み合わせて帰り道を確保しよう。', '箱をプレートに押して出口を開けておこう。箱は引けません。', '箱、プレート、スイッチ、ポータル、見回りを考慮しよう。すべての判断が重要です。'],
+        'jumpHint': ' 方向を決めてBを押し、1マスの穴を越えよう。',
+        'fall': '着地には固い床か作動中の橋が必要です。',
+    },
+    'zh': {
+        'jump': '跳过一格（B或空格）', 'label': '跳跃', 'step': '每次操作只走一步',
+        'help': '用摇杆选择方向，再按B或空格跳过一格。不能跳过墙、箱子或门。仅部分关卡可用。不能撤销：请从设置重新开始。',
+        'controls': '左侧摇杆移动。可跳跃的关卡中，选好方向后按右侧B。',
+        'credits': '使用React、TypeScript和Capacitor构建。Ubuntu字体由Canonical提供，采用Ubuntu Font Licence；Google Material Icons采用Apache 2.0。',
+        'challenge': '路线',
+        'descriptions': ['沿岔路收集三块奶酪，并规划回程。', '先找到钥匙，再选择打开哪些通道。', '启动出口，并安排钥匙和奶酪的收集顺序。', '离开后，裂纹地板会坍塌。过桥前先决定要收集什么。', '结合冰面、钥匙和机关，同时保留回程路线。', '把箱子推到压板上以保持出口开启。箱子不能拉回。', '协调箱子、压板、开关、传送门和巡逻。每个决定都很重要。'],
+        'jumpHint': ' 选好方向按B，跳过一格宽的缺口。',
+        'fall': '请落在坚实地面或已启用的桥上。',
+    },
+    'hi': {
+        'jump': 'एक खाना पार कूदें (B या स्पेस)', 'label': 'कूदें', 'step': 'हर इशारे पर केवल एक कदम',
+        'help': 'जॉयस्टिक से दिशा चुनें और B या स्पेस दबाकर एक खाना पार कूदें। दीवार, बक्से और दरवाज़े पार नहीं कर सकते। कुछ स्तरों में उपलब्ध। चाल वापस नहीं होगी: सेटिंग से फिर शुरू करें।',
+        'controls': 'बाएँ जॉयस्टिक से चलें। कूद वाले स्तरों में दिशा चुनकर दाएँ B दबाएँ।',
+        'credits': 'React, TypeScript और Capacitor से निर्मित। Canonical का Ubuntu फ़ॉन्ट Ubuntu Font Licence के अंतर्गत। Google के Material Icons Apache 2.0 के अंतर्गत।',
+        'challenge': 'मार्ग',
+        'descriptions': ['शाखाओं वाले रास्तों से तीन चीज़ लें और वापसी की योजना बनाएँ।', 'रास्ते खोलने से पहले चाबियाँ खोजें।', 'निकास चालू करें और चाबियों व चीज़ का क्रम तय करें।', 'छोड़ने पर दरार वाला फ़र्श टूटता है। पार करने से पहले तय करें कि क्या लेना है।', 'बर्फ़, चाबियों और यंत्रों का उपयोग करें और वापसी का रास्ता बचाएँ।', 'निकास खुला रखने के लिए बक्से को प्लेट पर धकेलें। उसे खींच नहीं सकते।', 'बक्से, प्लेट, स्विच, पोर्टल और गश्त का तालमेल बनाएँ। हर निर्णय मायने रखता है।'],
+        'jumpHint': ' दिशा चुनकर B दबाएँ और एक खाने का गड्ढा पार करें।',
+        'fall': 'ठोस ज़मीन या सक्रिय पुल पर उतरें।',
+    },
+}
+
+for language, text in TEXT.items():
+    path = ROOT / f'{language}.json'
+    data = json.loads(path.read_text())
+    data['game'].pop('undo', None)
+    data['help'].pop('undo', None)
+    data['game'].update(jump=text['jump'], jumpButton='B', jumpLabel=text['label'], controls=text['controls'], joystickHint=text['controls'])
+    data['settings']['singleStep'] = text['step']
+    data['help']['jump'] = text['help']
+    data['credits']['tools'] = text['credits']
+    data['defeat']['fall'] = text['fall']
+    for number in range(1, 31):
+        tier = 0 if number < 4 else 1 if number < 6 else 2 if number < 11 else 3 if number < 16 else 4 if number < 21 else 5 if number < 26 else 6
+        description = text['descriptions'][tier]
+        if number >= 8 and number % 3 != 0:
+            description += text['jumpHint']
+        data['levels'][str(number)] = {'name': f"{text['challenge']} {number:02}", 'description': description}
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')

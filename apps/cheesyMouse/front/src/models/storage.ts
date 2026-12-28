@@ -13,14 +13,17 @@ export interface Settings {
   animationSpeed: number;
   fontSize: number;
   controls: "both" | "joystick" | "swipe";
+  singleStep: boolean;
 }
 export interface LevelResult {
   stars: number;
   bestSteps: number | null;
   previousBestMoves?: number;
+  previousCampaignSteps?: number;
 }
 export interface Progress {
   version: 2;
+  campaign: 2;
   settings: Settings;
   results: Record<number, LevelResult>;
   unlocked: number[];
@@ -56,6 +59,7 @@ export function defaultProgress(deviceLanguage = "en"): Progress {
   const language = deviceLanguage.split("-")[0].toLowerCase() as Language;
   return {
     version: 2,
+    campaign: 2,
     settings: {
       language: LANGUAGES.includes(language) ? language : "en",
       music: 0.25,
@@ -66,6 +70,7 @@ export function defaultProgress(deviceLanguage = "en"): Progress {
       animationSpeed: 150,
       fontSize: 1,
       controls: "both",
+      singleStep: false,
     },
     results: {},
     unlocked: [1],
@@ -91,6 +96,8 @@ export function decodeProgress(raw: string | null): Progress | null {
     const settings = value.settings;
     if (
       !LANGUAGES.includes(settings.language as Language) ||
+      (settings.singleStep !== undefined &&
+        typeof settings.singleStep !== "boolean") ||
       !finite(settings.music, 0, 1) ||
       !finite(settings.effects, 0, 1) ||
       !finite(settings.animationSpeed, 60, 350) ||
@@ -137,13 +144,27 @@ export function decodeProgress(raw: string | null): Progress | null {
         )
           return null;
         if (
+          result.previousCampaignSteps !== undefined &&
+          (!count(result.previousCampaignSteps) ||
+            result.previousCampaignSteps < 1)
+        )
+          return null;
+        if (
           result.previousBestMoves !== undefined &&
           (!count(result.previousBestMoves) || result.previousBestMoves < 1)
         )
           return null;
         results[Number(id)] = {
           stars: result.stars,
-          bestSteps: result.bestSteps as number | null,
+          bestSteps:
+            value.campaign === 2 ? (result.bestSteps as number | null) : null,
+          ...(value.campaign !== 2 && result.bestSteps !== null
+            ? { previousCampaignSteps: result.bestSteps as number }
+            : result.previousCampaignSteps !== undefined
+              ? {
+                  previousCampaignSteps: result.previousCampaignSteps as number,
+                }
+              : {}),
           ...(result.previousBestMoves !== undefined
             ? { previousBestMoves: result.previousBestMoves as number }
             : {}),
@@ -165,8 +186,10 @@ export function decodeProgress(raw: string | null): Progress | null {
       return null;
     return {
       version: 2,
+      campaign: 2,
       settings: {
         ...settings,
+        singleStep: settings.singleStep ?? false,
         controls: settings.controls === "dpad" ? "joystick" : settings.controls,
       } as unknown as Settings,
       results,

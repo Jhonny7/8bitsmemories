@@ -1,17 +1,15 @@
 import { test, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { defaultProgress } from "../src/models/storage";
-import type { Direction } from "../../shared/types";
+import type { Action, Direction, Level } from "../../shared/types";
 
-const solutions: Record<
-  number,
-  { solution: Direction[]; optimalMoves: number }
-> = JSON.parse(
-  readFileSync(
-    new URL("../public/levels/solutions.json", import.meta.url),
-    "utf8",
-  ),
-);
+const solutions: Record<number, { solution: Action[]; optimalMoves: number }> =
+  JSON.parse(
+    readFileSync(
+      new URL("../public/levels/solutions.json", import.meta.url),
+      "utf8",
+    ),
+  );
 const keyboard: Record<Direction, string> = {
   up: "ArrowUp",
   down: "ArrowDown",
@@ -33,7 +31,7 @@ async function setup(page: Page, reducedEffects = true) {
   ).toBeVisible();
 }
 
-async function step(page: Page, direction: Direction) {
+async function step(page: Page, action: Action) {
   await expect(page.locator(".game-view")).toHaveAttribute(
     "data-busy",
     "false",
@@ -45,7 +43,11 @@ async function step(page: Page, direction: Direction) {
     "data-ready",
     "true",
   );
-  await page.keyboard.press(keyboard[direction]);
+  if (action.startsWith("jump:")) {
+    await page.keyboard.down("b");
+    await page.keyboard.press(keyboard[action.slice(5) as Direction]);
+    await page.keyboard.up("b");
+  } else await page.keyboard.press(keyboard[action as Direction]);
   await expect
     .poll(async () =>
       Number(await page.locator(".move-counter strong").textContent()),
@@ -71,7 +73,7 @@ async function waitOffline(page: Page) {
 test("all 30 levels play through the real UI, unlock sequentially and retain all 90 stars", async ({
   page,
 }) => {
-  test.setTimeout(180000);
+  test.setTimeout(600000);
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await setup(page);
@@ -104,74 +106,187 @@ test("all 30 levels play through the real UI, unlock sequentially and retain all
   expect(errors).toEqual([]);
 });
 
-test("joystick, swipe, pause, undo, restart, defeat and full-turn recovery work", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await setup(page);
-  await page.getByRole("button", { name: "Let’s play", exact: true }).click();
+async function playground(page: Page, jump = false, hazard = false) {
+  const level: Level = {
+    schemaVersion: 1,
+    id: 100,
+    nameKey: "editor.customName",
+    descriptionKey: "editor.customDescription",
+    world: 1,
+    theme: "garden",
+    difficulty: 1,
+    width: 7,
+    height: 7,
+    terrain: [
+      "#######",
+      jump ? "#.~...#" : "#.....#",
+      "#.....#",
+      "#.....#",
+      "#.....#",
+      "#.....#",
+      "#######",
+    ],
+    start: { x: 1, y: 1 },
+    exit: { x: 5, y: 5 },
+    entities: [
+      { id: "cheese", type: "cheese", x: 5, y: 5 },
+      ...(hazard ? [{ id: "trap", type: "trap" as const, x: 3, y: 1 }] : []),
+    ],
+    objective: "collect_all_and_exit",
+    rules: { allowUndo: true, allowJump: jump },
+    scoring: { optimalMoves: null, twoStarMoves: null },
+    nextLevel: null,
+  };
+  await page
+    .locator(".game-menu, .mobile-nav")
+    .getByRole("button", { name: "Level studio", exact: true })
+    .filter({ visible: true })
+    .click();
+  await page
+    .locator('input[type="file"]')
+    .setInputFiles({
+      name: "controls.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(level)),
+    });
+  await page.getByRole("button", { name: "Playtest", exact: true }).click();
   await expect(page.locator(".game-board canvas")).toHaveAttribute(
     "data-ready",
     "true",
   );
+}
+
+async function restartFromSettings(page: Page) {
+  await page.getByRole("button", { name: "Pause", exact: true }).click();
+  await page.getByRole("button", { name: "Settings", exact: true }).click();
+  await page.getByRole("button", { name: "Restart", exact: true }).click();
+  await expect(page.locator(".move-counter strong")).toHaveText("0");
+}
+
+test("joystick and swipe move; undo is absent even for imports; settings owns restart and single steps", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await setup(page);
+  await playground(page);
+  await expect(
+    page.getByRole("button", { name: "Undo", exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Restart", exact: true }),
+  ).toHaveCount(0);
+  await expect(page.locator(".jump-button")).toHaveCount(0);
   await page.locator(".virtual-joystick").click({ position: { x: 95, y: 59 } });
   await expect(page.locator(".game-view")).toHaveAttribute(
     "data-busy",
     "false",
   );
-  await expect(page.locator(".cheese-counter strong")).toHaveText("1 / 2");
-  await page.getByRole("button", { name: "Undo", exact: true }).click();
-  await expect(page.locator(".cheese-counter strong")).toHaveText("0 / 2");
-  const board = await page.locator(".game-board").boundingBox();
-  expect(board).not.toBeNull();
+  await expect(page.locator(".move-counter strong")).toHaveText("1");
+  await page.keyboard.press("z");
+  await page.keyboard.press("Backspace");
+  await expect(page.locator(".move-counter strong")).toHaveText("1");
+  const board = (await page.locator(".game-board").boundingBox())!;
   await page.mouse.move(
-    board!.x + board!.width * 0.25,
-    board!.y + board!.height * 0.25,
+    board.x + board.width * 0.25,
+    board.y + board.height * 0.25,
   );
   await page.mouse.down();
   await page.mouse.move(
-    board!.x + board!.width * 0.6,
-    board!.y + board!.height * 0.25,
+    board.x + board.width * 0.6,
+    board.y + board.height * 0.25,
   );
   await page.mouse.up();
-  await expect(page.locator(".move-counter strong")).toHaveText("1");
-  await expect(page.locator(".game-view")).toHaveAttribute(
-    "data-busy",
-    "false",
-  );
+  await expect(page.locator(".move-counter strong")).toHaveText("2");
+  await restartFromSettings(page);
   await page.getByRole("button", { name: "Pause", exact: true }).click();
-  await expect(
-    page.getByRole("heading", { name: "A little breather." }),
-  ).toBeVisible();
+  await page.getByRole("button", { name: "Settings", exact: true }).click();
+  await page.getByLabel("Move one step per gesture").check();
+  await page.getByRole("button", { name: "Close", exact: true }).click();
   await page
     .getByRole("button", { name: "Keep exploring", exact: true })
     .click();
-  await page.getByRole("button", { name: "Restart", exact: true }).click();
+  await page.keyboard.down("ArrowRight");
+  await expect(page.locator(".move-counter strong")).toHaveText("1");
+  await page.waitForTimeout(300);
+  await expect(page.locator(".move-counter strong")).toHaveText("1");
+  await page.keyboard.up("ArrowRight");
+});
+
+test("B jumps in the aimed direction and defeat only permits retry", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await setup(page);
+  await playground(page, true, true);
+  const stick = (await page.locator(".virtual-joystick").boundingBox())!;
+  const button = (await page.locator(".jump-button").boundingBox())!;
+  expect(stick.x + stick.width).toBeLessThan(button.x);
+  await page.keyboard.press("ArrowRight");
   await expect(page.locator(".move-counter strong")).toHaveText("0");
-  await step(page, "right");
-  await page.getByRole("button", { name: "Undo", exact: true }).click();
-  await expect(page.locator(".move-counter strong")).toHaveText("0");
-  await expect(
-    page.getByRole("button", { name: "Undo", exact: true }),
-  ).toBeDisabled();
   await page
-    .getByRole("button", { name: "Levels", exact: true })
-    .last()
+    .getByRole("button", {
+      name: "Jump over one tile (B or Space)",
+      exact: true,
+    })
     .click();
-  await page
-    .locator(".mobile-nav")
-    .getByRole("button", { name: "Level studio" })
-    .click();
-  await page.getByLabel("Edit a campaign level").selectOption("4");
-  await page.getByRole("button", { name: "Playtest", exact: true }).click();
-  for (const direction of ["right", "right", "down"] as Direction[])
-    await step(page, direction);
   await expect(
     page.getByRole("heading", { name: "Every mouse gets another try." }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Undo", exact: true }).last().click();
-  await expect(page.locator(".game-board")).not.toHaveClass(/lost/);
   await expect(page.locator(".move-counter strong")).toHaveText("2");
+  await expect(
+    page.getByRole("button", { name: "Undo", exact: true }),
+  ).toHaveCount(0);
+  await page.keyboard.press("z");
+  await expect(page.locator(".move-counter strong")).toHaveText("2");
+  await page
+    .getByRole("button", { name: "Try a new route", exact: true })
+    .click();
+  await expect(page.locator(".move-counter strong")).toHaveText("0");
+});
+
+test("B and the joystick support two simultaneous touches and directional keyboard jumps", async ({ page, context }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await setup(page);
+  await playground(page, true);
+  await page.waitForTimeout(300);
+  const stick = (await page.locator(".virtual-joystick").boundingBox())!;
+  const button = (await page.locator(".jump-button").boundingBox())!;
+  const client = await context.newCDPSession(page);
+  const aim = { id: 0, x: stick.x + stick.width / 2 + 40, y: stick.y + stick.height / 2 };
+  const jump = { id: 1, x: button.x + button.width / 2, y: button.y + button.height / 2 };
+  await client.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [aim] });
+  await client.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [aim, jump] });
+  await client.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [aim] });
+  await client.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await expect(page.locator(".move-counter strong")).toHaveText("2");
+  await expect(page.locator(".game-view")).toHaveAttribute("data-busy", "false");
+  await step(page, "jump:down");
+  await expect(page.locator(".move-counter strong")).toHaveText("4");
+  await client.detach();
+});
+
+test("jump controls keep left and right placement on small phones and landscape", async ({ page }) => {
+  await setup(page);
+  await playground(page, true);
+  for (const viewport of [{ width: 320, height: 568 }, { width: 844, height: 390 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    await page.waitForTimeout(200);
+    const stick = (await page.locator(".virtual-joystick").boundingBox())!;
+    const jump = (await page.locator(".jump-button").boundingBox())!;
+    expect(stick.x + stick.width).toBeLessThan(jump.x);
+    expect(jump.x + jump.width).toBeLessThanOrEqual(viewport.width);
+    expect(jump.y + jump.height).toBeLessThanOrEqual(viewport.height);
+    expect(stick.y + stick.height).toBeLessThanOrEqual(viewport.height);
+  }
+  await page.screenshot({ path: "../artifacts/retro-jump-mobile.png" });
+});
+
+test("Ubuntu is loaded locally for app text and controls", async ({ page }) => {
+  await setup(page);
+  await page.evaluate(() => document.fonts.ready);
+  const fonts = await page.locator("body, h1, .button, .brand strong").evaluateAll((elements) => elements.map((element) => getComputedStyle(element).fontFamily));
+  expect(fonts.every((font) => font.includes("Ubuntu"))).toBe(true);
+  expect(await page.evaluate(() => [...document.fonts].filter((font) => font.family.includes("Ubuntu") && font.status === "loaded").length)).toBe(2);
 });
 
 test("settings persist language, text size and controls; reset requires an explicit confirmation", async ({
@@ -329,6 +444,7 @@ test("whole board stays visible at phone, small phone, landscape, large text and
     ).toBe(true);
   }
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(200);
   await page.screenshot({
     path: "../artifacts/game-mobile.png",
     fullPage: true,
@@ -404,7 +520,7 @@ test("game, level catalog, worker solver and audio all work after an offline rel
   await page
     .getByRole("button", { name: "Next adventure", exact: true })
     .click();
-  await expect(page.locator(".game-title")).toContainText("Between the fences");
+  await expect(page.locator(".game-title")).toContainText("Route 02");
   await page
     .getByRole("button", { name: "Levels", exact: true })
     .last()
@@ -458,7 +574,7 @@ test("characters and items animate actual atlas frames without advancing logical
     page.locator(".game-board canvas").evaluate((canvas) => {
       const image = canvas as HTMLCanvasElement;
       const context = image.getContext("2d")!;
-      const size = 5 * 64 + 36;
+      const size = 9 * 64 + 36;
       const scale = Math.min(image.width / size, image.height / size);
       const ox = (image.width - size * scale) / 2;
       const oy = (image.height - size * scale) / 2;
@@ -493,24 +609,9 @@ test("characters and items animate actual atlas frames without advancing logical
 test("one joystick hold walks sequential cells, steers, stops at walls and resets on release", async ({
   page,
 }) => {
-  const progress = defaultProgress("en");
-  progress.unlocked = [1, 2];
-  progress.lastLevel = 2;
-  progress.results[1] = { stars: 3, bestSteps: 4 };
-  progress.settings.animationSpeed = 100;
-  await page.addInitScript(
-    (saved) =>
-      localStorage.setItem("cheesy-mouse.save.v1", JSON.stringify(saved)),
-    progress,
-  );
-  await page.goto("/");
-  await page
-    .getByRole("button", { name: "Continue adventure", exact: true })
-    .click();
-  await expect(page.locator(".game-board canvas")).toHaveAttribute(
-    "data-ready",
-    "true",
-  );
+  await setup(page);
+  await playground(page);
+  await page.waitForTimeout(300);
   const stick = await page.locator(".virtual-joystick").boundingBox();
   const cx = stick!.x + stick!.width / 2;
   const cy = stick!.y + stick!.height / 2;
@@ -547,13 +648,13 @@ test("holding a key walks repeatedly and pause or blur clears held input", async
   page,
 }) => {
   await setup(page);
-  await page.getByRole("button", { name: "Let’s play", exact: true }).click();
+  await playground(page);
   await expect(page.locator(".game-board canvas")).toHaveAttribute(
     "data-ready",
     "true",
   );
   await page.keyboard.down("ArrowRight");
-  await expect(page.locator(".move-counter strong")).toHaveText("2");
+  await expect(page.locator(".move-counter strong")).toHaveText("4");
   await page.keyboard.up("ArrowRight");
   await page.keyboard.down("ArrowDown");
   await page.keyboard.press("Escape");
@@ -567,7 +668,7 @@ test("holding a key walks repeatedly and pause or blur clears held input", async
   await page
     .getByRole("button", { name: "Keep exploring", exact: true })
     .click();
-  await page.getByRole("button", { name: "Restart", exact: true }).click();
+  await restartFromSettings(page);
   await page.keyboard.down("ArrowRight");
   await page.evaluate(() => window.dispatchEvent(new Event("blur")));
   await page.keyboard.up("ArrowRight");
@@ -593,6 +694,10 @@ for (const hazard of ["trap", "cat", "fall", "loop"] as const) {
       ),
     );
     level.id = 100;
+    level.width = 7;
+    level.height = 7;
+    level.rules = { allowUndo: false, allowJump: false };
+    level.scoring = { optimalMoves: null, twoStarMoves: null };
     level.nextLevel = null;
     level.terrain = [
       "#######",

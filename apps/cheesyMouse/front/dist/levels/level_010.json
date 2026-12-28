@@ -6,79 +6,106 @@
   "world": 2,
   "theme": "pantry",
   "difficulty": 2,
-  "width": 9,
-  "height": 8,
+  "width": 11,
+  "height": 11,
   "terrain": [
-    "#########",
-    "#...#...#",
-    "#.....#.#",
-    "#.#.#.#.#",
-    "#...#...#",
-    "###...#.#",
-    "#.....#.#",
-    "#########"
+    "###########",
+    "#.#.......#",
+    "#.###.#.#.#",
+    "#.......#.#",
+    "###~#.#.#.#",
+    "#.#.#.#.#.#",
+    "#.#.#.#.###",
+    "#.#.#.#...#",
+    "#.#.#####.#",
+    "#.........#",
+    "###########"
   ],
   "start": {
     "x": 1,
     "y": 1
   },
   "exit": {
-    "x": 7,
-    "y": 6
+    "x": 5,
+    "y": 7
   },
   "entities": [
     {
-      "id": "key_3_1",
+      "id": "gate_0",
+      "type": "gate",
+      "x": 5,
+      "y": 7
+    },
+    {
+      "id": "switch_1",
+      "type": "switch",
+      "x": 1,
+      "y": 8,
+      "targets": [
+        "gate_0"
+      ]
+    },
+    {
+      "id": "door_2",
+      "type": "door",
+      "x": 9,
+      "y": 4,
+      "color": "red"
+    },
+    {
+      "id": "key_3",
       "type": "key",
-      "x": 3,
+      "x": 9,
       "y": 1,
       "color": "red"
     },
     {
-      "id": "cheese_7_1",
+      "id": "door_4",
+      "type": "door",
+      "x": 3,
+      "y": 8,
+      "color": "blue"
+    },
+    {
+      "id": "key_5",
+      "type": "key",
+      "x": 5,
+      "y": 3,
+      "color": "blue"
+    },
+    {
+      "id": "cheese_6",
       "type": "cheese",
-      "x": 7,
+      "x": 3,
       "y": 1
     },
     {
-      "id": "door_4_2",
-      "type": "door",
-      "x": 4,
-      "y": 2,
-      "color": "red"
-    },
-    {
-      "id": "box_1_3",
-      "type": "box",
-      "x": 1,
-      "y": 3
-    },
-    {
-      "id": "cheese_1_4",
+      "id": "cheese_7",
       "type": "cheese",
-      "x": 1,
-      "y": 4
+      "x": 9,
+      "y": 5
     },
     {
-      "id": "trap_5_4",
-      "type": "trap",
-      "x": 5,
-      "y": 4
-    },
-    {
-      "id": "cheese_1_6",
+      "id": "cheese_8",
       "type": "cheese",
-      "x": 1,
+      "x": 8,
+      "y": 1
+    },
+    {
+      "id": "cheese_9",
+      "type": "cheese",
+      "x": 3,
       "y": 6
     }
   ],
   "objective": "collect_all_and_exit",
   "rules": {
-    "allowUndo": true
+    "allowUndo": false,
+    "allowJump": true
   },
   "scoring": {
-    "optimalMoves": 29,
-    "twoStarMoves": 43
+    "optimalMoves": 56,
+    "twoStarMoves": 82
   },
   "nextLevel": 11
 }

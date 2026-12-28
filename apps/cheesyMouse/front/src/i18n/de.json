@@ -54,7 +54,6 @@
   "game": {
     "cheese": "Käse",
     "pause": "Pause",
-    "undo": "Rückgängig",
     "restart": "Neustart",
     "levels": "Level",
     "help": "Spielanleitung",
@@ -63,7 +62,7 @@
     "left": "Nach links",
     "right": "Nach rechts",
     "board": "Puzzle board: {{width}} columns and {{height}} rows",
-    "controls": "Joystick oder Pfeiltaste zum Gehen halten; zum Anhalten loslassen.",
+    "controls": "Links mit dem Joystick bewegen. In Sprungleveln zielen und rechts B drücken.",
     "goal": "Collect every cheese, then head for the glowing burrow.",
     "keys": "Keys",
     "optimal": "Drei Sterne: {{count}} Schritte",
@@ -73,7 +72,10 @@
     "position": "Mouse at column {{x}}, row {{y}}",
     "status": "{{collected}} von {{total}} Käsen, {{moves}} Schritte",
     "joystick": "Bewegungsjoystick",
-    "joystickHint": "Ziehen und halten zum Gehen. Loslassen zum Anhalten. Auch die Pfeiltasten können gehalten werden."
+    "joystickHint": "Links mit dem Joystick bewegen. In Sprungleveln zielen und rechts B drücken.",
+    "jump": "Ein Feld überspringen (B oder Leertaste)",
+    "jumpButton": "B",
+    "jumpLabel": "Sprung"
   },
   "pause": {
     "title": "A little breather.",
@@ -95,7 +97,7 @@
     "title": "Every mouse gets another try.",
     "trap": "Watch those traps. There’s a safer way.",
     "cat": "The cat moves only when you do. Plan around its patrol.",
-    "fall": "That bridge needs a little more power.",
+    "fall": "Lande auf festem Boden oder einer aktiven Brücke.",
     "loop": "Those arrows lead in circles. Try a different route.",
     "retry": "Try a new route"
   },
@@ -120,12 +122,13 @@
     "resetDescription": "This permanently removes your completed levels, stars and statistics from this device. Your preferences stay saved.",
     "resetConfirm": "Fortschritt löschen",
     "local": "Your adventure is stored on this device. No account needed.",
-    "joystick": "Joystick"
+    "joystick": "Joystick",
+    "singleStep": "Ein Schritt pro Geste"
   },
   "credits": {
     "title": "A tiny world, made with care.",
     "description": "An original OlamSys puzzle adventure. All characters, maps and game artwork are original. The included local audio suites provide six world soundtracks and seventeen effects.",
-    "tools": "Built with React, TypeScript and Capacitor. Uses the VT323 font by Peter Hull, under the SIL Open Font License, and Material Icons by Google, under Apache 2.0.",
+    "tools": "Erstellt mit React, TypeScript und Capacitor. Ubuntu von Canonical unter Ubuntu Font Licence. Material Icons von Google unter Apache 2.0.",
     "rules": "Inspired by the joy of classic grid puzzles. No original game assets, maps or music are reused.",
     "signature": "OLAMSYS · ORIGINAL ADVENTURES"
   },
@@ -138,7 +141,7 @@
     "fragile": "Cracked ground breaks when you leave. Ice keeps you sliding until you leave it or meet a wall.",
     "mechanisms": "Arrows force movement. Switches toggle linked mechanisms; plates need the mouse or a box on top.",
     "portal": "Matching portals carry you across the board. Cats take one patrol step per move.",
-    "undo": "Undo restores your whole turn, including automatic movement. Experiment as much as you like."
+    "jump": "Mit dem Joystick zielen und B oder die Leertaste drücken, um ein Feld zu überspringen. Mauern, Kisten und Türen sind zu hoch. Nur in bestimmten Leveln. Kein Rückgängigmachen: Neustart in den Einstellungen."
   },
   "errors": {
     "load": "The adventure could not load. Please try again.",
@@ -252,124 +255,124 @@
   },
   "levels": {
     "1": {
-      "name": "First little cheese",
-      "description": "Collect the cheese and find your burrow."
+      "name": "Route 01",
+      "description": "Sammle drei Käse auf verzweigten Wegen und plane den Rückweg."
     },
     "2": {
-      "name": "Between the fences",
-      "description": "Follow the winding garden paths."
+      "name": "Route 02",
+      "description": "Sammle drei Käse auf verzweigten Wegen und plane den Rückweg."
     },
     "3": {
-      "name": "Hidden treasures",
-      "description": "Visit every little corner before heading home."
+      "name": "Route 03",
+      "description": "Sammle drei Käse auf verzweigten Wegen und plane den Rückweg."
     },
     "4": {
-      "name": "Mind the trap",
-      "description": "Leave the snapping traps alone."
+      "name": "Route 04",
+      "description": "Finde die Schlüssel, bevor du Durchgänge öffnest."
     },
     "5": {
-      "name": "The forbidden garden",
-      "description": "Plan your route around the garden fences."
+      "name": "Route 05",
+      "description": "Finde die Schlüssel, bevor du Durchgänge öffnest."
     },
     "6": {
-      "name": "The missing key",
-      "description": "Find the diamond key before its door."
+      "name": "Route 06",
+      "description": "Aktiviere den Ausgang und plane die Reihenfolge von Schlüsseln und Käse."
     },
     "7": {
-      "name": "Doors of many colors",
-      "description": "Match each key to a door with the same symbol."
+      "name": "Route 07",
+      "description": "Aktiviere den Ausgang und plane die Reihenfolge von Schlüsseln und Käse."
     },
     "8": {
-      "name": "A box in the way",
-      "description": "A gentle push can open a path."
+      "name": "Route 08",
+      "description": "Aktiviere den Ausgang und plane die Reihenfolge von Schlüsseln und Käse. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "9": {
-      "name": "Make a little room",
-      "description": "Give your boxes room to move."
+      "name": "Route 09",
+      "description": "Aktiviere den Ausgang und plane die Reihenfolge von Schlüsseln und Käse."
     },
     "10": {
-      "name": "The grand pantry",
-      "description": "A key, a box and a very careful route."
+      "name": "Route 10",
+      "description": "Aktiviere den Ausgang und plane die Reihenfolge von Schlüsseln und Käse. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "11": {
-      "name": "Fleeting footsteps",
-      "description": "Cross the cracked ground after collecting nearby cheese."
+      "name": "Route 11",
+      "description": "Rissiger Boden bricht beim Verlassen. Sammle vor dem Überqueren alles Nötige. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "12": {
-      "name": "No turning back",
-      "description": "Some paths are only yours once."
+      "name": "Route 12",
+      "description": "Rissiger Boden bricht beim Verlassen. Sammle vor dem Überqueren alles Nötige."
     },
     "13": {
-      "name": "The right direction",
-      "description": "Let the arrows carry you, but choose your entry wisely."
+      "name": "Route 13",
+      "description": "Rissiger Boden bricht beim Verlassen. Sammle vor dem Überqueren alles Nötige. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "14": {
-      "name": "One wrong step",
-      "description": "Plan before a fragile crossing."
+      "name": "Route 14",
+      "description": "Rissiger Boden bricht beim Verlassen. Sammle vor dem Überqueren alles Nötige. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "15": {
-      "name": "Underneath it all",
-      "description": "Think through your whole underground journey."
+      "name": "Route 15",
+      "description": "Rissiger Boden bricht beim Verlassen. Sammle vor dem Überqueren alles Nötige."
     },
     "16": {
-      "name": "Skating for cheese",
-      "description": "Ice carries you until the next dry tile."
+      "name": "Route 16",
+      "description": "Verbinde Eis, Schlüssel und Mechanismen und halte einen Rückweg frei. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "17": {
-      "name": "No brakes",
-      "description": "Find the right place to change direction."
+      "name": "Route 17",
+      "description": "Verbinde Eis, Schlüssel und Mechanismen und halte einen Rückweg frei. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "18": {
-      "name": "A frozen block",
-      "description": "A box can change the shape of your route."
+      "name": "Route 18",
+      "description": "Verbinde Eis, Schlüssel und Mechanismen und halte einen Rückweg frei."
     },
     "19": {
-      "name": "An icy surprise",
-      "description": "Look ahead before you step onto the ice."
+      "name": "Route 19",
+      "description": "Verbinde Eis, Schlüssel und Mechanismen und halte einen Rückweg frei. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "20": {
-      "name": "The great freezer",
-      "description": "Warm ideas for a frozen maze."
+      "name": "Route 20",
+      "description": "Verbinde Eis, Schlüssel und Mechanismen und halte einen Rückweg frei. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "21": {
-      "name": "A spark of an idea",
-      "description": "Step on the switch to power its linked gate."
+      "name": "Route 21",
+      "description": "Schiebe die Kiste auf die Platte, um den Ausgang offen zu halten. Ziehen geht nicht."
     },
     "22": {
-      "name": "Under pressure",
-      "description": "Leave a box on the plate to keep the way open."
+      "name": "Route 22",
+      "description": "Schiebe die Kiste auf die Platte, um den Ausgang offen zu halten. Ziehen geht nicht. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "23": {
-      "name": "A portal to cheese",
-      "description": "The two spirals are closer than they look."
+      "name": "Route 23",
+      "description": "Schiebe die Kiste auf die Platte, um den Ausgang offen zu halten. Ziehen geht nicht. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "24": {
-      "name": "The curious machine",
-      "description": "One switch powers a bridge and quiets a trap."
+      "name": "Route 24",
+      "description": "Schiebe die Kiste auf die Platte, um den Ausgang offen zu halten. Ziehen geht nicht."
     },
     "25": {
-      "name": "The impossible factory",
-      "description": "Link a box, a plate, a switch and a portal."
+      "name": "Route 25",
+      "description": "Schiebe die Kiste auf die Platte, um den Ausgang offen zu halten. Ziehen geht nicht. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "26": {
-      "name": "The sleepy cat",
-      "description": "The cat waits while you think."
+      "name": "Route 26",
+      "description": "Koordiniere Kiste, Platte, Schalter, Portale und Patrouille. Jede Entscheidung zählt. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "27": {
-      "name": "On patrol",
-      "description": "The patrol takes one step per turn."
+      "name": "Route 27",
+      "description": "Koordiniere Kiste, Platte, Schalter, Portale und Patrouille. Jede Entscheidung zählt."
     },
     "28": {
-      "name": "Between the whiskers",
-      "description": "Time your route with the gate and the cat."
+      "name": "Route 28",
+      "description": "Koordiniere Kiste, Platte, Schalter, Portale und Patrouille. Jede Entscheidung zählt. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "29": {
-      "name": "The great cheese heist",
-      "description": "A patient mouse makes the cleverest thief."
+      "name": "Route 29",
+      "description": "Koordiniere Kiste, Platte, Schalter, Portale und Patrouille. Jede Entscheidung zählt. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "30": {
-      "name": "The ultimate cheese",
-      "description": "Bring every lesson home for one last cheese."
+      "name": "Route 30",
+      "description": "Koordiniere Kiste, Platte, Schalter, Portale und Patrouille. Jede Entscheidung zählt."
     }
   },
   "worlds": {

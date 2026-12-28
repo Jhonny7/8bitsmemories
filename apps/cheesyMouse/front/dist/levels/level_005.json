@@ -10,13 +10,13 @@
   "height": 9,
   "terrain": [
     "#########",
-    "#...#...#",
+    "#.#.....#",
     "#.#.#.#.#",
-    "#.#...#.#",
-    "#.###.#.#",
+    "#.#.#...#",
+    "#.###.###",
     "#...#...#",
-    "###.#.#.#",
-    "#.....#.#",
+    "###.###.#",
+    "#.......#",
     "#########"
   ],
   "start": {
@@ -24,42 +24,51 @@
     "y": 1
   },
   "exit": {
-    "x": 7,
+    "x": 1,
     "y": 7
   },
   "entities": [
     {
-      "id": "cheese_7_1",
-      "type": "cheese",
-      "x": 7,
-      "y": 1
+      "id": "door_0",
+      "type": "door",
+      "x": 6,
+      "y": 5,
+      "color": "red"
     },
     {
-      "id": "cheese_1_3",
+      "id": "key_1",
+      "type": "key",
+      "x": 5,
+      "y": 7,
+      "color": "red"
+    },
+    {
+      "id": "cheese_2",
       "type": "cheese",
-      "x": 1,
+      "x": 3,
+      "y": 2
+    },
+    {
+      "id": "cheese_3",
+      "type": "cheese",
+      "x": 6,
       "y": 3
     },
     {
-      "id": "trap_5_4",
-      "type": "trap",
-      "x": 5,
-      "y": 4
-    },
-    {
-      "id": "cheese_1_7",
+      "id": "cheese_4",
       "type": "cheese",
-      "x": 1,
-      "y": 7
+      "x": 3,
+      "y": 3
     }
   ],
   "objective": "collect_all_and_exit",
   "rules": {
-    "allowUndo": true
+    "allowUndo": false,
+    "allowJump": false
   },
   "scoring": {
-    "optimalMoves": 28,
-    "twoStarMoves": 41
+    "optimalMoves": 44,
+    "twoStarMoves": 64
   },
   "nextLevel": 6
 }

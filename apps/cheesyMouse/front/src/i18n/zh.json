@@ -54,7 +54,6 @@
   "game": {
     "cheese": "奶酪",
     "pause": "暂停",
-    "undo": "撤销",
     "restart": "重新开始",
     "levels": "关卡",
     "help": "游戏说明",
@@ -63,7 +62,7 @@
     "left": "向左移动",
     "right": "向右移动",
     "board": "Puzzle board: {{width}} columns and {{height}} rows",
-    "controls": "按住摇杆或方向键行走，松开即可停止。",
+    "controls": "左侧摇杆移动。可跳跃的关卡中，选好方向后按右侧B。",
     "goal": "Collect every cheese, then head for the glowing burrow.",
     "keys": "Keys",
     "optimal": "三星：{{count}}步",
@@ -73,7 +72,10 @@
     "position": "Mouse at column {{x}}, row {{y}}",
     "status": "奶酪{{collected}}/{{total}}，{{moves}}步",
     "joystick": "移动摇杆",
-    "joystickHint": "拖动并按住摇杆行走，松开即可停止。也可按住方向键。"
+    "joystickHint": "左侧摇杆移动。可跳跃的关卡中，选好方向后按右侧B。",
+    "jump": "跳过一格（B或空格）",
+    "jumpButton": "B",
+    "jumpLabel": "跳跃"
   },
   "pause": {
     "title": "A little breather.",
@@ -95,7 +97,7 @@
     "title": "Every mouse gets another try.",
     "trap": "Watch those traps. There’s a safer way.",
     "cat": "The cat moves only when you do. Plan around its patrol.",
-    "fall": "That bridge needs a little more power.",
+    "fall": "请落在坚实地面或已启用的桥上。",
     "loop": "Those arrows lead in circles. Try a different route.",
     "retry": "Try a new route"
   },
@@ -120,12 +122,13 @@
     "resetDescription": "This permanently removes your completed levels, stars and statistics from this device. Your preferences stay saved.",
     "resetConfirm": "清除我的进度",
     "local": "Your adventure is stored on this device. No account needed.",
-    "joystick": "摇杆"
+    "joystick": "摇杆",
+    "singleStep": "每次操作只走一步"
   },
   "credits": {
     "title": "A tiny world, made with care.",
     "description": "An original OlamSys puzzle adventure. All characters, maps and game artwork are original. The included local audio suites provide six world soundtracks and seventeen effects.",
-    "tools": "Built with React, TypeScript and Capacitor. Uses the VT323 font by Peter Hull, under the SIL Open Font License, and Material Icons by Google, under Apache 2.0.",
+    "tools": "使用React、TypeScript和Capacitor构建。Ubuntu字体由Canonical提供，采用Ubuntu Font Licence；Google Material Icons采用Apache 2.0。",
     "rules": "Inspired by the joy of classic grid puzzles. No original game assets, maps or music are reused.",
     "signature": "OLAMSYS · ORIGINAL ADVENTURES"
   },
@@ -138,7 +141,7 @@
     "fragile": "Cracked ground breaks when you leave. Ice keeps you sliding until you leave it or meet a wall.",
     "mechanisms": "Arrows force movement. Switches toggle linked mechanisms; plates need the mouse or a box on top.",
     "portal": "Matching portals carry you across the board. Cats take one patrol step per move.",
-    "undo": "Undo restores your whole turn, including automatic movement. Experiment as much as you like."
+    "jump": "用摇杆选择方向，再按B或空格跳过一格。不能跳过墙、箱子或门。仅部分关卡可用。不能撤销：请从设置重新开始。"
   },
   "errors": {
     "load": "The adventure could not load. Please try again.",
@@ -252,124 +255,124 @@
   },
   "levels": {
     "1": {
-      "name": "First little cheese",
-      "description": "Collect the cheese and find your burrow."
+      "name": "路线 01",
+      "description": "沿岔路收集三块奶酪，并规划回程。"
     },
     "2": {
-      "name": "Between the fences",
-      "description": "Follow the winding garden paths."
+      "name": "路线 02",
+      "description": "沿岔路收集三块奶酪，并规划回程。"
     },
     "3": {
-      "name": "Hidden treasures",
-      "description": "Visit every little corner before heading home."
+      "name": "路线 03",
+      "description": "沿岔路收集三块奶酪，并规划回程。"
     },
     "4": {
-      "name": "Mind the trap",
-      "description": "Leave the snapping traps alone."
+      "name": "路线 04",
+      "description": "先找到钥匙，再选择打开哪些通道。"
     },
     "5": {
-      "name": "The forbidden garden",
-      "description": "Plan your route around the garden fences."
+      "name": "路线 05",
+      "description": "先找到钥匙，再选择打开哪些通道。"
     },
     "6": {
-      "name": "The missing key",
-      "description": "Find the diamond key before its door."
+      "name": "路线 06",
+      "description": "启动出口，并安排钥匙和奶酪的收集顺序。"
     },
     "7": {
-      "name": "Doors of many colors",
-      "description": "Match each key to a door with the same symbol."
+      "name": "路线 07",
+      "description": "启动出口，并安排钥匙和奶酪的收集顺序。"
     },
     "8": {
-      "name": "A box in the way",
-      "description": "A gentle push can open a path."
+      "name": "路线 08",
+      "description": "启动出口，并安排钥匙和奶酪的收集顺序。 选好方向按B，跳过一格宽的缺口。"
     },
     "9": {
-      "name": "Make a little room",
-      "description": "Give your boxes room to move."
+      "name": "路线 09",
+      "description": "启动出口，并安排钥匙和奶酪的收集顺序。"
     },
     "10": {
-      "name": "The grand pantry",
-      "description": "A key, a box and a very careful route."
+      "name": "路线 10",
+      "description": "启动出口，并安排钥匙和奶酪的收集顺序。 选好方向按B，跳过一格宽的缺口。"
     },
     "11": {
-      "name": "Fleeting footsteps",
-      "description": "Cross the cracked ground after collecting nearby cheese."
+      "name": "路线 11",
+      "description": "离开后，裂纹地板会坍塌。过桥前先决定要收集什么。 选好方向按B，跳过一格宽的缺口。"
     },
     "12": {
-      "name": "No turning back",
-      "description": "Some paths are only yours once."
+      "name": "路线 12",
+      "description": "离开后，裂纹地板会坍塌。过桥前先决定要收集什么。"
     },
     "13": {
-      "name": "The right direction",
-      "description": "Let the arrows carry you, but choose your entry wisely."
+      "name": "路线 13",
+      "description": "离开后，裂纹地板会坍塌。过桥前先决定要收集什么。 选好方向按B，跳过一格宽的缺口。"
     },
     "14": {
-      "name": "One wrong step",
-      "description": "Plan before a fragile crossing."
+      "name": "路线 14",
+      "description": "离开后，裂纹地板会坍塌。过桥前先决定要收集什么。 选好方向按B，跳过一格宽的缺口。"
     },
     "15": {
-      "name": "Underneath it all",
-      "description": "Think through your whole underground journey."
+      "name": "路线 15",
+      "description": "离开后，裂纹地板会坍塌。过桥前先决定要收集什么。"
     },
     "16": {
-      "name": "Skating for cheese",
-      "description": "Ice carries you until the next dry tile."
+      "name": "路线 16",
+      "description": "结合冰面、钥匙和机关，同时保留回程路线。 选好方向按B，跳过一格宽的缺口。"
     },
     "17": {
-      "name": "No brakes",
-      "description": "Find the right place to change direction."
+      "name": "路线 17",
+      "description": "结合冰面、钥匙和机关，同时保留回程路线。 选好方向按B，跳过一格宽的缺口。"
     },
     "18": {
-      "name": "A frozen block",
-      "description": "A box can change the shape of your route."
+      "name": "路线 18",
+      "description": "结合冰面、钥匙和机关，同时保留回程路线。"
     },
     "19": {
-      "name": "An icy surprise",
-      "description": "Look ahead before you step onto the ice."
+      "name": "路线 19",
+      "description": "结合冰面、钥匙和机关，同时保留回程路线。 选好方向按B，跳过一格宽的缺口。"
     },
     "20": {
-      "name": "The great freezer",
-      "description": "Warm ideas for a frozen maze."
+      "name": "路线 20",
+      "description": "结合冰面、钥匙和机关，同时保留回程路线。 选好方向按B，跳过一格宽的缺口。"
     },
     "21": {
-      "name": "A spark of an idea",
-      "description": "Step on the switch to power its linked gate."
+      "name": "路线 21",
+      "description": "把箱子推到压板上以保持出口开启。箱子不能拉回。"
     },
     "22": {
-      "name": "Under pressure",
-      "description": "Leave a box on the plate to keep the way open."
+      "name": "路线 22",
+      "description": "把箱子推到压板上以保持出口开启。箱子不能拉回。 选好方向按B，跳过一格宽的缺口。"
     },
     "23": {
-      "name": "A portal to cheese",
-      "description": "The two spirals are closer than they look."
+      "name": "路线 23",
+      "description": "把箱子推到压板上以保持出口开启。箱子不能拉回。 选好方向按B，跳过一格宽的缺口。"
     },
     "24": {
-      "name": "The curious machine",
-      "description": "One switch powers a bridge and quiets a trap."
+      "name": "路线 24",
+      "description": "把箱子推到压板上以保持出口开启。箱子不能拉回。"
     },
     "25": {
-      "name": "The impossible factory",
-      "description": "Link a box, a plate, a switch and a portal."
+      "name": "路线 25",
+      "description": "把箱子推到压板上以保持出口开启。箱子不能拉回。 选好方向按B，跳过一格宽的缺口。"
     },
     "26": {
-      "name": "The sleepy cat",
-      "description": "The cat waits while you think."
+      "name": "路线 26",
+      "description": "协调箱子、压板、开关、传送门和巡逻。每个决定都很重要。 选好方向按B，跳过一格宽的缺口。"
     },
     "27": {
-      "name": "On patrol",
-      "description": "The patrol takes one step per turn."
+      "name": "路线 27",
+      "description": "协调箱子、压板、开关、传送门和巡逻。每个决定都很重要。"
     },
     "28": {
-      "name": "Between the whiskers",
-      "description": "Time your route with the gate and the cat."
+      "name": "路线 28",
+      "description": "协调箱子、压板、开关、传送门和巡逻。每个决定都很重要。 选好方向按B，跳过一格宽的缺口。"
     },
     "29": {
-      "name": "The great cheese heist",
-      "description": "A patient mouse makes the cleverest thief."
+      "name": "路线 29",
+      "description": "协调箱子、压板、开关、传送门和巡逻。每个决定都很重要。 选好方向按B，跳过一格宽的缺口。"
     },
     "30": {
-      "name": "The ultimate cheese",
-      "description": "Bring every lesson home for one last cheese."
+      "name": "路线 30",
+      "description": "协调箱子、压板、开关、传送门和巡逻。每个决定都很重要。"
     }
   },
   "worlds": {

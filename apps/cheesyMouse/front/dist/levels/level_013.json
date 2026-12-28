@@ -6,16 +6,20 @@
   "world": 3,
   "theme": "sewer",
   "difficulty": 3,
-  "width": 9,
-  "height": 7,
+  "width": 11,
+  "height": 11,
   "terrain": [
-    "#########",
-    "#..>....#",
-    "#.#####v#",
-    "#.<...#.#",
-    "#.###.#.#",
-    "#.......#",
-    "#########"
+    "###########",
+    "#...f.....#",
+    "#####.#.#.#",
+    "#.~.#.#.#.#",
+    "#.#.#.#.#.#",
+    "#.#.....#.#",
+    "#.#####.#.#",
+    "#.#...#.#.#",
+    "#.#.#.###.#",
+    "#...#.....#",
+    "###########"
   ],
   "start": {
     "x": 1,
@@ -23,35 +27,91 @@
   },
   "exit": {
     "x": 7,
-    "y": 5
+    "y": 7
   },
   "entities": [
     {
-      "id": "cheese_6_1",
-      "type": "cheese",
-      "x": 6,
-      "y": 1
+      "id": "gate_0",
+      "type": "gate",
+      "x": 7,
+      "y": 7
     },
     {
-      "id": "cheese_1_3",
-      "type": "cheese",
+      "id": "switch_1",
+      "type": "switch",
       "x": 1,
-      "y": 3
+      "y": 4,
+      "targets": [
+        "gate_0"
+      ]
     },
     {
-      "id": "cheese_5_5",
+      "id": "door_2",
+      "type": "door",
+      "x": 7,
+      "y": 6,
+      "color": "red"
+    },
+    {
+      "id": "key_3",
+      "type": "key",
+      "x": 9,
+      "y": 6,
+      "color": "red"
+    },
+    {
+      "id": "door_4",
+      "type": "door",
+      "x": 9,
+      "y": 2,
+      "color": "blue"
+    },
+    {
+      "id": "key_5",
+      "type": "key",
+      "x": 7,
+      "y": 1,
+      "color": "blue"
+    },
+    {
+      "id": "trap_6",
+      "type": "trap",
+      "x": 5,
+      "y": 7
+    },
+    {
+      "id": "cheese_7",
+      "type": "cheese",
+      "x": 9,
+      "y": 7
+    },
+    {
+      "id": "cheese_8",
       "type": "cheese",
       "x": 5,
-      "y": 5
+      "y": 2
+    },
+    {
+      "id": "cheese_9",
+      "type": "cheese",
+      "x": 1,
+      "y": 8
+    },
+    {
+      "id": "cheese_10",
+      "type": "cheese",
+      "x": 3,
+      "y": 8
     }
   ],
   "objective": "collect_all_and_exit",
   "rules": {
-    "allowUndo": true
+    "allowUndo": false,
+    "allowJump": true
   },
   "scoring": {
-    "optimalMoves": 18,
-    "twoStarMoves": 27
+    "optimalMoves": 62,
+    "twoStarMoves": 90
   },
   "nextLevel": 14
 }

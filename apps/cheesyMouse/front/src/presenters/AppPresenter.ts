@@ -43,7 +43,6 @@ export interface AppSnapshot {
   level: Level | null;
   game: GameState | null;
   visual: GameState | null;
-  history: GameState[];
   busy: boolean;
   loading: boolean;
   error: string | null;
@@ -59,10 +58,15 @@ export class AppPresenter {
   private audio = new GameAudio();
   private generation = 0;
   private loadGeneration = 0;
-  private movement = new SequentialMovement((direction) =>
-    this.step(direction),
+  private movement = new SequentialMovement(
+    (direction) => this.step(direction),
+    () => !this.state.progress.settings.singleStep,
   );
   private pendingDrawer: Drawer = null;
+  private aim: Direction = "down";
+  private pendingJump: Direction | null = null;
+  private jumpHeld = false;
+  private jumpUsed = false;
   private hiddenPaused = false;
   private state: AppSnapshot;
 
@@ -77,7 +81,6 @@ export class AppPresenter {
       level: null,
       game: null,
       visual: null,
-      history: [],
       busy: false,
       loading: true,
       error: null,
@@ -189,12 +192,12 @@ export class AppPresenter {
     this.stopHold();
     this.pendingDrawer = null;
     const game = initialState(level);
+    this.aim = game.facing;
     this.update({
       screen: "game",
       level,
       game,
       visual: game,
-      history: [],
       drawer: null,
       busy: false,
       loading: false,
@@ -214,7 +217,8 @@ export class AppPresenter {
     this.audio.play("mouse-curious");
   }
 
-  async step(direction: Direction): Promise<boolean> {
+  async step(direction: Direction, jumping = false): Promise<boolean> {
+    this.aim = direction;
     const { level, game, busy, drawer, screen, progress } = this.state;
     if (
       !level ||
@@ -227,13 +231,12 @@ export class AppPresenter {
     )
       return false;
     this.gesture();
-    const turn = move(level, game, direction);
+    const turn = move(level, game, jumping ? `jump:${direction}` : direction);
     if (!turn.moved) return false;
     const generation = ++this.generation;
     this.update({
       game: turn.state,
       busy: true,
-      history: [...this.state.history, game],
     });
     if (!this.state.editorTest) {
       const next = structuredClone(progress);
@@ -287,23 +290,38 @@ export class AppPresenter {
       this.pendingDrawer = null;
       this.showDrawer(drawer);
     }
+    if (this.pendingJump && !this.state.drawer) {
+      const direction = this.pendingJump;
+      this.pendingJump = null;
+      await this.step(direction, true);
+    }
     return true;
   }
 
-  undo() {
+  setJumpHeld(held: boolean) {
+    if (held) {
+      this.movement.clear();
+      this.jumpHeld = true;
+      this.jumpUsed = false;
+    } else if (this.jumpHeld) {
+      this.jumpHeld = false;
+      if (!this.jumpUsed) this.jump();
+    }
+  }
+
+  cancelJump() {
+    this.jumpHeld = false;
+  }
+
+  jump() {
     if (
-      !this.state.level?.rules.allowUndo ||
-      !this.state.history.length ||
-      this.state.busy
+      !this.state.level?.rules.allowJump ||
+      this.state.drawer ||
+      this.state.game?.status !== "playing"
     )
       return;
-    this.click();
-    this.generation++;
-    this.stopHold();
-    const history = [...this.state.history];
-    const game = history.pop()!;
-    this.update({ game, visual: game, history, drawer: null, effects: [] });
-    this.audio.pause(false);
+    if (this.state.busy) this.pendingJump = this.aim;
+    else void this.step(this.aim, true);
   }
 
   boardReady() {
@@ -361,7 +379,6 @@ export class AppPresenter {
       drawer: null,
       game: null,
       visual: null,
-      history: [],
     });
   }
 
@@ -376,12 +393,20 @@ export class AppPresenter {
       this.state.game?.status !== "playing"
     )
       return;
+    this.aim = direction;
+    if (this.jumpHeld && this.state.level?.rules.allowJump) {
+      this.jumpUsed = true;
+      this.jump();
+      return;
+    }
     this.gesture();
     this.movement.set(source, direction);
   }
 
   stopHold = () => {
     this.movement.clear();
+    this.pendingJump = null;
+    this.cancelJump();
   };
 
   bindInputs() {
@@ -408,19 +433,22 @@ export class AppPresenter {
         else this.showDrawer("pause");
       }
       if (
-        (event.key === "z" || event.key === "Backspace") &&
+        (event.code === "Space" || event.key.toLowerCase() === "b") &&
         !this.state.drawer
       ) {
         event.preventDefault();
-        this.undo();
+        if (!event.repeat) this.setJumpHeld(true);
       }
       if (!directions[event.key] || this.state.drawer) return;
       event.preventDefault();
       if (!event.repeat)
         this.setDirection(`keyboard:${event.code}`, directions[event.key]);
     };
-    const keyup = (event: KeyboardEvent) =>
+    const keyup = (event: KeyboardEvent) => {
+      if (event.code === "Space" || event.key.toLowerCase() === "b")
+        this.setJumpHeld(false);
       this.setDirection(`keyboard:${event.code}`, null);
+    };
     const blur = () => {
       this.stopHold();
       this.audio.pause(true);

@@ -6,52 +6,120 @@
   "world": 4,
   "theme": "freezer",
   "difficulty": 3,
-  "width": 7,
-  "height": 7,
+  "width": 13,
+  "height": 13,
   "terrain": [
-    "#######",
-    "#.iii.#",
-    "#.###.#",
-    "#.iii.#",
-    "#.###.#",
-    "#.....#",
-    "#######"
+    "#############",
+    "#.....#.....#",
+    "###.#.#f#.#.#",
+    "#.#.#.i...#.#",
+    "#.#.#.#####.#",
+    "#.#.#...#...#",
+    "#.#i#####.#.#",
+    "#...#...#.#.#",
+    "#.###.#.#.#.#",
+    "#.....#...#.#",
+    "###########.#",
+    "#.....~.....#",
+    "#############"
   ],
   "start": {
     "x": 1,
     "y": 1
   },
   "exit": {
-    "x": 5,
-    "y": 5
+    "x": 1,
+    "y": 11
   },
   "entities": [
     {
-      "id": "cheese_5_1",
+      "id": "gate_0",
+      "type": "gate",
+      "x": 1,
+      "y": 11
+    },
+    {
+      "id": "switch_1",
+      "type": "switch",
+      "x": 1,
+      "y": 4,
+      "targets": [
+        "gate_0"
+      ]
+    },
+    {
+      "id": "door_2",
+      "type": "door",
+      "x": 9,
+      "y": 2,
+      "color": "red"
+    },
+    {
+      "id": "key_3",
+      "type": "key",
+      "x": 8,
+      "y": 11,
+      "color": "red"
+    },
+    {
+      "id": "door_4",
+      "type": "door",
+      "x": 10,
+      "y": 1,
+      "color": "blue"
+    },
+    {
+      "id": "key_5",
+      "type": "key",
+      "x": 11,
+      "y": 7,
+      "color": "blue"
+    },
+    {
+      "id": "trap_6",
+      "type": "trap",
+      "x": 2,
+      "y": 1
+    },
+    {
+      "id": "cheese_7",
+      "type": "cheese",
+      "x": 9,
+      "y": 1
+    },
+    {
+      "id": "cheese_8",
+      "type": "cheese",
+      "x": 7,
+      "y": 3
+    },
+    {
+      "id": "cheese_9",
       "type": "cheese",
       "x": 5,
       "y": 1
     },
     {
-      "id": "cheese_1_3",
+      "id": "cheese_10",
       "type": "cheese",
-      "x": 1,
-      "y": 3
+      "x": 7,
+      "y": 11
     },
     {
-      "id": "cheese_3_1",
+      "id": "cheese_11",
       "type": "cheese",
-      "x": 3,
-      "y": 1
+      "x": 1,
+      "y": 5
     }
   ],
   "objective": "collect_all_and_exit",
   "rules": {
-    "allowUndo": true
+    "allowUndo": false,
+    "allowJump": true
   },
   "scoring": {
-    "optimalMoves": 12,
-    "twoStarMoves": 18
+    "optimalMoves": 72,
+    "twoStarMoves": 105
   },
   "nextLevel": 17
 }

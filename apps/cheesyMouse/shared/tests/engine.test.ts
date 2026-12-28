@@ -81,6 +81,107 @@ test("blocked actions do not advance moves, cats or any automatic mechanism", ()
   assert.deepEqual(turn.frames, []);
 });
 
+test("jump crosses exactly one gap, skips its contents and preserves input", () => {
+  const level = fixture([
+    { id: "skipped", type: "cheese", x: 2, y: 1 },
+    { id: "trap", type: "trap", x: 2, y: 1 },
+    {
+      id: "cat",
+      type: "cat",
+      x: 4,
+      y: 4,
+      route: [
+        { x: 4, y: 4 },
+        { x: 4, y: 5 },
+      ],
+    },
+  ]);
+  level.rules.allowJump = true;
+  level.terrain[1] = "#.~...#";
+  const previous = initialState(level);
+  const copy = structuredClone(previous);
+  assert.equal(move(level, previous, "right").moved, false);
+  const turn = move(level, previous, "jump:right");
+  assert.deepEqual(turn.state.mouse, { x: 3, y: 1 });
+  assert.equal(turn.state.moves, 2);
+  assert.equal(turn.state.status, "playing");
+  assert.ok(turn.state.remaining.includes("skipped"));
+  assert.equal(turn.state.cats.cat, 1);
+  assert.deepEqual(previous, copy);
+});
+
+test("jump respects level permission, bounds, walls, gates, doors and boxes", () => {
+  const level = fixture();
+  const state = initialState(level);
+  assert.equal(move(level, state, "jump:right").state, state);
+  level.rules.allowJump = true;
+  assert.equal(move(level, state, "jump:left").state, state);
+  for (const x of [2, 3]) {
+    const wall = structuredClone(level);
+    wall.terrain[1] =
+      wall.terrain[1].slice(0, x) + "#" + wall.terrain[1].slice(x + 1);
+    assert.equal(move(wall, state, "jump:right").state, state);
+    for (const type of ["box", "gate", "door"] as const) {
+      const obstacle = fixture([
+        { id: "obstacle", type, x, y: 1, color: "red" },
+      ]);
+      obstacle.rules.allowJump = true;
+      const before = initialState(obstacle);
+      assert.equal(move(obstacle, before, "jump:right").state, before);
+    }
+  }
+});
+
+test("landing resolves hazards, collection, fragile departure and forced movement", () => {
+  const level = fixture([{ id: "landing", type: "cheese", x: 3, y: 1 }]);
+  level.rules.allowJump = true;
+  level.terrain[1] = "#f~i..#";
+  const turn = move(level, initialState(level), "jump:right");
+  assert.deepEqual(turn.state.mouse, { x: 4, y: 1 });
+  assert.equal(turn.state.moves, 3);
+  assert.deepEqual(turn.state.broken, [8]);
+  assert.ok(!turn.state.remaining.includes("landing"));
+  level.entities.push({ id: "trap", type: "trap", x: 3, y: 1 });
+  assert.equal(
+    move(level, initialState(level), "jump:right").state.reason,
+    "trap",
+  );
+  level.entities.pop();
+  level.terrain[1] = "#f~~..#";
+  assert.equal(move(level, initialState(level), "jump:right").moved, false);
+});
+
+test("solver and imported jump rules use the same exact action transitions", () => {
+  const level = fixture();
+  level.terrain = [
+    "#######",
+    "#.~...#",
+    "#####.#",
+    "#####.#",
+    "#####.#",
+    "#####.#",
+    "#######",
+  ];
+  level.rules.allowJump = true;
+  const validation = validateLevel(level);
+  assert.equal(validation.ok, true, JSON.stringify(validation.issues));
+  const result = solve(level);
+  assert.equal(result.status, "solved");
+  assert.ok(result.solution.includes("jump:right"));
+  let state = initialState(level);
+  for (const action of result.solution)
+    state = move(level, state, action).state;
+  assert.equal(state.status, "won");
+  assert.equal(state.moves, result.steps);
+  assert.equal(
+    validateLevel({ ...level, rules: { allowUndo: false, allowJump: "yes" } })
+      .ok,
+    false,
+  );
+  level.rules.allowJump = false;
+  assert.equal(solve(level).status, "impossible");
+});
+
 test("all cheese is required, exit is present but locked until the last pickup", () => {
   const level = fixture();
   level.exit = { x: 2, y: 1 };
@@ -389,6 +490,7 @@ test("all 30 standalone levels have proven optima, deterministic replay and roun
     30,
   );
   const fingerprints = new Set<string>();
+  let previousOptimum = 0;
   for (const entry of catalog) {
     const validation = parseLevel(
       await readFile(new URL(entry.file, directory), "utf8"),
@@ -404,6 +506,8 @@ test("all 30 standalone levels have proven optima, deterministic replay and roun
     const result = solve(level);
     assert.equal(result.status, "solved", `Level ${level.id}`);
     assert.equal(result.steps, level.scoring.optimalMoves);
+    assert.ok(result.steps! > previousOptimum);
+    previousOptimum = result.steps!;
     assert.deepEqual(result.solution, solutions[entry.id].solution);
     let state = initialState(level);
     const cues = new Set<string>();
@@ -420,10 +524,14 @@ test("all 30 standalone levels have proven optima, deterministic replay and roun
       state = turn.state;
     }
     assert.equal(state.status, "won");
-    if (level.id === 8) assert.ok(cues.has("box"));
-    if (level.id === 25)
-      for (const cue of ["box", "plate", "switch", "portal"])
-        assert.ok(cues.has(cue), cue);
+    assert.equal(level.rules.allowUndo, false);
+    assert.ok(result.steps! >= 26 + (level.id - 1) * 2);
+    if (level.rules.allowJump)
+      assert.ok(result.solution.some((action) => action.startsWith("jump:")));
+    if (level.entities.some((entity) => entity.type === "box")) {
+      assert.ok(cues.has("box"));
+      assert.ok(cues.has("plate"));
+    }
     assert.equal(stars(level, state.moves), 3);
     fingerprints.add(
       JSON.stringify([

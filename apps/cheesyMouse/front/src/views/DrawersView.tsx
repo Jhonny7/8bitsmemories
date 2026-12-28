@@ -58,9 +58,6 @@ export function DrawersView({
               >
                 {t("pause.resume")}
               </Button>
-              <Button icon="replay" onClick={() => presenter.restart()}>
-                {t("game.restart")}
-              </Button>
               <Button
                 icon="tune"
                 onClick={() => presenter.showDrawer("settings")}
@@ -140,16 +137,6 @@ export function DrawersView({
             <h2 id="drawer-title">{t("defeat.title")}</h2>
             <p>{t(`defeat.${state.game?.reason ?? "trap"}`)}</p>
             <div className="drawer-actions">
-              <Button
-                variant="primary"
-                icon="undo"
-                disabled={
-                  !state.history.length || !state.level?.rules.allowUndo
-                }
-                onClick={() => presenter.undo()}
-              >
-                {t("game.undo")}
-              </Button>
               <Button icon="replay" onClick={() => presenter.restart()}>
                 {t("defeat.retry")}
               </Button>
@@ -274,6 +261,16 @@ export function DrawersView({
                   }
                 />
               </label>
+              <label className="toggle-label">
+                <span>{t("settings.singleStep")}</span>
+                <input
+                  type="checkbox"
+                  checked={settings.singleStep}
+                  onChange={(event) =>
+                    presenter.settings({ singleStep: event.target.checked })
+                  }
+                />
+              </label>
               <label>
                 {t("settings.controls")}
                 <select
@@ -291,6 +288,19 @@ export function DrawersView({
                   ))}
                 </select>
               </label>
+              {state.screen === "game" && (
+                <>
+                  <Button icon="replay" onClick={() => presenter.restart()}>
+                    {t("game.restart")}
+                  </Button>
+                  <Button
+                    icon="help_outline"
+                    onClick={() => presenter.showDrawer("help")}
+                  >
+                    {t("game.help")}
+                  </Button>
+                </>
+              )}
               <Button
                 variant="danger"
                 icon="delete_outline"
@@ -344,7 +354,7 @@ export function DrawersView({
                   "fragile",
                   "mechanisms",
                   "portal",
-                  "undo",
+                  "jump",
                 ] as const
               ).map((key, index) => (
                 <div key={key}>

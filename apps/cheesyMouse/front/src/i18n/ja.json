@@ -54,7 +54,6 @@
   "game": {
     "cheese": "チーズ",
     "pause": "一時停止",
-    "undo": "元に戻す",
     "restart": "やり直す",
     "levels": "ステージ",
     "help": "遊び方",
@@ -63,7 +62,7 @@
     "left": "左に移動",
     "right": "右に移動",
     "board": "Puzzle board: {{width}} columns and {{height}} rows",
-    "controls": "ジョイスティックか矢印キーを押し続けて移動し、離して停止。",
+    "controls": "左のジョイスティックで移動。ジャンプ可能なステージでは方向を決めて右のBを押します。",
     "goal": "Collect every cheese, then head for the glowing burrow.",
     "keys": "Keys",
     "optimal": "星3つ: {{count}}歩",
@@ -73,7 +72,10 @@
     "position": "Mouse at column {{x}}, row {{y}}",
     "status": "チーズ{{collected}}/{{total}}、{{moves}}歩",
     "joystick": "移動ジョイスティック",
-    "joystickHint": "ドラッグして押し続けると歩きます。離すと止まります。矢印キーも使えます。"
+    "joystickHint": "左のジョイスティックで移動。ジャンプ可能なステージでは方向を決めて右のBを押します。",
+    "jump": "1マス飛び越える（Bまたはスペース）",
+    "jumpButton": "B",
+    "jumpLabel": "ジャンプ"
   },
   "pause": {
     "title": "A little breather.",
@@ -95,7 +97,7 @@
     "title": "Every mouse gets another try.",
     "trap": "Watch those traps. There’s a safer way.",
     "cat": "The cat moves only when you do. Plan around its patrol.",
-    "fall": "That bridge needs a little more power.",
+    "fall": "着地には固い床か作動中の橋が必要です。",
     "loop": "Those arrows lead in circles. Try a different route.",
     "retry": "Try a new route"
   },
@@ -120,12 +122,13 @@
     "resetDescription": "This permanently removes your completed levels, stars and statistics from this device. Your preferences stay saved.",
     "resetConfirm": "進行状況を削除",
     "local": "Your adventure is stored on this device. No account needed.",
-    "joystick": "ジョイスティック"
+    "joystick": "ジョイスティック",
+    "singleStep": "1回の操作で1歩だけ進む"
   },
   "credits": {
     "title": "A tiny world, made with care.",
     "description": "An original OlamSys puzzle adventure. All characters, maps and game artwork are original. The included local audio suites provide six world soundtracks and seventeen effects.",
-    "tools": "Built with React, TypeScript and Capacitor. Uses the VT323 font by Peter Hull, under the SIL Open Font License, and Material Icons by Google, under Apache 2.0.",
+    "tools": "React、TypeScript、Capacitorで制作。CanonicalのUbuntuフォント（Ubuntu Font Licence）とGoogleのMaterial Icons（Apache 2.0）を使用。",
     "rules": "Inspired by the joy of classic grid puzzles. No original game assets, maps or music are reused.",
     "signature": "OLAMSYS · ORIGINAL ADVENTURES"
   },
@@ -138,7 +141,7 @@
     "fragile": "Cracked ground breaks when you leave. Ice keeps you sliding until you leave it or meet a wall.",
     "mechanisms": "Arrows force movement. Switches toggle linked mechanisms; plates need the mouse or a box on top.",
     "portal": "Matching portals carry you across the board. Cats take one patrol step per move.",
-    "undo": "Undo restores your whole turn, including automatic movement. Experiment as much as you like."
+    "jump": "ジョイスティックで方向を決め、Bかスペースで1マス飛び越えます。壁・箱・扉は越えられません。一部のステージで使えます。手を戻すことはできません。設定からやり直してください。"
   },
   "errors": {
     "load": "The adventure could not load. Please try again.",
@@ -252,124 +255,124 @@
   },
   "levels": {
     "1": {
-      "name": "First little cheese",
-      "description": "Collect the cheese and find your burrow."
+      "name": "ルート 01",
+      "description": "枝分かれした道で3つのチーズを集め、帰り道を考えよう。"
     },
     "2": {
-      "name": "Between the fences",
-      "description": "Follow the winding garden paths."
+      "name": "ルート 02",
+      "description": "枝分かれした道で3つのチーズを集め、帰り道を考えよう。"
     },
     "3": {
-      "name": "Hidden treasures",
-      "description": "Visit every little corner before heading home."
+      "name": "ルート 03",
+      "description": "枝分かれした道で3つのチーズを集め、帰り道を考えよう。"
     },
     "4": {
-      "name": "Mind the trap",
-      "description": "Leave the snapping traps alone."
+      "name": "ルート 04",
+      "description": "通路を開く前に鍵を探そう。"
     },
     "5": {
-      "name": "The forbidden garden",
-      "description": "Plan your route around the garden fences."
+      "name": "ルート 05",
+      "description": "通路を開く前に鍵を探そう。"
     },
     "6": {
-      "name": "The missing key",
-      "description": "Find the diamond key before its door."
+      "name": "ルート 06",
+      "description": "出口を作動させ、鍵とチーズを取る順番を考えよう。"
     },
     "7": {
-      "name": "Doors of many colors",
-      "description": "Match each key to a door with the same symbol."
+      "name": "ルート 07",
+      "description": "出口を作動させ、鍵とチーズを取る順番を考えよう。"
     },
     "8": {
-      "name": "A box in the way",
-      "description": "A gentle push can open a path."
+      "name": "ルート 08",
+      "description": "出口を作動させ、鍵とチーズを取る順番を考えよう。 方向を決めてBを押し、1マスの穴を越えよう。"
     },
     "9": {
-      "name": "Make a little room",
-      "description": "Give your boxes room to move."
+      "name": "ルート 09",
+      "description": "出口を作動させ、鍵とチーズを取る順番を考えよう。"
     },
     "10": {
-      "name": "The grand pantry",
-      "description": "A key, a box and a very careful route."
+      "name": "ルート 10",
+      "description": "出口を作動させ、鍵とチーズを取る順番を考えよう。 方向を決めてBを押し、1マスの穴を越えよう。"
     },
     "11": {
-      "name": "Fleeting footsteps",
-      "description": "Cross the cracked ground after collecting nearby cheese."
+      "name": "ルート 11",
+      "description": "ひび割れた床は離れると崩れます。渡る前に集める物を決めよう。 方向を決めてBを押し、1マスの穴を越えよう。"
     },
     "12": {
-      "name": "No turning back",
-      "description": "Some paths are only yours once."
+      "name": "ルート 12",
+      "description": "ひび割れた床は離れると崩れます。渡る前に集める物を決めよう。"
     },
     "13": {
-      "name": "The right direction",
-      "description": "Let the arrows carry you, but choose your entry wisely."
+      "name": "ルート 13",
+      "description": "ひび割れた床は離れると崩れます。渡る前に集める物を決めよう。 方向を決めてBを押し、1マスの穴を越えよう。"
     },
     "14": {
-      "name": "One wrong step",
-      "description": "Plan before a fragile crossing."
+      "name": "ルート 14",
+      "description": "ひび割れた床は離れると崩れます。渡る前に集める物を決めよう。 方向を決めてBを押し、1マスの穴を越えよう。"
     },
     "15": {
-      "name": "Underneath it all",
-      "description": "Think through your whole underground journey."
+      "name": "ルート 15",
+      "description": "ひび割れた床は離れると崩れます。渡る前に集める物を決めよう。"
     },
     "16": {
-      "name": "Skating for cheese",
-      "description": "Ice carries you until the next dry tile."
+      "name": "ルート 16",
+      "description": "氷、鍵、仕掛けを組み合わせて帰り道を確保しよう。 方向を決めてBを押し、1マスの穴を越えよう。"
     },
     "17": {
-      "name": "No brakes",
-      "description": "Find the right place to change direction."
+      "name": "ルート 17",
+      "description": "氷、鍵、仕掛けを組み合わせて帰り道を確保しよう。 方向を決めてBを押し、1マスの穴を越えよう。"
     },
     "18": {
-      "name": "A frozen block",
-      "description": "A box can change the shape of your route."
+      "name": "ルート 18",
+      "description": "氷、鍵、仕掛けを組み合わせて帰り道を確保しよう。"
     },
     "19": {
-      "name": "An icy surprise",
-      "description": "Look ahead before you step onto the ice."
+      "name": "ルート 19",
+      "description": "氷、鍵、仕掛けを組み合わせて帰り道を確保しよう。 方向を決めてBを押し、1マスの穴を越えよう。"
     },
     "20": {
-      "name": "The great freezer",
-      "description": "Warm ideas for a frozen maze."
+      "name": "ルート 20",
+      "description": "氷、鍵、仕掛けを組み合わせて帰り道を確保しよう。 方向を決めてBを押し、1マスの穴を越えよう。"
     },
     "21": {
-      "name": "A spark of an idea",
-      "description": "Step on the switch to power its linked gate."
+      "name": "ルート 21",
+      "description": "箱をプレートに押して出口を開けておこう。箱は引けません。"
     },
     "22": {
-      "name": "Under pressure",
-      "description": "Leave a box on the plate to keep the way open."
+      "name": "ルート 22",
+      "description": "箱をプレートに押して出口を開けておこう。箱は引けません。 方向を決めてBを押し、1マスの穴を越えよう。"
     },
     "23": {
-      "name": "A portal to cheese",
-      "description": "The two spirals are closer than they look."
+      "name": "ルート 23",
+      "description": "箱をプレートに押して出口を開けておこう。箱は引けません。 方向を決めてBを押し、1マスの穴を越えよう。"
     },
     "24": {
-      "name": "The curious machine",
-      "description": "One switch powers a bridge and quiets a trap."
+      "name": "ルート 24",
+      "description": "箱をプレートに押して出口を開けておこう。箱は引けません。"
     },
     "25": {
-      "name": "The impossible factory",
-      "description": "Link a box, a plate, a switch and a portal."
+      "name": "ルート 25",
+      "description": "箱をプレートに押して出口を開けておこう。箱は引けません。 方向を決めてBを押し、1マスの穴を越えよう。"
     },
     "26": {
-      "name": "The sleepy cat",
-      "description": "The cat waits while you think."
+      "name": "ルート 26",
+      "description": "箱、プレート、スイッチ、ポータル、見回りを考慮しよう。すべての判断が重要です。 方向を決めてBを押し、1マスの穴を越えよう。"
     },
     "27": {
-      "name": "On patrol",
-      "description": "The patrol takes one step per turn."
+      "name": "ルート 27",
+      "description": "箱、プレート、スイッチ、ポータル、見回りを考慮しよう。すべての判断が重要です。"
     },
     "28": {
-      "name": "Between the whiskers",
-      "description": "Time your route with the gate and the cat."
+      "name": "ルート 28",
+      "description": "箱、プレート、スイッチ、ポータル、見回りを考慮しよう。すべての判断が重要です。 方向を決めてBを押し、1マスの穴を越えよう。"
     },
     "29": {
-      "name": "The great cheese heist",
-      "description": "A patient mouse makes the cleverest thief."
+      "name": "ルート 29",
+      "description": "箱、プレート、スイッチ、ポータル、見回りを考慮しよう。すべての判断が重要です。 方向を決めてBを押し、1マスの穴を越えよう。"
     },
     "30": {
-      "name": "The ultimate cheese",
-      "description": "Bring every lesson home for one last cheese."
+      "name": "ルート 30",
+      "description": "箱、プレート、スイッチ、ポータル、見回りを考慮しよう。すべての判断が重要です。"
     }
   },
   "worlds": {

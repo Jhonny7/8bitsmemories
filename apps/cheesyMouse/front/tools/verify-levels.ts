@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { validateLevel } from "../../shared/validation";
 import { solve } from "../../shared/solver";
 import { initialState, move } from "../../shared/engine";
-import type { CatalogEntry, Direction } from "../../shared/types";
+import type { CatalogEntry, Action } from "../../shared/types";
 
 const directory = resolve("public/levels");
 const catalog: CatalogEntry[] = JSON.parse(
@@ -11,7 +11,7 @@ const catalog: CatalogEntry[] = JSON.parse(
 );
 const solutions: Record<
   number,
-  { solution: Direction[]; optimalMoves: number; explored: number }
+  { solution: Action[]; optimalMoves: number; explored: number }
 > = {};
 const ids = new Set<number>();
 const certify = process.argv.includes("--certify");

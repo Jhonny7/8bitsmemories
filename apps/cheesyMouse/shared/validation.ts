@@ -120,7 +120,9 @@ export function validateLevel(input: unknown): Validation {
   if (
     !object(input.rules) ||
     typeof input.rules.allowUndo !== "boolean" ||
-    !only(input.rules, ["allowUndo"])
+    (input.rules.allowJump !== undefined &&
+      typeof input.rules.allowJump !== "boolean") ||
+    !only(input.rules, ["allowUndo", "allowJump"])
   )
     add("structure", "rules");
   if (
@@ -318,6 +320,21 @@ export function validateLevel(input: unknown): Validation {
         !reachable.has(`${next.x},${next.y}`)
       )
         pending.push(next);
+      const landing = { x: point.x + delta.x * 2, y: point.y + delta.y * 2 };
+      if (
+        level.rules.allowJump &&
+        next.x >= 0 &&
+        next.y >= 0 &&
+        next.x < width &&
+        next.y < height &&
+        ground(next) &&
+        landing.x >= 0 &&
+        landing.y >= 0 &&
+        landing.x < width &&
+        landing.y < height &&
+        ground(landing)
+      )
+        pending.push(landing);
     }
     const portal = level.entities.find(
       (entity) =>

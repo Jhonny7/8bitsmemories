@@ -99,3 +99,21 @@ test("joystick holds one pointer and resets on release or cancellation", () => {
     offset: { x: 0, y: 0 },
   });
 });
+
+test("single-step preference completes one attempt without repeating held input", async () => {
+  const directions: string[] = [];
+  const movement = new SequentialMovement(
+    async (direction) => {
+      directions.push(direction);
+      return true;
+    },
+    () => false,
+  );
+  movement.set("joystick", "right");
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  assert.deepEqual(directions, ["right"]);
+  movement.set("joystick", null);
+  movement.set("joystick", "right");
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  assert.deepEqual(directions, ["right", "right"]);
+});

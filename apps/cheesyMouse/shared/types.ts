@@ -1,4 +1,5 @@
 export type Direction = "up" | "down" | "left" | "right";
+export type Action = Direction | `jump:${Direction}`;
 export const DIRECTIONS: Direction[] = ["up", "down", "left", "right"];
 export const DELTAS: Record<Direction, { x: number; y: number }> = {
   up: { x: 0, y: -1 },
@@ -45,7 +46,7 @@ export interface Level {
   exit: Point;
   entities: Entity[];
   objective: "collect_all_and_exit";
-  rules: { allowUndo: boolean };
+  rules: { allowUndo: boolean; allowJump?: boolean };
   scoring: { optimalMoves: number | null; twoStarMoves: number | null };
   nextLevel: number | null;
 }

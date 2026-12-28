@@ -233,6 +233,9 @@
       "properties": {
         "allowUndo": {
           "type": "boolean"
+        },
+        "allowJump": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false

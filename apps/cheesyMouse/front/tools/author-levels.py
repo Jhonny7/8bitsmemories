@@ -118,7 +118,7 @@ def author():
             'theme': THEMES[world - 1], 'difficulty': min(5, 1 + index // 6),
             'width': width, 'height': len(rows), 'terrain': terrain,
             'start': start, 'exit': exit_point, 'entities': entities,
-            'objective': 'collect_all_and_exit', 'rules': {'allowUndo': True},
+            'objective': 'collect_all_and_exit', 'rules': {'allowUndo': False},
             'scoring': {'optimalMoves': None, 'twoStarMoves': None},
             'nextLevel': number + 1 if number < 30 else None
         }

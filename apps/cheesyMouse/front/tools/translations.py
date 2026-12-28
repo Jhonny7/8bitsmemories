@@ -82,3 +82,5 @@ for language, overrides in {'en': {}, 'es': ES, **EXTRA}.items():
 
 import runpy
 runpy.run_path(str(Path(__file__).with_name('update-feedback-locales.py')), run_name='__main__')
+
+runpy.run_path(str(Path(__file__).with_name("update-campaign-locales.py")))

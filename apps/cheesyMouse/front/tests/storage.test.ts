@@ -35,17 +35,19 @@ test("preferences detect supported languages and fall back to English", () => {
 });
 
 test("winning unlocks the next level and never reduces an existing record", () => {
-  const first = completeLevel(defaultProgress(), level, 9);
+  const optimum = level.scoring.optimalMoves!;
+  const slow = level.scoring.twoStarMoves! + 1;
+  const first = completeLevel(defaultProgress(), level, slow);
   assert.deepEqual(first.unlocked, [1, 2]);
   assert.equal(first.results[1].stars, 1);
-  const perfect = completeLevel(first, level, 4);
+  const perfect = completeLevel(first, level, optimum);
   assert.equal(perfect.results[1].stars, 3);
-  assert.equal(perfect.results[1].bestSteps, 4);
-  const slower = completeLevel(perfect, level, 20);
+  assert.equal(perfect.results[1].bestSteps, optimum);
+  const slower = completeLevel(perfect, level, slow + 10);
   assert.deepEqual(slower.results[1], perfect.results[1]);
   assert.equal(totalStars(slower), 3);
   assert.equal(slower.statistics.wins, 3);
-  assert.equal(first.results[1].bestSteps, 9);
+  assert.equal(first.results[1].bestSteps, slow);
 });
 
 test("preferences, font size, progress and statistics survive a reload", () => {
@@ -134,4 +136,20 @@ test("v1 records migrate without mixing action counts with step records", () => 
     previousBestMoves: 2,
   });
   assert.deepEqual(decodeProgress(JSON.stringify(replayed)), replayed);
+});
+
+test("campaign revision preserves unlocks and stars while archiving obsolete step records", () => {
+  const old = { ...defaultProgress(), campaign: 1 };
+  old.unlocked = [1, 2, 3];
+  old.lastLevel = 3;
+  old.results[1] = { stars: 3, bestSteps: 4 };
+  const migrated = decodeProgress(JSON.stringify(old))!;
+  assert.equal(migrated.campaign, 2);
+  assert.deepEqual(migrated.unlocked, [1, 2, 3]);
+  assert.deepEqual(migrated.results[1], {
+    stars: 3,
+    bestSteps: null,
+    previousCampaignSteps: 4,
+  });
+  assert.deepEqual(decodeProgress(JSON.stringify(migrated)), migrated);
 });

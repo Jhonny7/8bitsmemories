@@ -6,52 +6,55 @@
   "world": 1,
   "theme": "garden",
   "difficulty": 1,
-  "width": 7,
-  "height": 7,
+  "width": 9,
+  "height": 9,
   "terrain": [
-    "#######",
-    "#.....#",
-    "#.###.#",
-    "#...#.#",
-    "###.#.#",
-    "#.....#",
-    "#######"
+    "#########",
+    "#...#...#",
+    "###.#.###",
+    "#.#.#...#",
+    "#.#.###.#",
+    "#.......#",
+    "#.###.#.#",
+    "#.....#.#",
+    "#########"
   ],
   "start": {
     "x": 1,
     "y": 1
   },
   "exit": {
-    "x": 4,
-    "y": 5
+    "x": 7,
+    "y": 1
   },
   "entities": [
     {
-      "id": "cheese_3_1",
+      "id": "cheese_0",
       "type": "cheese",
-      "x": 3,
-      "y": 1
-    },
-    {
-      "id": "cheese_5_3",
-      "type": "cheese",
-      "x": 5,
+      "x": 1,
       "y": 3
     },
     {
-      "id": "cheese_1_5",
+      "id": "cheese_1",
       "type": "cheese",
-      "x": 1,
-      "y": 5
+      "x": 7,
+      "y": 7
+    },
+    {
+      "id": "cheese_2",
+      "type": "cheese",
+      "x": 6,
+      "y": 3
     }
   ],
   "objective": "collect_all_and_exit",
   "rules": {
-    "allowUndo": true
+    "allowUndo": false,
+    "allowJump": false
   },
   "scoring": {
-    "optimalMoves": 15,
-    "twoStarMoves": 22
+    "optimalMoves": 30,
+    "twoStarMoves": 44
   },
   "nextLevel": 3
 }

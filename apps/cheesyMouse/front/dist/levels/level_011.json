@@ -6,46 +6,106 @@
   "world": 3,
   "theme": "sewer",
   "difficulty": 2,
-  "width": 7,
-  "height": 7,
+  "width": 11,
+  "height": 11,
   "terrain": [
-    "#######",
-    "#.....#",
-    "###f###",
-    "#.....#",
-    "#.###.#",
-    "#.....#",
-    "#######"
+    "###########",
+    "#.#...#...#",
+    "#.#.#.#.#~#",
+    "#.....#.#.#",
+    "#####.#.#.#",
+    "#...#.#.#.#",
+    "#.#.#.###.#",
+    "#.#.#.....#",
+    "#.#####.#.#",
+    "#...f.....#",
+    "###########"
   ],
   "start": {
     "x": 1,
     "y": 1
   },
   "exit": {
-    "x": 5,
+    "x": 7,
     "y": 5
   },
   "entities": [
     {
-      "id": "cheese_3_1",
-      "type": "cheese",
+      "id": "gate_0",
+      "type": "gate",
+      "x": 7,
+      "y": 5
+    },
+    {
+      "id": "switch_1",
+      "type": "switch",
+      "x": 5,
+      "y": 5,
+      "targets": [
+        "gate_0"
+      ]
+    },
+    {
+      "id": "door_2",
+      "type": "door",
+      "x": 7,
+      "y": 4,
+      "color": "red"
+    },
+    {
+      "id": "key_3",
+      "type": "key",
       "x": 3,
+      "y": 9,
+      "color": "red"
+    },
+    {
+      "id": "door_4",
+      "type": "door",
+      "x": 6,
+      "y": 9,
+      "color": "blue"
+    },
+    {
+      "id": "key_5",
+      "type": "key",
+      "x": 9,
+      "y": 7,
+      "color": "blue"
+    },
+    {
+      "id": "cheese_6",
+      "type": "cheese",
+      "x": 1,
+      "y": 2
+    },
+    {
+      "id": "cheese_7",
+      "type": "cheese",
+      "x": 5,
       "y": 1
     },
     {
-      "id": "cheese_1_3",
+      "id": "cheese_8",
       "type": "cheese",
       "x": 1,
-      "y": 3
+      "y": 6
+    },
+    {
+      "id": "cheese_9",
+      "type": "cheese",
+      "x": 1,
+      "y": 5
     }
   ],
   "objective": "collect_all_and_exit",
   "rules": {
-    "allowUndo": true
+    "allowUndo": false,
+    "allowJump": true
   },
   "scoring": {
-    "optimalMoves": 12,
-    "twoStarMoves": 18
+    "optimalMoves": 58,
+    "twoStarMoves": 85
   },
   "nextLevel": 12
 }

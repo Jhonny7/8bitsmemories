@@ -5,7 +5,10 @@ export class SequentialMovement {
   private revision = 0;
   private running: number | null = null;
 
-  constructor(private attempt: (direction: Direction) => Promise<boolean>) {}
+  constructor(
+    private attempt: (direction: Direction) => Promise<boolean>,
+    private repeat: () => boolean = () => true,
+  ) {}
 
   set(source: string, direction: Direction | null) {
     if (direction === null) {
@@ -29,6 +32,10 @@ export class SequentialMovement {
       while (revision === this.revision && this.sources.size) {
         const direction = [...this.sources.values()].at(-1)!;
         const moved = await this.attempt(direction);
+        if (!this.repeat()) {
+          this.sources.clear();
+          break;
+        }
         if (!moved && revision === this.revision && this.sources.size) {
           await new Promise((resolve) => setTimeout(resolve, 80));
         }

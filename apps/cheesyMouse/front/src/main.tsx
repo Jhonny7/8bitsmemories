@@ -40,8 +40,8 @@ const theme = createTheme({
     primary: { main: "#f3cb79" },
     background: { paper: "#252137" },
   },
-  typography: { fontFamily: "system-ui, sans-serif" },
-  shape: { borderRadius: 20 },
+  typography: { fontFamily: '"Ubuntu", sans-serif' },
+  shape: { borderRadius: 2 },
 });
 const presenter = new AppPresenter();
 const editor = new EditorPresenter((level) =>

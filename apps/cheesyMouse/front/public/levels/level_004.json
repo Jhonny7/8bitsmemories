@@ -6,70 +6,69 @@
   "world": 1,
   "theme": "garden",
   "difficulty": 1,
-  "width": 7,
-  "height": 7,
+  "width": 9,
+  "height": 9,
   "terrain": [
-    "#######",
-    "#.....#",
-    "#.#.#.#",
-    "#.....#",
-    "#.#.#.#",
-    "#.....#",
-    "#######"
+    "#########",
+    "#.......#",
+    "###.#.#.#",
+    "#.#.#.#.#",
+    "#.#.###.#",
+    "#.#.....#",
+    "#.#####.#",
+    "#.......#",
+    "#########"
   ],
   "start": {
     "x": 1,
     "y": 1
   },
   "exit": {
-    "x": 4,
-    "y": 5
+    "x": 5,
+    "y": 3
   },
   "entities": [
     {
-      "id": "cheese_3_1",
-      "type": "cheese",
-      "x": 3,
-      "y": 1
+      "id": "door_0",
+      "type": "door",
+      "x": 4,
+      "y": 5,
+      "color": "red"
     },
     {
-      "id": "trap_3_2",
-      "type": "trap",
-      "x": 3,
+      "id": "key_1",
+      "type": "key",
+      "x": 2,
+      "y": 1,
+      "color": "red"
+    },
+    {
+      "id": "cheese_2",
+      "type": "cheese",
+      "x": 7,
       "y": 2
     },
     {
-      "id": "cheese_2_3",
+      "id": "cheese_3",
       "type": "cheese",
-      "x": 2,
-      "y": 3
-    },
-    {
-      "id": "trap_4_3",
-      "type": "trap",
-      "x": 4,
-      "y": 3
-    },
-    {
-      "id": "trap_1_4",
-      "type": "trap",
       "x": 1,
       "y": 4
     },
     {
-      "id": "cheese_5_4",
+      "id": "cheese_4",
       "type": "cheese",
-      "x": 5,
-      "y": 4
+      "x": 6,
+      "y": 7
     }
   ],
   "objective": "collect_all_and_exit",
   "rules": {
-    "allowUndo": true
+    "allowUndo": false,
+    "allowJump": false
   },
   "scoring": {
-    "optimalMoves": 15,
-    "twoStarMoves": 22
+    "optimalMoves": 40,
+    "twoStarMoves": 58
   },
   "nextLevel": 5
 }

@@ -54,7 +54,6 @@
   "game": {
     "cheese": "चीज़",
     "pause": "रोकें",
-    "undo": "वापस लें",
     "restart": "फिर शुरू करें",
     "levels": "स्तर",
     "help": "कैसे खेलें",
@@ -63,7 +62,7 @@
     "left": "बाएँ चलें",
     "right": "दाएँ चलें",
     "board": "Puzzle board: {{width}} columns and {{height}} rows",
-    "controls": "चलने के लिए जॉयस्टिक या तीर दबाए रखें; रोकने के लिए छोड़ें।",
+    "controls": "बाएँ जॉयस्टिक से चलें। कूद वाले स्तरों में दिशा चुनकर दाएँ B दबाएँ।",
     "goal": "Collect every cheese, then head for the glowing burrow.",
     "keys": "Keys",
     "optimal": "तीन सितारे: {{count}} कदम",
@@ -73,7 +72,10 @@
     "position": "Mouse at column {{x}}, row {{y}}",
     "status": "{{total}} में से {{collected}} चीज़, {{moves}} कदम",
     "joystick": "चलने का जॉयस्टिक",
-    "joystickHint": "चलने के लिए खींचकर दबाए रखें। रोकने के लिए छोड़ें। तीर कुंजियाँ भी दबाए रख सकते हैं।"
+    "joystickHint": "बाएँ जॉयस्टिक से चलें। कूद वाले स्तरों में दिशा चुनकर दाएँ B दबाएँ।",
+    "jump": "एक खाना पार कूदें (B या स्पेस)",
+    "jumpButton": "B",
+    "jumpLabel": "कूदें"
   },
   "pause": {
     "title": "A little breather.",
@@ -95,7 +97,7 @@
     "title": "Every mouse gets another try.",
     "trap": "Watch those traps. There’s a safer way.",
     "cat": "The cat moves only when you do. Plan around its patrol.",
-    "fall": "That bridge needs a little more power.",
+    "fall": "ठोस ज़मीन या सक्रिय पुल पर उतरें।",
     "loop": "Those arrows lead in circles. Try a different route.",
     "retry": "Try a new route"
   },
@@ -120,12 +122,13 @@
     "resetDescription": "This permanently removes your completed levels, stars and statistics from this device. Your preferences stay saved.",
     "resetConfirm": "मेरी प्रगति मिटाएँ",
     "local": "Your adventure is stored on this device. No account needed.",
-    "joystick": "जॉयस्टिक"
+    "joystick": "जॉयस्टिक",
+    "singleStep": "हर इशारे पर केवल एक कदम"
   },
   "credits": {
     "title": "A tiny world, made with care.",
     "description": "An original OlamSys puzzle adventure. All characters, maps and game artwork are original. The included local audio suites provide six world soundtracks and seventeen effects.",
-    "tools": "Built with React, TypeScript and Capacitor. Uses the VT323 font by Peter Hull, under the SIL Open Font License, and Material Icons by Google, under Apache 2.0.",
+    "tools": "React, TypeScript और Capacitor से निर्मित। Canonical का Ubuntu फ़ॉन्ट Ubuntu Font Licence के अंतर्गत। Google के Material Icons Apache 2.0 के अंतर्गत।",
     "rules": "Inspired by the joy of classic grid puzzles. No original game assets, maps or music are reused.",
     "signature": "OLAMSYS · ORIGINAL ADVENTURES"
   },
@@ -138,7 +141,7 @@
     "fragile": "Cracked ground breaks when you leave. Ice keeps you sliding until you leave it or meet a wall.",
     "mechanisms": "Arrows force movement. Switches toggle linked mechanisms; plates need the mouse or a box on top.",
     "portal": "Matching portals carry you across the board. Cats take one patrol step per move.",
-    "undo": "Undo restores your whole turn, including automatic movement. Experiment as much as you like."
+    "jump": "जॉयस्टिक से दिशा चुनें और B या स्पेस दबाकर एक खाना पार कूदें। दीवार, बक्से और दरवाज़े पार नहीं कर सकते। कुछ स्तरों में उपलब्ध। चाल वापस नहीं होगी: सेटिंग से फिर शुरू करें।"
   },
   "errors": {
     "load": "The adventure could not load. Please try again.",
@@ -252,124 +255,124 @@
   },
   "levels": {
     "1": {
-      "name": "First little cheese",
-      "description": "Collect the cheese and find your burrow."
+      "name": "मार्ग 01",
+      "description": "शाखाओं वाले रास्तों से तीन चीज़ लें और वापसी की योजना बनाएँ।"
     },
     "2": {
-      "name": "Between the fences",
-      "description": "Follow the winding garden paths."
+      "name": "मार्ग 02",
+      "description": "शाखाओं वाले रास्तों से तीन चीज़ लें और वापसी की योजना बनाएँ।"
     },
     "3": {
-      "name": "Hidden treasures",
-      "description": "Visit every little corner before heading home."
+      "name": "मार्ग 03",
+      "description": "शाखाओं वाले रास्तों से तीन चीज़ लें और वापसी की योजना बनाएँ।"
     },
     "4": {
-      "name": "Mind the trap",
-      "description": "Leave the snapping traps alone."
+      "name": "मार्ग 04",
+      "description": "रास्ते खोलने से पहले चाबियाँ खोजें।"
     },
     "5": {
-      "name": "The forbidden garden",
-      "description": "Plan your route around the garden fences."
+      "name": "मार्ग 05",
+      "description": "रास्ते खोलने से पहले चाबियाँ खोजें।"
     },
     "6": {
-      "name": "The missing key",
-      "description": "Find the diamond key before its door."
+      "name": "मार्ग 06",
+      "description": "निकास चालू करें और चाबियों व चीज़ का क्रम तय करें।"
     },
     "7": {
-      "name": "Doors of many colors",
-      "description": "Match each key to a door with the same symbol."
+      "name": "मार्ग 07",
+      "description": "निकास चालू करें और चाबियों व चीज़ का क्रम तय करें।"
     },
     "8": {
-      "name": "A box in the way",
-      "description": "A gentle push can open a path."
+      "name": "मार्ग 08",
+      "description": "निकास चालू करें और चाबियों व चीज़ का क्रम तय करें। दिशा चुनकर B दबाएँ और एक खाने का गड्ढा पार करें।"
     },
     "9": {
-      "name": "Make a little room",
-      "description": "Give your boxes room to move."
+      "name": "मार्ग 09",
+      "description": "निकास चालू करें और चाबियों व चीज़ का क्रम तय करें।"
     },
     "10": {
-      "name": "The grand pantry",
-      "description": "A key, a box and a very careful route."
+      "name": "मार्ग 10",
+      "description": "निकास चालू करें और चाबियों व चीज़ का क्रम तय करें। दिशा चुनकर B दबाएँ और एक खाने का गड्ढा पार करें।"
     },
     "11": {
-      "name": "Fleeting footsteps",
-      "description": "Cross the cracked ground after collecting nearby cheese."
+      "name": "मार्ग 11",
+      "description": "छोड़ने पर दरार वाला फ़र्श टूटता है। पार करने से पहले तय करें कि क्या लेना है। दिशा चुनकर B दबाएँ और एक खाने का गड्ढा पार करें।"
     },
     "12": {
-      "name": "No turning back",
-      "description": "Some paths are only yours once."
+      "name": "मार्ग 12",
+      "description": "छोड़ने पर दरार वाला फ़र्श टूटता है। पार करने से पहले तय करें कि क्या लेना है।"
     },
     "13": {
-      "name": "The right direction",
-      "description": "Let the arrows carry you, but choose your entry wisely."
+      "name": "मार्ग 13",
+      "description": "छोड़ने पर दरार वाला फ़र्श टूटता है। पार करने से पहले तय करें कि क्या लेना है। दिशा चुनकर B दबाएँ और एक खाने का गड्ढा पार करें।"
     },
     "14": {
-      "name": "One wrong step",
-      "description": "Plan before a fragile crossing."
+      "name": "मार्ग 14",
+      "description": "छोड़ने पर दरार वाला फ़र्श टूटता है। पार करने से पहले तय करें कि क्या लेना है। दिशा चुनकर B दबाएँ और एक खाने का गड्ढा पार करें।"
     },
     "15": {
-      "name": "Underneath it all",
-      "description": "Think through your whole underground journey."
+      "name": "मार्ग 15",
+      "description": "छोड़ने पर दरार वाला फ़र्श टूटता है। पार करने से पहले तय करें कि क्या लेना है।"
     },
     "16": {
-      "name": "Skating for cheese",
-      "description": "Ice carries you until the next dry tile."
+      "name": "मार्ग 16",
+      "description": "बर्फ़, चाबियों और यंत्रों का उपयोग करें और वापसी का रास्ता बचाएँ। दिशा चुनकर B दबाएँ और एक खाने का गड्ढा पार करें।"
     },
     "17": {
-      "name": "No brakes",
-      "description": "Find the right place to change direction."
+      "name": "मार्ग 17",
+      "description": "बर्फ़, चाबियों और यंत्रों का उपयोग करें और वापसी का रास्ता बचाएँ। दिशा चुनकर B दबाएँ और एक खाने का गड्ढा पार करें।"
     },
     "18": {
-      "name": "A frozen block",
-      "description": "A box can change the shape of your route."
+      "name": "मार्ग 18",
+      "description": "बर्फ़, चाबियों और यंत्रों का उपयोग करें और वापसी का रास्ता बचाएँ।"
     },
     "19": {
-      "name": "An icy surprise",
-      "description": "Look ahead before you step onto the ice."
+      "name": "मार्ग 19",
+      "description": "बर्फ़, चाबियों और यंत्रों का उपयोग करें और वापसी का रास्ता बचाएँ। दिशा चुनकर B दबाएँ और एक खाने का गड्ढा पार करें।"
     },
     "20": {
-      "name": "The great freezer",
-      "description": "Warm ideas for a frozen maze."
+      "name": "मार्ग 20",
+      "description": "बर्फ़, चाबियों और यंत्रों का उपयोग करें और वापसी का रास्ता बचाएँ। दिशा चुनकर B दबाएँ और एक खाने का गड्ढा पार करें।"
     },
     "21": {
-      "name": "A spark of an idea",
-      "description": "Step on the switch to power its linked gate."
+      "name": "मार्ग 21",
+      "description": "निकास खुला रखने के लिए बक्से को प्लेट पर धकेलें। उसे खींच नहीं सकते।"
     },
     "22": {
-      "name": "Under pressure",
-      "description": "Leave a box on the plate to keep the way open."
+      "name": "मार्ग 22",
+      "description": "निकास खुला रखने के लिए बक्से को प्लेट पर धकेलें। उसे खींच नहीं सकते। दिशा चुनकर B दबाएँ और एक खाने का गड्ढा पार करें।"
     },
     "23": {
-      "name": "A portal to cheese",
-      "description": "The two spirals are closer than they look."
+      "name": "मार्ग 23",
+      "description": "निकास खुला रखने के लिए बक्से को प्लेट पर धकेलें। उसे खींच नहीं सकते। दिशा चुनकर B दबाएँ और एक खाने का गड्ढा पार करें।"
     },
     "24": {
-      "name": "The curious machine",
-      "description": "One switch powers a bridge and quiets a trap."
+      "name": "मार्ग 24",
+      "description": "निकास खुला रखने के लिए बक्से को प्लेट पर धकेलें। उसे खींच नहीं सकते।"
     },
     "25": {
-      "name": "The impossible factory",
-      "description": "Link a box, a plate, a switch and a portal."
+      "name": "मार्ग 25",
+      "description": "निकास खुला रखने के लिए बक्से को प्लेट पर धकेलें। उसे खींच नहीं सकते। दिशा चुनकर B दबाएँ और एक खाने का गड्ढा पार करें।"
     },
     "26": {
-      "name": "The sleepy cat",
-      "description": "The cat waits while you think."
+      "name": "मार्ग 26",
+      "description": "बक्से, प्लेट, स्विच, पोर्टल और गश्त का तालमेल बनाएँ। हर निर्णय मायने रखता है। दिशा चुनकर B दबाएँ और एक खाने का गड्ढा पार करें।"
     },
     "27": {
-      "name": "On patrol",
-      "description": "The patrol takes one step per turn."
+      "name": "मार्ग 27",
+      "description": "बक्से, प्लेट, स्विच, पोर्टल और गश्त का तालमेल बनाएँ। हर निर्णय मायने रखता है।"
     },
     "28": {
-      "name": "Between the whiskers",
-      "description": "Time your route with the gate and the cat."
+      "name": "मार्ग 28",
+      "description": "बक्से, प्लेट, स्विच, पोर्टल और गश्त का तालमेल बनाएँ। हर निर्णय मायने रखता है। दिशा चुनकर B दबाएँ और एक खाने का गड्ढा पार करें।"
     },
     "29": {
-      "name": "The great cheese heist",
-      "description": "A patient mouse makes the cleverest thief."
+      "name": "मार्ग 29",
+      "description": "बक्से, प्लेट, स्विच, पोर्टल और गश्त का तालमेल बनाएँ। हर निर्णय मायने रखता है। दिशा चुनकर B दबाएँ और एक खाने का गड्ढा पार करें।"
     },
     "30": {
-      "name": "The ultimate cheese",
-      "description": "Bring every lesson home for one last cheese."
+      "name": "मार्ग 30",
+      "description": "बक्से, प्लेट, स्विच, पोर्टल और गश्त का तालमेल बनाएँ। हर निर्णय मायने रखता है।"
     }
   },
   "worlds": {

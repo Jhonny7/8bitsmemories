@@ -54,7 +54,6 @@
   "game": {
     "cheese": "Quesos",
     "pause": "Pausa",
-    "undo": "Deshacer",
     "restart": "Reiniciar",
     "levels": "Niveles",
     "help": "Cómo jugar",
@@ -63,7 +62,7 @@
     "left": "Mover a la izquierda",
     "right": "Mover a la derecha",
     "board": "Tablero: {{width}} columnas y {{height}} filas",
-    "controls": "Mantén el joystick o una flecha para caminar; suelta para detenerte.",
+    "controls": "Joystick izquierdo para moverte. En niveles con salto, apunta y pulsa B a la derecha.",
     "goal": "Recoge todos los quesos y vuelve a la madriguera iluminada.",
     "keys": "Llaves",
     "optimal": "Tres estrellas: {{count}} pasos",
@@ -73,7 +72,10 @@
     "position": "Ratón en columna {{x}}, fila {{y}}",
     "status": "{{collected}} de {{total}} quesos, {{moves}} pasos",
     "joystick": "Joystick de movimiento",
-    "joystickHint": "Arrastra y mantén para caminar. Suelta para detenerte. También puedes mantener las flechas del teclado."
+    "joystickHint": "Joystick izquierdo para moverte. En niveles con salto, apunta y pulsa B a la derecha.",
+    "jump": "Saltar una casilla (B o espacio)",
+    "jumpButton": "B",
+    "jumpLabel": "Saltar"
   },
   "pause": {
     "title": "Un pequeño descanso.",
@@ -95,7 +97,7 @@
     "title": "Siempre hay otro intento.",
     "trap": "Cuidado con las trampas. Hay un camino más seguro.",
     "cat": "El gato solo avanza cuando tú lo haces. Observa su patrulla.",
-    "fall": "Ese puente necesita un poco más de energía.",
+    "fall": "El aterrizaje necesita suelo firme o un puente activo.",
     "loop": "Esas flechas forman un círculo. Busca otra ruta.",
     "retry": "Probar otro camino"
   },
@@ -120,12 +122,13 @@
     "resetDescription": "Se borrarán permanentemente los niveles completados, estrellas y estadísticas de este dispositivo. Se conservan tus preferencias.",
     "resetConfirm": "Borrar mi progreso",
     "local": "Tu aventura se guarda en este dispositivo. No necesitas una cuenta.",
-    "joystick": "Joystick"
+    "joystick": "Joystick",
+    "singleStep": "Avanzar solo un paso por gesto"
   },
   "credits": {
     "title": "Un pequeño mundo hecho con cariño.",
     "description": "Una aventura original de OlamSys. Personajes, mapas e ilustraciones originales. Las suites de audio locales proporcionan seis ambientes musicales y diecisiete efectos.",
-    "tools": "Creado con React, TypeScript y Capacitor. Tipografía VT323 de Peter Hull con licencia SIL Open Font License; Material Icons de Google con licencia Apache 2.0.",
+    "tools": "Creado con React, TypeScript y Capacitor. Tipografía Ubuntu de Canonical bajo Ubuntu Font Licence. Material Icons de Google bajo Apache 2.0.",
     "rules": "Inspirado en la alegría de los acertijos clásicos por casillas. No se reutilizan mapas, música ni recursos de otros juegos.",
     "signature": "OLAMSYS · ORIGINAL ADVENTURES"
   },
@@ -138,7 +141,7 @@
     "fragile": "El suelo agrietado se rompe al salir. El hielo te desliza hasta salir o chocar con un obstáculo.",
     "mechanisms": "Las flechas fuerzan el movimiento. Los interruptores alternan mecanismos; las placas necesitan al ratón o una caja encima.",
     "portal": "Los portales conectados te transportan. Los gatos avanzan un paso por movimiento.",
-    "undo": "Deshacer restaura el recorrido completo, incluidos los pasos automáticos. Cada casilla recorrida cuenta como un paso; el salto de un portal no añade pasos."
+    "jump": "Apunta con el joystick y pulsa B o espacio para saltar una casilla. No puedes saltar paredes, cajas ni puertas. Solo se activa en ciertos niveles. No hay deshacer: reinicia desde configuración."
   },
   "errors": {
     "load": "No se pudo cargar la aventura. Inténtalo de nuevo.",
@@ -252,124 +255,124 @@
   },
   "levels": {
     "1": {
-      "name": "El primer queso",
-      "description": "Recoge los quesos y vuelve a tu madriguera."
+      "name": "Ruta 01",
+      "description": "Recoge los tres quesos entre ramificaciones y calcula el regreso."
     },
     "2": {
-      "name": "Entre las cercas",
-      "description": "Sigue los senderos entre las cercas."
+      "name": "Ruta 02",
+      "description": "Recoge los tres quesos entre ramificaciones y calcula el regreso."
     },
     "3": {
-      "name": "Quesos escondidos",
-      "description": "Visita cada rincón antes de regresar a casa."
+      "name": "Ruta 03",
+      "description": "Recoge los tres quesos entre ramificaciones y calcula el regreso."
     },
     "4": {
-      "name": "La primera trampa",
-      "description": "Deja las trampas en paz."
+      "name": "Ruta 04",
+      "description": "Busca las llaves antes de elegir qué pasillos abrir."
     },
     "5": {
-      "name": "El jardín prohibido",
-      "description": "Planea la ruta entre las cercas del jardín."
+      "name": "Ruta 05",
+      "description": "Busca las llaves antes de elegir qué pasillos abrir."
     },
     "6": {
-      "name": "La llave perdida",
-      "description": "Busca la llave de rombo antes de cruzar su puerta."
+      "name": "Ruta 06",
+      "description": "Activa la salida y planea el orden de las llaves y los quesos."
     },
     "7": {
-      "name": "Puertas de colores",
-      "description": "Cada llave abre una puerta con el mismo símbolo."
+      "name": "Ruta 07",
+      "description": "Activa la salida y planea el orden de las llaves y los quesos."
     },
     "8": {
-      "name": "La caja estorbosa",
-      "description": "Un pequeño empujón puede abrir el camino."
+      "name": "Ruta 08",
+      "description": "Activa la salida y planea el orden de las llaves y los quesos. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "9": {
-      "name": "El camino bloqueado",
-      "description": "Deja espacio para mover las cajas."
+      "name": "Ruta 09",
+      "description": "Activa la salida y planea el orden de las llaves y los quesos."
     },
     "10": {
-      "name": "La gran despensa",
-      "description": "Una llave, una caja y un recorrido cuidadoso."
+      "name": "Ruta 10",
+      "description": "Activa la salida y planea el orden de las llaves y los quesos. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "11": {
-      "name": "El suelo que desaparece",
-      "description": "Recoge los quesos cercanos antes de cruzar el suelo frágil."
+      "name": "Ruta 11",
+      "description": "El suelo agrietado se rompe al salir. Decide qué recoger antes de cruzar. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "12": {
-      "name": "Sin regreso",
-      "description": "Algunos caminos solo se pueden recorrer una vez."
+      "name": "Ruta 12",
+      "description": "El suelo agrietado se rompe al salir. Decide qué recoger antes de cruzar."
     },
     "13": {
-      "name": "La dirección correcta",
-      "description": "Elige bien por dónde entrar a las flechas."
+      "name": "Ruta 13",
+      "description": "El suelo agrietado se rompe al salir. Decide qué recoger antes de cruzar. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "14": {
-      "name": "Un paso en falso",
-      "description": "Piensa antes de cruzar el suelo frágil."
+      "name": "Ruta 14",
+      "description": "El suelo agrietado se rompe al salir. Decide qué recoger antes de cruzar. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "15": {
-      "name": "El laberinto subterráneo",
-      "description": "Planea todo tu recorrido bajo tierra."
+      "name": "Ruta 15",
+      "description": "El suelo agrietado se rompe al salir. Decide qué recoger antes de cruzar."
     },
     "16": {
-      "name": "Patinando por queso",
-      "description": "El hielo te lleva hasta la siguiente casilla seca."
+      "name": "Ruta 16",
+      "description": "Combina hielo, llaves y mecanismos sin perder la ruta de regreso. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "17": {
-      "name": "Sin frenos",
-      "description": "Encuentra dónde cambiar de dirección."
+      "name": "Ruta 17",
+      "description": "Combina hielo, llaves y mecanismos sin perder la ruta de regreso. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "18": {
-      "name": "El bloque congelado",
-      "description": "Una caja puede cambiar tu recorrido."
+      "name": "Ruta 18",
+      "description": "Combina hielo, llaves y mecanismos sin perder la ruta de regreso."
     },
     "19": {
-      "name": "La trampa helada",
-      "description": "Mira antes de entrar al hielo."
+      "name": "Ruta 19",
+      "description": "Combina hielo, llaves y mecanismos sin perder la ruta de regreso. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "20": {
-      "name": "El gran congelador",
-      "description": "Ideas cálidas para un laberinto congelado."
+      "name": "Ruta 20",
+      "description": "Combina hielo, llaves y mecanismos sin perder la ruta de regreso. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "21": {
-      "name": "El primer interruptor",
-      "description": "Pisa el interruptor para activar la compuerta."
+      "name": "Ruta 21",
+      "description": "Empuja la caja sobre la placa para mantener abierta la salida. No puedes tirar de ella."
     },
     "22": {
-      "name": "Bajo presión",
-      "description": "Deja una caja en la placa para mantener el camino abierto."
+      "name": "Ruta 22",
+      "description": "Empuja la caja sobre la placa para mantener abierta la salida. No puedes tirar de ella. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "23": {
-      "name": "El portal de queso",
-      "description": "Las dos espirales están más cerca de lo que parecen."
+      "name": "Ruta 23",
+      "description": "Empuja la caja sobre la placa para mantener abierta la salida. No puedes tirar de ella. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "24": {
-      "name": "La máquina complicada",
-      "description": "Un interruptor activa el puente y desactiva una trampa."
+      "name": "Ruta 24",
+      "description": "Empuja la caja sobre la placa para mantener abierta la salida. No puedes tirar de ella."
     },
     "25": {
-      "name": "La fábrica imposible",
-      "description": "Combina caja, placa, interruptor y portal."
+      "name": "Ruta 25",
+      "description": "Empuja la caja sobre la placa para mantener abierta la salida. No puedes tirar de ella. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "26": {
-      "name": "El gato dormilón",
-      "description": "El gato espera mientras tú piensas."
+      "name": "Ruta 26",
+      "description": "Coordina caja, placa, interruptor, portales y patrulla. Cada decisión cuenta. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "27": {
-      "name": "La patrulla",
-      "description": "La patrulla avanza un paso por turno."
+      "name": "Ruta 27",
+      "description": "Coordina caja, placa, interruptor, portales y patrulla. Cada decisión cuenta."
     },
     "28": {
-      "name": "Entre bigotes",
-      "description": "Coordina tu ruta con la compuerta y el gato."
+      "name": "Ruta 28",
+      "description": "Coordina caja, placa, interruptor, portales y patrulla. Cada decisión cuenta. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "29": {
-      "name": "El gran robo de queso",
-      "description": "Un ratón paciente es el ladrón más listo."
+      "name": "Ruta 29",
+      "description": "Coordina caja, placa, interruptor, portales y patrulla. Cada decisión cuenta. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "30": {
-      "name": "El queso definitivo",
-      "description": "Aplica lo aprendido para conseguir el último queso."
+      "name": "Ruta 30",
+      "description": "Coordina caja, placa, interruptor, portales y patrulla. Cada decisión cuenta."
     }
   },
   "worlds": {

@@ -1,14 +1,9 @@
 import { initialState, move, stateKey } from "./engine";
-import {
-  DIRECTIONS,
-  type Direction,
-  type GameState,
-  type Level,
-} from "./types";
+import { DIRECTIONS, type Action, type GameState, type Level } from "./types";
 
 export interface SolveResult {
   status: "solved" | "impossible" | "indeterminate";
-  solution: Direction[];
+  solution: Action[];
   steps: number | null;
   explored: number;
   elapsedMs: number;
@@ -17,7 +12,7 @@ export interface SolveResult {
 interface Node {
   state: GameState;
   parent: number;
-  direction?: Direction;
+  direction?: Action;
 }
 
 export function solve(
@@ -25,6 +20,12 @@ export function solve(
   options: { maxStates?: number; maxMs?: number } = {},
 ): SolveResult {
   const started = performance.now();
+  const actions: Action[] = level.rules.allowJump
+    ? [
+        ...DIRECTIONS,
+        ...DIRECTIONS.map((direction): Action => `jump:${direction}`),
+      ]
+    : DIRECTIONS;
   const maxStates = options.maxStates ?? 120000;
   const maxMs = options.maxMs ?? 8000;
   const nodes: Node[] = [{ state: initialState(level), parent: -1 }];
@@ -62,7 +63,7 @@ export function solve(
   };
   const result = (
     status: SolveResult["status"],
-    solution: Direction[] = [],
+    solution: Action[] = [],
     steps: number | null = null,
   ): SolveResult => ({
     status,
@@ -82,7 +83,7 @@ export function solve(
     const node = nodes[index];
     if (node.state.moves !== best.get(stateKey(node.state))) continue;
     if (node.state.status === "won") {
-      const path: Direction[] = [];
+      const path: Action[] = [];
       let cursor = index;
       while (nodes[cursor].parent !== -1) {
         path.push(nodes[cursor].direction!);
@@ -90,7 +91,7 @@ export function solve(
       }
       return result("solved", path.reverse(), node.state.moves);
     }
-    for (const direction of DIRECTIONS) {
+    for (const direction of actions) {
       const turn = move(level, node.state, direction, false);
       if (!turn.moved || turn.state.status === "lost") continue;
       const key = stateKey(turn.state);
