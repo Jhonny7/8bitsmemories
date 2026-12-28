@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore, type CSSProperties } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import { AppPresenter, type Screen } from "../presenters/AppPresenter";
 import { EditorPresenter } from "../editor/EditorPresenter";
@@ -9,7 +9,6 @@ import { GameView } from "./GameView";
 import { ArtIcon } from "../components/Art";
 import { Button, IconButton, UiIcon } from "../components/UI";
 import { totalStars } from "../models/storage";
-import { spriteUrl } from "../rendering/sprites";
 
 export function AppView({
   presenter,
@@ -30,21 +29,9 @@ export function AppView({
     editor.cancel();
     presenter.navigate(screen);
   };
-  const world =
-    state.screen === "game"
-      ? (state.level?.world ?? 1)
-      : state.screen === "levels"
-        ? state.world
-        : 1;
-  const background = {
-    "--scene-image": `url(${spriteUrl("worlds")})`,
-    "--scene-x": `${((world - 1) % 2) * 100}%`,
-    "--scene-y": `${Math.floor((world - 1) / 2) * 50}%`,
-  } as CSSProperties;
   return (
     <div
       className={`app-shell ${state.screen === "game" ? "is-playing" : ""}`}
-      style={background}
       onPointerDownCapture={() => presenter.gesture()}
     >
       <div className="main-shell">

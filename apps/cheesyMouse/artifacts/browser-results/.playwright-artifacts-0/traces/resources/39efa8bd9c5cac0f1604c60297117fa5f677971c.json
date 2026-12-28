@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "id": 19,
+  "nameKey": "levels.19.name",
+  "descriptionKey": "levels.19.description",
+  "world": 4,
+  "theme": "freezer",
+  "difficulty": 4,
+  "width": 9,
+  "height": 13,
+  "terrain": [
+    "#########",
+    "###..####",
+    "##....###",
+    "#..#...##",
+    "#....#.##",
+    "#.i....##",
+    "###....##",
+    "####.####",
+    "####.####",
+    "####.####",
+    "####~####",
+    "####...##",
+    "#########"
+  ],
+  "start": {
+    "x": 5,
+    "y": 2
+  },
+  "exit": {
+    "x": 6,
+    "y": 11
+  },
+  "entities": [
+    {
+      "id": "gate_0",
+      "type": "gate",
+      "x": 4,
+      "y": 8
+    },
+    {
+      "id": "plate_0",
+      "type": "plate",
+      "x": 4,
+      "y": 5,
+      "targets": [
+        "gate_0"
+      ]
+    },
+    {
+      "id": "box_0",
+      "type": "box",
+      "x": 4,
+      "y": 2
+    },
+    {
+      "id": "gate_1",
+      "type": "gate",
+      "x": 4,
+      "y": 9
+    },
+    {
+      "id": "plate_1",
+      "type": "plate",
+      "x": 1,
+      "y": 4,
+      "targets": [
+        "gate_1"
+      ]
+    },
+    {
+      "id": "box_1",
+      "type": "box",
+      "x": 5,
+      "y": 3
+    },
+    {
+      "id": "switch_gate",
+      "type": "gate",
+      "x": 4,
+      "y": 7
+    },
+    {
+      "id": "switch_7",
+      "type": "switch",
+      "x": 3,
+      "y": 4,
+      "targets": [
+        "switch_gate"
+      ]
+    },
+    {
+      "id": "cheese_plate",
+      "type": "cheese",
+      "x": 4,
+      "y": 5
+    },
+    {
+      "id": "cheese_exit",
+      "type": "cheese",
+      "x": 4,
+      "y": 11
+    },
+    {
+      "id": "cheese_home",
+      "type": "cheese",
+      "x": 6,
+      "y": 11
+    }
+  ],
+  "objective": "collect_all_and_exit",
+  "rules": {
+    "allowUndo": false,
+    "allowJump": true
+  },
+  "scoring": {
+    "optimalMoves": 46,
+    "twoStarMoves": 67
+  },
+  "nextLevel": 20
+}

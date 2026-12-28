@@ -88,7 +88,7 @@ export class BoardRenderer {
     this.observer.observe(canvas.parentElement!);
     this.resize();
     Promise.all(
-      (["terrain", "mouse", "cat", "items"] as Sheet[]).map(async (sheet) => {
+      (["mouse", "cat", "items"] as Sheet[]).map(async (sheet) => {
         this.assets.set(sheet, await loadSheet(sheet));
       }),
     )
@@ -293,17 +293,17 @@ export class BoardRenderer {
     terrain.height = level.height * TILE + BORDER * 2;
     const context = terrain.getContext("2d")!;
     const wallColors = [
-      "#3a514b",
-      "#574653",
-      "#3d5260",
-      "#42677c",
-      "#4b4a64",
-      "#554560",
+      "#c88728",
+      "#d28a31",
+      "#a98c38",
+      "#cfaa58",
+      "#b96a2a",
+      "#b67836",
     ];
     const wall = wallColors[THEMES.indexOf(level.theme)];
-    context.fillStyle = "#0b1424";
+    context.fillStyle = "#321b10";
     context.fillRect(0, 0, terrain.width, terrain.height);
-    context.strokeStyle = "#6c8b98";
+    context.strokeStyle = "#f5bc4d";
     context.lineWidth = 4;
     context.strokeRect(4, 4, terrain.width - 8, terrain.height - 8);
     for (let y = 0; y < level.height; y++) {
@@ -315,22 +315,27 @@ export class BoardRenderer {
           tile === "#"
             ? wall
             : tile === "~"
-              ? "#060d19"
+              ? "#1b100b"
               : tile === "i"
                 ? "#497a95"
                 : (x + y) % 2
-                  ? "#21374c"
-                  : "#263e53";
+                  ? "#4b3424"
+                  : "#503929";
         context.fillRect(px, py, TILE, TILE);
         if (tile === "#") {
-          context.fillStyle = "#101a2a";
-          context.fillRect(px, py + 28, TILE, 5);
-          context.fillRect(px + 30, py, 5, 28);
-          context.fillRect(px + 12, py + 33, 5, 31);
-          context.fillStyle = "#ffffff19";
-          context.fillRect(px + 2, py + 2, 26, 3);
-          context.fillRect(px + 36, py + 2, 26, 3);
-          context.fillRect(px + 18, py + 35, 44, 3);
+          context.fillStyle = "#774315";
+          context.fillRect(px, py + 58, TILE, 6);
+          context.fillRect(px + 58, py, 6, TILE);
+          context.fillStyle = "#ffdb78";
+          context.fillRect(px + 3, py + 3, 54, 4);
+          context.fillRect(px + 3, py + 7, 4, 46);
+          context.fillStyle = "#975514";
+          const variant = (x * 3 + y * 7) % 3;
+          context.fillRect(px + 15 + variant * 5, py + 19, 9, 8);
+          context.fillRect(px + 37, py + 38 - variant * 4, 11, 10);
+          context.fillStyle = "#e8a93e";
+          context.fillRect(px + 16 + variant * 5, py + 26, 8, 3);
+          context.fillRect(px + 38, py + 47 - variant * 4, 10, 3);
         } else {
           context.strokeStyle = tile === "~" ? "#d18c4b" : "#ffffff0c";
           context.lineWidth = tile === "~" ? 3 : 1;
@@ -398,21 +403,18 @@ export class BoardRenderer {
     context.scale(scale, scale);
     context.imageSmoothingEnabled = false;
     context.drawImage(this.terrain!, 0, 0);
-    const texture = this.assets.get("terrain")!;
-    const source = texture.width / 6;
     for (const index of state.broken) {
       const x = index % level.width;
       const y = Math.floor(index / level.width);
-      context.drawImage(
-        texture,
-        THEMES.indexOf(level.theme) * source + 1,
-        source * 4 + 1,
-        source - 2,
-        source - 2,
-        BORDER + x * TILE,
-        BORDER + y * TILE,
-        TILE,
-        TILE,
+      context.fillStyle = "#1b100b";
+      context.fillRect(BORDER + x * TILE, BORDER + y * TILE, TILE, TILE);
+      context.strokeStyle = "#d18c4b";
+      context.lineWidth = 3;
+      context.strokeRect(
+        BORDER + x * TILE + 2,
+        BORDER + y * TILE + 2,
+        TILE - 4,
+        TILE - 4,
       );
     }
     for (const [index, started] of this.breaking) {
@@ -428,16 +430,12 @@ export class BoardRenderer {
       for (let piece = 0; piece < 4; piece++) {
         const column = piece % 2;
         const row = Math.floor(piece / 2);
-        context.drawImage(
-          texture,
-          THEMES.indexOf(level.theme) * source + (column * source) / 2,
-          source * 2 + (row * source) / 2,
-          source / 2,
-          source / 2,
+        context.fillStyle = "#987044";
+        context.fillRect(
           BORDER + x * TILE + column * 32 + (column ? 1 : -1) * progress * 12,
           BORDER + y * TILE + row * 32 + progress * progress * 22,
-          31,
-          31,
+          29,
+          29,
         );
       }
       context.restore();

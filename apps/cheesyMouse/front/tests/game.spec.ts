@@ -80,6 +80,16 @@ test("all 30 levels play through the real UI, unlock sequentially and retain all
   await page.getByRole("button", { name: "Let’s play", exact: true }).click();
   for (let id = 1; id <= 30; id++) {
     await expect(page.locator(".game-view")).toBeVisible();
+    if (id === 1 || id === 14) {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await expect(page.locator(".game-board canvas")).toHaveAttribute(
+        "data-ready",
+        "true",
+      );
+      await page.waitForTimeout(250);
+      await page.screenshot({ path: "../artifacts/retro-campaign-mobile.png" });
+      await page.setViewportSize({ width: 1440, height: 1050 });
+    }
     for (const direction of solutions[id].solution) await step(page, direction);
     await expect(
       page.getByRole("heading", { name: "Home, sweet cheese!" }),
@@ -142,13 +152,11 @@ async function playground(page: Page, jump = false, hazard = false) {
     .getByRole("button", { name: "Level studio", exact: true })
     .filter({ visible: true })
     .click();
-  await page
-    .locator('input[type="file"]')
-    .setInputFiles({
-      name: "controls.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(JSON.stringify(level)),
-    });
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "controls.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(level)),
+  });
   await page.getByRole("button", { name: "Playtest", exact: true }).click();
   await expect(page.locator(".game-board canvas")).toHaveAttribute(
     "data-ready",
@@ -244,7 +252,10 @@ test("B jumps in the aimed direction and defeat only permits retry", async ({
   await expect(page.locator(".move-counter strong")).toHaveText("0");
 });
 
-test("B and the joystick support two simultaneous touches and directional keyboard jumps", async ({ page, context }) => {
+test("B and the joystick support two simultaneous touches and directional keyboard jumps", async ({
+  page,
+  context,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await setup(page);
   await playground(page, true);
@@ -252,23 +263,52 @@ test("B and the joystick support two simultaneous touches and directional keyboa
   const stick = (await page.locator(".virtual-joystick").boundingBox())!;
   const button = (await page.locator(".jump-button").boundingBox())!;
   const client = await context.newCDPSession(page);
-  const aim = { id: 0, x: stick.x + stick.width / 2 + 40, y: stick.y + stick.height / 2 };
-  const jump = { id: 1, x: button.x + button.width / 2, y: button.y + button.height / 2 };
-  await client.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [aim] });
-  await client.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [aim, jump] });
-  await client.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [aim] });
-  await client.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  const aim = {
+    id: 0,
+    x: stick.x + stick.width / 2 + 40,
+    y: stick.y + stick.height / 2,
+  };
+  const jump = {
+    id: 1,
+    x: button.x + button.width / 2,
+    y: button.y + button.height / 2,
+  };
+  await client.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: [aim],
+  });
+  await client.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: [aim, jump],
+  });
+  await client.send("Input.dispatchTouchEvent", {
+    type: "touchEnd",
+    touchPoints: [aim],
+  });
+  await client.send("Input.dispatchTouchEvent", {
+    type: "touchEnd",
+    touchPoints: [],
+  });
   await expect(page.locator(".move-counter strong")).toHaveText("2");
-  await expect(page.locator(".game-view")).toHaveAttribute("data-busy", "false");
+  await expect(page.locator(".game-view")).toHaveAttribute(
+    "data-busy",
+    "false",
+  );
   await step(page, "jump:down");
   await expect(page.locator(".move-counter strong")).toHaveText("4");
   await client.detach();
 });
 
-test("jump controls keep left and right placement on small phones and landscape", async ({ page }) => {
+test("jump controls keep left and right placement on small phones and landscape", async ({
+  page,
+}) => {
   await setup(page);
   await playground(page, true);
-  for (const viewport of [{ width: 320, height: 568 }, { width: 844, height: 390 }, { width: 390, height: 844 }]) {
+  for (const viewport of [
+    { width: 320, height: 568 },
+    { width: 844, height: 390 },
+    { width: 390, height: 844 },
+  ]) {
     await page.setViewportSize(viewport);
     await page.waitForTimeout(200);
     const stick = (await page.locator(".virtual-joystick").boundingBox())!;
@@ -284,9 +324,20 @@ test("jump controls keep left and right placement on small phones and landscape"
 test("Ubuntu is loaded locally for app text and controls", async ({ page }) => {
   await setup(page);
   await page.evaluate(() => document.fonts.ready);
-  const fonts = await page.locator("body, h1, .button, .brand strong").evaluateAll((elements) => elements.map((element) => getComputedStyle(element).fontFamily));
+  const fonts = await page
+    .locator("body, h1, .button, .brand strong")
+    .evaluateAll((elements) =>
+      elements.map((element) => getComputedStyle(element).fontFamily),
+    );
   expect(fonts.every((font) => font.includes("Ubuntu"))).toBe(true);
-  expect(await page.evaluate(() => [...document.fonts].filter((font) => font.family.includes("Ubuntu") && font.status === "loaded").length)).toBe(2);
+  expect(
+    await page.evaluate(
+      () =>
+        [...document.fonts].filter(
+          (font) => font.family.includes("Ubuntu") && font.status === "loaded",
+        ).length,
+    ),
+  ).toBe(2);
 });
 
 test("settings persist language, text size and controls; reset requires an explicit confirmation", async ({
@@ -520,7 +571,9 @@ test("game, level catalog, worker solver and audio all work after an offline rel
   await page
     .getByRole("button", { name: "Next adventure", exact: true })
     .click();
-  await expect(page.locator(".game-title")).toContainText("Route 02");
+  await expect(page.locator(".game-title")).toContainText(
+    "Keep the passage clear",
+  );
   await page
     .getByRole("button", { name: "Levels", exact: true })
     .last()
@@ -570,18 +623,28 @@ test("characters and items animate actual atlas frames without advancing logical
     "data-ready",
     "true",
   );
+  const opening: Level = JSON.parse(
+    readFileSync(
+      new URL("../public/levels/level_001.json", import.meta.url),
+      "utf8",
+    ),
+  );
   const hashes = async () =>
-    page.locator(".game-board canvas").evaluate((canvas) => {
+    page.locator(".game-board canvas").evaluate((canvas, level) => {
       const image = canvas as HTMLCanvasElement;
       const context = image.getContext("2d")!;
-      const size = 9 * 64 + 36;
-      const scale = Math.min(image.width / size, image.height / size);
-      const ox = (image.width - size * scale) / 2;
-      const oy = (image.height - size * scale) / 2;
-      return [1, 2].map((x) => {
+      const logicalWidth = level.width * 64 + 36;
+      const logicalHeight = level.height * 64 + 36;
+      const scale = Math.min(
+        image.width / logicalWidth,
+        image.height / logicalHeight,
+      );
+      const ox = (image.width - logicalWidth * scale) / 2;
+      const oy = (image.height - logicalHeight * scale) / 2;
+      return [level.start].map((point) => {
         const data = context.getImageData(
-          ox + (18 + x * 64) * scale,
-          oy + (18 + 64) * scale,
+          ox + (18 + point.x * 64) * scale,
+          oy + (18 + point.y * 64) * scale,
           64 * scale,
           64 * scale,
         ).data;
@@ -596,7 +659,7 @@ test("characters and items animate actual atlas frames without advancing logical
             0;
         return hash;
       });
-    });
+    }, opening);
   const before = await hashes();
   await expect.poll(hashes).not.toEqual(before);
   await expect(page.locator(".move-counter strong")).toHaveText("0");
@@ -696,6 +759,7 @@ for (const hazard of ["trap", "cat", "fall", "loop"] as const) {
     level.id = 100;
     level.width = 7;
     level.height = 7;
+    level.start = { x: 1, y: 1 };
     level.rules = { allowUndo: false, allowJump: false };
     level.scoring = { optimalMoves: null, twoStarMoves: null };
     level.nextLevel = null;

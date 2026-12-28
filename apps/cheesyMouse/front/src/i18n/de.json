@@ -256,123 +256,123 @@
   "levels": {
     "1": {
       "name": "Route 01",
-      "description": "Sammle drei Käse auf verzweigten Wegen und plane den Rückweg."
+      "description": "Kisten lassen sich nur schieben. Sammle den Käse, bevor du beide Platten belegst."
     },
     "2": {
       "name": "Route 02",
-      "description": "Sammle drei Käse auf verzweigten Wegen und plane den Rückweg."
+      "description": "Kisten lassen sich nur schieben. Sammle den Käse, bevor du beide Platten belegst."
     },
     "3": {
       "name": "Route 03",
-      "description": "Sammle drei Käse auf verzweigten Wegen und plane den Rückweg."
+      "description": "Kisten lassen sich nur schieben. Sammle den Käse, bevor du beide Platten belegst."
     },
     "4": {
       "name": "Route 04",
-      "description": "Finde die Schlüssel, bevor du Durchgänge öffnest."
+      "description": "Kisten lassen sich nur schieben. Sammle den Käse, bevor du beide Platten belegst."
     },
     "5": {
       "name": "Route 05",
-      "description": "Finde die Schlüssel, bevor du Durchgänge öffnest."
+      "description": "Kisten lassen sich nur schieben. Sammle den Käse, bevor du beide Platten belegst."
     },
     "6": {
       "name": "Route 06",
-      "description": "Aktiviere den Ausgang und plane die Reihenfolge von Schlüsseln und Käse."
+      "description": "Stelle beide Kisten ab und lasse den Ausgangsschalter eingeschaltet."
     },
     "7": {
       "name": "Route 07",
-      "description": "Aktiviere den Ausgang und plane die Reihenfolge von Schlüsseln und Käse."
+      "description": "Stelle beide Kisten ab und lasse den Ausgangsschalter eingeschaltet."
     },
     "8": {
       "name": "Route 08",
-      "description": "Aktiviere den Ausgang und plane die Reihenfolge von Schlüsseln und Käse. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
+      "description": "Stelle beide Kisten ab und lasse den Ausgangsschalter eingeschaltet. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "9": {
       "name": "Route 09",
-      "description": "Aktiviere den Ausgang und plane die Reihenfolge von Schlüsseln und Käse."
+      "description": "Stelle beide Kisten ab und lasse den Ausgangsschalter eingeschaltet."
     },
     "10": {
       "name": "Route 10",
-      "description": "Aktiviere den Ausgang und plane die Reihenfolge von Schlüsseln und Käse. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
+      "description": "Stelle beide Kisten ab und lasse den Ausgangsschalter eingeschaltet. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "11": {
       "name": "Route 11",
-      "description": "Rissiger Boden bricht beim Verlassen. Sammle vor dem Überqueren alles Nötige. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
+      "description": "Brüchiger Boden versperrt einen Zugang. Plane vor dem Schieben. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "12": {
       "name": "Route 12",
-      "description": "Rissiger Boden bricht beim Verlassen. Sammle vor dem Überqueren alles Nötige."
+      "description": "Brüchiger Boden versperrt einen Zugang. Plane vor dem Schieben."
     },
     "13": {
       "name": "Route 13",
-      "description": "Rissiger Boden bricht beim Verlassen. Sammle vor dem Überqueren alles Nötige. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
+      "description": "Brüchiger Boden versperrt einen Zugang. Plane vor dem Schieben. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "14": {
       "name": "Route 14",
-      "description": "Rissiger Boden bricht beim Verlassen. Sammle vor dem Überqueren alles Nötige. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
+      "description": "Brüchiger Boden versperrt einen Zugang. Plane vor dem Schieben. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "15": {
       "name": "Route 15",
-      "description": "Rissiger Boden bricht beim Verlassen. Sammle vor dem Überqueren alles Nötige."
+      "description": "Brüchiger Boden versperrt einen Zugang. Plane vor dem Schieben."
     },
     "16": {
       "name": "Route 16",
-      "description": "Verbinde Eis, Schlüssel und Mechanismen und halte einen Rückweg frei. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
+      "description": "Auf Eis kannst du nicht überall anhalten. Halte Platz zum Umrunden der Kisten frei. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "17": {
       "name": "Route 17",
-      "description": "Verbinde Eis, Schlüssel und Mechanismen und halte einen Rückweg frei. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
+      "description": "Auf Eis kannst du nicht überall anhalten. Halte Platz zum Umrunden der Kisten frei. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "18": {
       "name": "Route 18",
-      "description": "Verbinde Eis, Schlüssel und Mechanismen und halte einen Rückweg frei."
+      "description": "Auf Eis kannst du nicht überall anhalten. Halte Platz zum Umrunden der Kisten frei."
     },
     "19": {
       "name": "Route 19",
-      "description": "Verbinde Eis, Schlüssel und Mechanismen und halte einen Rückweg frei. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
+      "description": "Auf Eis kannst du nicht überall anhalten. Halte Platz zum Umrunden der Kisten frei. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "20": {
       "name": "Route 20",
-      "description": "Verbinde Eis, Schlüssel und Mechanismen und halte einen Rückweg frei. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
+      "description": "Auf Eis kannst du nicht überall anhalten. Halte Platz zum Umrunden der Kisten frei. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "21": {
       "name": "Route 21",
-      "description": "Schiebe die Kiste auf die Platte, um den Ausgang offen zu halten. Ziehen geht nicht."
+      "description": "Die Patrouille bewegt sich bei jeder Aktion. Halte beim Schieben die Zugänge frei."
     },
     "22": {
       "name": "Route 22",
-      "description": "Schiebe die Kiste auf die Platte, um den Ausgang offen zu halten. Ziehen geht nicht. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
+      "description": "Die Patrouille bewegt sich bei jeder Aktion. Halte beim Schieben die Zugänge frei. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "23": {
       "name": "Route 23",
-      "description": "Schiebe die Kiste auf die Platte, um den Ausgang offen zu halten. Ziehen geht nicht. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
+      "description": "Die Patrouille bewegt sich bei jeder Aktion. Halte beim Schieben die Zugänge frei. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "24": {
       "name": "Route 24",
-      "description": "Schiebe die Kiste auf die Platte, um den Ausgang offen zu halten. Ziehen geht nicht."
+      "description": "Die Patrouille bewegt sich bei jeder Aktion. Halte beim Schieben die Zugänge frei."
     },
     "25": {
       "name": "Route 25",
-      "description": "Schiebe die Kiste auf die Platte, um den Ausgang offen zu halten. Ziehen geht nicht. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
+      "description": "Die Patrouille bewegt sich bei jeder Aktion. Halte beim Schieben die Zugänge frei. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "26": {
       "name": "Route 26",
-      "description": "Koordiniere Kiste, Platte, Schalter, Portale und Patrouille. Jede Entscheidung zählt. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
+      "description": "Portale bewegen dich, nicht die Kisten. Plane, von welcher Seite du schiebst. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "27": {
       "name": "Route 27",
-      "description": "Koordiniere Kiste, Platte, Schalter, Portale und Patrouille. Jede Entscheidung zählt."
+      "description": "Portale bewegen dich, nicht die Kisten. Plane, von welcher Seite du schiebst."
     },
     "28": {
       "name": "Route 28",
-      "description": "Koordiniere Kiste, Platte, Schalter, Portale und Patrouille. Jede Entscheidung zählt. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
+      "description": "Portale bewegen dich, nicht die Kisten. Plane, von welcher Seite du schiebst. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "29": {
       "name": "Route 29",
-      "description": "Koordiniere Kiste, Platte, Schalter, Portale und Patrouille. Jede Entscheidung zählt. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
+      "description": "Portale bewegen dich, nicht die Kisten. Plane, von welcher Seite du schiebst. Ziele und drücke B, um eine ein Feld breite Lücke zu überspringen."
     },
     "30": {
       "name": "Route 30",
-      "description": "Koordiniere Kiste, Platte, Schalter, Portale und Patrouille. Jede Entscheidung zählt."
+      "description": "Portale bewegen dich, nicht die Kisten. Plane, von welcher Seite du schiebst."
     }
   },
   "worlds": {

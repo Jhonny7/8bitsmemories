@@ -5,75 +5,133 @@
   "descriptionKey": "levels.24.description",
   "world": 5,
   "theme": "factory",
-  "difficulty": 4,
+  "difficulty": 5,
   "width": 9,
-  "height": 7,
+  "height": 13,
   "terrain": [
     "#########",
-    "#...#...#",
-    "#.###.#.#",
-    "#...~...#",
-    "#.###.#.#",
-    "#...#...#",
+    "###...###",
+    "##i...###",
+    "#..#...##",
+    "#......##",
+    "#....#.##",
+    "#......##",
+    "####.####",
+    "####.####",
+    "####.####",
+    "####.####",
+    "####...##",
     "#########"
   ],
   "start": {
-    "x": 1,
+    "x": 4,
     "y": 1
   },
   "exit": {
-    "x": 7,
-    "y": 5
+    "x": 6,
+    "y": 11
   },
   "entities": [
     {
-      "id": "cheese_2_1",
-      "type": "cheese",
-      "x": 2,
-      "y": 1
+      "id": "gate_0",
+      "type": "gate",
+      "x": 4,
+      "y": 8
     },
     {
-      "id": "switch_3_1",
-      "type": "switch",
+      "id": "plate_0",
+      "type": "plate",
       "x": 3,
-      "y": 1,
+      "y": 5,
       "targets": [
-        "bridge_4_3",
-        "trap_5_5"
+        "gate_0"
       ]
     },
     {
-      "id": "cheese_1_3",
-      "type": "cheese",
-      "x": 1,
-      "y": 3
-    },
-    {
-      "id": "bridge_4_3",
-      "type": "bridge",
+      "id": "box_0",
+      "type": "box",
       "x": 4,
-      "y": 3
+      "y": 2
     },
     {
-      "id": "cheese_6_3",
+      "id": "gate_1",
+      "type": "gate",
+      "x": 4,
+      "y": 9
+    },
+    {
+      "id": "plate_1",
+      "type": "plate",
+      "x": 2,
+      "y": 6,
+      "targets": [
+        "gate_1"
+      ]
+    },
+    {
+      "id": "box_1",
+      "type": "box",
+      "x": 5,
+      "y": 2
+    },
+    {
+      "id": "switch_gate",
+      "type": "gate",
+      "x": 4,
+      "y": 7
+    },
+    {
+      "id": "switch_7",
+      "type": "switch",
+      "x": 5,
+      "y": 4,
+      "targets": [
+        "switch_gate"
+      ]
+    },
+    {
+      "id": "cat",
+      "type": "cat",
+      "x": 3,
+      "y": 2,
+      "route": [
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "id": "cheese_plate",
+      "type": "cheese",
+      "x": 3,
+      "y": 5
+    },
+    {
+      "id": "cheese_exit",
+      "type": "cheese",
+      "x": 4,
+      "y": 11
+    },
+    {
+      "id": "cheese_home",
       "type": "cheese",
       "x": 6,
-      "y": 3
-    },
-    {
-      "id": "trap_5_5",
-      "type": "trap",
-      "x": 5,
-      "y": 5
+      "y": 11
     }
   ],
   "objective": "collect_all_and_exit",
   "rules": {
-    "allowUndo": true
+    "allowUndo": false,
+    "allowJump": false
   },
   "scoring": {
-    "optimalMoves": 14,
-    "twoStarMoves": 21
+    "optimalMoves": 46,
+    "twoStarMoves": 67
   },
   "nextLevel": 25
 }

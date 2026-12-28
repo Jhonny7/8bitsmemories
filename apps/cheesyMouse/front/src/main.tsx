@@ -37,8 +37,8 @@ class ErrorBoundary extends Component<
 const theme = createTheme({
   palette: {
     mode: "dark",
-    primary: { main: "#f3cb79" },
-    background: { paper: "#252137" },
+    primary: { main: "#f4b83d" },
+    background: { paper: "#493020" },
   },
   typography: { fontFamily: '"Ubuntu", sans-serif' },
   shape: { borderRadius: 2 },

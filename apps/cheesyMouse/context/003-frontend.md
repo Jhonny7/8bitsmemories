@@ -16,7 +16,7 @@ Para alojar, distribuir el contenido de `dist/` por HTTPS. No abrir `index.html`
 
 - Flechas o WASD, joystick arrastrable como dinoRewind y deslizamiento horizontal/vertical.
 - Mantener el teclado o el joystick encadena pasos al terminar cada animación; volver al centro o soltar detiene la secuencia. No hay diagonales. Cada casilla recorrida suma un paso, incluidas las automáticas.
-- Z o retroceso deshace; Escape abre pausa.
+- B o espacio salta en los niveles habilitados; mantener B y elegir dirección permite apuntar sin caminar antes. Escape abre pausa. Z y retroceso no restauran jugadas.
 - Los controles se detienen al perder foco, cancelar un gesto o abrir una hoja.
 - Gatos y mecanismos solo avanzan con acciones lógicas válidas.
 
@@ -24,7 +24,7 @@ Para alojar, distribuir el contenido de `dist/` por HTTPS. No abrir `index.html`
 
 Español e inglés contienen la interfaz, los 30 nombres e indicaciones completos. Se incluyen recursos para portugués, alemán, japonés, chino e hindi con interfaz principal traducida y fallback inglés para cadenas especializadas. El idioma del dispositivo se detecta al iniciar y se utiliza inglés si no está soportado. Todas las cadenas visibles pertenecen a JSON; el motor solo almacena claves.
 
-La configuración permite idioma, tamaño global de texto, sonido, volúmenes separados, vibración opcional, reducción de efectos, duración de animación y controles. Las llaves y puertas se distinguen por color y por símbolos: rombo rojo, círculo azul, triángulo verde y cuadrado amarillo. Las imágenes del tablero tienen descripción accesible y el estado lógico se anuncia en una región viva. El editor ofrece casillas como botones accesibles al teclado.
+La configuración de partida contiene reinicio, ayuda y avance de un paso por gesto. No hay herramientas secundarias debajo del tablero: joystick a la izquierda y B a la derecha cuando el nivel admite salto, también en horizontal. La configuración permite idioma, tamaño global de texto, sonido, volúmenes separados, vibración opcional, reducción de efectos, duración de animación y controles. Las llaves y puertas se distinguen por color y por símbolos: rombo rojo, círculo azul, triángulo verde y cuadrado amarillo. Las imágenes del tablero tienen descripción accesible y el estado lógico se anuncia en una región viva. El editor ofrece casillas como botones accesibles al teclado.
 
 ## Android
 
@@ -59,3 +59,7 @@ Antes de compilar, revisar `cap sync`: copia `dist`, actualiza referencias a los
 El primer gesto desbloquea `AudioContext` y precarga el banco `audio/feedback/`. Los pasos alternan dos clips; quesos y derrotas incorporan chillidos del ratón. Cada ítem, mecanismo y peligro tiene su evento y sonido. Los volúmenes de música y efectos siguen independientes; pausa y silencio detienen fuentes activas.
 
 Los efectos originales nuevos proceden de Sound (`audiogen:generate-audio`). `tools/prepare-feedback-audio.py <wav-principal> <wav-adiciones>` recorta los dos originales preservados en `artifacts/audio/feedback-v2/` y `feedback-additions/`, exporta 24 WAV mono a 24 kHz y registra duración, pico y RMS en `public/audio/feedback/index.json`. No se sintetiza música nueva. `tools/translations.py` aplica al final `update-feedback-locales.py`, evitando perder los textos de pasos y joystick al regenerar idiomas.
+
+## Presentación retro
+
+Toda la tipografía de interfaz usa Ubuntu regular y negrita local (`public/fonts/Ubuntu-*.ttf`, licencia `UFL-Ubuntu.txt`), incluida la tipografía del tema MUI y el editor. Los glifos de iconos mantienen su fuente técnica Material Icons. La identidad de cheesyMouse usa fondo chocolate, encabezados amarillo queso, contadores crema, acentos naranja y marcos de píxel. El terreno separa bloques de queso con huecos cuadrados y suelo marrón oscuro; hielo, huecos y grietas tienen marcas propias. El joystick tiene un pomo amarillo con agujeros de queso. Los personajes y objetos conservan los atlas originales. No hay CDN ni nueva dependencia.

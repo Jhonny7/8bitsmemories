@@ -23,7 +23,7 @@ export interface LevelResult {
 }
 export interface Progress {
   version: 2;
-  campaign: 2;
+  campaign: 3;
   settings: Settings;
   results: Record<number, LevelResult>;
   unlocked: number[];
@@ -59,7 +59,7 @@ export function defaultProgress(deviceLanguage = "en"): Progress {
   const language = deviceLanguage.split("-")[0].toLowerCase() as Language;
   return {
     version: 2,
-    campaign: 2,
+    campaign: 3,
     settings: {
       language: LANGUAGES.includes(language) ? language : "en",
       music: 0.25,
@@ -157,8 +157,8 @@ export function decodeProgress(raw: string | null): Progress | null {
         results[Number(id)] = {
           stars: result.stars,
           bestSteps:
-            value.campaign === 2 ? (result.bestSteps as number | null) : null,
-          ...(value.campaign !== 2 && result.bestSteps !== null
+            value.campaign === 3 ? (result.bestSteps as number | null) : null,
+          ...(value.campaign !== 3 && result.bestSteps !== null
             ? { previousCampaignSteps: result.bestSteps as number }
             : result.previousCampaignSteps !== undefined
               ? {
@@ -186,7 +186,7 @@ export function decodeProgress(raw: string | null): Progress | null {
       return null;
     return {
       version: 2,
-      campaign: 2,
+      campaign: 3,
       settings: {
         ...settings,
         singleStep: settings.singleStep ?? false,

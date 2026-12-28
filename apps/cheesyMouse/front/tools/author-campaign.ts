@@ -1,4 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
+import { initialState, move } from "../../shared/engine";
+import { analyzeBoxRoute, minimumBoxPushes } from "../../shared/box-puzzle";
 import { solve } from "../../shared/solver";
 import { validateLevel } from "../../shared/validation";
 import {
@@ -9,211 +11,361 @@ import {
   type Point,
 } from "../../shared/types";
 
-function createLevel(id: number, seed: number): Level {
+const ROOMS = [
+  [
+    "#########",
+    "###...###",
+    "##....###",
+    "#..#...##",
+    "#.......#",
+    "##..#..##",
+    "###....##",
+    "#########",
+    "#########",
+  ],
+  [
+    "#########",
+    "##....###",
+    "#.....###",
+    "#..#..###",
+    "#.......#",
+    "##.#...##",
+    "##....###",
+    "#########",
+    "#########",
+  ],
+  [
+    "#########",
+    "###...###",
+    "#.....###",
+    "#.#...###",
+    "#.......#",
+    "#...#..##",
+    "##....###",
+    "#########",
+    "#########",
+  ],
+  [
+    "#########",
+    "##....###",
+    "##..#.###",
+    "#......##",
+    "#.......#",
+    "#.#...###",
+    "#....####",
+    "#########",
+    "#########",
+  ],
+  [
+    "#########",
+    "#....####",
+    "#..#...##",
+    "#......##",
+    "#.......#",
+    "##..#..##",
+    "##.....##",
+    "#########",
+    "#########",
+  ],
+  [
+    "#########",
+    "###....##",
+    "##.....##",
+    "#..#...##",
+    "#.......#",
+    "#....#.##",
+    "###....##",
+    "#########",
+    "#########",
+  ],
+];
+
+function createLevel(id: number, seed: number): Level | null {
   let value = seed;
   const random = () => {
     value = (value * 1664525 + 1013904223) >>> 0;
     return value / 4294967296;
   };
-  const shuffle = <T>(values: T[]) => values.sort(() => random() - 0.5);
-  const size = id <= 5 ? 9 : id <= 15 ? 11 : id < 23 ? 13 : 15;
-  const grid = Array.from({ length: size }, () =>
-    Array<string>(size).fill("#"),
+  const pick = <T>(items: T[]) => items[Math.floor(random() * items.length)];
+  const width = 13;
+  const grid = ROOMS[(id - 1) % ROOMS.length].map((row) => [...(row + "####")]);
+  const point = (position: number): Point => ({
+    x: position % width,
+    y: Math.floor(position / width),
+  });
+  const position = (p: Point) => p.y * width + p.x;
+  const offsets = Object.values(DELTAS).map(
+    (delta) => delta.y * width + delta.x,
   );
-  const offsets = Object.values(DELTAS);
-  const carve = (point: Point) => {
-    grid[point.y][point.x] = ".";
-    for (const delta of shuffle([...offsets])) {
-      const next = { x: point.x + delta.x * 2, y: point.y + delta.y * 2 };
-      if (
-        next.x < 1 ||
-        next.y < 1 ||
-        next.x >= size - 1 ||
-        next.y >= size - 1 ||
-        grid[next.y][next.x] !== "#"
+  const floor: number[] = [];
+  grid.forEach((row, y) =>
+    row.forEach((tile, x) => {
+      if (tile === "." && x < 7) floor.push(y * width + x);
+    }),
+  );
+  const goals: number[] = [];
+  while (goals.length < 2) {
+    const goal = pick(floor);
+    if (
+      !goals.includes(goal) &&
+      offsets.some(
+        (offset) =>
+          floor.includes(goal + offset) && floor.includes(goal + offset * 2),
       )
+    )
+      goals.push(goal);
+  }
+  let boxes = [...goals];
+  let mouse = pick(floor.filter((tile) => !boxes.includes(tile)));
+  const reachable = () => {
+    const reached = new Set<number>();
+    const pending = [mouse];
+    while (pending.length) {
+      const tile = pending.pop()!;
+      if (reached.has(tile) || !floor.includes(tile) || boxes.includes(tile))
         continue;
-      grid[point.y + delta.y][point.x + delta.x] = ".";
-      carve(next);
+      reached.add(tile);
+      for (const offset of offsets) pending.push(tile + offset);
     }
+    return reached;
   };
-  carve({ x: 1, y: 1 });
-  const walls: Point[] = [];
-  for (let y = 1; y < size - 1; y++) {
-    for (let x = 1; x < size - 1; x++) {
-      if (grid[y][x] === "#" && x % 2 !== y % 2) walls.push({ x, y });
+  let previous = -1;
+  let best = { boxes: [...boxes], mouse, distance: -1 };
+  const distance = (a: number, b: number) => {
+    const first = point(a);
+    const second = point(b);
+    return Math.abs(first.x - second.x) + Math.abs(first.y - second.y);
+  };
+  for (let step = 0; step < 100 + id * 3; step++) {
+    const reached = reachable();
+    const pulls = boxes.flatMap((box, boxIndex) =>
+      offsets
+        .filter(
+          (offset) =>
+            reached.has(box + offset) &&
+            floor.includes(box + offset * 2) &&
+            !boxes.includes(box + offset * 2),
+        )
+        .map((offset) => ({
+          boxIndex,
+          from: box,
+          to: box + offset,
+          mouse: box + offset * 2,
+        })),
+    );
+    const candidates = pulls.filter((pull) => pull.to !== previous);
+    if (!pulls.length) break;
+    const pull = pick(candidates.length ? candidates : pulls);
+    previous = pull.from;
+    boxes[pull.boxIndex] = pull.to;
+    mouse = pull.mouse;
+    if (boxes.every((box) => goals.every((goal) => distance(box, goal) >= 3))) {
+      const score = Math.min(
+        distance(boxes[0], goals[0]) + distance(boxes[1], goals[1]),
+        distance(boxes[0], goals[1]) + distance(boxes[1], goals[0]),
+      );
+      if (score >= best.distance)
+        best = { boxes: [...boxes], mouse, distance: score };
     }
   }
-  for (const point of shuffle(walls).slice(0, 1 + Math.floor(id / 10)))
-    grid[point.y][point.x] = ".";
-  const floor: Point[] = [];
-  for (let y = 1; y < size - 1; y++) {
-    for (let x = 1; x < size - 1; x++) {
-      if (grid[y][x] === ".") floor.push({ x, y });
-    }
-  }
-  const neighbors = (point: Point) =>
-    offsets
-      .map((d) => ({ x: point.x + d.x, y: point.y + d.y }))
-      .filter((p) => grid[p.y]?.[p.x] === ".");
-  const tips = shuffle(
-    floor.filter(
-      (point) => neighbors(point).length === 1 && point.x + point.y > 4,
-    ),
-  );
-  const exit = tips.shift() ?? { x: size - 2, y: size - 2 };
-  const start = { x: 1, y: 1 };
-  const used = new Set([`${start.x},${start.y}`, `${exit.x},${exit.y}`]);
+  boxes = best.boxes;
+  mouse = best.mouse;
+  if (
+    boxes.some((box) =>
+      goals.some((goal) => {
+        const a = point(box);
+        const b = point(goal);
+        return Math.abs(a.x - b.x) + Math.abs(a.y - b.y) < 3;
+      }),
+    )
+  )
+    return null;
+  for (let x = 7; x <= 11; x++) grid[4][x] = ".";
+  grid[5][11] = ".";
+  grid[6][11] = ".";
   const entities: Entity[] = [];
-  const reserve = (point: Point) => used.add(`${point.x},${point.y}`);
-  const free = (point: Point) => !used.has(`${point.x},${point.y}`);
-  const put = (
-    type: Entity["type"],
-    point: Point,
-    extra: Partial<Entity> = {},
-  ) => {
+  goals.forEach((goal, index) => {
+    entities.push({ id: `gate_${index}`, type: "gate", x: 8 + index, y: 4 });
+    entities.push({
+      id: `plate_${index}`,
+      type: "plate",
+      ...point(goal),
+      targets: [`gate_${index}`],
+    });
+    entities.push({ id: `box_${index}`, type: "box", ...point(boxes[index]) });
+  });
+  const occupied = new Set([mouse, ...goals, ...boxes]);
+  const free = () => floor.filter((tile) => !occupied.has(tile));
+  const add = (type: Entity["type"], extra: Partial<Entity> = {}) => {
+    const tile = pick(free());
+    if (tile === undefined) return null;
+    occupied.add(tile);
     const entity = {
       id: `${type}_${entities.length}`,
       type,
-      ...point,
+      ...point(tile),
       ...extra,
     };
     entities.push(entity);
-    reserve(point);
     return entity;
   };
-  const pick = () => shuffle(floor.filter(free))[0];
-  const corridors = () =>
-    shuffle(floor.filter((p) => free(p) && p.x % 2 !== p.y % 2));
   if (id >= 6) {
-    const gate = put("gate", exit);
-    put("switch", pick(), { targets: [gate.id] });
-  }
-  if (id >= 21 && tips.length) {
-    const plate = tips.find((tip) => {
-      const box = neighbors(tip)[0];
-      const behind = { x: box.x * 2 - tip.x, y: box.y * 2 - tip.y };
-      return (
-        free(tip) &&
-        free(box) &&
-        free(behind) &&
-        grid[behind.y]?.[behind.x] === "."
-      );
-    });
-    if (plate) {
-      const gatePosition = neighbors(exit)[0];
-      const gate = put("gate", gatePosition);
-      put("plate", plate, { targets: [gate.id] });
-      put("box", neighbors(plate)[0]);
-    }
-  }
-  const colors = ["red", "blue", "green"] as const;
-  const keyCount = id < 4 ? 0 : id < 10 ? 1 : id < 26 ? 2 : 3;
-  for (const color of colors.slice(0, keyCount)) {
-    const door = corridors()[0];
-    if (!door) continue;
-    put("door", door, { color });
-    put("key", pick(), { color });
+    entities.push({ id: "switch_gate", type: "gate", x: 7, y: 4 });
+    add("switch", { targets: ["switch_gate"] });
   }
   const jumping = id >= 8 && id % 3 !== 0;
-  if (jumping) {
-    const gaps = corridors().filter((p) => neighbors(p).length === 2);
-    for (const gap of gaps.slice(0, id >= 18 ? 3 : 1)) {
-      grid[gap.y][gap.x] = "~";
-      reserve(gap);
-    }
-  }
-  if (id >= 11) {
-    for (const point of corridors().slice(0, id >= 26 ? 3 : 1))
-      grid[point.y][point.x] = "f";
-  }
+  if (jumping) grid[4][10] = "~";
   if (id >= 16) {
-    for (const point of corridors().slice(0, 2)) grid[point.y][point.x] = "i";
+    const tile = pick(free());
+    grid[Math.floor(tile / width)][tile % width] = "i";
+    occupied.add(tile);
   }
-  if ([15, 18, 24, 27, 30].includes(id)) {
-    const point = corridors()[0];
-    if (point) {
-      grid[point.y][point.x] = "~";
-      const bridge = put("bridge", point);
-      entities
-        .find((entity) => entity.type === "switch")!
-        .targets!.push(bridge.id);
-    }
-  }
-  if (id >= 19) {
-    const point = shuffle(
-      floor.filter((p) => free(p) && neighbors(p).some(free)),
-    )[0];
-    if (point) {
-      const next = neighbors(point).find(free)!;
-      put("cat", point, { route: [point, next] });
-      reserve(next);
+  if (id >= 21) {
+    const candidates = free().filter((tile) =>
+      offsets.some((offset) => free().includes(tile + offset)),
+    );
+    if (candidates.length) {
+      const tile = pick(candidates);
+      const neighbor = pick(
+        offsets
+          .map((offset) => tile + offset)
+          .filter((next) => free().includes(next)),
+      );
+      occupied.add(tile);
+      occupied.add(neighbor);
+      entities.push({
+        id: "cat",
+        type: "cat",
+        ...point(tile),
+        route: [point(tile), point(neighbor)],
+      });
     }
   }
   if (id >= 26) {
-    const first = put("portal", pick());
-    const second = put("portal", pick(), { target: first.id });
-    first.target = second.id;
+    const first = add("portal");
+    const second = add("portal", { target: first?.id });
+    if (first && second) first.target = second.id;
   }
-  if (id >= 13) {
-    for (let index = 0; index < (id >= 25 ? 2 : 1); index++)
-      put("trap", pick());
-  }
-  const cheeseCount = id < 6 ? 3 : id < 16 ? 4 : id >= 23 && id < 30 ? 4 : 5;
-  for (let index = 0; index < cheeseCount; index++) {
-    const point = shuffle([...tips.filter(free), ...floor.filter(free)])[0];
-    put("cheese", point);
-  }
+  entities.push({ id: "cheese_plate", type: "cheese", ...point(goals[0]) });
+  entities.push({ id: "cheese_exit", type: "cheese", x: 11, y: 4 });
+  entities.push({ id: "cheese_home", type: "cheese", x: 11, y: 6 });
   const world = Math.floor((id - 1) / 5) + 1;
-  return {
+  const level: Level = {
     schemaVersion: 1,
     id,
     nameKey: `levels.${id}.name`,
     descriptionKey: `levels.${id}.description`,
     world,
     theme: THEMES[world - 1],
-    difficulty: Math.min(5, Math.ceil(id / 6)),
-    width: size,
-    height: size,
+    difficulty: Math.min(5, 2 + Math.floor((id - 1) / 7)),
+    width,
+    height: grid.length,
     terrain: grid.map((row) => row.join("")),
-    start,
-    exit,
+    start: point(mouse),
+    exit: { x: 11, y: 6 },
     entities,
     objective: "collect_all_and_exit",
     rules: { allowUndo: false, allowJump: jumping },
     scoring: { optimalMoves: null, twoStarMoves: null },
     nextLevel: id < 30 ? id + 1 : null,
   };
+  const rotate = (p: Point): Point => ({ x: p.y, y: p.x });
+  return {
+    ...level,
+    width: level.height,
+    height: level.width,
+    terrain: Array.from({ length: level.width }, (_, y) =>
+      Array.from({ length: level.height }, (_, x) => level.terrain[x][y]).join(
+        "",
+      ),
+    ),
+    start: rotate(level.start),
+    exit: rotate(level.exit),
+    entities: level.entities.map((entity) => ({
+      ...entity,
+      ...rotate(entity),
+      ...(entity.route ? { route: entity.route.map(rotate) } : {}),
+    })),
+  };
 }
 
 const from = Number(process.argv[2] ?? 1);
-let previous =
-  from > 1
-    ? JSON.parse(
-        await readFile(
-          `public/levels/level_${String(from - 1).padStart(3, "0")}.json`,
-          "utf8",
-        ),
-      ).scoring.optimalMoves
-    : 23;
-for (let id = from; id <= 30; id++) {
+const until = Number(process.argv[3] ?? 30);
+const metricsPath = "public/levels/puzzle-metrics.json";
+let metrics: Record<
+  string,
+  { minimumPushes: number; pushes: number; turns: number; seed: number }
+> = {};
+try {
+  metrics = JSON.parse(await readFile(metricsPath, "utf8"));
+} catch {}
+for (let id = from; id <= until; id++) {
   let accepted = false;
-  for (let attempt = 0; attempt < 1000; attempt++) {
-    const level = createLevel(id, id * 100000 + attempt + 1);
-    if (attempt > 0 && attempt % 50 === 0) console.log(`Searching ${id}: ${attempt} candidates`);
-    if (!validateLevel(level).ok) continue;
-    if (id >= 21 && !level.entities.some((entity) => entity.type === "box")) continue;
-    const result = solve(level, { maxMs: 3500, maxStates: 60000 });
-    const floor = Math.max(previous + 1, 24 + id * 2);
+  const threshold = 10 + Math.floor((id - 1) / 10);
+  for (let attempt = 1; attempt <= 1500; attempt++) {
+    if (attempt % 100 === 0) console.log(`Searching ${id}: ${attempt}`);
+    const seed = id * 100000 + attempt;
+    const level = createLevel(id, seed);
+    if (!level || !validateLevel(level).ok) continue;
+    const minimumPushes = minimumBoxPushes(level);
     if (
-      result.status !== "solved" ||
-      result.steps! < floor ||
-      result.steps! > floor + 5
+      minimumPushes === null ||
+      minimumPushes < threshold ||
+      minimumPushes > threshold + 8
     )
       continue;
+    const result = solve(level, { maxMs: 8500, maxStates: 150000 });
+    if (result.status !== "solved") continue;
+    if (id >= 11 && id <= 15) {
+      let preview = initialState(level);
+      const visits = new Map<string, number>();
+      const boxTiles = new Set(
+        Object.values(preview.boxes).map((p) => `${p.x},${p.y}`),
+      );
+      let previousMouse = `${preview.mouse.x},${preview.mouse.y}`;
+      for (const action of result.solution) {
+        const turn = move(level, preview, action);
+        for (const frame of turn.frames) {
+          const tile = `${frame.state.mouse.x},${frame.state.mouse.y}`;
+          if (tile !== previousMouse)
+            visits.set(tile, (visits.get(tile) ?? 0) + 1);
+          previousMouse = tile;
+          Object.values(frame.state.boxes).forEach((p) =>
+            boxTiles.add(`${p.x},${p.y}`),
+          );
+        }
+        preview = turn.state;
+      }
+      const available = level.terrain
+        .flatMap((row, y) => [...row].map((_, x) => `${x},${y}`))
+        .map((tile): [string, number] => [tile, visits.get(tile) ?? 0])
+        .sort((a, b) => b[1] - a[1]);
+      const candidate = available.find(([tile, count]) => {
+        const [x, y] = tile.split(",").map(Number);
+        return (
+          count <= 1 &&
+          x <= 6 &&
+          y <= 6 &&
+          level.terrain[y][x] === "." &&
+          !boxTiles.has(tile) &&
+          !level.entities.some((entity) => entity.x === x && entity.y === y) &&
+          !(level.start.x === x && level.start.y === y)
+        );
+      });
+      if (!candidate) continue;
+      const [x, y] = candidate[0].split(",").map(Number);
+      level.terrain[y] =
+        level.terrain[y].slice(0, x) + "f" + level.terrain[y].slice(x + 1);
+    }
+    const { state, pushes, turns, perBox } = analyzeBoxRoute(
+      level,
+      result.solution,
+    );
     if (
-      level.rules.allowJump &&
-      !result.solution.some((action) => action.startsWith("jump:"))
+      state.status !== "won" ||
+      state.moves !== result.steps ||
+      turns < 3 ||
+      Object.values(perBox).some((count) => count < 4)
     )
       continue;
     level.scoring = {
@@ -224,12 +376,13 @@ for (let id = from; id <= 30; id++) {
       `public/levels/level_${String(id).padStart(3, "0")}.json`,
       JSON.stringify(level, null, 2) + "\n",
     );
-    previous = result.steps!;
+    metrics[id] = { minimumPushes, pushes, turns, seed };
+    await writeFile(metricsPath, JSON.stringify(metrics, null, 2) + "\n");
     console.log(
-      `${id}: ${result.steps} steps, ${result.explored} states, seed ${id * 100000 + attempt + 1}`,
+      `${id}: minimum ${minimumPushes} pushes; ${pushes} pushes and ${turns} direction changes in ${result.steps} steps; seed ${seed}`,
     );
     accepted = true;
     break;
   }
-  if (!accepted) throw new Error(`No candidate for ${id}`);
+  if (!accepted) throw new Error(`No tactical puzzle found for ${id}`);
 }

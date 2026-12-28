@@ -131,3 +131,36 @@ Los WAV originales existentes permanecen en `artifacts/audio/`. No se modificaro
 - Contextos de arquitectura, persistencia, frontend, niveles, arte, progreso e inventario.
 
 Los originales de Sound se conservan intactos dentro de `artifacts/audio/feedback-v2/` y `feedback-additions/`. Los recursos exportados se incluyen en las cachés web y paquetes nativos durante el build.
+
+## Revisión de dificultad, controles y estilo retro
+
+Archivos fuente y contenido modificados:
+
+- `shared/types.ts`, `engine.ts`, `solver.ts`, `validation.ts`, `level.schema.json` y `tests/engine.test.ts`: acciones de salto, validación, búsqueda exacta y pruebas de reglas.
+- `front/public/levels/level_001.json` a `level_030.json` y `solutions.json`: campaña rediseñada y rutas certificadas.
+- `front/src/presenters/AppPresenter.ts`, `SequentialMovement.ts`, `models/storage.ts`: eliminación del historial de jugadas, entrada multitáctil de salto, avance de un paso y migración de récords por revisión de campaña.
+- `front/src/views/GameView.tsx`, `DrawersView.tsx`, `AppView.tsx`, `src/editor/EditorPresenter.ts`, `src/main.tsx`, `src/styles.scss`: distribución izquierda/derecha, configuración, estilo retro y Ubuntu global.
+- `front/src/rendering/BoardRenderer.ts`: terreno geométrico de alto contraste y arco visual del salto.
+- `front/src/i18n/{es,en,pt,de,ja,zh,hi}.json`: controles, ayuda, créditos, nombres e indicaciones de campaña.
+- `front/public/fonts/Ubuntu-Regular.ttf`, `Ubuntu-Bold.ttf`, `UFL-Ubuntu.txt`, `front/index.html`, `public/manifest.webmanifest`, `capacitor.config.ts`: tipografía local, precarga y color de fondo coherente.
+- `front/tools/author-campaign.ts`, `update-campaign-locales.py`, `author-levels.py`, `translations.py`, `verify-levels.ts`: autoría y verificación, compatibilidad de traducciones y acciones de salto.
+- `front/tests/game.spec.ts`, `movement.test.ts`, `storage.test.ts`: campaña completa, salto, controles, Ubuntu, migración y preferencias.
+- `context/README.md`, `001-architecture.md`, `003-frontend.md`, `004-progress.md`, `005-levels.md`, `006-art.md`, `008-delivery.md`: documentación de comportamiento y entrega.
+
+Los resultados actuales y el alcance de empaquetado se registran en `004-progress.md` y `artifacts/validation-summary.json`. Las compilaciones nativas históricas no certifican estos cambios hasta volver a compilar sus proyectos sincronizados.
+
+Recursos generados actualizados: `front/dist/`, `front/android/app/src/main/assets/public/`, `front/android/app/src/main/assets/capacitor.config.json`, `front/ios/App/App/public/`, `front/ios/App/App/capacitor.config.json`, las referencias de plugins/dependencias que sincroniza Capacitor, `artifacts/CheesyMouse-web.zip`, `artifacts/validation-summary.json` e informes/capturas de Playwright. Los 107 archivos de `dist` se compararon byte a byte con el ZIP y ambas copias nativas. No se recompilaron binarios Android/iOS en esta revisión.
+
+## Revisión 3: acertijos de colocación e identidad propia
+
+Se reemplazan los laberintos largos por rompecabezas de dos cajas y dos placas desde el primer nivel. Se modifica `front/tools/author-campaign.ts`, los treinta `level_*.json`, `solutions.json` y el nuevo `puzzle-metrics.json`. `shared/box-puzzle.ts` calcula un mínimo de empujes independiente de los pasos; `shared/tests/box-puzzle.test.ts` verifica límites conocidos, esquinas y errores irreversibles iniciales. Las pruebas de campaña y `front/tools/verify-levels.ts` comprueban el contenido nuevo y sus métricas.
+
+La identidad cálida se implementa en `front/src/styles.scss`, `src/rendering/BoardRenderer.ts`, `src/main.tsx`, `index.html`, `public/manifest.webmanifest` y `capacitor.config.ts`: amarillo queso, naranja, chocolate, paredes de queso y joystick temático. Se mantiene Ubuntu y los controles sin deshacer. Se actualizan `src/i18n/{es,en,pt,de,ja,zh,hi}.json`, `tools/update-campaign-locales.py` y las instrucciones de los niveles.
+
+El guardado en `src/models/storage.ts` usa `campaign: 3` para no comparar récords de mapas distintos. `tests/storage.test.ts` comprueba la migración desde campaña 2, y `tests/game.spec.ts` adapta la reproducción y las capturas al tablero vertical real.
+
+El contexto de arquitectura, frontend, niveles, arte, progreso y README describe esta revisión. El informe actual está en `artifacts/validation-summary.json`; los informes anteriores solo describen revisiones previas. Se actualizan el build web, ZIP y las copias generadas por Capacitor al finalizar las verificaciones.
+
+El solucionador conserva Dijkstra por pasos. `shared/solver.ts` y `front/src/services/solver.worker.ts` amplían el límite a 180 000 estados para los nuevos rompecabezas; el worker conserva el límite temporal y la cancelación. El análisis compartido concentra también el recuento de empujes y giros para autoría y certificación.
+
+`front/tests/rendering.test.ts` también se actualiza para verificar tiempos de animación con un cambio de posición explícito, sin asumir que una dirección concreta está libre en el primer mapa.

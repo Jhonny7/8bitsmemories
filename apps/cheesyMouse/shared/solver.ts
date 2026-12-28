@@ -26,8 +26,8 @@ export function solve(
         ...DIRECTIONS.map((direction): Action => `jump:${direction}`),
       ]
     : DIRECTIONS;
-  const maxStates = options.maxStates ?? 120000;
-  const maxMs = options.maxMs ?? 8000;
+  const maxStates = options.maxStates ?? 180000;
+  const maxMs = options.maxMs ?? 12000;
   const nodes: Node[] = [{ state: initialState(level), parent: -1 }];
   const best = new Map([[stateKey(nodes[0].state), 0]]);
   const heap: number[] = [0];

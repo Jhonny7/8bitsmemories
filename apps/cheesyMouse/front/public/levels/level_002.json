@@ -5,46 +5,92 @@
   "descriptionKey": "levels.2.description",
   "world": 1,
   "theme": "garden",
-  "difficulty": 1,
+  "difficulty": 2,
   "width": 9,
-  "height": 9,
+  "height": 13,
   "terrain": [
     "#########",
-    "#...#...#",
-    "###.#.###",
-    "#.#.#...#",
-    "#.#.###.#",
-    "#.......#",
-    "#.###.#.#",
-    "#.....#.#",
+    "##...####",
+    "#......##",
+    "#..#.#.##",
+    "#......##",
+    "#......##",
+    "####..###",
+    "####.####",
+    "####.####",
+    "####.####",
+    "####.####",
+    "####...##",
     "#########"
   ],
   "start": {
-    "x": 1,
+    "x": 2,
     "y": 1
   },
   "exit": {
-    "x": 7,
-    "y": 1
+    "x": 6,
+    "y": 11
   },
   "entities": [
     {
-      "id": "cheese_0",
-      "type": "cheese",
-      "x": 1,
-      "y": 3
+      "id": "gate_0",
+      "type": "gate",
+      "x": 4,
+      "y": 8
     },
     {
-      "id": "cheese_1",
-      "type": "cheese",
-      "x": 7,
-      "y": 7
+      "id": "plate_0",
+      "type": "plate",
+      "x": 5,
+      "y": 5,
+      "targets": [
+        "gate_0"
+      ]
     },
     {
-      "id": "cheese_2",
+      "id": "box_0",
+      "type": "box",
+      "x": 2,
+      "y": 2
+    },
+    {
+      "id": "gate_1",
+      "type": "gate",
+      "x": 4,
+      "y": 9
+    },
+    {
+      "id": "plate_1",
+      "type": "plate",
+      "x": 5,
+      "y": 6,
+      "targets": [
+        "gate_1"
+      ]
+    },
+    {
+      "id": "box_1",
+      "type": "box",
+      "x": 3,
+      "y": 2
+    },
+    {
+      "id": "cheese_plate",
+      "type": "cheese",
+      "x": 5,
+      "y": 5
+    },
+    {
+      "id": "cheese_exit",
+      "type": "cheese",
+      "x": 4,
+      "y": 11
+    },
+    {
+      "id": "cheese_home",
       "type": "cheese",
       "x": 6,
-      "y": 3
+      "y": 11
     }
   ],
   "objective": "collect_all_and_exit",
@@ -53,8 +99,8 @@
     "allowJump": false
   },
   "scoring": {
-    "optimalMoves": 30,
-    "twoStarMoves": 44
+    "optimalMoves": 34,
+    "twoStarMoves": 50
   },
   "nextLevel": 3
 }

@@ -8,6 +8,6 @@ self.onmessage = (event) => {
     return;
   }
   self.postMessage(
-    solve(validation.level, { maxStates: 150000, maxMs: 12000 }),
+    solve(validation.level, { maxStates: 180000, maxMs: 12000 }),
   );
 };

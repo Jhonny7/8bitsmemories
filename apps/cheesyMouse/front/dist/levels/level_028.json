@@ -7,90 +7,145 @@
   "theme": "mansion",
   "difficulty": 5,
   "width": 9,
-  "height": 7,
+  "height": 13,
   "terrain": [
     "#########",
-    "#.......#",
-    "#.###.#.#",
-    "#.......#",
-    "#.#..##.#",
-    "#.......#",
+    "###....##",
+    "#....#.##",
+    "#......##",
+    "#.#....##",
+    "#..i..###",
+    "###..####",
+    "####.####",
+    "####.####",
+    "####.####",
+    "####~####",
+    "####...##",
     "#########"
   ],
   "start": {
     "x": 1,
-    "y": 1
+    "y": 3
   },
   "exit": {
-    "x": 7,
-    "y": 5
+    "x": 6,
+    "y": 11
   },
   "entities": [
     {
-      "id": "switch_3_1",
-      "type": "switch",
-      "x": 3,
+      "id": "gate_0",
+      "type": "gate",
+      "x": 4,
+      "y": 8
+    },
+    {
+      "id": "plate_0",
+      "type": "plate",
+      "x": 5,
       "y": 1,
       "targets": [
-        "gate_5_2"
+        "gate_0"
       ]
     },
     {
-      "id": "cheese_4_1",
-      "type": "cheese",
-      "x": 4,
-      "y": 1
+      "id": "box_0",
+      "type": "box",
+      "x": 2,
+      "y": 3
     },
     {
-      "id": "gate_5_2",
+      "id": "gate_1",
       "type": "gate",
-      "x": 5,
-      "y": 2
+      "x": 4,
+      "y": 9
     },
     {
-      "id": "cat_3_3",
-      "type": "cat",
+      "id": "plate_1",
+      "type": "plate",
+      "x": 6,
+      "y": 2,
+      "targets": [
+        "gate_1"
+      ]
+    },
+    {
+      "id": "box_1",
+      "type": "box",
+      "x": 2,
+      "y": 5
+    },
+    {
+      "id": "switch_gate",
+      "type": "gate",
+      "x": 4,
+      "y": 7
+    },
+    {
+      "id": "switch_7",
+      "type": "switch",
       "x": 3,
-      "y": 3,
+      "y": 2,
+      "targets": [
+        "switch_gate"
+      ]
+    },
+    {
+      "id": "cat",
+      "type": "cat",
+      "x": 5,
+      "y": 5,
       "route": [
         {
-          "x": 3,
-          "y": 3
+          "x": 5,
+          "y": 5
         },
         {
-          "x": 4,
-          "y": 3
-        },
-        {
-          "x": 4,
-          "y": 4
-        },
-        {
-          "x": 3,
+          "x": 5,
           "y": 4
         }
       ]
     },
     {
-      "id": "cheese_4_3",
-      "type": "cheese",
-      "x": 4,
-      "y": 3
+      "id": "portal_9",
+      "type": "portal",
+      "x": 3,
+      "y": 6,
+      "target": "portal_10"
     },
     {
-      "id": "cheese_1_5",
+      "id": "portal_10",
+      "type": "portal",
+      "x": 3,
+      "y": 3,
+      "target": "portal_9"
+    },
+    {
+      "id": "cheese_plate",
       "type": "cheese",
-      "x": 1,
-      "y": 5
+      "x": 5,
+      "y": 1
+    },
+    {
+      "id": "cheese_exit",
+      "type": "cheese",
+      "x": 4,
+      "y": 11
+    },
+    {
+      "id": "cheese_home",
+      "type": "cheese",
+      "x": 6,
+      "y": 11
     }
   ],
   "objective": "collect_all_and_exit",
   "rules": {
-    "allowUndo": true
+    "allowUndo": false,
+    "allowJump": true
   },
   "scoring": {
-    "optimalMoves": 18,
-    "twoStarMoves": 27
+    "optimalMoves": 46,
+    "twoStarMoves": 67
   },
   "nextLevel": 29
 }

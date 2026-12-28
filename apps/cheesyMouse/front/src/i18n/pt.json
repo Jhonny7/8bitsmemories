@@ -256,123 +256,123 @@
   "levels": {
     "1": {
       "name": "Rota 01",
-      "description": "Recolha três queijos em caminhos ramificados e planeje a volta."
+      "description": "As caixas só podem ser empurradas. Recolha o queijo antes de cobrir as duas placas."
     },
     "2": {
       "name": "Rota 02",
-      "description": "Recolha três queijos em caminhos ramificados e planeje a volta."
+      "description": "As caixas só podem ser empurradas. Recolha o queijo antes de cobrir as duas placas."
     },
     "3": {
       "name": "Rota 03",
-      "description": "Recolha três queijos em caminhos ramificados e planeje a volta."
+      "description": "As caixas só podem ser empurradas. Recolha o queijo antes de cobrir as duas placas."
     },
     "4": {
       "name": "Rota 04",
-      "description": "Encontre as chaves antes de escolher quais passagens abrir."
+      "description": "As caixas só podem ser empurradas. Recolha o queijo antes de cobrir as duas placas."
     },
     "5": {
       "name": "Rota 05",
-      "description": "Encontre as chaves antes de escolher quais passagens abrir."
+      "description": "As caixas só podem ser empurradas. Recolha o queijo antes de cobrir as duas placas."
     },
     "6": {
       "name": "Rota 06",
-      "description": "Ative a saída e planeje a ordem das chaves e dos queijos."
+      "description": "Posicione as duas caixas e deixe o interruptor da saída ligado."
     },
     "7": {
       "name": "Rota 07",
-      "description": "Ative a saída e planeje a ordem das chaves e dos queijos."
+      "description": "Posicione as duas caixas e deixe o interruptor da saída ligado."
     },
     "8": {
       "name": "Rota 08",
-      "description": "Ative a saída e planeje a ordem das chaves e dos queijos. Aponte e pressione B para cruzar um vão de uma casa."
+      "description": "Posicione as duas caixas e deixe o interruptor da saída ligado. Aponte e pressione B para cruzar um vão de uma casa."
     },
     "9": {
       "name": "Rota 09",
-      "description": "Ative a saída e planeje a ordem das chaves e dos queijos."
+      "description": "Posicione as duas caixas e deixe o interruptor da saída ligado."
     },
     "10": {
       "name": "Rota 10",
-      "description": "Ative a saída e planeje a ordem das chaves e dos queijos. Aponte e pressione B para cruzar um vão de uma casa."
+      "description": "Posicione as duas caixas e deixe o interruptor da saída ligado. Aponte e pressione B para cruzar um vão de uma casa."
     },
     "11": {
       "name": "Rota 11",
-      "description": "O piso rachado quebra ao sair. Decida o que recolher antes de cruzar. Aponte e pressione B para cruzar um vão de uma casa."
+      "description": "O piso frágil elimina uma rota de apoio. Decida antes de empurrar. Aponte e pressione B para cruzar um vão de uma casa."
     },
     "12": {
       "name": "Rota 12",
-      "description": "O piso rachado quebra ao sair. Decida o que recolher antes de cruzar."
+      "description": "O piso frágil elimina uma rota de apoio. Decida antes de empurrar."
     },
     "13": {
       "name": "Rota 13",
-      "description": "O piso rachado quebra ao sair. Decida o que recolher antes de cruzar. Aponte e pressione B para cruzar um vão de uma casa."
+      "description": "O piso frágil elimina uma rota de apoio. Decida antes de empurrar. Aponte e pressione B para cruzar um vão de uma casa."
     },
     "14": {
       "name": "Rota 14",
-      "description": "O piso rachado quebra ao sair. Decida o que recolher antes de cruzar. Aponte e pressione B para cruzar um vão de uma casa."
+      "description": "O piso frágil elimina uma rota de apoio. Decida antes de empurrar. Aponte e pressione B para cruzar um vão de uma casa."
     },
     "15": {
       "name": "Rota 15",
-      "description": "O piso rachado quebra ao sair. Decida o que recolher antes de cruzar."
+      "description": "O piso frágil elimina uma rota de apoio. Decida antes de empurrar."
     },
     "16": {
       "name": "Rota 16",
-      "description": "Combine gelo, chaves e mecanismos sem perder o caminho de volta. Aponte e pressione B para cruzar um vão de uma casa."
+      "description": "O gelo altera onde pode parar para empurrar. Preserve espaço ao redor das caixas. Aponte e pressione B para cruzar um vão de uma casa."
     },
     "17": {
       "name": "Rota 17",
-      "description": "Combine gelo, chaves e mecanismos sem perder o caminho de volta. Aponte e pressione B para cruzar um vão de uma casa."
+      "description": "O gelo altera onde pode parar para empurrar. Preserve espaço ao redor das caixas. Aponte e pressione B para cruzar um vão de uma casa."
     },
     "18": {
       "name": "Rota 18",
-      "description": "Combine gelo, chaves e mecanismos sem perder o caminho de volta."
+      "description": "O gelo altera onde pode parar para empurrar. Preserve espaço ao redor das caixas."
     },
     "19": {
       "name": "Rota 19",
-      "description": "Combine gelo, chaves e mecanismos sem perder o caminho de volta. Aponte e pressione B para cruzar um vão de uma casa."
+      "description": "O gelo altera onde pode parar para empurrar. Preserve espaço ao redor das caixas. Aponte e pressione B para cruzar um vão de uma casa."
     },
     "20": {
       "name": "Rota 20",
-      "description": "Combine gelo, chaves e mecanismos sem perder o caminho de volta. Aponte e pressione B para cruzar um vão de uma casa."
+      "description": "O gelo altera onde pode parar para empurrar. Preserve espaço ao redor das caixas. Aponte e pressione B para cruzar um vão de uma casa."
     },
     "21": {
       "name": "Rota 21",
-      "description": "Empurre a caixa sobre a placa para manter a saída aberta. Não pode puxá-la."
+      "description": "A patrulha avança a cada ação. Posicione as caixas mantendo o acesso."
     },
     "22": {
       "name": "Rota 22",
-      "description": "Empurre a caixa sobre a placa para manter a saída aberta. Não pode puxá-la. Aponte e pressione B para cruzar um vão de uma casa."
+      "description": "A patrulha avança a cada ação. Posicione as caixas mantendo o acesso. Aponte e pressione B para cruzar um vão de uma casa."
     },
     "23": {
       "name": "Rota 23",
-      "description": "Empurre a caixa sobre a placa para manter a saída aberta. Não pode puxá-la. Aponte e pressione B para cruzar um vão de uma casa."
+      "description": "A patrulha avança a cada ação. Posicione as caixas mantendo o acesso. Aponte e pressione B para cruzar um vão de uma casa."
     },
     "24": {
       "name": "Rota 24",
-      "description": "Empurre a caixa sobre a placa para manter a saída aberta. Não pode puxá-la."
+      "description": "A patrulha avança a cada ação. Posicione as caixas mantendo o acesso."
     },
     "25": {
       "name": "Rota 25",
-      "description": "Empurre a caixa sobre a placa para manter a saída aberta. Não pode puxá-la. Aponte e pressione B para cruzar um vão de uma casa."
+      "description": "A patrulha avança a cada ação. Posicione as caixas mantendo o acesso. Aponte e pressione B para cruzar um vão de uma casa."
     },
     "26": {
       "name": "Rota 26",
-      "description": "Coordene caixa, placa, interruptor, portais e patrulha. Cada decisão conta. Aponte e pressione B para cruzar um vão de uma casa."
+      "description": "Portais movem você, não as caixas. Planeje de que lado empurrar. Aponte e pressione B para cruzar um vão de uma casa."
     },
     "27": {
       "name": "Rota 27",
-      "description": "Coordene caixa, placa, interruptor, portais e patrulha. Cada decisão conta."
+      "description": "Portais movem você, não as caixas. Planeje de que lado empurrar."
     },
     "28": {
       "name": "Rota 28",
-      "description": "Coordene caixa, placa, interruptor, portais e patrulha. Cada decisão conta. Aponte e pressione B para cruzar um vão de uma casa."
+      "description": "Portais movem você, não as caixas. Planeje de que lado empurrar. Aponte e pressione B para cruzar um vão de uma casa."
     },
     "29": {
       "name": "Rota 29",
-      "description": "Coordene caixa, placa, interruptor, portais e patrulha. Cada decisão conta. Aponte e pressione B para cruzar um vão de uma casa."
+      "description": "Portais movem você, não as caixas. Planeje de que lado empurrar. Aponte e pressione B para cruzar um vão de uma casa."
     },
     "30": {
       "name": "Rota 30",
-      "description": "Coordene caixa, placa, interruptor, portais e patrulha. Cada decisão conta."
+      "description": "Portais movem você, não as caixas. Planeje de que lado empurrar."
     }
   },
   "worlds": {

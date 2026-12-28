@@ -255,124 +255,124 @@
   },
   "levels": {
     "1": {
-      "name": "Route 01",
-      "description": "Collect three cheeses across branching paths and plan your return."
+      "name": "Two crates, one exit",
+      "description": "Crates can only be pushed. Collect the cheese before parking them on both plates."
     },
     "2": {
-      "name": "Route 02",
-      "description": "Collect three cheeses across branching paths and plan your return."
+      "name": "Keep the passage clear",
+      "description": "Crates can only be pushed. Collect the cheese before parking them on both plates."
     },
     "3": {
-      "name": "Route 03",
-      "description": "Collect three cheeses across branching paths and plan your return."
+      "name": "Order matters",
+      "description": "Crates can only be pushed. Collect the cheese before parking them on both plates."
     },
     "4": {
-      "name": "Route 04",
-      "description": "Find the keys before choosing which passages to open."
+      "name": "No room to spare",
+      "description": "Crates can only be pushed. Collect the cheese before parking them on both plates."
     },
     "5": {
-      "name": "Route 05",
-      "description": "Find the keys before choosing which passages to open."
+      "name": "The final push",
+      "description": "Crates can only be pushed. Collect the cheese before parking them on both plates."
     },
     "6": {
-      "name": "Route 06",
-      "description": "Activate the exit and plan the order of keys and cheeses."
+      "name": "The third gate",
+      "description": "Park both crates and leave the exit switch on."
     },
     "7": {
-      "name": "Route 07",
-      "description": "Activate the exit and plan the order of keys and cheeses."
+      "name": "One switch remaining",
+      "description": "Park both crates and leave the exit switch on."
     },
     "8": {
-      "name": "Route 08",
-      "description": "Activate the exit and plan the order of keys and cheeses. Aim and press B to cross a one-tile gap."
+      "name": "A final leap",
+      "description": "Park both crates and leave the exit switch on. Aim and press B to cross a one-tile gap."
     },
     "9": {
-      "name": "Route 09",
-      "description": "Activate the exit and plan the order of keys and cheeses."
+      "name": "Keep a way back",
+      "description": "Park both crates and leave the exit switch on."
     },
     "10": {
-      "name": "Route 10",
-      "description": "Activate the exit and plan the order of keys and cheeses. Aim and press B to cross a one-tile gap."
+      "name": "Warehouse crossing",
+      "description": "Park both crates and leave the exit switch on. Aim and press B to cross a one-tile gap."
     },
     "11": {
-      "name": "Route 11",
-      "description": "Cracked ground breaks when you leave. Choose what to collect before crossing. Aim and press B to cross a one-tile gap."
+      "name": "Committed ground",
+      "description": "Fragile ground removes a support route. Decide before pushing. Aim and press B to cross a one-tile gap."
     },
     "12": {
-      "name": "Route 12",
-      "description": "Cracked ground breaks when you leave. Choose what to collect before crossing."
+      "name": "No return adjustment",
+      "description": "Fragile ground removes a support route. Decide before pushing."
     },
     "13": {
-      "name": "Route 13",
-      "description": "Cracked ground breaks when you leave. Choose what to collect before crossing. Aim and press B to cross a one-tile gap."
+      "name": "Brittle passage",
+      "description": "Fragile ground removes a support route. Decide before pushing. Aim and press B to cross a one-tile gap."
     },
     "14": {
-      "name": "Route 14",
-      "description": "Cracked ground breaks when you leave. Choose what to collect before crossing. Aim and press B to cross a one-tile gap."
+      "name": "Crates before the leap",
+      "description": "Fragile ground removes a support route. Decide before pushing. Aim and press B to cross a one-tile gap."
     },
     "15": {
-      "name": "Route 15",
-      "description": "Cracked ground breaks when you leave. Choose what to collect before crossing."
+      "name": "The sealed corridor",
+      "description": "Fragile ground removes a support route. Decide before pushing."
     },
     "16": {
-      "name": "Route 16",
-      "description": "Combine ice, keys and mechanisms while keeping a return route. Aim and press B to cross a one-tile gap."
+      "name": "Cheese momentum",
+      "description": "Ice changes where you can stop to push. Keep room to walk around each crate. Aim and press B to cross a one-tile gap."
     },
     "17": {
-      "name": "Route 17",
-      "description": "Combine ice, keys and mechanisms while keeping a return route. Aim and press B to cross a one-tile gap."
+      "name": "Pushing on ice",
+      "description": "Ice changes where you can stop to push. Keep room to walk around each crate. Aim and press B to cross a one-tile gap."
     },
     "18": {
-      "name": "Route 18",
-      "description": "Combine ice, keys and mechanisms while keeping a return route."
+      "name": "The slippery turn",
+      "description": "Ice changes where you can stop to push. Keep room to walk around each crate."
     },
     "19": {
-      "name": "Route 19",
-      "description": "Combine ice, keys and mechanisms while keeping a return route. Aim and press B to cross a one-tile gap."
+      "name": "Brake in time",
+      "description": "Ice changes where you can stop to push. Keep room to walk around each crate. Aim and press B to cross a one-tile gap."
     },
     "20": {
-      "name": "Route 20",
-      "description": "Combine ice, keys and mechanisms while keeping a return route. Aim and press B to cross a one-tile gap."
+      "name": "Winter reserve",
+      "description": "Ice changes where you can stop to push. Keep room to walk around each crate. Aim and press B to cross a one-tile gap."
     },
     "21": {
-      "name": "Route 21",
-      "description": "Push the box onto the plate to hold the exit open. You cannot pull it."
+      "name": "The cat and the crates",
+      "description": "The patrol advances with every action. Preserve access while positioning the crates."
     },
     "22": {
-      "name": "Route 22",
-      "description": "Push the box onto the plate to hold the exit open. You cannot pull it. Aim and press B to cross a one-tile gap."
+      "name": "Corridor patrol",
+      "description": "The patrol advances with every action. Preserve access while positioning the crates. Aim and press B to cross a one-tile gap."
     },
     "23": {
-      "name": "Route 23",
-      "description": "Push the box onto the plate to hold the exit open. You cannot pull it. Aim and press B to cross a one-tile gap."
+      "name": "One gap to spare",
+      "description": "The patrol advances with every action. Preserve access while positioning the crates. Aim and press B to cross a one-tile gap."
     },
     "24": {
-      "name": "Route 24",
-      "description": "Push the box onto the plate to hold the exit open. You cannot pull it."
+      "name": "Guarded crossing",
+      "description": "The patrol advances with every action. Preserve access while positioning the crates."
     },
     "25": {
-      "name": "Route 25",
-      "description": "Push the box onto the plate to hold the exit open. You cannot pull it. Aim and press B to cross a one-tile gap."
+      "name": "Relentless warehouse",
+      "description": "The patrol advances with every action. Preserve access while positioning the crates. Aim and press B to cross a one-tile gap."
     },
     "26": {
-      "name": "Route 26",
-      "description": "Coordinate box, plate, switch, portals and patrol. Every decision counts. Aim and press B to cross a one-tile gap."
+      "name": "Pantry portals",
+      "description": "Portals move you, not the crates. Plan which side you must push from. Aim and press B to cross a one-tile gap."
     },
     "27": {
-      "name": "Route 27",
-      "description": "Coordinate box, plate, switch, portals and patrol. Every decision counts."
+      "name": "The impossible detour",
+      "description": "Portals move you, not the crates. Plan which side you must push from."
     },
     "28": {
-      "name": "Route 28",
-      "description": "Coordinate box, plate, switch, portals and patrol. Every decision counts. Aim and press B to cross a one-tile gap."
+      "name": "Both sides of the cheese",
+      "description": "Portals move you, not the crates. Plan which side you must push from. Aim and press B to cross a one-tile gap."
     },
     "29": {
-      "name": "Route 29",
-      "description": "Coordinate box, plate, switch, portals and patrol. Every decision counts. Aim and press B to cross a one-tile gap."
+      "name": "The last lock-in",
+      "description": "Portals move you, not the crates. Plan which side you must push from. Aim and press B to cross a one-tile gap."
     },
     "30": {
-      "name": "Route 30",
-      "description": "Coordinate box, plate, switch, portals and patrol. Every decision counts."
+      "name": "The master mousetrap",
+      "description": "Portals move you, not the crates. Plan which side you must push from."
     }
   },
   "worlds": {

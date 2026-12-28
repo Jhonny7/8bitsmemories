@@ -75,6 +75,21 @@ TEXT = {
     },
 }
 
+TITLES = {
+    'es': ['Dos cajas, una salida', 'Reserva el pasillo', 'El orden importa', 'Sin espacio de sobra', 'Último empujón', 'La tercera compuerta', 'Interruptor pendiente', 'Un salto al final', 'No cierres el regreso', 'Cruce de almacén', 'Piso comprometido', 'Ajuste sin retorno', 'Paso quebradizo', 'Cajas antes del salto', 'El corredor cerrado', 'Inercia de queso', 'Empuje sobre hielo', 'La curva resbaladiza', 'Frena a tiempo', 'Reserva de invierno', 'El gato y las cajas', 'Patrulla en el pasillo', 'Un hueco de margen', 'Cruce vigilado', 'Almacén sin tregua', 'Portales de despensa', 'Rodeo imposible', 'Dos lados del queso', 'El último encierro', 'La ratonera maestra'],
+    'en': ['Two crates, one exit', 'Keep the passage clear', 'Order matters', 'No room to spare', 'The final push', 'The third gate', 'One switch remaining', 'A final leap', 'Keep a way back', 'Warehouse crossing', 'Committed ground', 'No return adjustment', 'Brittle passage', 'Crates before the leap', 'The sealed corridor', 'Cheese momentum', 'Pushing on ice', 'The slippery turn', 'Brake in time', 'Winter reserve', 'The cat and the crates', 'Corridor patrol', 'One gap to spare', 'Guarded crossing', 'Relentless warehouse', 'Pantry portals', 'The impossible detour', 'Both sides of the cheese', 'The last lock-in', 'The master mousetrap'],
+}
+
+PUZZLE_HINTS = {
+    'es': ['Las cajas se empujan, no se jalan. Recoge el queso antes de cubrir ambas placas.', 'Además de colocar las dos cajas, deja encendido el interruptor de la salida.', 'El suelo frágil rompe una ruta de apoyo. Decide antes de empujar.', 'El hielo cambia dónde puedes detenerte para empujar. Conserva espacio para rodear cada caja.', 'La patrulla avanza con cada acción. Coloca las cajas sin perder el acceso ni el ritmo.', 'Los portales cambian tu posición, no la de las cajas. Planea desde qué lado vas a empujar.'],
+    'en': ['Crates can only be pushed. Collect the cheese before parking them on both plates.', 'Park both crates and leave the exit switch on.', 'Fragile ground removes a support route. Decide before pushing.', 'Ice changes where you can stop to push. Keep room to walk around each crate.', 'The patrol advances with every action. Preserve access while positioning the crates.', 'Portals move you, not the crates. Plan which side you must push from.'],
+    'pt': ['As caixas só podem ser empurradas. Recolha o queijo antes de cobrir as duas placas.', 'Posicione as duas caixas e deixe o interruptor da saída ligado.', 'O piso frágil elimina uma rota de apoio. Decida antes de empurrar.', 'O gelo altera onde pode parar para empurrar. Preserve espaço ao redor das caixas.', 'A patrulha avança a cada ação. Posicione as caixas mantendo o acesso.', 'Portais movem você, não as caixas. Planeje de que lado empurrar.'],
+    'de': ['Kisten lassen sich nur schieben. Sammle den Käse, bevor du beide Platten belegst.', 'Stelle beide Kisten ab und lasse den Ausgangsschalter eingeschaltet.', 'Brüchiger Boden versperrt einen Zugang. Plane vor dem Schieben.', 'Auf Eis kannst du nicht überall anhalten. Halte Platz zum Umrunden der Kisten frei.', 'Die Patrouille bewegt sich bei jeder Aktion. Halte beim Schieben die Zugänge frei.', 'Portale bewegen dich, nicht die Kisten. Plane, von welcher Seite du schiebst.'],
+    'ja': ['箱は押すだけで引けません。両方のプレートに箱を置く前にチーズを集めよう。', '両方の箱を配置し、出口のスイッチを入れたままにしよう。', '崩れる床で回り道が消えます。押す前に考えよう。', '氷では押す位置で止まれないことがあります。箱を回り込む空間を残そう。', '行動ごとに猫が動きます。箱への通路を確保しよう。', 'ポータルで移動するのはネズミだけです。箱を押す側を考えよう。'],
+    'zh': ['箱子只能推，不能拉。先收集奶酪，再用箱子压住两个压板。', '放好两个箱子，并保持出口开关开启。', '易碎地板会切断绕行路线。推箱前先想好。', '冰面会改变停下的位置。给每个箱子留出绕行空间。', '每次行动巡逻都会前进。放置箱子时保持通道畅通。', '传送门只移动你，不移动箱子。提前规划从哪一侧推动。'],
+    'hi': ['बक्से केवल धकेले जा सकते हैं। दोनों प्लेट ढकने से पहले चीज़ इकट्ठा करें।', 'दोनों बक्से रखें और निकास का स्विच चालू छोड़ें।', 'कमज़ोर फ़र्श सहायक रास्ता बंद कर देता है। धकेलने से पहले सोचें।', 'बर्फ़ पर रुकने की जगह बदलती है। बक्सों के चारों ओर जाने की जगह बचाएँ।', 'हर कार्रवाई पर गश्त आगे बढ़ती है। बक्से रखते समय रास्ता खुला रखें।', 'पोर्टल आपको ले जाते हैं, बक्सों को नहीं। किस ओर से धकेलना है, पहले सोचें।'],
+}
+
 for language, text in TEXT.items():
     path = ROOT / f'{language}.json'
     data = json.loads(path.read_text())
@@ -86,9 +101,9 @@ for language, text in TEXT.items():
     data['credits']['tools'] = text['credits']
     data['defeat']['fall'] = text['fall']
     for number in range(1, 31):
-        tier = 0 if number < 4 else 1 if number < 6 else 2 if number < 11 else 3 if number < 16 else 4 if number < 21 else 5 if number < 26 else 6
-        description = text['descriptions'][tier]
+        tier = (number - 1) // 5
+        description = PUZZLE_HINTS[language][tier]
         if number >= 8 and number % 3 != 0:
             description += text['jumpHint']
-        data['levels'][str(number)] = {'name': f"{text['challenge']} {number:02}", 'description': description}
+        data['levels'][str(number)] = {'name': TITLES[language][number - 1] if language in TITLES else f"{text['challenge']} {number:02}", 'description': description}
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')

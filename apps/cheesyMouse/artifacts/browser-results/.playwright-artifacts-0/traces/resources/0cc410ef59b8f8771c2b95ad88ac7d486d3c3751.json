@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "id": 4,
+  "nameKey": "levels.4.name",
+  "descriptionKey": "levels.4.description",
+  "world": 1,
+  "theme": "garden",
+  "difficulty": 2,
+  "width": 9,
+  "height": 13,
+  "terrain": [
+    "#########",
+    "###....##",
+    "#....#.##",
+    "#......##",
+    "#.#....##",
+    "#.....###",
+    "###..####",
+    "####.####",
+    "####.####",
+    "####.####",
+    "####.####",
+    "####...##",
+    "#########"
+  ],
+  "start": {
+    "x": 6,
+    "y": 4
+  },
+  "exit": {
+    "x": 6,
+    "y": 11
+  },
+  "entities": [
+    {
+      "id": "gate_0",
+      "type": "gate",
+      "x": 4,
+      "y": 8
+    },
+    {
+      "id": "plate_0",
+      "type": "plate",
+      "x": 4,
+      "y": 1,
+      "targets": [
+        "gate_0"
+      ]
+    },
+    {
+      "id": "box_0",
+      "type": "box",
+      "x": 4,
+      "y": 5
+    },
+    {
+      "id": "gate_1",
+      "type": "gate",
+      "x": 4,
+      "y": 9
+    },
+    {
+      "id": "plate_1",
+      "type": "plate",
+      "x": 1,
+      "y": 4,
+      "targets": [
+        "gate_1"
+      ]
+    },
+    {
+      "id": "box_1",
+      "type": "box",
+      "x": 5,
+      "y": 4
+    },
+    {
+      "id": "cheese_plate",
+      "type": "cheese",
+      "x": 4,
+      "y": 1
+    },
+    {
+      "id": "cheese_exit",
+      "type": "cheese",
+      "x": 4,
+      "y": 11
+    },
+    {
+      "id": "cheese_home",
+      "type": "cheese",
+      "x": 6,
+      "y": 11
+    }
+  ],
+  "objective": "collect_all_and_exit",
+  "rules": {
+    "allowUndo": false,
+    "allowJump": false
+  },
+  "scoring": {
+    "optimalMoves": 37,
+    "twoStarMoves": 54
+  },
+  "nextLevel": 5
+}

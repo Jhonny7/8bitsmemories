@@ -5,46 +5,92 @@
   "descriptionKey": "levels.1.description",
   "world": 1,
   "theme": "garden",
-  "difficulty": 1,
+  "difficulty": 2,
   "width": 9,
-  "height": 9,
+  "height": 13,
   "terrain": [
     "#########",
-    "#.......#",
-    "#.#.###.#",
-    "#...#...#",
-    "#####.###",
-    "#...#.#.#",
-    "#.###.#.#",
-    "#.......#",
+    "###..####",
+    "##....###",
+    "#..#...##",
+    "#....#.##",
+    "#......##",
+    "###....##",
+    "####.####",
+    "####.####",
+    "####.####",
+    "####.####",
+    "####...##",
     "#########"
   ],
   "start": {
-    "x": 1,
-    "y": 1
+    "x": 5,
+    "y": 2
   },
   "exit": {
-    "x": 7,
-    "y": 5
+    "x": 6,
+    "y": 11
   },
   "entities": [
     {
-      "id": "cheese_0",
-      "type": "cheese",
-      "x": 7,
-      "y": 1
+      "id": "gate_0",
+      "type": "gate",
+      "x": 4,
+      "y": 8
     },
     {
-      "id": "cheese_1",
-      "type": "cheese",
+      "id": "plate_0",
+      "type": "plate",
+      "x": 6,
+      "y": 6,
+      "targets": [
+        "gate_0"
+      ]
+    },
+    {
+      "id": "box_0",
+      "type": "box",
+      "x": 5,
+      "y": 3
+    },
+    {
+      "id": "gate_1",
+      "type": "gate",
+      "x": 4,
+      "y": 9
+    },
+    {
+      "id": "plate_1",
+      "type": "plate",
       "x": 1,
+      "y": 5,
+      "targets": [
+        "gate_1"
+      ]
+    },
+    {
+      "id": "box_1",
+      "type": "box",
+      "x": 4,
+      "y": 2
+    },
+    {
+      "id": "cheese_plate",
+      "type": "cheese",
+      "x": 6,
       "y": 6
     },
     {
-      "id": "cheese_2",
+      "id": "cheese_exit",
+      "type": "cheese",
+      "x": 4,
+      "y": 11
+    },
+    {
+      "id": "cheese_home",
       "type": "cheese",
       "x": 6,
-      "y": 1
+      "y": 11
     }
   ],
   "objective": "collect_all_and_exit",
@@ -53,8 +99,8 @@
     "allowJump": false
   },
   "scoring": {
-    "optimalMoves": 28,
-    "twoStarMoves": 41
+    "optimalMoves": 44,
+    "twoStarMoves": 64
   },
   "nextLevel": 2
 }

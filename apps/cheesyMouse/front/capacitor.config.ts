@@ -4,8 +4,8 @@ const config: CapacitorConfig = {
   appId: "com.olamsys.cheesymouse",
   appName: "Cheesy Mouse",
   webDir: "dist",
-  backgroundColor: "#203529",
-  plugins: { StatusBar: { backgroundColor: "#203529", style: "LIGHT" } },
+  backgroundColor: "#24150f",
+  plugins: { StatusBar: { backgroundColor: "#24150f", style: "LIGHT" } },
 };
 
 export default config;

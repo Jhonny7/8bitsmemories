@@ -5,83 +5,107 @@
   "descriptionKey": "levels.9.description",
   "world": 2,
   "theme": "pantry",
-  "difficulty": 2,
-  "width": 11,
-  "height": 11,
+  "difficulty": 3,
+  "width": 9,
+  "height": 13,
   "terrain": [
-    "###########",
-    "#...#.....#",
-    "###.#.#.###",
-    "#.#.#.#...#",
-    "#.#.#.###.#",
-    "#...#.#...#",
-    "#.###.#.###",
-    "#.#...#...#",
-    "#.#####.#.#",
-    "#.........#",
-    "###########"
+    "#########",
+    "##....###",
+    "##.#...##",
+    "#......##",
+    "#....#.##",
+    "#......##",
+    "####..###",
+    "####.####",
+    "####.####",
+    "####.####",
+    "####.####",
+    "####...##",
+    "#########"
   ],
   "start": {
-    "x": 1,
-    "y": 1
+    "x": 6,
+    "y": 5
   },
   "exit": {
-    "x": 9,
-    "y": 1
+    "x": 6,
+    "y": 11
   },
   "entities": [
     {
       "id": "gate_0",
       "type": "gate",
-      "x": 9,
-      "y": 1
+      "x": 4,
+      "y": 8
     },
     {
-      "id": "switch_1",
-      "type": "switch",
-      "x": 9,
-      "y": 7,
+      "id": "plate_0",
+      "type": "plate",
+      "x": 1,
+      "y": 3,
       "targets": [
         "gate_0"
       ]
     },
     {
-      "id": "door_2",
-      "type": "door",
+      "id": "box_0",
+      "type": "box",
       "x": 5,
-      "y": 2,
-      "color": "red"
+      "y": 5
     },
     {
-      "id": "key_3",
-      "type": "key",
-      "x": 3,
-      "y": 2,
-      "color": "red"
+      "id": "gate_1",
+      "type": "gate",
+      "x": 4,
+      "y": 9
     },
     {
-      "id": "cheese_4",
-      "type": "cheese",
+      "id": "plate_1",
+      "type": "plate",
+      "x": 2,
+      "y": 1,
+      "targets": [
+        "gate_1"
+      ]
+    },
+    {
+      "id": "box_1",
+      "type": "box",
+      "x": 5,
+      "y": 2
+    },
+    {
+      "id": "switch_gate",
+      "type": "gate",
       "x": 4,
       "y": 7
     },
     {
-      "id": "cheese_5",
-      "type": "cheese",
-      "x": 6,
-      "y": 1
+      "id": "switch_7",
+      "type": "switch",
+      "x": 4,
+      "y": 5,
+      "targets": [
+        "switch_gate"
+      ]
     },
     {
-      "id": "cheese_6",
-      "type": "cheese",
-      "x": 5,
-      "y": 1
-    },
-    {
-      "id": "cheese_7",
+      "id": "cheese_plate",
       "type": "cheese",
       "x": 1,
-      "y": 7
+      "y": 3
+    },
+    {
+      "id": "cheese_exit",
+      "type": "cheese",
+      "x": 4,
+      "y": 11
+    },
+    {
+      "id": "cheese_home",
+      "type": "cheese",
+      "x": 6,
+      "y": 11
     }
   ],
   "objective": "collect_all_and_exit",
@@ -90,8 +114,8 @@
     "allowJump": false
   },
   "scoring": {
-    "optimalMoves": 54,
-    "twoStarMoves": 79
+    "optimalMoves": 42,
+    "twoStarMoves": 61
   },
   "nextLevel": 10
 }

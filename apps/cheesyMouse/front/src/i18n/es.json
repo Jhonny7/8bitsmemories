@@ -255,124 +255,124 @@
   },
   "levels": {
     "1": {
-      "name": "Ruta 01",
-      "description": "Recoge los tres quesos entre ramificaciones y calcula el regreso."
+      "name": "Dos cajas, una salida",
+      "description": "Las cajas se empujan, no se jalan. Recoge el queso antes de cubrir ambas placas."
     },
     "2": {
-      "name": "Ruta 02",
-      "description": "Recoge los tres quesos entre ramificaciones y calcula el regreso."
+      "name": "Reserva el pasillo",
+      "description": "Las cajas se empujan, no se jalan. Recoge el queso antes de cubrir ambas placas."
     },
     "3": {
-      "name": "Ruta 03",
-      "description": "Recoge los tres quesos entre ramificaciones y calcula el regreso."
+      "name": "El orden importa",
+      "description": "Las cajas se empujan, no se jalan. Recoge el queso antes de cubrir ambas placas."
     },
     "4": {
-      "name": "Ruta 04",
-      "description": "Busca las llaves antes de elegir qué pasillos abrir."
+      "name": "Sin espacio de sobra",
+      "description": "Las cajas se empujan, no se jalan. Recoge el queso antes de cubrir ambas placas."
     },
     "5": {
-      "name": "Ruta 05",
-      "description": "Busca las llaves antes de elegir qué pasillos abrir."
+      "name": "Último empujón",
+      "description": "Las cajas se empujan, no se jalan. Recoge el queso antes de cubrir ambas placas."
     },
     "6": {
-      "name": "Ruta 06",
-      "description": "Activa la salida y planea el orden de las llaves y los quesos."
+      "name": "La tercera compuerta",
+      "description": "Además de colocar las dos cajas, deja encendido el interruptor de la salida."
     },
     "7": {
-      "name": "Ruta 07",
-      "description": "Activa la salida y planea el orden de las llaves y los quesos."
+      "name": "Interruptor pendiente",
+      "description": "Además de colocar las dos cajas, deja encendido el interruptor de la salida."
     },
     "8": {
-      "name": "Ruta 08",
-      "description": "Activa la salida y planea el orden de las llaves y los quesos. Apunta y pulsa B para cruzar un hueco de una casilla."
+      "name": "Un salto al final",
+      "description": "Además de colocar las dos cajas, deja encendido el interruptor de la salida. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "9": {
-      "name": "Ruta 09",
-      "description": "Activa la salida y planea el orden de las llaves y los quesos."
+      "name": "No cierres el regreso",
+      "description": "Además de colocar las dos cajas, deja encendido el interruptor de la salida."
     },
     "10": {
-      "name": "Ruta 10",
-      "description": "Activa la salida y planea el orden de las llaves y los quesos. Apunta y pulsa B para cruzar un hueco de una casilla."
+      "name": "Cruce de almacén",
+      "description": "Además de colocar las dos cajas, deja encendido el interruptor de la salida. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "11": {
-      "name": "Ruta 11",
-      "description": "El suelo agrietado se rompe al salir. Decide qué recoger antes de cruzar. Apunta y pulsa B para cruzar un hueco de una casilla."
+      "name": "Piso comprometido",
+      "description": "El suelo frágil rompe una ruta de apoyo. Decide antes de empujar. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "12": {
-      "name": "Ruta 12",
-      "description": "El suelo agrietado se rompe al salir. Decide qué recoger antes de cruzar."
+      "name": "Ajuste sin retorno",
+      "description": "El suelo frágil rompe una ruta de apoyo. Decide antes de empujar."
     },
     "13": {
-      "name": "Ruta 13",
-      "description": "El suelo agrietado se rompe al salir. Decide qué recoger antes de cruzar. Apunta y pulsa B para cruzar un hueco de una casilla."
+      "name": "Paso quebradizo",
+      "description": "El suelo frágil rompe una ruta de apoyo. Decide antes de empujar. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "14": {
-      "name": "Ruta 14",
-      "description": "El suelo agrietado se rompe al salir. Decide qué recoger antes de cruzar. Apunta y pulsa B para cruzar un hueco de una casilla."
+      "name": "Cajas antes del salto",
+      "description": "El suelo frágil rompe una ruta de apoyo. Decide antes de empujar. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "15": {
-      "name": "Ruta 15",
-      "description": "El suelo agrietado se rompe al salir. Decide qué recoger antes de cruzar."
+      "name": "El corredor cerrado",
+      "description": "El suelo frágil rompe una ruta de apoyo. Decide antes de empujar."
     },
     "16": {
-      "name": "Ruta 16",
-      "description": "Combina hielo, llaves y mecanismos sin perder la ruta de regreso. Apunta y pulsa B para cruzar un hueco de una casilla."
+      "name": "Inercia de queso",
+      "description": "El hielo cambia dónde puedes detenerte para empujar. Conserva espacio para rodear cada caja. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "17": {
-      "name": "Ruta 17",
-      "description": "Combina hielo, llaves y mecanismos sin perder la ruta de regreso. Apunta y pulsa B para cruzar un hueco de una casilla."
+      "name": "Empuje sobre hielo",
+      "description": "El hielo cambia dónde puedes detenerte para empujar. Conserva espacio para rodear cada caja. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "18": {
-      "name": "Ruta 18",
-      "description": "Combina hielo, llaves y mecanismos sin perder la ruta de regreso."
+      "name": "La curva resbaladiza",
+      "description": "El hielo cambia dónde puedes detenerte para empujar. Conserva espacio para rodear cada caja."
     },
     "19": {
-      "name": "Ruta 19",
-      "description": "Combina hielo, llaves y mecanismos sin perder la ruta de regreso. Apunta y pulsa B para cruzar un hueco de una casilla."
+      "name": "Frena a tiempo",
+      "description": "El hielo cambia dónde puedes detenerte para empujar. Conserva espacio para rodear cada caja. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "20": {
-      "name": "Ruta 20",
-      "description": "Combina hielo, llaves y mecanismos sin perder la ruta de regreso. Apunta y pulsa B para cruzar un hueco de una casilla."
+      "name": "Reserva de invierno",
+      "description": "El hielo cambia dónde puedes detenerte para empujar. Conserva espacio para rodear cada caja. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "21": {
-      "name": "Ruta 21",
-      "description": "Empuja la caja sobre la placa para mantener abierta la salida. No puedes tirar de ella."
+      "name": "El gato y las cajas",
+      "description": "La patrulla avanza con cada acción. Coloca las cajas sin perder el acceso ni el ritmo."
     },
     "22": {
-      "name": "Ruta 22",
-      "description": "Empuja la caja sobre la placa para mantener abierta la salida. No puedes tirar de ella. Apunta y pulsa B para cruzar un hueco de una casilla."
+      "name": "Patrulla en el pasillo",
+      "description": "La patrulla avanza con cada acción. Coloca las cajas sin perder el acceso ni el ritmo. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "23": {
-      "name": "Ruta 23",
-      "description": "Empuja la caja sobre la placa para mantener abierta la salida. No puedes tirar de ella. Apunta y pulsa B para cruzar un hueco de una casilla."
+      "name": "Un hueco de margen",
+      "description": "La patrulla avanza con cada acción. Coloca las cajas sin perder el acceso ni el ritmo. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "24": {
-      "name": "Ruta 24",
-      "description": "Empuja la caja sobre la placa para mantener abierta la salida. No puedes tirar de ella."
+      "name": "Cruce vigilado",
+      "description": "La patrulla avanza con cada acción. Coloca las cajas sin perder el acceso ni el ritmo."
     },
     "25": {
-      "name": "Ruta 25",
-      "description": "Empuja la caja sobre la placa para mantener abierta la salida. No puedes tirar de ella. Apunta y pulsa B para cruzar un hueco de una casilla."
+      "name": "Almacén sin tregua",
+      "description": "La patrulla avanza con cada acción. Coloca las cajas sin perder el acceso ni el ritmo. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "26": {
-      "name": "Ruta 26",
-      "description": "Coordina caja, placa, interruptor, portales y patrulla. Cada decisión cuenta. Apunta y pulsa B para cruzar un hueco de una casilla."
+      "name": "Portales de despensa",
+      "description": "Los portales cambian tu posición, no la de las cajas. Planea desde qué lado vas a empujar. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "27": {
-      "name": "Ruta 27",
-      "description": "Coordina caja, placa, interruptor, portales y patrulla. Cada decisión cuenta."
+      "name": "Rodeo imposible",
+      "description": "Los portales cambian tu posición, no la de las cajas. Planea desde qué lado vas a empujar."
     },
     "28": {
-      "name": "Ruta 28",
-      "description": "Coordina caja, placa, interruptor, portales y patrulla. Cada decisión cuenta. Apunta y pulsa B para cruzar un hueco de una casilla."
+      "name": "Dos lados del queso",
+      "description": "Los portales cambian tu posición, no la de las cajas. Planea desde qué lado vas a empujar. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "29": {
-      "name": "Ruta 29",
-      "description": "Coordina caja, placa, interruptor, portales y patrulla. Cada decisión cuenta. Apunta y pulsa B para cruzar un hueco de una casilla."
+      "name": "El último encierro",
+      "description": "Los portales cambian tu posición, no la de las cajas. Planea desde qué lado vas a empujar. Apunta y pulsa B para cruzar un hueco de una casilla."
     },
     "30": {
-      "name": "Ruta 30",
-      "description": "Coordina caja, placa, interruptor, portales y patrulla. Cada decisión cuenta."
+      "name": "La ratonera maestra",
+      "description": "Los portales cambian tu posición, no la de las cajas. Planea desde qué lado vas a empujar."
     }
   },
   "worlds": {

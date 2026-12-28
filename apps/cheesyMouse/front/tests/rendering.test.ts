@@ -3,7 +3,7 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import { characterClip, frameAt, objectClip } from "../src/rendering/sprites";
 import { reactionDuration, travelDuration } from "../src/rendering/timing";
-import { initialState, move } from "../../shared/engine";
+import { initialState } from "../../shared/engine";
 import type { Frame, Level } from "../../shared/types";
 
 function png(name: string) {
@@ -80,7 +80,9 @@ test("hazard reactions finish before defeat and movement waits for one tile", ()
     ),
   );
   const before = initialState(level);
-  const after = move(level, before, "right").state;
+  const after = structuredClone(before);
+  after.mouse.x++;
+  after.moves++;
   assert.equal(travelDuration(before, after, 150, false), 150);
   assert.equal(travelDuration(before, before, 150, false), 0);
   assert.equal(travelDuration(before, after, 150, true), 35);

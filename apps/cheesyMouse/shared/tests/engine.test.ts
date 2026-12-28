@@ -10,6 +10,7 @@ import {
 } from "../engine";
 import { parseLevel, validateLevel } from "../validation";
 import { solve } from "../solver";
+import { minimumBoxPushes } from "../box-puzzle";
 import { COLORS, type Direction, type Entity, type Level } from "../types";
 
 function fixture(entities: Entity[] = []): Level {
@@ -244,7 +245,7 @@ test("a box cannot be pushed twice during one automatic ice action", () => {
   assert.deepEqual(state.mouse, { x: 2, y: 1 });
 });
 
-test("fragile ground breaks only after a successful departure and is restored by its snapshot", () => {
+test("fragile ground breaks only after a successful departure and preserves its input", () => {
   const level = fixture();
   level.terrain[1] = "#.f...#";
   const entered = move(level, initialState(level), "right").state;
@@ -357,7 +358,7 @@ test("two-way and one-way portals teleport once without a bounce loop", () => {
   }
 });
 
-test("traps are active by default, and every lost turn retains an intact undo snapshot", () => {
+test("traps are active by default, and lost turns preserve their input state", () => {
   const level = fixture([{ id: "trap", type: "trap", x: 2, y: 1 }]);
   const before = initialState(level);
   const turn = move(level, before, "right");
@@ -490,7 +491,6 @@ test("all 30 standalone levels have proven optima, deterministic replay and roun
     30,
   );
   const fingerprints = new Set<string>();
-  let previousOptimum = 0;
   for (const entry of catalog) {
     const validation = parseLevel(
       await readFile(new URL(entry.file, directory), "utf8"),
@@ -503,11 +503,9 @@ test("all 30 standalone levels have proven optima, deterministic replay and roun
     if (!validation.ok) continue;
     const level = validation.level;
     assert.equal(level.nextLevel, entry.id === 30 ? null : entry.id + 1);
-    const result = solve(level);
+    const result = solve(level, { maxStates: 180000, maxMs: 25000 });
     assert.equal(result.status, "solved", `Level ${level.id}`);
     assert.equal(result.steps, level.scoring.optimalMoves);
-    assert.ok(result.steps! > previousOptimum);
-    previousOptimum = result.steps!;
     assert.deepEqual(result.solution, solutions[entry.id].solution);
     let state = initialState(level);
     const cues = new Set<string>();
@@ -525,7 +523,30 @@ test("all 30 standalone levels have proven optima, deterministic replay and roun
     }
     assert.equal(state.status, "won");
     assert.equal(level.rules.allowUndo, false);
-    assert.ok(result.steps! >= 26 + (level.id - 1) * 2);
+    assert.ok(
+      level.entities
+        .filter((entity) => entity.type === "plate")
+        .every((plate) =>
+          Object.values(state.boxes).some(
+            (box) => box.x === plate.x && box.y === plate.y,
+          ),
+        ),
+      `Level ${level.id} must finish with both plates weighted by crates`,
+    );
+    assert.equal(
+      level.entities.filter((entity) => entity.type === "box").length,
+      2,
+    );
+    assert.equal(
+      level.entities.filter((entity) => entity.type === "plate").length,
+      2,
+    );
+    const minimumPushes = minimumBoxPushes(level);
+    assert.ok(
+      minimumPushes !== null &&
+        minimumPushes >= 10 + Math.floor((level.id - 1) / 10),
+      `Level ${level.id}: ${minimumPushes} relaxed pushes`,
+    );
     if (level.rules.allowJump)
       assert.ok(result.solution.some((action) => action.startsWith("jump:")));
     if (level.entities.some((entity) => entity.type === "box")) {
