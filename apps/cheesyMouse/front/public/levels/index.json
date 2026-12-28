@@ -1,0 +1,212 @@
+[
+  {
+    "id": 1,
+    "nameKey": "levels.1.name",
+    "descriptionKey": "levels.1.description",
+    "world": 1,
+    "file": "level_001.json"
+  },
+  {
+    "id": 2,
+    "nameKey": "levels.2.name",
+    "descriptionKey": "levels.2.description",
+    "world": 1,
+    "file": "level_002.json"
+  },
+  {
+    "id": 3,
+    "nameKey": "levels.3.name",
+    "descriptionKey": "levels.3.description",
+    "world": 1,
+    "file": "level_003.json"
+  },
+  {
+    "id": 4,
+    "nameKey": "levels.4.name",
+    "descriptionKey": "levels.4.description",
+    "world": 1,
+    "file": "level_004.json"
+  },
+  {
+    "id": 5,
+    "nameKey": "levels.5.name",
+    "descriptionKey": "levels.5.description",
+    "world": 1,
+    "file": "level_005.json"
+  },
+  {
+    "id": 6,
+    "nameKey": "levels.6.name",
+    "descriptionKey": "levels.6.description",
+    "world": 2,
+    "file": "level_006.json"
+  },
+  {
+    "id": 7,
+    "nameKey": "levels.7.name",
+    "descriptionKey": "levels.7.description",
+    "world": 2,
+    "file": "level_007.json"
+  },
+  {
+    "id": 8,
+    "nameKey": "levels.8.name",
+    "descriptionKey": "levels.8.description",
+    "world": 2,
+    "file": "level_008.json"
+  },
+  {
+    "id": 9,
+    "nameKey": "levels.9.name",
+    "descriptionKey": "levels.9.description",
+    "world": 2,
+    "file": "level_009.json"
+  },
+  {
+    "id": 10,
+    "nameKey": "levels.10.name",
+    "descriptionKey": "levels.10.description",
+    "world": 2,
+    "file": "level_010.json"
+  },
+  {
+    "id": 11,
+    "nameKey": "levels.11.name",
+    "descriptionKey": "levels.11.description",
+    "world": 3,
+    "file": "level_011.json"
+  },
+  {
+    "id": 12,
+    "nameKey": "levels.12.name",
+    "descriptionKey": "levels.12.description",
+    "world": 3,
+    "file": "level_012.json"
+  },
+  {
+    "id": 13,
+    "nameKey": "levels.13.name",
+    "descriptionKey": "levels.13.description",
+    "world": 3,
+    "file": "level_013.json"
+  },
+  {
+    "id": 14,
+    "nameKey": "levels.14.name",
+    "descriptionKey": "levels.14.description",
+    "world": 3,
+    "file": "level_014.json"
+  },
+  {
+    "id": 15,
+    "nameKey": "levels.15.name",
+    "descriptionKey": "levels.15.description",
+    "world": 3,
+    "file": "level_015.json"
+  },
+  {
+    "id": 16,
+    "nameKey": "levels.16.name",
+    "descriptionKey": "levels.16.description",
+    "world": 4,
+    "file": "level_016.json"
+  },
+  {
+    "id": 17,
+    "nameKey": "levels.17.name",
+    "descriptionKey": "levels.17.description",
+    "world": 4,
+    "file": "level_017.json"
+  },
+  {
+    "id": 18,
+    "nameKey": "levels.18.name",
+    "descriptionKey": "levels.18.description",
+    "world": 4,
+    "file": "level_018.json"
+  },
+  {
+    "id": 19,
+    "nameKey": "levels.19.name",
+    "descriptionKey": "levels.19.description",
+    "world": 4,
+    "file": "level_019.json"
+  },
+  {
+    "id": 20,
+    "nameKey": "levels.20.name",
+    "descriptionKey": "levels.20.description",
+    "world": 4,
+    "file": "level_020.json"
+  },
+  {
+    "id": 21,
+    "nameKey": "levels.21.name",
+    "descriptionKey": "levels.21.description",
+    "world": 5,
+    "file": "level_021.json"
+  },
+  {
+    "id": 22,
+    "nameKey": "levels.22.name",
+    "descriptionKey": "levels.22.description",
+    "world": 5,
+    "file": "level_022.json"
+  },
+  {
+    "id": 23,
+    "nameKey": "levels.23.name",
+    "descriptionKey": "levels.23.description",
+    "world": 5,
+    "file": "level_023.json"
+  },
+  {
+    "id": 24,
+    "nameKey": "levels.24.name",
+    "descriptionKey": "levels.24.description",
+    "world": 5,
+    "file": "level_024.json"
+  },
+  {
+    "id": 25,
+    "nameKey": "levels.25.name",
+    "descriptionKey": "levels.25.description",
+    "world": 5,
+    "file": "level_025.json"
+  },
+  {
+    "id": 26,
+    "nameKey": "levels.26.name",
+    "descriptionKey": "levels.26.description",
+    "world": 6,
+    "file": "level_026.json"
+  },
+  {
+    "id": 27,
+    "nameKey": "levels.27.name",
+    "descriptionKey": "levels.27.description",
+    "world": 6,
+    "file": "level_027.json"
+  },
+  {
+    "id": 28,
+    "nameKey": "levels.28.name",
+    "descriptionKey": "levels.28.description",
+    "world": 6,
+    "file": "level_028.json"
+  },
+  {
+    "id": 29,
+    "nameKey": "levels.29.name",
+    "descriptionKey": "levels.29.description",
+    "world": 6,
+    "file": "level_029.json"
+  },
+  {
+    "id": 30,
+    "nameKey": "levels.30.name",
+    "descriptionKey": "levels.30.description",
+    "world": 6,
+    "file": "level_030.json"
+  }
+]

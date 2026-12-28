@@ -1,0 +1,410 @@
+{
+  "appName": "Cheesy Mouse",
+  "tagline": "Patitas pequeñas. Grandes ideas.",
+  "nav": {
+    "home": "Aventura",
+    "worlds": "Mundos",
+    "editor": "Estudio de niveles",
+    "settings": "Configuración",
+    "credits": "Créditos"
+  },
+  "home": {
+    "eyebrow": "Una pequeña aventura, una buena idea a la vez",
+    "title": "Sigue el queso.",
+    "description": "Recoge todos los quesos y encuentra el camino a casa. Sin ninguna prisa.",
+    "continue": "Continuar aventura",
+    "start": "¡A jugar!",
+    "explore": "Elige tu mundo",
+    "exploreHint": "Seis pequeños mundos. Treinta grandes ideas.",
+    "journey": "Tu recorrido",
+    "completed": "{{count}} niveles completados",
+    "stars": "{{count}} estrellas reunidas",
+    "next": "Tu próxima aventura",
+    "offline": "Listo para jugar sin conexión",
+    "preparing": "Preparando juego sin conexión",
+    "unlimited": "Sin reloj. Sin vidas. Siempre otro intento.",
+    "studio": "¿Tienes un acertijo en mente?",
+    "studioHint": "Dale forma en el estudio de niveles.",
+    "create": "Crear un nivel"
+  },
+  "common": {
+    "play": "Jugar",
+    "back": "Volver",
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "retry": "Reintentar",
+    "loading": "Preparando la aventura…",
+    "locked": "Bloqueado",
+    "level": "Nivel {{number}}",
+    "world": "Mundo {{number}}",
+    "stars": "{{count}} / {{total}} estrellas",
+    "completed": "{{count}} / {{total}} completados",
+    "moves": "Pasos",
+    "best": "Récord: {{count}} pasos",
+    "all": "Todos los mundos",
+    "open": "Abrir",
+    "none": "Ninguno",
+    "save": "Guardar",
+    "done": "Listo",
+    "percent": "{{count}}%",
+    "milliseconds": "{{count}} ms",
+    "previousBest": "Récord anterior: {{count}} movimientos"
+  },
+  "game": {
+    "cheese": "Quesos",
+    "pause": "Pausa",
+    "undo": "Deshacer",
+    "restart": "Reiniciar",
+    "levels": "Niveles",
+    "help": "Cómo jugar",
+    "up": "Mover arriba",
+    "down": "Mover abajo",
+    "left": "Mover a la izquierda",
+    "right": "Mover a la derecha",
+    "board": "Tablero: {{width}} columnas y {{height}} filas",
+    "controls": "Mantén el joystick o una flecha para caminar; suelta para detenerte.",
+    "goal": "Recoge todos los quesos y vuelve a la madriguera iluminada.",
+    "keys": "Llaves",
+    "optimal": "Tres estrellas: {{count}} pasos",
+    "twoStars": "Dos estrellas: {{count}} pasos",
+    "test": "Prueba del estudio",
+    "returnEditor": "Volver al estudio",
+    "position": "Ratón en columna {{x}}, fila {{y}}",
+    "status": "{{collected}} de {{total}} quesos, {{moves}} pasos",
+    "joystick": "Joystick de movimiento",
+    "joystickHint": "Arrastra y mantén para caminar. Suelta para detenerte. También puedes mantener las flechas del teclado."
+  },
+  "pause": {
+    "title": "Un pequeño descanso.",
+    "description": "Tu acertijo te espera aquí.",
+    "resume": "Seguir explorando",
+    "exit": "Salir del nivel"
+  },
+  "victory": {
+    "title": "¡Hogar, dulce queso!",
+    "description": "Todos los quesos reunidos. Otra pequeña gran aventura.",
+    "next": "Siguiente aventura",
+    "replay": "Volver a jugar",
+    "final": "Treinta aventuras completas. ¡Qué ratón tan listo!",
+    "stars": "{{count}} estrellas obtenidas",
+    "moves": "{{count}} pasos",
+    "optimal": "¡Recorrido perfecto!"
+  },
+  "defeat": {
+    "title": "Siempre hay otro intento.",
+    "trap": "Cuidado con las trampas. Hay un camino más seguro.",
+    "cat": "El gato solo avanza cuando tú lo haces. Observa su patrulla.",
+    "fall": "Ese puente necesita un poco más de energía.",
+    "loop": "Esas flechas forman un círculo. Busca otra ruta.",
+    "retry": "Probar otro camino"
+  },
+  "settings": {
+    "title": "Ponte a gusto.",
+    "sound": "Sonido",
+    "music": "Volumen de música",
+    "effects": "Volumen de efectos",
+    "muted": "Silenciar todo",
+    "vibration": "Vibración",
+    "language": "Idioma",
+    "display": "Comodidad y controles",
+    "fontSize": "Tamaño del texto",
+    "animationSpeed": "Duración de animaciones",
+    "reducedEffects": "Reducir efectos visuales",
+    "controls": "Controles de movimiento",
+    "both": "Joystick y deslizamiento",
+    "dpad": "Cruceta",
+    "swipe": "Deslizamiento",
+    "reset": "Borrar progreso local",
+    "resetTitle": "¿Empezar una aventura nueva?",
+    "resetDescription": "Se borrarán permanentemente los niveles completados, estrellas y estadísticas de este dispositivo. Se conservan tus preferencias.",
+    "resetConfirm": "Borrar mi progreso",
+    "local": "Tu aventura se guarda en este dispositivo. No necesitas una cuenta.",
+    "joystick": "Joystick"
+  },
+  "credits": {
+    "title": "Un pequeño mundo hecho con cariño.",
+    "description": "Una aventura original de OlamSys. Personajes, mapas e ilustraciones originales. Las suites de audio locales proporcionan seis ambientes musicales y diecisiete efectos.",
+    "tools": "Creado con React, TypeScript y Capacitor. Tipografía VT323 de Peter Hull con licencia SIL Open Font License; Material Icons de Google con licencia Apache 2.0.",
+    "rules": "Inspirado en la alegría de los acertijos clásicos por casillas. No se reutilizan mapas, música ni recursos de otros juegos.",
+    "signature": "OLAMSYS · ORIGINAL ADVENTURES"
+  },
+  "help": {
+    "title": "Pequeños pasos. Grandes ideas.",
+    "intro": "Solo cuatro direcciones. El resto ocurre al moverte.",
+    "cheese": "Recoge todos los quesos para abrir la madriguera. No hay límite de tiempo.",
+    "box": "Empuja una caja a la vez. No puedes arrastrarla.",
+    "key": "Cada llave abre una puerta. Reconócelas por su símbolo y color.",
+    "fragile": "El suelo agrietado se rompe al salir. El hielo te desliza hasta salir o chocar con un obstáculo.",
+    "mechanisms": "Las flechas fuerzan el movimiento. Los interruptores alternan mecanismos; las placas necesitan al ratón o una caja encima.",
+    "portal": "Los portales conectados te transportan. Los gatos avanzan un paso por movimiento.",
+    "undo": "Deshacer restaura el recorrido completo, incluidos los pasos automáticos. Cada casilla recorrida cuenta como un paso; el salto de un portal no añade pasos."
+  },
+  "errors": {
+    "load": "No se pudo cargar la aventura. Inténtalo de nuevo.",
+    "storage": "No se pudo guardar el progreso o se recuperó una copia. Revisa el almacenamiento del navegador antes de cerrar.",
+    "unexpected": "Algo interrumpió la aventura. Recarga para recuperar tu progreso guardado.",
+    "reload": "Recargar juego",
+    "file": "No se pudo leer el archivo. Elige un JSON de nivel de menos de 100 KB."
+  },
+  "editor": {
+    "title": "Estudio de pequeños acertijos.",
+    "description": "Dibuja un mundo. Esconde unos quesos. Haz pensar al ratón.",
+    "new": "Nuevo",
+    "duplicate": "Duplicar",
+    "import": "Importar JSON",
+    "export": "Exportar JSON",
+    "test": "Probar",
+    "validate": "Validar",
+    "solve": "Buscar ruta óptima",
+    "cancelSolve": "Detener análisis",
+    "solution": "Exportar solución",
+    "replay": "Ver solución",
+    "width": "Ancho",
+    "height": "Alto",
+    "world": "Mundo",
+    "palette": "Tus herramientas",
+    "properties": "Propiedades de casilla",
+    "id": "ID del nivel",
+    "nameKey": "Clave de traducción del nombre",
+    "descriptionKey": "Clave de traducción de descripción",
+    "color": "Símbolo y color de llave",
+    "targets": "IDs de mecanismos, separados por comas",
+    "target": "ID del portal de destino",
+    "route": "Patrulla del gato: x,y; x,y; …",
+    "active": "Activo inicialmente",
+    "apply": "Aplicar propiedades",
+    "tile": "Columna {{x}}, fila {{y}}",
+    "undo": "Deshacer edición",
+    "redo": "Rehacer edición",
+    "source": "Código JSON",
+    "applySource": "Aplicar JSON",
+    "load": "Editar nivel de campaña",
+    "valid": "Estructura válida. Usa el solucionador para verificar la solución.",
+    "invalid": "Corrige estos problemas:",
+    "solving": "Explorando estados del acertijo…",
+    "solved": "Ruta óptima: {{count}} pasos. {{states}} estados explorados.",
+    "impossible": "Sin solución: se exploraron todos los estados alcanzables.",
+    "indeterminate": "Límite de análisis alcanzado. No se pudo determinar si hay solución.",
+    "watching": "Reproduciendo la ruta verificada…",
+    "floor": "Suelo",
+    "wall": "Muro",
+    "fragile": "Frágil",
+    "ice": "Hielo",
+    "water": "Agua",
+    "up": "Flecha arriba",
+    "down": "Flecha abajo",
+    "left": "Flecha izquierda",
+    "right": "Flecha derecha",
+    "mouse": "Ratón",
+    "exit": "Madriguera",
+    "cheese": "Queso",
+    "box": "Caja",
+    "key": "Llave",
+    "door": "Puerta",
+    "trap": "Trampa",
+    "switch": "Interruptor",
+    "plate": "Placa",
+    "gate": "Compuerta",
+    "bridge": "Puente",
+    "portal": "Portal",
+    "cat": "Gato",
+    "erase": "Borrar objetos",
+    "move": "Mover objeto",
+    "resize": "Cambiar tamaño",
+    "editHint": "Elige una herramienta y una casilla. Conecta los mecanismos desde sus propiedades. Mover: selecciona el objeto y su destino.",
+    "linkHint": "Los IDs aparecen debajo del tablero. Las coordenadas empiezan en cero.",
+    "scoring": "Las estrellas se calculan cuando el solucionador demuestra el mínimo de pasos.",
+    "customName": "Tu pequeño acertijo",
+    "customDescription": "Un acertijo original del estudio de niveles.",
+    "readOnly": "Selecciona una casilla con una entidad para editar sus propiedades.",
+    "select": "Seleccionar"
+  },
+  "validation": {
+    "structure": "Estructura o reglas del nivel inválidas",
+    "id": "Identificador de nivel inválido",
+    "translationKey": "Usa una clave de traducción válida",
+    "world": "Mundo o tema inválido",
+    "dimensions": "Ancho y alto deben ser enteros entre 5 y 15",
+    "terrain": "Filas, dimensiones o símbolos de terreno inválidos",
+    "position": "Coordenadas inválidas o bloqueadas",
+    "scoring": "Umbrales de estrellas inválidos",
+    "entities": "Lista de entidades inválida",
+    "entity": "Propiedades de entidad inválidas",
+    "duplicate": "ID de entidad repetido",
+    "color": "Elige un color de llave válido",
+    "connection": "Vincula una compuerta, puente o trampa existente",
+    "portal": "Conecta los portales a destinos válidos",
+    "route": "La patrulla debe ser un circuito adyacente y transitable",
+    "cheese": "Coloca al menos un queso",
+    "key": "Cada puerta necesita una llave del mismo color",
+    "overlap": "Entidades incompatibles en una casilla",
+    "unreachable": "Una casilla es inaccesible incluso sin obstáculos",
+    "size": "El JSON supera los 100 KB",
+    "json": "Sintaxis JSON inválida",
+    "unsafe": "La casilla de inicio no es segura"
+  },
+  "colors": {
+    "red": "Roja · rombo",
+    "blue": "Azul · círculo",
+    "green": "Verde · triángulo",
+    "yellow": "Amarilla · cuadrado"
+  },
+  "levels": {
+    "1": {
+      "name": "El primer queso",
+      "description": "Recoge los quesos y vuelve a tu madriguera."
+    },
+    "2": {
+      "name": "Entre las cercas",
+      "description": "Sigue los senderos entre las cercas."
+    },
+    "3": {
+      "name": "Quesos escondidos",
+      "description": "Visita cada rincón antes de regresar a casa."
+    },
+    "4": {
+      "name": "La primera trampa",
+      "description": "Deja las trampas en paz."
+    },
+    "5": {
+      "name": "El jardín prohibido",
+      "description": "Planea la ruta entre las cercas del jardín."
+    },
+    "6": {
+      "name": "La llave perdida",
+      "description": "Busca la llave de rombo antes de cruzar su puerta."
+    },
+    "7": {
+      "name": "Puertas de colores",
+      "description": "Cada llave abre una puerta con el mismo símbolo."
+    },
+    "8": {
+      "name": "La caja estorbosa",
+      "description": "Un pequeño empujón puede abrir el camino."
+    },
+    "9": {
+      "name": "El camino bloqueado",
+      "description": "Deja espacio para mover las cajas."
+    },
+    "10": {
+      "name": "La gran despensa",
+      "description": "Una llave, una caja y un recorrido cuidadoso."
+    },
+    "11": {
+      "name": "El suelo que desaparece",
+      "description": "Recoge los quesos cercanos antes de cruzar el suelo frágil."
+    },
+    "12": {
+      "name": "Sin regreso",
+      "description": "Algunos caminos solo se pueden recorrer una vez."
+    },
+    "13": {
+      "name": "La dirección correcta",
+      "description": "Elige bien por dónde entrar a las flechas."
+    },
+    "14": {
+      "name": "Un paso en falso",
+      "description": "Piensa antes de cruzar el suelo frágil."
+    },
+    "15": {
+      "name": "El laberinto subterráneo",
+      "description": "Planea todo tu recorrido bajo tierra."
+    },
+    "16": {
+      "name": "Patinando por queso",
+      "description": "El hielo te lleva hasta la siguiente casilla seca."
+    },
+    "17": {
+      "name": "Sin frenos",
+      "description": "Encuentra dónde cambiar de dirección."
+    },
+    "18": {
+      "name": "El bloque congelado",
+      "description": "Una caja puede cambiar tu recorrido."
+    },
+    "19": {
+      "name": "La trampa helada",
+      "description": "Mira antes de entrar al hielo."
+    },
+    "20": {
+      "name": "El gran congelador",
+      "description": "Ideas cálidas para un laberinto congelado."
+    },
+    "21": {
+      "name": "El primer interruptor",
+      "description": "Pisa el interruptor para activar la compuerta."
+    },
+    "22": {
+      "name": "Bajo presión",
+      "description": "Deja una caja en la placa para mantener el camino abierto."
+    },
+    "23": {
+      "name": "El portal de queso",
+      "description": "Las dos espirales están más cerca de lo que parecen."
+    },
+    "24": {
+      "name": "La máquina complicada",
+      "description": "Un interruptor activa el puente y desactiva una trampa."
+    },
+    "25": {
+      "name": "La fábrica imposible",
+      "description": "Combina caja, placa, interruptor y portal."
+    },
+    "26": {
+      "name": "El gato dormilón",
+      "description": "El gato espera mientras tú piensas."
+    },
+    "27": {
+      "name": "La patrulla",
+      "description": "La patrulla avanza un paso por turno."
+    },
+    "28": {
+      "name": "Entre bigotes",
+      "description": "Coordina tu ruta con la compuerta y el gato."
+    },
+    "29": {
+      "name": "El gran robo de queso",
+      "description": "Un ratón paciente es el ladrón más listo."
+    },
+    "30": {
+      "name": "El queso definitivo",
+      "description": "Aplica lo aprendido para conseguir el último queso."
+    }
+  },
+  "worlds": {
+    "1": {
+      "name": "El jardín",
+      "description": "Aquí empiezan las pequeñas aventuras."
+    },
+    "2": {
+      "name": "La despensa",
+      "description": "Un bocado secreto detrás de cada puerta."
+    },
+    "3": {
+      "name": "Las alcantarillas",
+      "description": "Elige un camino. Cada paso cuenta."
+    },
+    "4": {
+      "name": "El congelador",
+      "description": "Las mejores ideas se piensan en frío."
+    },
+    "5": {
+      "name": "La fábrica de queso",
+      "description": "Un poco de presión. Una gran idea."
+    },
+    "6": {
+      "name": "La mansión del gato",
+      "description": "Pasos suaves y planes ingeniosos."
+    }
+  },
+  "languages": {
+    "en": "English",
+    "es": "Español",
+    "pt": "Português",
+    "de": "Deutsch",
+    "ja": "日本語",
+    "zh": "中文",
+    "hi": "हिन्दी"
+  }
+}

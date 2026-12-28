@@ -135,3 +135,10 @@ Todo el trabajo está bajo `apps/flappyPlop/`: README y .gitignore; `shared/{typ
 - Se creó `backend/.env` ignorado por Git con configuración segura de producción. La URL de PostgreSQL y los IDs `FLAPPY_CORE_COMPANY_ID`/`FLAPPY_CORE_USER_TYPE_ID` siguen vacíos porque no hay valores autorizados disponibles; el script aborta hasta que se configuren. No se desplegó al VPS.
 - Validación ejecutada: `bash -n backend/scripts/deploy-vps.sh`; se verificó la regla de ignore del `.env` y la coincidencia entre `VITE_API_URL`, `VITE_SOCKET_PATH` y las rutas nginx.
 
+# Variables de front web de producción (28 de diciembre de 2026)
+
+- Se añadió `front/.env.production` con base web `/flappy-plop/` y URLs HTTPS completas de API/Socket.IO del VPS. `.env` conserva las rutas de desarrollo local.
+- Se añadió `front/.env.capacitor` con base `/` para recursos empaquetados y las mismas URLs HTTPS completas de API/Socket.IO, accesibles desde el origen local de la app.
+- Vite carga `FLAPPY_BASE_PATH` con `loadEnv`; `build:web` y `build:capacitor` seleccionan los modos correspondientes. Android/iOS usan el build capacitor antes de `cap sync`.
+- Validación: `npm run build:web` y `npm run build:capacitor` pasaron. Se inspeccionaron ambos `dist/index.html` y bundles: base web `/flappy-plop/`, base nativa `/`, API completa HTTPS y origen/ruta Socket.IO completos. No se ejecutó `cap sync` ni compilación nativa.
+

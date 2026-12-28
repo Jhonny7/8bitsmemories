@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": 10,
+  "nameKey": "levels.10.name",
+  "descriptionKey": "levels.10.description",
+  "world": 2,
+  "theme": "pantry",
+  "difficulty": 2,
+  "width": 9,
+  "height": 8,
+  "terrain": [
+    "#########",
+    "#...#...#",
+    "#.....#.#",
+    "#.#.#.#.#",
+    "#...#...#",
+    "###...#.#",
+    "#.....#.#",
+    "#########"
+  ],
+  "start": {
+    "x": 1,
+    "y": 1
+  },
+  "exit": {
+    "x": 7,
+    "y": 6
+  },
+  "entities": [
+    {
+      "id": "key_3_1",
+      "type": "key",
+      "x": 3,
+      "y": 1,
+      "color": "red"
+    },
+    {
+      "id": "cheese_7_1",
+      "type": "cheese",
+      "x": 7,
+      "y": 1
+    },
+    {
+      "id": "door_4_2",
+      "type": "door",
+      "x": 4,
+      "y": 2,
+      "color": "red"
+    },
+    {
+      "id": "box_1_3",
+      "type": "box",
+      "x": 1,
+      "y": 3
+    },
+    {
+      "id": "cheese_1_4",
+      "type": "cheese",
+      "x": 1,
+      "y": 4
+    },
+    {
+      "id": "trap_5_4",
+      "type": "trap",
+      "x": 5,
+      "y": 4
+    },
+    {
+      "id": "cheese_1_6",
+      "type": "cheese",
+      "x": 1,
+      "y": 6
+    }
+  ],
+  "objective": "collect_all_and_exit",
+  "rules": {
+    "allowUndo": true
+  },
+  "scoring": {
+    "optimalMoves": 29,
+    "twoStarMoves": 43
+  },
+  "nextLevel": 11
+}

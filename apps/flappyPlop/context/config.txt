@@ -1053,6 +1053,86 @@ server {
         proxy_send_timeout 60s;
     }
 
+    # === FLAPPY PLOP PUBLIC SITE, WEB GAME, API AND SOCKET.IO ===
+    location = /flappy-plop {
+        return 301 /flappy-plop/;
+    }
+
+    location = /flappy-plop/publicidad.html {
+        return 301 /flappy-plop/publicidad;
+    }
+
+    location = /flappy-plop/publicidad {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/flappyPlop/front/dist/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /flappy-plop/ {
+        root /var/www/html/ar-sa.com.mx/delivery-aldama/apps/flappyPlop/front/dist;
+        try_files /index.html =404;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /flappy-plop/manifest.webmanifest {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/flappyPlop/front/dist/manifest.webmanifest;
+        default_type application/manifest+json;
+        add_header Cache-Control "no-cache";
+    }
+
+    location = /flappy-plop/sw.js {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/flappyPlop/front/dist/sw.js;
+        default_type application/javascript;
+        add_header Service-Worker-Allowed "/flappy-plop/";
+        add_header Cache-Control "no-cache";
+    }
+
+    location ^~ /flappy-plop/captures/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/flappyPlop/front/artifacts/browser/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location ^~ /flappy-plop/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/flappyPlop/front/dist/;
+        try_files $uri $uri/ /flappy-plop/index.html;
+        add_header Cache-Control "no-cache";
+    }
+
+    location = /api-flappy-plop/api {
+        return 301 /api-flappy-plop/api/;
+    }
+
+    location ^~ /api-flappy-plop/api/ {
+        proxy_pass http://127.0.0.1:8115/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 30s;
+        client_max_body_size 32k;
+    }
+
+    location = /socket-flappy-plop.io {
+        return 301 /socket-flappy-plop.io/;
+    }
+
+    location ^~ /socket-flappy-plop.io/ {
+        proxy_pass http://127.0.0.1:8115/socket.io/;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+        proxy_buffering off;
+    }
+
     # === HAMMER RUSH PUBLIC SITE ===
     location = /hammer-rush {
         return 301 /hammer-rush/publicidad;
@@ -2196,6 +2276,86 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_read_timeout 60s;
         proxy_send_timeout 60s;
+    }
+
+    # === FLAPPY PLOP PUBLIC SITE, WEB GAME, API AND SOCKET.IO ===
+    location = /flappy-plop {
+        return 301 /flappy-plop/;
+    }
+
+    location = /flappy-plop/publicidad.html {
+        return 301 /flappy-plop/publicidad;
+    }
+
+    location = /flappy-plop/publicidad {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/flappyPlop/front/dist/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /flappy-plop/ {
+        root /var/www/html/ar-sa.com.mx/delivery-aldama/apps/flappyPlop/front/dist;
+        try_files /index.html =404;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location = /flappy-plop/manifest.webmanifest {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/flappyPlop/front/dist/manifest.webmanifest;
+        default_type application/manifest+json;
+        add_header Cache-Control "no-cache";
+    }
+
+    location = /flappy-plop/sw.js {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/flappyPlop/front/dist/sw.js;
+        default_type application/javascript;
+        add_header Service-Worker-Allowed "/flappy-plop/";
+        add_header Cache-Control "no-cache";
+    }
+
+    location ^~ /flappy-plop/captures/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/flappyPlop/front/artifacts/browser/;
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    location ^~ /flappy-plop/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/flappyPlop/front/dist/;
+        try_files $uri $uri/ /flappy-plop/index.html;
+        add_header Cache-Control "no-cache";
+    }
+
+    location = /api-flappy-plop/api {
+        return 301 /api-flappy-plop/api/;
+    }
+
+    location ^~ /api-flappy-plop/api/ {
+        proxy_pass http://127.0.0.1:8115/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 30s;
+        client_max_body_size 32k;
+    }
+
+    location = /socket-flappy-plop.io {
+        return 301 /socket-flappy-plop.io/;
+    }
+
+    location ^~ /socket-flappy-plop.io/ {
+        proxy_pass http://127.0.0.1:8115/socket.io/;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+        proxy_buffering off;
     }
 
     # === HAMMER RUSH PUBLIC SITE ===

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": 29,
+  "nameKey": "levels.29.name",
+  "descriptionKey": "levels.29.description",
+  "world": 6,
+  "theme": "mansion",
+  "difficulty": 5,
+  "width": 9,
+  "height": 9,
+  "terrain": [
+    "#########",
+    "#...#...#",
+    "#.#...#.#",
+    "#.#.ii..#",
+    "#.#..#..#",
+    "#..f.#..#",
+    "#.##.#..#",
+    "#.......#",
+    "#########"
+  ],
+  "start": {
+    "x": 1,
+    "y": 1
+  },
+  "exit": {
+    "x": 7,
+    "y": 7
+  },
+  "entities": [
+    {
+      "id": "key_2_1",
+      "type": "key",
+      "x": 2,
+      "y": 1,
+      "color": "red"
+    },
+    {
+      "id": "cheese_5_1",
+      "type": "cheese",
+      "x": 5,
+      "y": 1
+    },
+    {
+      "id": "portal_7_1",
+      "type": "portal",
+      "x": 7,
+      "y": 1,
+      "target": "portal_2_5"
+    },
+    {
+      "id": "door_4_2",
+      "type": "door",
+      "x": 4,
+      "y": 2,
+      "color": "red"
+    },
+    {
+      "id": "cheese_1_3",
+      "type": "cheese",
+      "x": 1,
+      "y": 3
+    },
+    {
+      "id": "cat_3_3",
+      "type": "cat",
+      "x": 3,
+      "y": 3,
+      "route": [
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 4
+        },
+        {
+          "x": 3,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "trap_6_4",
+      "type": "trap",
+      "x": 6,
+      "y": 4
+    },
+    {
+      "id": "portal_2_5",
+      "type": "portal",
+      "x": 2,
+      "y": 5,
+      "target": "portal_7_1"
+    },
+    {
+      "id": "cheese_6_5",
+      "type": "cheese",
+      "x": 6,
+      "y": 5
+    },
+    {
+      "id": "cheese_1_7",
+      "type": "cheese",
+      "x": 1,
+      "y": 7
+    }
+  ],
+  "objective": "collect_all_and_exit",
+  "rules": {
+    "allowUndo": true
+  },
+  "scoring": {
+    "optimalMoves": 21,
+    "twoStarMoves": 31
+  },
+  "nextLevel": 30
+}

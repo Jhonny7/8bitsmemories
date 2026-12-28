@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": 25,
+  "nameKey": "levels.25.name",
+  "descriptionKey": "levels.25.description",
+  "world": 5,
+  "theme": "factory",
+  "difficulty": 5,
+  "width": 9,
+  "height": 9,
+  "terrain": [
+    "#########",
+    "#.......#",
+    "###...###",
+    "#.###.#.#",
+    "#.#.#.#.#",
+    "#...#...#",
+    "#####.###",
+    "#.......#",
+    "#########"
+  ],
+  "start": {
+    "x": 1,
+    "y": 1
+  },
+  "exit": {
+    "x": 7,
+    "y": 7
+  },
+  "entities": [
+    {
+      "id": "cheese_2_1",
+      "type": "cheese",
+      "x": 2,
+      "y": 1
+    },
+    {
+      "id": "box_3_1",
+      "type": "box",
+      "x": 3,
+      "y": 1
+    },
+    {
+      "id": "plate_5_1",
+      "type": "plate",
+      "x": 5,
+      "y": 1,
+      "targets": [
+        "gate_5_2"
+      ]
+    },
+    {
+      "id": "gate_5_2",
+      "type": "gate",
+      "x": 5,
+      "y": 2
+    },
+    {
+      "id": "cheese_1_3",
+      "type": "cheese",
+      "x": 1,
+      "y": 3
+    },
+    {
+      "id": "switch_7_3",
+      "type": "switch",
+      "x": 7,
+      "y": 3,
+      "targets": [
+        "gate_5_6"
+      ]
+    },
+    {
+      "id": "portal_2_5",
+      "type": "portal",
+      "x": 2,
+      "y": 5,
+      "target": "portal_5_5"
+    },
+    {
+      "id": "portal_5_5",
+      "type": "portal",
+      "x": 5,
+      "y": 5,
+      "target": "portal_2_5"
+    },
+    {
+      "id": "cheese_7_5",
+      "type": "cheese",
+      "x": 7,
+      "y": 5
+    },
+    {
+      "id": "gate_5_6",
+      "type": "gate",
+      "x": 5,
+      "y": 6
+    },
+    {
+      "id": "cheese_1_7",
+      "type": "cheese",
+      "x": 1,
+      "y": 7
+    }
+  ],
+  "objective": "collect_all_and_exit",
+  "rules": {
+    "allowUndo": true
+  },
+  "scoring": {
+    "optimalMoves": 36,
+    "twoStarMoves": 53
+  },
+  "nextLevel": 26
+}

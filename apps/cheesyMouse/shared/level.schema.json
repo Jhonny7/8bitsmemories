@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cheesy Mouse Level",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "nameKey",
+    "descriptionKey",
+    "world",
+    "theme",
+    "difficulty",
+    "width",
+    "height",
+    "terrain",
+    "start",
+    "exit",
+    "entities",
+    "objective",
+    "rules",
+    "scoring",
+    "nextLevel"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "nameKey": {
+      "type": "string",
+      "pattern": "^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$"
+    },
+    "descriptionKey": {
+      "type": "string",
+      "pattern": "^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$"
+    },
+    "world": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+    },
+    "theme": {
+      "enum": ["garden", "pantry", "sewer", "freezer", "factory", "mansion"]
+    },
+    "difficulty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 15
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 15
+    },
+    "terrain": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 15,
+      "items": {
+        "type": "string",
+        "pattern": "^[#.fi~^v<>]{5,15}$"
+      }
+    },
+    "start": {
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 14
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 14
+        }
+      },
+      "additionalProperties": false
+    },
+    "exit": {
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 14
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 14
+        }
+      },
+      "additionalProperties": false
+    },
+    "entities": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 225,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "x", "y"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$"
+          },
+          "type": {
+            "enum": [
+              "cheese",
+              "box",
+              "key",
+              "door",
+              "trap",
+              "switch",
+              "plate",
+              "gate",
+              "bridge",
+              "portal",
+              "cat"
+            ]
+          },
+          "x": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 14
+          },
+          "y": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 14
+          },
+          "color": {
+            "enum": ["red", "blue", "green", "yellow"]
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$"
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "route": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["x", "y"],
+              "properties": {
+                "x": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 14
+                },
+                "y": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 14
+                }
+              },
+              "additionalProperties": false
+            },
+            "minItems": 2,
+            "maxItems": 100
+          }
+        },
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": ["key", "door"]
+                }
+              }
+            },
+            "then": {
+              "required": ["color"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": ["switch", "plate"]
+                }
+              }
+            },
+            "then": {
+              "required": ["targets"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "cat"
+                }
+              }
+            },
+            "then": {
+              "required": ["route"]
+            }
+          }
+        ]
+      }
+    },
+    "objective": {
+      "const": "collect_all_and_exit"
+    },
+    "rules": {
+      "type": "object",
+      "required": ["allowUndo"],
+      "properties": {
+        "allowUndo": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "scoring": {
+      "type": "object",
+      "required": ["optimalMoves", "twoStarMoves"],
+      "properties": {
+        "optimalMoves": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "twoStarMoves": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 100000
+        }
+      },
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "optimalMoves": {
+              "type": "null"
+            },
+            "twoStarMoves": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "properties": {
+            "optimalMoves": {
+              "type": "integer"
+            },
+            "twoStarMoves": {
+              "type": "integer"
+            }
+          }
+        }
+      ]
+    },
+    "nextLevel": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "maximum": 1000000
+    }
+  },
+  "additionalProperties": false
+}

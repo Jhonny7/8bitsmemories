@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": 18,
+  "nameKey": "levels.18.name",
+  "descriptionKey": "levels.18.description",
+  "world": 4,
+  "theme": "freezer",
+  "difficulty": 3,
+  "width": 9,
+  "height": 7,
+  "terrain": [
+    "#########",
+    "#..i....#",
+    "#.##i##.#",
+    "#.iii...#",
+    "#.##.##.#",
+    "#.......#",
+    "#########"
+  ],
+  "start": {
+    "x": 1,
+    "y": 1
+  },
+  "exit": {
+    "x": 7,
+    "y": 5
+  },
+  "entities": [
+    {
+      "id": "box_4_1",
+      "type": "box",
+      "x": 4,
+      "y": 1
+    },
+    {
+      "id": "cheese_6_1",
+      "type": "cheese",
+      "x": 6,
+      "y": 1
+    },
+    {
+      "id": "cheese_1_3",
+      "type": "cheese",
+      "x": 1,
+      "y": 3
+    },
+    {
+      "id": "cheese_4_5",
+      "type": "cheese",
+      "x": 4,
+      "y": 5
+    },
+    {
+      "id": "cheese_3_3",
+      "type": "cheese",
+      "x": 3,
+      "y": 3
+    }
+  ],
+  "objective": "collect_all_and_exit",
+  "rules": {
+    "allowUndo": true
+  },
+  "scoring": {
+    "optimalMoves": 20,
+    "twoStarMoves": 29
+  },
+  "nextLevel": 19
+}

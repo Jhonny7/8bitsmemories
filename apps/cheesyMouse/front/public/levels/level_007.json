@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "id": 7,
+  "nameKey": "levels.7.name",
+  "descriptionKey": "levels.7.description",
+  "world": 2,
+  "theme": "pantry",
+  "difficulty": 2,
+  "width": 9,
+  "height": 7,
+  "terrain": [
+    "#########",
+    "#.......#",
+    "#######.#",
+    "#.......#",
+    "#.#######",
+    "#.......#",
+    "#########"
+  ],
+  "start": {
+    "x": 1,
+    "y": 1
+  },
+  "exit": {
+    "x": 7,
+    "y": 5
+  },
+  "entities": [
+    {
+      "id": "key_2_1",
+      "type": "key",
+      "x": 2,
+      "y": 1,
+      "color": "red"
+    },
+    {
+      "id": "door_4_1",
+      "type": "door",
+      "x": 4,
+      "y": 1,
+      "color": "red"
+    },
+    {
+      "id": "cheese_5_1",
+      "type": "cheese",
+      "x": 5,
+      "y": 1
+    },
+    {
+      "id": "key_6_1",
+      "type": "key",
+      "x": 6,
+      "y": 1,
+      "color": "blue"
+    },
+    {
+      "id": "cheese_1_3",
+      "type": "cheese",
+      "x": 1,
+      "y": 3
+    },
+    {
+      "id": "door_2_3",
+      "type": "door",
+      "x": 2,
+      "y": 3,
+      "color": "blue"
+    },
+    {
+      "id": "door_3_3",
+      "type": "door",
+      "x": 3,
+      "y": 3,
+      "color": "green"
+    },
+    {
+      "id": "key_5_3",
+      "type": "key",
+      "x": 5,
+      "y": 3,
+      "color": "green"
+    },
+    {
+      "id": "cheese_6_3",
+      "type": "cheese",
+      "x": 6,
+      "y": 3
+    },
+    {
+      "id": "key_2_5",
+      "type": "key",
+      "x": 2,
+      "y": 5,
+      "color": "yellow"
+    },
+    {
+      "id": "door_4_5",
+      "type": "door",
+      "x": 4,
+      "y": 5,
+      "color": "yellow"
+    },
+    {
+      "id": "cheese_5_5",
+      "type": "cheese",
+      "x": 5,
+      "y": 5
+    }
+  ],
+  "objective": "collect_all_and_exit",
+  "rules": {
+    "allowUndo": true
+  },
+  "scoring": {
+    "optimalMoves": 22,
+    "twoStarMoves": 32
+  },
+  "nextLevel": 8
+}

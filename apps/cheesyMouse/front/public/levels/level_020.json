@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": 20,
+  "nameKey": "levels.20.name",
+  "descriptionKey": "levels.20.description",
+  "world": 4,
+  "theme": "freezer",
+  "difficulty": 4,
+  "width": 9,
+  "height": 9,
+  "terrain": [
+    "#########",
+    "#...ii..#",
+    "#.#i###.#",
+    "#.#ii...#",
+    "#.##i#i##",
+    "#....#..#",
+    "#.##.#..#",
+    "#.......#",
+    "#########"
+  ],
+  "start": {
+    "x": 1,
+    "y": 1
+  },
+  "exit": {
+    "x": 7,
+    "y": 7
+  },
+  "entities": [
+    {
+      "id": "key_3_1",
+      "type": "key",
+      "x": 3,
+      "y": 1,
+      "color": "red"
+    },
+    {
+      "id": "cheese_7_1",
+      "type": "cheese",
+      "x": 7,
+      "y": 1
+    },
+    {
+      "id": "cheese_1_3",
+      "type": "cheese",
+      "x": 1,
+      "y": 3
+    },
+    {
+      "id": "door_5_3",
+      "type": "door",
+      "x": 5,
+      "y": 3,
+      "color": "red"
+    },
+    {
+      "id": "box_2_5",
+      "type": "box",
+      "x": 2,
+      "y": 5
+    },
+    {
+      "id": "cheese_6_5",
+      "type": "cheese",
+      "x": 6,
+      "y": 5
+    },
+    {
+      "id": "cheese_1_7",
+      "type": "cheese",
+      "x": 1,
+      "y": 7
+    },
+    {
+      "id": "cheese_4_1",
+      "type": "cheese",
+      "x": 4,
+      "y": 1
+    }
+  ],
+  "objective": "collect_all_and_exit",
+  "rules": {
+    "allowUndo": true
+  },
+  "scoring": {
+    "optimalMoves": 26,
+    "twoStarMoves": 38
+  },
+  "nextLevel": 21
+}

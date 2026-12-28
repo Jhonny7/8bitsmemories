@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": 23,
+  "nameKey": "levels.23.name",
+  "descriptionKey": "levels.23.description",
+  "world": 5,
+  "theme": "factory",
+  "difficulty": 4,
+  "width": 9,
+  "height": 7,
+  "terrain": [
+    "#########",
+    "#...#...#",
+    "#.#.#.#.#",
+    "#...#...#",
+    "#...#.#.#",
+    "#...#...#",
+    "#########"
+  ],
+  "start": {
+    "x": 1,
+    "y": 1
+  },
+  "exit": {
+    "x": 7,
+    "y": 5
+  },
+  "entities": [
+    {
+      "id": "cheese_3_1",
+      "type": "cheese",
+      "x": 3,
+      "y": 1
+    },
+    {
+      "id": "portal_5_1",
+      "type": "portal",
+      "x": 5,
+      "y": 1,
+      "target": "portal_2_3"
+    },
+    {
+      "id": "cheese_7_1",
+      "type": "cheese",
+      "x": 7,
+      "y": 1
+    },
+    {
+      "id": "portal_2_3",
+      "type": "portal",
+      "x": 2,
+      "y": 3,
+      "target": "portal_5_1"
+    },
+    {
+      "id": "cheese_1_4",
+      "type": "cheese",
+      "x": 1,
+      "y": 4
+    },
+    {
+      "id": "cheese_5_5",
+      "type": "cheese",
+      "x": 5,
+      "y": 5
+    }
+  ],
+  "objective": "collect_all_and_exit",
+  "rules": {
+    "allowUndo": true
+  },
+  "scoring": {
+    "optimalMoves": 19,
+    "twoStarMoves": 28
+  },
+  "nextLevel": 24
+}

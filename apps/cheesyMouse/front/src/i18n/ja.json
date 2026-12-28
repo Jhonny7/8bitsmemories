@@ -1,0 +1,410 @@
+{
+  "appName": "Cheesy Mouse",
+  "tagline": "小さな足で、大きなひらめき。",
+  "nav": {
+    "home": "冒険",
+    "worlds": "ワールド",
+    "editor": "ステージ工房",
+    "settings": "設定",
+    "credits": "クレジット"
+  },
+  "home": {
+    "eyebrow": "A little adventure, one clever move at a time",
+    "title": "チーズを追いかけよう。",
+    "description": "チーズを全部集めて、おうちに帰ろう。ゆっくり考えてね。",
+    "continue": "冒険を続ける",
+    "start": "遊ぶ",
+    "explore": "ワールドを選ぼう",
+    "exploreHint": "6つの世界と30のひらめき。",
+    "journey": "Your journey",
+    "completed": "{{count}} levels completed",
+    "stars": "{{count}} stars collected",
+    "next": "Next little adventure",
+    "offline": "Ready for offline adventures",
+    "preparing": "Preparing offline play",
+    "unlimited": "No timers. No lives. Just one more try.",
+    "studio": "Have a puzzle in mind?",
+    "studioHint": "Make it yours in the level studio.",
+    "create": "Create a level"
+  },
+  "common": {
+    "play": "遊ぶ",
+    "back": "戻る",
+    "close": "閉じる",
+    "cancel": "キャンセル",
+    "confirm": "Confirm",
+    "retry": "もう一度",
+    "loading": "冒険の準備中…",
+    "locked": "ロック中",
+    "level": "ステージ {{number}}",
+    "world": "ワールド {{number}}",
+    "stars": "{{count}} / {{total}} stars",
+    "completed": "{{count}} / {{total}} completed",
+    "moves": "歩数",
+    "best": "最短: {{count}}歩",
+    "all": "All worlds",
+    "open": "Open",
+    "none": "None",
+    "save": "Save",
+    "done": "Done",
+    "percent": "{{count}}%",
+    "milliseconds": "{{count}} ms",
+    "previousBest": "以前の記録: {{count}}操作"
+  },
+  "game": {
+    "cheese": "チーズ",
+    "pause": "一時停止",
+    "undo": "元に戻す",
+    "restart": "やり直す",
+    "levels": "ステージ",
+    "help": "遊び方",
+    "up": "上に移動",
+    "down": "下に移動",
+    "left": "左に移動",
+    "right": "右に移動",
+    "board": "Puzzle board: {{width}} columns and {{height}} rows",
+    "controls": "ジョイスティックか矢印キーを押し続けて移動し、離して停止。",
+    "goal": "Collect every cheese, then head for the glowing burrow.",
+    "keys": "Keys",
+    "optimal": "星3つ: {{count}}歩",
+    "twoStars": "星2つ: {{count}}歩",
+    "test": "Studio playtest",
+    "returnEditor": "Back to studio",
+    "position": "Mouse at column {{x}}, row {{y}}",
+    "status": "チーズ{{collected}}/{{total}}、{{moves}}歩",
+    "joystick": "移動ジョイスティック",
+    "joystickHint": "ドラッグして押し続けると歩きます。離すと止まります。矢印キーも使えます。"
+  },
+  "pause": {
+    "title": "A little breather.",
+    "description": "Your puzzle will be right here.",
+    "resume": "Keep exploring",
+    "exit": "Leave level"
+  },
+  "victory": {
+    "title": "Home, sweet cheese!",
+    "description": "Every cheese collected. A clever little adventure complete.",
+    "next": "Next adventure",
+    "replay": "Play again",
+    "final": "All thirty adventures complete. What a clever mouse!",
+    "stars": "{{count}} stars earned",
+    "moves": "{{count}}歩",
+    "optimal": "Perfect route!"
+  },
+  "defeat": {
+    "title": "Every mouse gets another try.",
+    "trap": "Watch those traps. There’s a safer way.",
+    "cat": "The cat moves only when you do. Plan around its patrol.",
+    "fall": "That bridge needs a little more power.",
+    "loop": "Those arrows lead in circles. Try a different route.",
+    "retry": "Try a new route"
+  },
+  "settings": {
+    "title": "好きな設定で遊ぼう。",
+    "sound": "Sound",
+    "music": "音楽の音量",
+    "effects": "効果音の音量",
+    "muted": "すべての音を消す",
+    "vibration": "振動",
+    "language": "言語",
+    "display": "Comfort & controls",
+    "fontSize": "文字サイズ",
+    "animationSpeed": "Animation duration",
+    "reducedEffects": "視覚効果を減らす",
+    "controls": "Movement controls",
+    "both": "ジョイスティックとスワイプ",
+    "dpad": "D-pad",
+    "swipe": "Swipe",
+    "reset": "端末の進行状況を削除",
+    "resetTitle": "Start a fresh adventure?",
+    "resetDescription": "This permanently removes your completed levels, stars and statistics from this device. Your preferences stay saved.",
+    "resetConfirm": "進行状況を削除",
+    "local": "Your adventure is stored on this device. No account needed.",
+    "joystick": "ジョイスティック"
+  },
+  "credits": {
+    "title": "A tiny world, made with care.",
+    "description": "An original OlamSys puzzle adventure. All characters, maps and game artwork are original. The included local audio suites provide six world soundtracks and seventeen effects.",
+    "tools": "Built with React, TypeScript and Capacitor. Uses the VT323 font by Peter Hull, under the SIL Open Font License, and Material Icons by Google, under Apache 2.0.",
+    "rules": "Inspired by the joy of classic grid puzzles. No original game assets, maps or music are reused.",
+    "signature": "OLAMSYS · ORIGINAL ADVENTURES"
+  },
+  "help": {
+    "title": "Think small. Plan big.",
+    "intro": "Only four directions. Everything else happens as you move.",
+    "cheese": "Collect every cheese to unlock the burrow. There’s no time limit.",
+    "box": "Push one box at a time. You cannot pull it back.",
+    "key": "A key opens one matching door. Match its symbol as well as its color.",
+    "fragile": "Cracked ground breaks when you leave. Ice keeps you sliding until you leave it or meet a wall.",
+    "mechanisms": "Arrows force movement. Switches toggle linked mechanisms; plates need the mouse or a box on top.",
+    "portal": "Matching portals carry you across the board. Cats take one patrol step per move.",
+    "undo": "Undo restores your whole turn, including automatic movement. Experiment as much as you like."
+  },
+  "errors": {
+    "load": "The adventure could not load. Please try again.",
+    "storage": "Progress could not be saved or was recovered from a backup. Check your browser storage before closing.",
+    "unexpected": "Something interrupted the adventure. Reload to recover your saved progress.",
+    "reload": "Reload game",
+    "file": "That file could not be read. Choose a level JSON file under 100 KB."
+  },
+  "editor": {
+    "title": "Little puzzle studio.",
+    "description": "Paint a world. Hide some cheese. Make a mouse think.",
+    "new": "New",
+    "duplicate": "Duplicate",
+    "import": "Import JSON",
+    "export": "Export JSON",
+    "test": "Playtest",
+    "validate": "Validate",
+    "solve": "Find optimal route",
+    "cancelSolve": "Stop analysis",
+    "solution": "Export solution",
+    "replay": "Watch solution",
+    "width": "Width",
+    "height": "Height",
+    "world": "World",
+    "palette": "Your toolkit",
+    "properties": "Tile properties",
+    "id": "Level ID",
+    "nameKey": "Name translation key",
+    "descriptionKey": "Description translation key",
+    "color": "Key symbol / color",
+    "targets": "Linked mechanism IDs, comma separated",
+    "target": "Destination portal ID",
+    "route": "Cat patrol: x,y; x,y; …",
+    "active": "Initially active",
+    "apply": "Apply properties",
+    "tile": "Column {{x}}, row {{y}}",
+    "undo": "Undo edit",
+    "redo": "Redo edit",
+    "source": "JSON source",
+    "applySource": "Apply JSON",
+    "load": "Edit a campaign level",
+    "valid": "Structure valid. Run the solver to verify a solution.",
+    "invalid": "Fix the following issues:",
+    "solving": "Exploring puzzle states…",
+    "solved": "最短ルート: {{count}}歩。{{states}}状態を探索。",
+    "impossible": "No solution: every reachable state was explored.",
+    "indeterminate": "Analysis limit reached. Solvability is undetermined.",
+    "watching": "Playing the verified route…",
+    "floor": "Floor",
+    "wall": "Wall",
+    "fragile": "Fragile",
+    "ice": "Ice",
+    "water": "Water",
+    "up": "Arrow up",
+    "down": "Arrow down",
+    "left": "Arrow left",
+    "right": "Arrow right",
+    "mouse": "Mouse",
+    "exit": "Burrow",
+    "cheese": "Cheese",
+    "box": "Box",
+    "key": "Key",
+    "door": "Door",
+    "trap": "Trap",
+    "switch": "Switch",
+    "plate": "Plate",
+    "gate": "Gate",
+    "bridge": "Bridge",
+    "portal": "Portal",
+    "cat": "Cat",
+    "erase": "Erase objects",
+    "move": "Move object",
+    "resize": "Resize board",
+    "editHint": "Select a tool, then a tile. Use Tile properties to connect mechanisms. Move: choose an object and its destination.",
+    "linkHint": "Entity IDs are shown below the board. Coordinates start at zero.",
+    "scoring": "Star targets are set only after the solver proves an optimum.",
+    "customName": "Your little puzzle",
+    "customDescription": "An original puzzle from the level studio.",
+    "readOnly": "Select a tile containing an entity to edit its properties.",
+    "select": "Select"
+  },
+  "validation": {
+    "structure": "Invalid level structure or rules",
+    "id": "Invalid level identifier",
+    "translationKey": "Use a valid translation key",
+    "world": "Invalid world or theme",
+    "dimensions": "Width and height must be integers from 5 to 15",
+    "terrain": "Terrain rows, dimensions or symbols are invalid",
+    "position": "Invalid or blocked coordinates",
+    "scoring": "Invalid star thresholds",
+    "entities": "Invalid entity list",
+    "entity": "Invalid entity properties",
+    "duplicate": "Duplicate entity ID",
+    "color": "Choose a recognized key color",
+    "connection": "Link to an existing gate, bridge or trap",
+    "portal": "Link portals to valid destinations",
+    "route": "Cat routes must form an adjacent walkable loop",
+    "cheese": "Place at least one cheese",
+    "key": "A door needs a matching key",
+    "overlap": "Incompatible entities share a tile",
+    "unreachable": "A tile is unreachable even without obstacles",
+    "size": "JSON exceeds the 100 KB limit",
+    "json": "Invalid JSON syntax",
+    "unsafe": "The starting tile is not safe"
+  },
+  "colors": {
+    "red": "Red · diamond",
+    "blue": "Blue · circle",
+    "green": "Green · triangle",
+    "yellow": "Yellow · square"
+  },
+  "levels": {
+    "1": {
+      "name": "First little cheese",
+      "description": "Collect the cheese and find your burrow."
+    },
+    "2": {
+      "name": "Between the fences",
+      "description": "Follow the winding garden paths."
+    },
+    "3": {
+      "name": "Hidden treasures",
+      "description": "Visit every little corner before heading home."
+    },
+    "4": {
+      "name": "Mind the trap",
+      "description": "Leave the snapping traps alone."
+    },
+    "5": {
+      "name": "The forbidden garden",
+      "description": "Plan your route around the garden fences."
+    },
+    "6": {
+      "name": "The missing key",
+      "description": "Find the diamond key before its door."
+    },
+    "7": {
+      "name": "Doors of many colors",
+      "description": "Match each key to a door with the same symbol."
+    },
+    "8": {
+      "name": "A box in the way",
+      "description": "A gentle push can open a path."
+    },
+    "9": {
+      "name": "Make a little room",
+      "description": "Give your boxes room to move."
+    },
+    "10": {
+      "name": "The grand pantry",
+      "description": "A key, a box and a very careful route."
+    },
+    "11": {
+      "name": "Fleeting footsteps",
+      "description": "Cross the cracked ground after collecting nearby cheese."
+    },
+    "12": {
+      "name": "No turning back",
+      "description": "Some paths are only yours once."
+    },
+    "13": {
+      "name": "The right direction",
+      "description": "Let the arrows carry you, but choose your entry wisely."
+    },
+    "14": {
+      "name": "One wrong step",
+      "description": "Plan before a fragile crossing."
+    },
+    "15": {
+      "name": "Underneath it all",
+      "description": "Think through your whole underground journey."
+    },
+    "16": {
+      "name": "Skating for cheese",
+      "description": "Ice carries you until the next dry tile."
+    },
+    "17": {
+      "name": "No brakes",
+      "description": "Find the right place to change direction."
+    },
+    "18": {
+      "name": "A frozen block",
+      "description": "A box can change the shape of your route."
+    },
+    "19": {
+      "name": "An icy surprise",
+      "description": "Look ahead before you step onto the ice."
+    },
+    "20": {
+      "name": "The great freezer",
+      "description": "Warm ideas for a frozen maze."
+    },
+    "21": {
+      "name": "A spark of an idea",
+      "description": "Step on the switch to power its linked gate."
+    },
+    "22": {
+      "name": "Under pressure",
+      "description": "Leave a box on the plate to keep the way open."
+    },
+    "23": {
+      "name": "A portal to cheese",
+      "description": "The two spirals are closer than they look."
+    },
+    "24": {
+      "name": "The curious machine",
+      "description": "One switch powers a bridge and quiets a trap."
+    },
+    "25": {
+      "name": "The impossible factory",
+      "description": "Link a box, a plate, a switch and a portal."
+    },
+    "26": {
+      "name": "The sleepy cat",
+      "description": "The cat waits while you think."
+    },
+    "27": {
+      "name": "On patrol",
+      "description": "The patrol takes one step per turn."
+    },
+    "28": {
+      "name": "Between the whiskers",
+      "description": "Time your route with the gate and the cat."
+    },
+    "29": {
+      "name": "The great cheese heist",
+      "description": "A patient mouse makes the cleverest thief."
+    },
+    "30": {
+      "name": "The ultimate cheese",
+      "description": "Bring every lesson home for one last cheese."
+    }
+  },
+  "worlds": {
+    "1": {
+      "name": "庭",
+      "description": "Where little adventures begin."
+    },
+    "2": {
+      "name": "食品庫",
+      "description": "A secret snack behind every door."
+    },
+    "3": {
+      "name": "下水道",
+      "description": "Choose a path. Make it count."
+    },
+    "4": {
+      "name": "冷凍庫",
+      "description": "Cool heads find the cleverest routes."
+    },
+    "5": {
+      "name": "チーズ工場",
+      "description": "A little pressure. A spark of genius."
+    },
+    "6": {
+      "name": "猫の屋敷",
+      "description": "Quiet paws and very clever plans."
+    }
+  },
+  "languages": {
+    "en": "English",
+    "es": "Español",
+    "pt": "Português",
+    "de": "Deutsch",
+    "ja": "日本語",
+    "zh": "中文",
+    "hi": "हिन्दी"
+  }
+}

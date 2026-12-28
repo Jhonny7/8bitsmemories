@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc -b && vite build",
-    "build:web": "FLAPPY_BASE_PATH=/flappy-plop/ VITE_API_URL=/api-flappy-plop/api VITE_SOCKET_PATH=/socket-flappy-plop.io npm run build",
+    "build": "tsc -b && vite build --mode production",
+    "build:web": "npm run build",
+    "build:capacitor": "tsc -b && vite build --mode capacitor",
     "preview": "vite preview",
     "test": "tsx --test ../shared/tests/*.test.ts",
     "test:browser": "playwright test",
@@ -14,9 +15,9 @@
     "test:online": "node verification/online.mjs",
     "assets:audio": "python3 tools/export-audio.py",
     "assets:geometry": "node tools/character-geometry.mjs",
-    "android:nopen": "npm run build && npx cap sync android",
+    "android:nopen": "npm run build:capacitor && npx cap sync android",
     "android": "npm run android:nopen && npx cap open android",
-    "ios:nopen": "npm run build && npx cap sync ios",
+    "ios:nopen": "npm run build:capacitor && npx cap sync ios",
     "assets:native": "capacitor-assets generate --android --assetPath resources --iconBackgroundColor '#102f43' --splashBackgroundColor '#102f43'"
   },
   "dependencies": {

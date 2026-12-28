@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "id": 30,
+  "nameKey": "levels.30.name",
+  "descriptionKey": "levels.30.description",
+  "world": 6,
+  "theme": "mansion",
+  "difficulty": 5,
+  "width": 9,
+  "height": 9,
+  "terrain": [
+    "#########",
+    "#.......#",
+    "###...###",
+    "#.###...#",
+    "#.#.#.#.#",
+    "#...ii..#",
+    "##f..#..#",
+    "#..>....#",
+    "#########"
+  ],
+  "start": {
+    "x": 1,
+    "y": 1
+  },
+  "exit": {
+    "x": 7,
+    "y": 7
+  },
+  "entities": [
+    {
+      "id": "cheese_2_1",
+      "type": "cheese",
+      "x": 2,
+      "y": 1
+    },
+    {
+      "id": "box_3_1",
+      "type": "box",
+      "x": 3,
+      "y": 1
+    },
+    {
+      "id": "plate_5_1",
+      "type": "plate",
+      "x": 5,
+      "y": 1,
+      "targets": [
+        "gate_5_2"
+      ]
+    },
+    {
+      "id": "gate_5_2",
+      "type": "gate",
+      "x": 5,
+      "y": 2
+    },
+    {
+      "id": "cheese_1_3",
+      "type": "cheese",
+      "x": 1,
+      "y": 3
+    },
+    {
+      "id": "key_5_3",
+      "type": "key",
+      "x": 5,
+      "y": 3,
+      "color": "red"
+    },
+    {
+      "id": "portal_7_3",
+      "type": "portal",
+      "x": 7,
+      "y": 3,
+      "target": "portal_1_7"
+    },
+    {
+      "id": "switch_5_4",
+      "type": "switch",
+      "x": 5,
+      "y": 4,
+      "targets": [
+        "trap_6_6"
+      ]
+    },
+    {
+      "id": "cheese_1_5",
+      "type": "cheese",
+      "x": 1,
+      "y": 5
+    },
+    {
+      "id": "door_2_5",
+      "type": "door",
+      "x": 2,
+      "y": 5,
+      "color": "red"
+    },
+    {
+      "id": "cat_3_5",
+      "type": "cat",
+      "x": 3,
+      "y": 5,
+      "route": [
+        {
+          "x": 3,
+          "y": 5
+        },
+        {
+          "x": 4,
+          "y": 5
+        },
+        {
+          "x": 4,
+          "y": 6
+        },
+        {
+          "x": 3,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "cheese_6_5",
+      "type": "cheese",
+      "x": 6,
+      "y": 5
+    },
+    {
+      "id": "trap_6_6",
+      "type": "trap",
+      "x": 6,
+      "y": 6
+    },
+    {
+      "id": "portal_1_7",
+      "type": "portal",
+      "x": 1,
+      "y": 7,
+      "target": "portal_7_3"
+    }
+  ],
+  "objective": "collect_all_and_exit",
+  "rules": {
+    "allowUndo": true
+  },
+  "scoring": {
+    "optimalMoves": 24,
+    "twoStarMoves": 35
+  },
+  "nextLevel": null
+}

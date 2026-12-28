@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": 24,
+  "nameKey": "levels.24.name",
+  "descriptionKey": "levels.24.description",
+  "world": 5,
+  "theme": "factory",
+  "difficulty": 4,
+  "width": 9,
+  "height": 7,
+  "terrain": [
+    "#########",
+    "#...#...#",
+    "#.###.#.#",
+    "#...~...#",
+    "#.###.#.#",
+    "#...#...#",
+    "#########"
+  ],
+  "start": {
+    "x": 1,
+    "y": 1
+  },
+  "exit": {
+    "x": 7,
+    "y": 5
+  },
+  "entities": [
+    {
+      "id": "cheese_2_1",
+      "type": "cheese",
+      "x": 2,
+      "y": 1
+    },
+    {
+      "id": "switch_3_1",
+      "type": "switch",
+      "x": 3,
+      "y": 1,
+      "targets": [
+        "bridge_4_3",
+        "trap_5_5"
+      ]
+    },
+    {
+      "id": "cheese_1_3",
+      "type": "cheese",
+      "x": 1,
+      "y": 3
+    },
+    {
+      "id": "bridge_4_3",
+      "type": "bridge",
+      "x": 4,
+      "y": 3
+    },
+    {
+      "id": "cheese_6_3",
+      "type": "cheese",
+      "x": 6,
+      "y": 3
+    },
+    {
+      "id": "trap_5_5",
+      "type": "trap",
+      "x": 5,
+      "y": 5
+    }
+  ],
+  "objective": "collect_all_and_exit",
+  "rules": {
+    "allowUndo": true
+  },
+  "scoring": {
+    "optimalMoves": 14,
+    "twoStarMoves": 21
+  },
+  "nextLevel": 25
+}

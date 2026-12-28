@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": 26,
+  "nameKey": "levels.26.name",
+  "descriptionKey": "levels.26.description",
+  "world": 6,
+  "theme": "mansion",
+  "difficulty": 5,
+  "width": 7,
+  "height": 7,
+  "terrain": [
+    "#######",
+    "#.....#",
+    "#.....#",
+    "#.....#",
+    "#.###.#",
+    "#.....#",
+    "#######"
+  ],
+  "start": {
+    "x": 1,
+    "y": 1
+  },
+  "exit": {
+    "x": 5,
+    "y": 5
+  },
+  "entities": [
+    {
+      "id": "cat_2_2",
+      "type": "cat",
+      "x": 2,
+      "y": 2,
+      "route": [
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 2,
+          "y": 3
+        }
+      ]
+    },
+    {
+      "id": "cheese_3_2",
+      "type": "cheese",
+      "x": 3,
+      "y": 2
+    },
+    {
+      "id": "cheese_5_4",
+      "type": "cheese",
+      "x": 5,
+      "y": 4
+    },
+    {
+      "id": "cheese_1_5",
+      "type": "cheese",
+      "x": 1,
+      "y": 5
+    }
+  ],
+  "objective": "collect_all_and_exit",
+  "rules": {
+    "allowUndo": true
+  },
+  "scoring": {
+    "optimalMoves": 14,
+    "twoStarMoves": 21
+  },
+  "nextLevel": 27
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": 4,
+  "nameKey": "levels.4.name",
+  "descriptionKey": "levels.4.description",
+  "world": 1,
+  "theme": "garden",
+  "difficulty": 1,
+  "width": 7,
+  "height": 7,
+  "terrain": [
+    "#######",
+    "#.....#",
+    "#.#.#.#",
+    "#.....#",
+    "#.#.#.#",
+    "#.....#",
+    "#######"
+  ],
+  "start": {
+    "x": 1,
+    "y": 1
+  },
+  "exit": {
+    "x": 4,
+    "y": 5
+  },
+  "entities": [
+    {
+      "id": "cheese_3_1",
+      "type": "cheese",
+      "x": 3,
+      "y": 1
+    },
+    {
+      "id": "trap_3_2",
+      "type": "trap",
+      "x": 3,
+      "y": 2
+    },
+    {
+      "id": "cheese_2_3",
+      "type": "cheese",
+      "x": 2,
+      "y": 3
+    },
+    {
+      "id": "trap_4_3",
+      "type": "trap",
+      "x": 4,
+      "y": 3
+    },
+    {
+      "id": "trap_1_4",
+      "type": "trap",
+      "x": 1,
+      "y": 4
+    },
+    {
+      "id": "cheese_5_4",
+      "type": "cheese",
+      "x": 5,
+      "y": 4
+    }
+  ],
+  "objective": "collect_all_and_exit",
+  "rules": {
+    "allowUndo": true
+  },
+  "scoring": {
+    "optimalMoves": 15,
+    "twoStarMoves": 22
+  },
+  "nextLevel": 5
+}

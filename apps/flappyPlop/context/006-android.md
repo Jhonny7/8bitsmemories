@@ -7,12 +7,12 @@ El proyecto `front/android/` se conserva y puede versionarse junto con FlappyPlo
 ```sh
 cd apps/flappyPlop/front
 npm install
-npm run build
+npm run build:capacitor
 npx cap sync android
 npm run android:nopen
 ```
 
-`android:nopen` ya ejecuta build y sync; no hace falta repetirlos en el uso habitual. `npm run android` además abre Android Studio. Para regenerar iconos y splash, ejecutar `npm run assets:native` antes de sincronizar. Los recursos generados existen para densidades y orientaciones Android.
+`build:capacitor` usa `front/.env.capacitor`, con base local `/` y URLs HTTPS completas del backend VPS. `android:nopen` ya ejecuta ese build y sync; no hace falta repetirlos en el uso habitual. `npm run android` además abre Android Studio. Para regenerar iconos y splash, ejecutar `npm run assets:native` antes de sincronizar. Los recursos generados existen para densidades y orientaciones Android.
 
 Compilar APK de depuración desde `front/android/`, con Android SDK y Java 21 configurados:
 

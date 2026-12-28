@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": 14,
+  "nameKey": "levels.14.name",
+  "descriptionKey": "levels.14.description",
+  "world": 3,
+  "theme": "sewer",
+  "difficulty": 3,
+  "width": 9,
+  "height": 7,
+  "terrain": [
+    "#########",
+    "#...f...#",
+    "#.#.###v#",
+    "#.#..f..#",
+    "#.#.#.#.#",
+    "#...#...#",
+    "#########"
+  ],
+  "start": {
+    "x": 1,
+    "y": 1
+  },
+  "exit": {
+    "x": 7,
+    "y": 5
+  },
+  "entities": [
+    {
+      "id": "cheese_5_1",
+      "type": "cheese",
+      "x": 5,
+      "y": 1
+    },
+    {
+      "id": "cheese_1_3",
+      "type": "cheese",
+      "x": 1,
+      "y": 3
+    },
+    {
+      "id": "trap_3_4",
+      "type": "trap",
+      "x": 3,
+      "y": 4
+    },
+    {
+      "id": "cheese_5_5",
+      "type": "cheese",
+      "x": 5,
+      "y": 5
+    }
+  ],
+  "objective": "collect_all_and_exit",
+  "rules": {
+    "allowUndo": true
+  },
+  "scoring": {
+    "optimalMoves": 18,
+    "twoStarMoves": 27
+  },
+  "nextLevel": 15
+}

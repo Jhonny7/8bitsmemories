@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": 21,
+  "nameKey": "levels.21.name",
+  "descriptionKey": "levels.21.description",
+  "world": 5,
+  "theme": "factory",
+  "difficulty": 4,
+  "width": 7,
+  "height": 7,
+  "terrain": [
+    "#######",
+    "#.....#",
+    "#.###.#",
+    "#.#...#",
+    "###.###",
+    "#.....#",
+    "#######"
+  ],
+  "start": {
+    "x": 1,
+    "y": 1
+  },
+  "exit": {
+    "x": 5,
+    "y": 5
+  },
+  "entities": [
+    {
+      "id": "switch_3_1",
+      "type": "switch",
+      "x": 3,
+      "y": 1,
+      "targets": [
+        "gate_3_4"
+      ]
+    },
+    {
+      "id": "cheese_4_1",
+      "type": "cheese",
+      "x": 4,
+      "y": 1
+    },
+    {
+      "id": "cheese_1_3",
+      "type": "cheese",
+      "x": 1,
+      "y": 3
+    },
+    {
+      "id": "cheese_3_3",
+      "type": "cheese",
+      "x": 3,
+      "y": 3
+    },
+    {
+      "id": "gate_3_4",
+      "type": "gate",
+      "x": 3,
+      "y": 4
+    }
+  ],
+  "objective": "collect_all_and_exit",
+  "rules": {
+    "allowUndo": true
+  },
+  "scoring": {
+    "optimalMoves": 16,
+    "twoStarMoves": 24
+  },
+  "nextLevel": 22
+}

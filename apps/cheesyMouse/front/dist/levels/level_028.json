@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": 28,
+  "nameKey": "levels.28.name",
+  "descriptionKey": "levels.28.description",
+  "world": 6,
+  "theme": "mansion",
+  "difficulty": 5,
+  "width": 9,
+  "height": 7,
+  "terrain": [
+    "#########",
+    "#.......#",
+    "#.###.#.#",
+    "#.......#",
+    "#.#..##.#",
+    "#.......#",
+    "#########"
+  ],
+  "start": {
+    "x": 1,
+    "y": 1
+  },
+  "exit": {
+    "x": 7,
+    "y": 5
+  },
+  "entities": [
+    {
+      "id": "switch_3_1",
+      "type": "switch",
+      "x": 3,
+      "y": 1,
+      "targets": [
+        "gate_5_2"
+      ]
+    },
+    {
+      "id": "cheese_4_1",
+      "type": "cheese",
+      "x": 4,
+      "y": 1
+    },
+    {
+      "id": "gate_5_2",
+      "type": "gate",
+      "x": 5,
+      "y": 2
+    },
+    {
+      "id": "cat_3_3",
+      "type": "cat",
+      "x": 3,
+      "y": 3,
+      "route": [
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 4
+        },
+        {
+          "x": 3,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "cheese_4_3",
+      "type": "cheese",
+      "x": 4,
+      "y": 3
+    },
+    {
+      "id": "cheese_1_5",
+      "type": "cheese",
+      "x": 1,
+      "y": 5
+    }
+  ],
+  "objective": "collect_all_and_exit",
+  "rules": {
+    "allowUndo": true
+  },
+  "scoring": {
+    "optimalMoves": 18,
+    "twoStarMoves": 27
+  },
+  "nextLevel": 29
+}

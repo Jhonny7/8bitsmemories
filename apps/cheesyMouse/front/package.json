@@ -1,0 +1,51 @@
+{
+  "name": "cheesy-mouse-front",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build --mode production",
+    "build:web": "npm run build",
+    "build:capacitor": "tsc --noEmit && vite build --mode capacitor",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --import tsx --test ../shared/tests/*.test.ts tests/*.test.ts",
+    "test:browser": "playwright test",
+    "levels:verify": "node --import tsx tools/verify-levels.ts",
+    "android:nopen": "npm run build:capacitor && npx cap sync android",
+    "android": "npm run android:nopen && npx cap open android",
+    "ios:nopen": "npm run build:capacitor && npx cap sync ios",
+    "format": "prettier --write src ../shared tools/*.ts tools/*.mjs *.ts tests",
+    "format:check": "prettier --check src ../shared tools/*.ts tools/*.mjs *.ts tests",
+    "resources:icons": "node tools/render-icons.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.2",
+    "@capacitor/app": "^7.1.2",
+    "@capacitor/core": "^7.6.2",
+    "@capacitor/haptics": "^7.0.5",
+    "@capacitor/ios": "^7.1.0",
+    "@capacitor/status-bar": "^7.0.6",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^7.3.1",
+    "common-lib": "file:vendor/common-lib-1.1.74.tgz",
+    "i18next": "^25.2.1",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "react-i18next": "^15.5.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.2",
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "prettier": "^3.10.3",
+    "sass-embedded": "^1.89.0",
+    "tsx": "^4.20.5",
+    "typescript": "~5.8.3",
+    "vite": "^6.4.3"
+  }
+}
