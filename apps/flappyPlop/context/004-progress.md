@@ -128,3 +128,10 @@ Todo el trabajo está bajo `apps/flappyPlop/`: README y .gitignore; `shared/{typ
 - Validación: `npm run build:web` completó, los JSON de traducción y manifest parsean correctamente y existen las tres capturas referenciadas.
 - `front/dist/` coincide con la regla `**/dist/` en `apps/flappyPlop/.gitignore`. No se pudo retirar del índice de Git si hubiera archivos previamente rastreados: el entorno impidió crear `.git/index.lock` porque `.git` es de solo lectura.
 
+# Deploy backend VPS (28 de diciembre de 2026)
+
+- Se añadió `backend/scripts/deploy-vps.sh`, basado en el flujo de Hammer Rush: revisa Node 22, lockfile, configuración productiva, instala, valida, compila, administra PM2 y verifica `/api/health`.
+- `context/config.txt` enruta `/api-flappy-plop/api/` y Socket.IO al puerto local 8115, alineado con el build del front. `ecosystem.config.cjs` fija el directorio para cargar el `.env` local.
+- Se creó `backend/.env` ignorado por Git con configuración segura de producción. La URL de PostgreSQL y los IDs `FLAPPY_CORE_COMPANY_ID`/`FLAPPY_CORE_USER_TYPE_ID` siguen vacíos porque no hay valores autorizados disponibles; el script aborta hasta que se configuren. No se desplegó al VPS.
+- Validación ejecutada: `bash -n backend/scripts/deploy-vps.sh`; se verificó la regla de ignore del `.env` y la coincidencia entre `VITE_API_URL`, `VITE_SOCKET_PATH` y las rutas nginx.
+

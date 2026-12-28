@@ -46,7 +46,9 @@ Desde `backend/`: `npm ci`, `npm run lint`, `npm test`, `npm run build`, `npm ru
 
 `npm run test:server` exige `NODE_ENV=test` y `FLAPPY_TEST_SERVER=true`, utiliza memoria y se liga a 127.0.0.1. No importa conexión PostgreSQL y no permite utilizar memoria como fallback de producción. Las identidades ficticias de integración se crean solo ahí. Desde `front/`, `npm run test:online` comprueba `health.testMode` antes de registrar las sesiones.
 
-`scripts/deploy-vps.sh` instala desde lockfile, valida, compila y carga una sola instancia PM2; no se ejecutó. `scripts/nginx.conf.example` conserva las rutas `/flappy-plop/`, `/api-flappy-plop/api/` y `/socket-flappy-plop.io/`. Adaptar el directorio estático, HTTPS y los dominios reales antes de aplicarlo. El script no ejecuta Git, SQL ni seeds.
+`scripts/deploy-vps.sh` instala desde `package-lock.json`, exige Node 22, valida producción/DB/IDs/orígenes, compila y carga una instancia PM2; luego comprueba `/api/health`. No ejecuta Git, SQL ni seeds. Desde el directorio `backend/` del VPS, se lanza con `bash scripts/deploy-vps.sh`. `context/config.txt` contiene los bloques nginx para `/api-flappy-plop/api/` y `/socket-flappy-plop.io/`, alineados con `front/package.json` (`VITE_API_URL` y `VITE_SOCKET_PATH`). El backend escucha en `127.0.0.1:8115` detrás de nginx.
+
+`backend/.env` es local e ignorado por Git. Incluye `NODE_ENV=production`, puerto, TLS PostgreSQL y orígenes `https://ar-sa.com.mx` y localhost nativo; falta completar `DATABASE_URL`, `FLAPPY_CORE_COMPANY_ID` y `FLAPPY_CORE_USER_TYPE_ID` con valores confirmados del VPS/base real. El deploy aborta mientras falten. AdMob recompensado queda desactivado hasta configurar el ID de unidad propio.
 
 ## Límites externos
 
