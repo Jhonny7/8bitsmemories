@@ -1,6 +1,7 @@
 import i18n from "../i18n";
 import { SequentialMovement } from "./SequentialMovement";
 import { travelDuration, reactionDuration } from "../rendering/timing";
+import { OPPOSITE, type SpecialAction } from "../../../shared/types";
 import { initialState, move } from "../../../shared/engine";
 import type {
   CatalogEntry,
@@ -59,14 +60,16 @@ export class AppPresenter {
   private generation = 0;
   private loadGeneration = 0;
   private movement = new SequentialMovement(
-    (direction) => this.step(direction),
+    (direction) =>
+      this.step(direction, this.heldAction === "pull" ? "pull" : "walk"),
     () => !this.state.progress.settings.singleStep,
   );
   private pendingDrawer: Drawer = null;
   private aim: Direction = "down";
-  private pendingJump: Direction | null = null;
-  private jumpHeld = false;
-  private jumpUsed = false;
+  private pendingAction: { kind: SpecialAction; direction: Direction } | null =
+    null;
+  private heldAction: SpecialAction | null = null;
+  private actionUsed = false;
   private hiddenPaused = false;
   private state: AppSnapshot;
 
@@ -217,8 +220,11 @@ export class AppPresenter {
     this.audio.play("mouse-curious");
   }
 
-  async step(direction: Direction, jumping = false): Promise<boolean> {
-    this.aim = direction;
+  async step(
+    direction: Direction,
+    action: SpecialAction | "walk" = "walk",
+  ): Promise<boolean> {
+    this.aim = action === "pull" ? OPPOSITE[direction] : direction;
     const { level, game, busy, drawer, screen, progress } = this.state;
     if (
       !level ||
@@ -231,7 +237,11 @@ export class AppPresenter {
     )
       return false;
     this.gesture();
-    const turn = move(level, game, jumping ? `jump:${direction}` : direction);
+    const turn = move(
+      level,
+      game,
+      action === "walk" ? direction : `${action}:${direction}`,
+    );
     if (!turn.moved) return false;
     const generation = ++this.generation;
     this.update({
@@ -290,38 +300,68 @@ export class AppPresenter {
       this.pendingDrawer = null;
       this.showDrawer(drawer);
     }
-    if (this.pendingJump && !this.state.drawer) {
-      const direction = this.pendingJump;
-      this.pendingJump = null;
-      await this.step(direction, true);
+    if (this.pendingAction && !this.state.drawer) {
+      const pending = this.pendingAction;
+      this.pendingAction = null;
+      await this.step(pending.direction, pending.kind);
     }
     return true;
   }
 
-  setJumpHeld(held: boolean) {
+  private actionAllowed(action: SpecialAction) {
+    return action === "pull"
+      ? this.state.level?.rules.allowPull
+      : this.state.level?.rules.allowJump;
+  }
+
+  setActionHeld(action: SpecialAction, held: boolean) {
     if (held) {
+      if (
+        !this.actionAllowed(action) ||
+        this.state.drawer ||
+        this.state.game?.status !== "playing"
+      )
+        return;
       this.movement.clear();
-      this.jumpHeld = true;
-      this.jumpUsed = false;
-    } else if (this.jumpHeld) {
-      this.jumpHeld = false;
-      if (!this.jumpUsed) this.jump();
+      this.pendingAction = null;
+      this.heldAction = action;
+      this.actionUsed = false;
+    } else if (this.heldAction === action) {
+      this.movement.clear();
+      this.heldAction = null;
+      if (!this.actionUsed) this.performAction(action);
     }
   }
 
-  cancelJump() {
-    this.jumpHeld = false;
+  cancelAction(action: SpecialAction) {
+    if (this.heldAction === action) this.heldAction = null;
   }
 
-  jump() {
+  performAction(action: SpecialAction, direction?: Direction) {
     if (
-      !this.state.level?.rules.allowJump ||
+      !this.actionAllowed(action) ||
       this.state.drawer ||
-      this.state.game?.status !== "playing"
+      this.state.game?.status !== "playing" ||
+      this.state.loading
     )
       return;
-    if (this.state.busy) this.pendingJump = this.aim;
-    else void this.step(this.aim, true);
+    const target =
+      direction ?? (action === "pull" ? OPPOSITE[this.aim] : this.aim);
+    if (this.state.busy)
+      this.pendingAction = { kind: action, direction: target };
+    else void this.step(target, action);
+  }
+
+  private aimDirection(direction: Direction) {
+    this.aim = direction;
+    if (!this.heldAction) return false;
+    this.actionUsed = true;
+    this.performAction(this.heldAction, direction);
+    return true;
+  }
+
+  tapDirection(direction: Direction) {
+    if (!this.aimDirection(direction)) void this.step(direction);
   }
 
   boardReady() {
@@ -393,20 +433,21 @@ export class AppPresenter {
       this.state.game?.status !== "playing"
     )
       return;
-    this.aim = direction;
-    if (this.jumpHeld && this.state.level?.rules.allowJump) {
-      this.jumpUsed = true;
-      this.jump();
+    if (this.heldAction === "pull") {
+      this.actionUsed = true;
+      this.gesture();
+      this.movement.set(source, direction);
       return;
     }
+    if (this.aimDirection(direction)) return;
     this.gesture();
     this.movement.set(source, direction);
   }
 
   stopHold = () => {
     this.movement.clear();
-    this.pendingJump = null;
-    this.cancelJump();
+    this.pendingAction = null;
+    this.heldAction = null;
   };
 
   bindInputs() {
@@ -432,12 +473,16 @@ export class AppPresenter {
         if (this.state.drawer) this.closeDrawer();
         else this.showDrawer("pause");
       }
-      if (
-        (event.code === "Space" || event.key.toLowerCase() === "b") &&
-        !this.state.drawer
-      ) {
+      const action =
+        event.key.toLowerCase() === "x" || event.key === "Shift"
+          ? "pull"
+          : event.code === "Space" || event.key.toLowerCase() === "b"
+            ? "jump"
+            : null;
+      if (action && !this.state.drawer) {
         event.preventDefault();
-        if (!event.repeat) this.setJumpHeld(true);
+        if (!event.repeat) this.setActionHeld(action, true);
+        return;
       }
       if (!directions[event.key] || this.state.drawer) return;
       event.preventDefault();
@@ -445,8 +490,10 @@ export class AppPresenter {
         this.setDirection(`keyboard:${event.code}`, directions[event.key]);
     };
     const keyup = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() === "x" || event.key === "Shift")
+        this.setActionHeld("pull", false);
       if (event.code === "Space" || event.key.toLowerCase() === "b")
-        this.setJumpHeld(false);
+        this.setActionHeld("jump", false);
       this.setDirection(`keyboard:${event.code}`, null);
     };
     const blur = () => {

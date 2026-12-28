@@ -980,15 +980,23 @@ input[type="checkbox"] {
     inset 0 1px 0 #f3dfa522;
 }
 
-.jump-button {
+.action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  min-width: 0;
+}
+
+.action-button {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
-  width: 84px;
-  height: 84px;
-  margin-right: 12px;
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
   border: 3px solid #ffe0a3;
   border-radius: 50%;
   background: #ee842a;
@@ -1010,6 +1018,10 @@ input[type="checkbox"] {
     transform: translateY(4px);
     box-shadow: 0 2px 0 #9c573a;
   }
+}
+
+.action-button.pull-button {
+  background: #f8bd47;
 }
 
 .virtual-joystick {
@@ -1873,6 +1885,15 @@ input[type="checkbox"] {
     font-size: 0.66rem;
   }
 
+  .action-buttons {
+    gap: 8px;
+  }
+
+  .action-button {
+    width: 68px;
+    height: 68px;
+  }
+
   .game-controls {
     gap: 7px;
     min-height: 128px;
@@ -1973,6 +1994,19 @@ input[type="checkbox"] {
 
   .game-instruction {
     display: none;
+  }
+
+  .action-button {
+    width: 62px;
+    height: 62px;
+
+    strong {
+      font-size: 1.6rem;
+    }
+  }
+
+  .action-buttons {
+    gap: 8px;
   }
 
   .game-controls {

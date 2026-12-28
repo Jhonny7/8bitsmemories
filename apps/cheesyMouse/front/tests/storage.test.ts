@@ -139,12 +139,12 @@ test("v1 records migrate without mixing action counts with step records", () => 
 });
 
 test("campaign revision preserves unlocks and stars while archiving obsolete step records", () => {
-  const old = { ...defaultProgress(), campaign: 2 };
+  const old = { ...defaultProgress(), campaign: 3 };
   old.unlocked = [1, 2, 3];
   old.lastLevel = 3;
   old.results[1] = { stars: 3, bestSteps: 4 };
   const migrated = decodeProgress(JSON.stringify(old))!;
-  assert.equal(migrated.campaign, 3);
+  assert.equal(migrated.campaign, 4);
   assert.deepEqual(migrated.unlocked, [1, 2, 3]);
   assert.deepEqual(migrated.results[1], {
     stars: 3,

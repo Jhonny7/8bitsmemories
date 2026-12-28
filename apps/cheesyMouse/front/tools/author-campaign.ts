@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { initialState, move } from "../../shared/engine";
-import { analyzeBoxRoute, minimumBoxPushes } from "../../shared/box-puzzle";
+import { analyzeBoxRoute, boxMoveLowerBound } from "../../shared/box-puzzle";
 import { solve } from "../../shared/solver";
 import { validateLevel } from "../../shared/validation";
 import {
@@ -265,7 +265,7 @@ function createLevel(id: number, seed: number): Level | null {
     exit: { x: 11, y: 6 },
     entities,
     objective: "collect_all_and_exit",
-    rules: { allowUndo: false, allowJump: jumping },
+    rules: { allowUndo: false, allowJump: jumping, allowPull: true },
     scoring: { optimalMoves: null, twoStarMoves: null },
     nextLevel: id < 30 ? id + 1 : null,
   };
@@ -294,24 +294,24 @@ const until = Number(process.argv[3] ?? 30);
 const metricsPath = "public/levels/puzzle-metrics.json";
 let metrics: Record<
   string,
-  { minimumPushes: number; pushes: number; turns: number; seed: number }
+  { minimumBoxMoves: number; boxMoves: number; turns: number; seed: number }
 > = {};
 try {
   metrics = JSON.parse(await readFile(metricsPath, "utf8"));
 } catch {}
 for (let id = from; id <= until; id++) {
   let accepted = false;
-  const threshold = 10 + Math.floor((id - 1) / 10);
+  const threshold = 6;
   for (let attempt = 1; attempt <= 1500; attempt++) {
     if (attempt % 100 === 0) console.log(`Searching ${id}: ${attempt}`);
     const seed = id * 100000 + attempt;
     const level = createLevel(id, seed);
     if (!level || !validateLevel(level).ok) continue;
-    const minimumPushes = minimumBoxPushes(level);
+    const minimumBoxMoves = boxMoveLowerBound(level);
     if (
-      minimumPushes === null ||
-      minimumPushes < threshold ||
-      minimumPushes > threshold + 8
+      minimumBoxMoves === null ||
+      minimumBoxMoves < threshold ||
+      minimumBoxMoves > threshold + 8
     )
       continue;
     const result = solve(level, { maxMs: 8500, maxStates: 150000 });
@@ -357,7 +357,7 @@ for (let id = from; id <= until; id++) {
       level.terrain[y] =
         level.terrain[y].slice(0, x) + "f" + level.terrain[y].slice(x + 1);
     }
-    const { state, pushes, turns, perBox } = analyzeBoxRoute(
+    const { state, boxMoves, turns, perBox } = analyzeBoxRoute(
       level,
       result.solution,
     );
@@ -376,10 +376,10 @@ for (let id = from; id <= until; id++) {
       `public/levels/level_${String(id).padStart(3, "0")}.json`,
       JSON.stringify(level, null, 2) + "\n",
     );
-    metrics[id] = { minimumPushes, pushes, turns, seed };
+    metrics[id] = { minimumBoxMoves, boxMoves, turns, seed };
     await writeFile(metricsPath, JSON.stringify(metrics, null, 2) + "\n");
     console.log(
-      `${id}: minimum ${minimumPushes} pushes; ${pushes} pushes and ${turns} direction changes in ${result.steps} steps; seed ${seed}`,
+      `${id}: minimum ${minimumBoxMoves} boxMoves; ${boxMoves} boxMoves and ${turns} direction changes in ${result.steps} steps; seed ${seed}`,
     );
     accepted = true;
     break;

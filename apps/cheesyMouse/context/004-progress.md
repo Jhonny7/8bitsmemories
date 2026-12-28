@@ -12,9 +12,25 @@ El guardado usa `campaign: 3`. Se conservan preferencias, desbloqueos y estrella
 
 ## Verificaciones
 
-La certificación exacta de los treinta mapas, el build web, TypeScript, el formato, la sintaxis Python, las siete traducciones y `npx cap sync` se completaron. Los resultados finales de las suites completas se registran en `artifacts/validation-summary.json` al terminar.
+Ejecutadas sobre los archivos definitivos el 28 de diciembre de 2026:
 
-La primera ejecución de las pruebas unitarias detectó una suposición antigua en la prueba de tiempos: esperaba que el primer paso a la derecha fuera válido en el nivel 1. Se independizó el dato de prueba de la geometría de campaña. La prueba enfocada de renderizado pasó; se volvió a ejecutar la suite completa.
+| Comando o comprobación | Resultado |
+| --- | --- |
+| `npm test` | 49 aprobadas, cero fallidas. Incluye campaña, límites de empujes y bloqueos iniciales. |
+| `node --import tsx tools/verify-levels.ts --certify` | Treinta soluciones óptimas certificadas y reproducidas; métricas y umbrales actualizados. |
+| `npm run test:browser` | 18 aprobadas, cero fallidas. Los treinta mapas completados por la interfaz, desbloqueo secuencial y noventa estrellas persistidas. |
+| Chrome: controles y regresiones | Ubuntu local, B, dos contactos simultáneos, teclado, pausa, ausencia de deshacer, configuración, editor y reacciones de los cuatro peligros aprobados. |
+| Chrome: presentación y modo offline | Tablero completo en móvil pequeño, horizontal y escritorio, texto grande, sprites, treinta WAV y recarga sin conexión aprobados. |
+| `npm run build` | TypeScript y Vite aprobados. |
+| `npm run format:check` | Aprobado. |
+| Herramientas y traducciones | Python y recursos de los siete idiomas comprobados. |
+| `npx cap sync` | Android, iOS y web sincronizados; CocoaPods completado. |
+| Gradle `assembleDebug`, Java 21 | APK de depuración compilado y actualizado en `artifacts/CheesyMouse-debug.apk`. |
+| Comparación de distribución | Los 108 archivos web coinciden byte a byte con el ZIP, ambas copias nativas y el contenido web del APK. |
+
+El resumen actual está en `artifacts/validation-summary.json` y el informe de Chrome en `artifacts/playwright-report/`. Las capturas `cheese-opening-mobile.png` y `cheese-campaign-mobile.png` muestran el primer mapa y el nivel con salto. El listado de archivos modificados se encuentra en [008-delivery.md](008-delivery.md).
+
+Las primeras ejecuciones detectaron dos supuestos antiguos en las pruebas: un movimiento inicial fijo para medir animación y el punto de partida heredado para los escenarios de peligro. Los datos de prueba se independizaron de la campaña; las suites completas finales quedaron aprobadas. No quedan errores introducidos observados en las validaciones ejecutadas.
 
 Las primeras pruebas de contenido también detectaron combinaciones de terreno frágil que superaban el presupuesto del solucionador en mundos avanzados. El terreno frágil queda concentrado en el tercer mundo, y las soluciones definitivas de los treinta mapas fueron certificadas sin resultados indeterminados. El worker mantiene cancelación y doce segundos de límite; admite hasta 180 000 estados.
 
@@ -24,4 +40,4 @@ El ZIP web está en `artifacts/CheesyMouse-web.zip`. Los 108 archivos de `front/
 
 Persiste la advertencia previa de Vite por el chunk de `common-lib`, aproximadamente 579 KB. No se añadieron dependencias. La auditoría histórica de dependencias se mantiene documentada en `007-dependencies.md`; no se volvió a ejecutar como parte de este cambio.
 
-No se recompilaron APK ni binarios de simulador iOS, y los binarios históricos no representan esta revisión. No se realizaron pruebas en dispositivos físicos ni firma o publicación en tiendas. Estas operaciones requieren una compilación nativa posterior y, para distribuir, las cuentas y certificados del propietario. No hay servidores, credenciales o migraciones que configurar para jugar localmente.
+El APK Android de depuración sí corresponde a esta revisión. No se recompiló el binario de simulador iOS; el proyecto iOS queda sincronizado y listo para compilar. No se realizaron pruebas en dispositivos físicos ni firma de distribución o publicación en tiendas. Para distribuir se requieren las cuentas y certificados del propietario. No hay servidores, credenciales o migraciones que configurar para jugar localmente.

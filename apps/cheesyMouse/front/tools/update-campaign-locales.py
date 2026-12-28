@@ -90,19 +90,32 @@ PUZZLE_HINTS = {
     'hi': ['बक्से केवल धकेले जा सकते हैं। दोनों प्लेट ढकने से पहले चीज़ इकट्ठा करें।', 'दोनों बक्से रखें और निकास का स्विच चालू छोड़ें।', 'कमज़ोर फ़र्श सहायक रास्ता बंद कर देता है। धकेलने से पहले सोचें।', 'बर्फ़ पर रुकने की जगह बदलती है। बक्सों के चारों ओर जाने की जगह बचाएँ।', 'हर कार्रवाई पर गश्त आगे बढ़ती है। बक्से रखते समय रास्ता खुला रखें।', 'पोर्टल आपको ले जाते हैं, बक्सों को नहीं। किस ओर से धकेलना है, पहले सोचें।'],
 }
 
+PULL_TEXT = {
+    'es': ['Jalar caja (X o Mayús)', 'Jalar', 'Esta misión no permite jalar cajas.', 'Esta misión no permite saltar.', 'Mantén A y mueve el joystick hacia atrás para jalar. Toca A para jalar la caja que tienes delante. Usa X o Mayús en teclado. Necesitas espacio libre para retroceder y suelo firme donde quede la caja.', 'Joystick para moverte. A para jalar y B para saltar. Los botones atenuados no están habilitados en esta misión.', 'Empuja o jala con A. Recoge el queso antes de cubrir ambas placas.'],
+    'en': ['Pull crate (X or Shift)', 'Pull', 'Pulling is unavailable in this mission.', 'Jumping is unavailable in this mission.', 'Hold A and move the joystick backward to pull. Tap A to pull the crate in front of you. Use X or Shift on a keyboard. You need room to step back and firm ground for the crate.', 'Move with the joystick. A pulls and B jumps. Dimmed buttons are unavailable in this mission.', 'Push or pull with A. Collect the cheese before covering both plates.'],
+    'pt': ['Puxar caixa (X ou Shift)', 'Puxar', 'Não é possível puxar nesta missão.', 'Não é possível saltar nesta missão.', 'Segure A e mova o joystick para trás para puxar. Toque A para puxar a caixa à sua frente. No teclado, use X ou Shift. Precisa de espaço para recuar e chão firme para a caixa.', 'Mova com o joystick. A puxa e B salta. Botões apagados não estão disponíveis nesta missão.', 'Empurre ou puxe com A. Recolha o queijo antes de cobrir as duas placas.'],
+    'de': ['Kiste ziehen (X oder Umschalt)', 'Ziehen', 'Ziehen ist in dieser Mission nicht verfügbar.', 'Springen ist in dieser Mission nicht verfügbar.', 'Halte A und bewege den Joystick rückwärts zum Ziehen. Tippe A, um die Kiste vor dir zu ziehen. Nutze X oder Umschalt auf der Tastatur. Du brauchst Platz hinter dir und festen Boden für die Kiste.', 'Mit dem Joystick bewegen. A zieht und B springt. Gedimmte Tasten sind in dieser Mission nicht verfügbar.', 'Schiebe oder ziehe mit A. Sammle den Käse, bevor du beide Platten belegst.'],
+    'ja': ['箱を引く（XまたはShift）', '引く', 'このミッションでは箱を引けません。', 'このミッションではジャンプできません。', 'Aを押しながらジョイスティックを後ろへ動かすと箱を引けます。Aをタップすると前の箱を引きます。キーボードはXかShift。後ろの空間と箱を置く固い床が必要です。', 'ジョイスティックで移動、Aで引く、Bでジャンプ。暗いボタンはこのミッションでは使えません。', 'Aで箱を引けます。両方のプレートを箱で覆う前にチーズを集めよう。'],
+    'zh': ['拉箱子（X或Shift）', '拉动', '本任务不能拉箱子。', '本任务不能跳跃。', '按住A并向后移动摇杆来拉箱子。点按A拉动面前的箱子。键盘使用X或Shift。后方需要空位，箱子下方需要坚实地面。', '摇杆移动，A拉箱子，B跳跃。变暗的按钮在本任务不可用。', '可以推箱子或按A拉箱子。盖住两个压板前先收集奶酪。'],
+    'hi': ['बक्सा खींचें (X या Shift)', 'खींचें', 'इस मिशन में बक्सा खींचना उपलब्ध नहीं है।', 'इस मिशन में कूदना उपलब्ध नहीं है।', 'A दबाकर जॉयस्टिक पीछे करें और बक्सा खींचें। सामने का बक्सा खींचने के लिए A टैप करें। कीबोर्ड पर X या Shift दबाएँ। पीछे जगह और बक्से के लिए मज़बूत फ़र्श चाहिए।', 'जॉयस्टिक से चलें। A से खींचें और B से कूदें। धुँधले बटन इस मिशन में उपलब्ध नहीं हैं।', 'A से बक्सा खींच सकते हैं। दोनों प्लेट ढकने से पहले चीज़ लें।'],
+}
+
 for language, text in TEXT.items():
     path = ROOT / f'{language}.json'
     data = json.loads(path.read_text())
     data['game'].pop('undo', None)
     data['help'].pop('undo', None)
     data['game'].update(jump=text['jump'], jumpButton='B', jumpLabel=text['label'], controls=text['controls'], joystickHint=text['controls'])
+    pull = PULL_TEXT[language]
+    data['game'].update(pull=pull[0], pullButton='A', pullLabel=pull[1], pullUnavailable=pull[2], jumpUnavailable=pull[3], controls=pull[5], joystickHint=pull[5])
+    data['help']['box'] = pull[4]
     data['settings']['singleStep'] = text['step']
     data['help']['jump'] = text['help']
     data['credits']['tools'] = text['credits']
     data['defeat']['fall'] = text['fall']
     for number in range(1, 31):
         tier = (number - 1) // 5
-        description = PUZZLE_HINTS[language][tier]
+        description = PULL_TEXT[language][6] if tier == 0 else PUZZLE_HINTS[language][tier]
         if number >= 8 and number % 3 != 0:
             description += text['jumpHint']
         data['levels'][str(number)] = {'name': TITLES[language][number - 1] if language in TITLES else f"{text['challenge']} {number:02}", 'description': description}

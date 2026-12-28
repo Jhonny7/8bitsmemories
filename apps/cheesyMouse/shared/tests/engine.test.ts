@@ -10,7 +10,7 @@ import {
 } from "../engine";
 import { parseLevel, validateLevel } from "../validation";
 import { solve } from "../solver";
-import { minimumBoxPushes } from "../box-puzzle";
+import { boxMoveLowerBound } from "../box-puzzle";
 import { COLORS, type Direction, type Entity, type Level } from "../types";
 
 function fixture(entities: Entity[] = []): Level {
@@ -541,11 +541,10 @@ test("all 30 standalone levels have proven optima, deterministic replay and roun
       level.entities.filter((entity) => entity.type === "plate").length,
       2,
     );
-    const minimumPushes = minimumBoxPushes(level);
+    const minimumBoxMoves = boxMoveLowerBound(level);
     assert.ok(
-      minimumPushes !== null &&
-        minimumPushes >= 10 + Math.floor((level.id - 1) / 10),
-      `Level ${level.id}: ${minimumPushes} relaxed pushes`,
+      minimumBoxMoves !== null && minimumBoxMoves >= 6,
+      `Level ${level.id}: ${minimumBoxMoves} relaxed boxMoves`,
     );
     if (level.rules.allowJump)
       assert.ok(result.solution.some((action) => action.startsWith("jump:")));

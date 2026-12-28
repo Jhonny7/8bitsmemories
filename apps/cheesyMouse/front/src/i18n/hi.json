@@ -62,7 +62,7 @@
     "left": "बाएँ चलें",
     "right": "दाएँ चलें",
     "board": "Puzzle board: {{width}} columns and {{height}} rows",
-    "controls": "बाएँ जॉयस्टिक से चलें। कूद वाले स्तरों में दिशा चुनकर दाएँ B दबाएँ।",
+    "controls": "जॉयस्टिक से चलें। A से खींचें और B से कूदें। धुँधले बटन इस मिशन में उपलब्ध नहीं हैं।",
     "goal": "Collect every cheese, then head for the glowing burrow.",
     "keys": "Keys",
     "optimal": "तीन सितारे: {{count}} कदम",
@@ -72,10 +72,15 @@
     "position": "Mouse at column {{x}}, row {{y}}",
     "status": "{{total}} में से {{collected}} चीज़, {{moves}} कदम",
     "joystick": "चलने का जॉयस्टिक",
-    "joystickHint": "बाएँ जॉयस्टिक से चलें। कूद वाले स्तरों में दिशा चुनकर दाएँ B दबाएँ।",
+    "joystickHint": "जॉयस्टिक से चलें। A से खींचें और B से कूदें। धुँधले बटन इस मिशन में उपलब्ध नहीं हैं।",
     "jump": "एक खाना पार कूदें (B या स्पेस)",
     "jumpButton": "B",
-    "jumpLabel": "कूदें"
+    "jumpLabel": "कूदें",
+    "pull": "बक्सा खींचें (X या Shift)",
+    "pullButton": "A",
+    "pullLabel": "खींचें",
+    "pullUnavailable": "इस मिशन में बक्सा खींचना उपलब्ध नहीं है।",
+    "jumpUnavailable": "इस मिशन में कूदना उपलब्ध नहीं है।"
   },
   "pause": {
     "title": "A little breather.",
@@ -136,7 +141,7 @@
     "title": "Think small. Plan big.",
     "intro": "Only four directions. Everything else happens as you move.",
     "cheese": "Collect every cheese to unlock the burrow. There’s no time limit.",
-    "box": "Push one box at a time. You cannot pull it back.",
+    "box": "A दबाकर जॉयस्टिक पीछे करें और बक्सा खींचें। सामने का बक्सा खींचने के लिए A टैप करें। कीबोर्ड पर X या Shift दबाएँ। पीछे जगह और बक्से के लिए मज़बूत फ़र्श चाहिए।",
     "key": "A key opens one matching door. Match its symbol as well as its color.",
     "fragile": "Cracked ground breaks when you leave. Ice keeps you sliding until you leave it or meet a wall.",
     "mechanisms": "Arrows force movement. Switches toggle linked mechanisms; plates need the mouse or a box on top.",
@@ -256,23 +261,23 @@
   "levels": {
     "1": {
       "name": "मार्ग 01",
-      "description": "बक्से केवल धकेले जा सकते हैं। दोनों प्लेट ढकने से पहले चीज़ इकट्ठा करें।"
+      "description": "A से बक्सा खींच सकते हैं। दोनों प्लेट ढकने से पहले चीज़ लें।"
     },
     "2": {
       "name": "मार्ग 02",
-      "description": "बक्से केवल धकेले जा सकते हैं। दोनों प्लेट ढकने से पहले चीज़ इकट्ठा करें।"
+      "description": "A से बक्सा खींच सकते हैं। दोनों प्लेट ढकने से पहले चीज़ लें।"
     },
     "3": {
       "name": "मार्ग 03",
-      "description": "बक्से केवल धकेले जा सकते हैं। दोनों प्लेट ढकने से पहले चीज़ इकट्ठा करें।"
+      "description": "A से बक्सा खींच सकते हैं। दोनों प्लेट ढकने से पहले चीज़ लें।"
     },
     "4": {
       "name": "मार्ग 04",
-      "description": "बक्से केवल धकेले जा सकते हैं। दोनों प्लेट ढकने से पहले चीज़ इकट्ठा करें।"
+      "description": "A से बक्सा खींच सकते हैं। दोनों प्लेट ढकने से पहले चीज़ लें।"
     },
     "5": {
       "name": "मार्ग 05",
-      "description": "बक्से केवल धकेले जा सकते हैं। दोनों प्लेट ढकने से पहले चीज़ इकट्ठा करें।"
+      "description": "A से बक्सा खींच सकते हैं। दोनों प्लेट ढकने से पहले चीज़ लें।"
     },
     "6": {
       "name": "मार्ग 06",

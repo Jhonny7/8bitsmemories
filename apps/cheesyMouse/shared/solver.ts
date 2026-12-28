@@ -15,21 +15,30 @@ interface Node {
   direction?: Action;
 }
 
+function searchKey(state: GameState): string {
+  const boxes = Object.values(state.boxes).sort(
+    (a, b) => a.y - b.y || a.x - b.x,
+  );
+  return stateKey({
+    ...state,
+    boxes: Object.fromEntries(boxes.map((point, index) => [index, point])),
+  });
+}
+
 export function solve(
   level: Level,
   options: { maxStates?: number; maxMs?: number } = {},
 ): SolveResult {
   const started = performance.now();
-  const actions: Action[] = level.rules.allowJump
-    ? [
-        ...DIRECTIONS,
-        ...DIRECTIONS.map((direction): Action => `jump:${direction}`),
-      ]
-    : DIRECTIONS;
+  const actions: Action[] = [...DIRECTIONS];
+  if (level.rules.allowJump)
+    actions.push(...DIRECTIONS.map((direction): Action => `jump:${direction}`));
+  if (level.rules.allowPull)
+    actions.push(...DIRECTIONS.map((direction): Action => `pull:${direction}`));
   const maxStates = options.maxStates ?? 180000;
   const maxMs = options.maxMs ?? 12000;
   const nodes: Node[] = [{ state: initialState(level), parent: -1 }];
-  const best = new Map([[stateKey(nodes[0].state), 0]]);
+  const best = new Map([[searchKey(nodes[0].state), 0]]);
   const heap: number[] = [0];
   const before = (a: number, b: number) =>
     nodes[a].state.moves < nodes[b].state.moves ||
@@ -81,7 +90,7 @@ export function solve(
       return result("indeterminate");
     const index = pop();
     const node = nodes[index];
-    if (node.state.moves !== best.get(stateKey(node.state))) continue;
+    if (node.state.moves !== best.get(searchKey(node.state))) continue;
     if (node.state.status === "won") {
       const path: Action[] = [];
       let cursor = index;
@@ -94,7 +103,7 @@ export function solve(
     for (const direction of actions) {
       const turn = move(level, node.state, direction, false);
       if (!turn.moved || turn.state.status === "lost") continue;
-      const key = stateKey(turn.state);
+      const key = searchKey(turn.state);
       if ((best.get(key) ?? Infinity) <= turn.state.moves) continue;
       best.set(key, turn.state.moves);
       nodes.push({ state: turn.state, parent: index, direction });

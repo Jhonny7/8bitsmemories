@@ -47,6 +47,10 @@ async function step(page: Page, action: Action) {
     await page.keyboard.down("b");
     await page.keyboard.press(keyboard[action.slice(5) as Direction]);
     await page.keyboard.up("b");
+  } else if (action.startsWith("pull:")) {
+    await page.keyboard.down("x");
+    await page.keyboard.press(keyboard[action.slice(5) as Direction]);
+    await page.keyboard.up("x");
   } else await page.keyboard.press(keyboard[action as Direction]);
   await expect
     .poll(async () =>
@@ -116,7 +120,12 @@ test("all 30 levels play through the real UI, unlock sequentially and retain all
   expect(errors).toEqual([]);
 });
 
-async function playground(page: Page, jump = false, hazard = false) {
+async function playground(
+  page: Page,
+  jump = false,
+  hazard = false,
+  pull = false,
+) {
   const level: Level = {
     schemaVersion: 1,
     id: 100,
@@ -136,14 +145,15 @@ async function playground(page: Page, jump = false, hazard = false) {
       "#.....#",
       "#######",
     ],
-    start: { x: 1, y: 1 },
+    start: { x: pull ? 2 : 1, y: 1 },
     exit: { x: 5, y: 5 },
     entities: [
       { id: "cheese", type: "cheese", x: 5, y: 5 },
+      ...(pull ? [{ id: "box", type: "box" as const, x: 1, y: 1 }] : []),
       ...(hazard ? [{ id: "trap", type: "trap" as const, x: 3, y: 1 }] : []),
     ],
     objective: "collect_all_and_exit",
-    rules: { allowUndo: true, allowJump: jump },
+    rules: { allowUndo: true, allowJump: jump, allowPull: pull },
     scoring: { optimalMoves: null, twoStarMoves: null },
     nextLevel: null,
   };
@@ -183,7 +193,10 @@ test("joystick and swipe move; undo is absent even for imports; settings owns re
   await expect(
     page.getByRole("button", { name: "Restart", exact: true }),
   ).toHaveCount(0);
-  await expect(page.locator(".jump-button")).toHaveCount(0);
+  await expect(page.locator(".jump-button")).toBeVisible();
+  await expect(page.locator(".jump-button")).toBeDisabled();
+  await expect(page.locator(".pull-button")).toBeVisible();
+  await expect(page.locator(".pull-button")).toBeDisabled();
   await page.locator(".virtual-joystick").click({ position: { x: 95, y: 59 } });
   await expect(page.locator(".game-view")).toHaveAttribute(
     "data-busy",
@@ -313,7 +326,9 @@ test("jump controls keep left and right placement on small phones and landscape"
     await page.waitForTimeout(200);
     const stick = (await page.locator(".virtual-joystick").boundingBox())!;
     const jump = (await page.locator(".jump-button").boundingBox())!;
-    expect(stick.x + stick.width).toBeLessThan(jump.x);
+    const pull = (await page.locator(".pull-button").boundingBox())!;
+    expect(stick.x + stick.width).toBeLessThan(pull.x);
+    expect(pull.x + pull.width).toBeLessThanOrEqual(jump.x);
     expect(jump.x + jump.width).toBeLessThanOrEqual(viewport.width);
     expect(jump.y + jump.height).toBeLessThanOrEqual(viewport.height);
     expect(stick.y + stick.height).toBeLessThanOrEqual(viewport.height);
@@ -338,6 +353,87 @@ test("Ubuntu is loaded locally for app text and controls", async ({ page }) => {
         ).length,
     ),
   ).toBe(2);
+});
+
+test("A recovers a wall-jammed crate without rewinding steps and B stays visible when unavailable", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await setup(page);
+  await playground(page, false, false, true);
+  await expect(page.locator(".pull-button")).toBeEnabled();
+  await expect(page.locator(".jump-button")).toBeVisible();
+  await expect(page.locator(".jump-button")).toBeDisabled();
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.locator(".move-counter strong")).toHaveText("0");
+  await page
+    .getByRole("button", { name: "Pull crate (X or Shift)", exact: true })
+    .click();
+  await expect(page.locator(".move-counter strong")).toHaveText("1");
+  await expect(page.locator(".game-view [aria-live]")).toContainText(
+    "column 4, row 2",
+  );
+  await expect(page.locator(".game-view")).toHaveAttribute(
+    "data-busy",
+    "false",
+  );
+  await page.keyboard.press("x");
+  await expect(page.locator(".move-counter strong")).toHaveText("2");
+  await expect(page.locator(".game-view")).toHaveAttribute(
+    "data-busy",
+    "false",
+  );
+  await page.keyboard.press("z");
+  await page.keyboard.press("b");
+  await expect(page.locator(".move-counter strong")).toHaveText("2");
+  await page.screenshot({ path: "../artifacts/pull-recovery-mobile.png" });
+});
+
+test("holding A with the joystick pulls continuously and release stops the next action", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await setup(page);
+  await playground(page, false, false, true);
+  await page.waitForTimeout(300);
+  const stick = (await page.locator(".virtual-joystick").boundingBox())!;
+  const button = (await page.locator(".pull-button").boundingBox())!;
+  const client = await context.newCDPSession(page);
+  const grab = {
+    id: 1,
+    x: button.x + button.width / 2,
+    y: button.y + button.height / 2,
+  };
+  const aim = {
+    id: 0,
+    x: stick.x + stick.width / 2 + 40,
+    y: stick.y + stick.height / 2,
+  };
+  await client.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: [grab],
+  });
+  await client.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: [grab, aim],
+  });
+  await expect(page.locator(".move-counter strong")).toHaveText("3");
+  await client.send("Input.dispatchTouchEvent", {
+    type: "touchEnd",
+    touchPoints: [aim],
+  });
+  await client.send("Input.dispatchTouchEvent", {
+    type: "touchEnd",
+    touchPoints: [],
+  });
+  await expect(page.locator(".game-view")).toHaveAttribute(
+    "data-busy",
+    "false",
+  );
+  await page.waitForTimeout(250);
+  await expect(page.locator(".move-counter strong")).toHaveText("3");
+  await client.detach();
 });
 
 test("settings persist language, text size and controls; reset requires an explicit confirmation", async ({

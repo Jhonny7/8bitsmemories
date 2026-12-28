@@ -96,7 +96,7 @@ function blank(): Level {
     exit: { x: 5, y: 5 },
     entities: [{ id: "cheese_1", type: "cheese", x: 3, y: 3 }],
     objective: "collect_all_and_exit",
-    rules: { allowUndo: false, allowJump: false },
+    rules: { allowUndo: false, allowJump: false, allowPull: true },
     scoring: { optimalMoves: null, twoStarMoves: null },
     nextLevel: null,
   };

@@ -62,7 +62,7 @@
     "left": "Mover para a esquerda",
     "right": "Mover para a direita",
     "board": "Puzzle board: {{width}} columns and {{height}} rows",
-    "controls": "Mova com o joystick esquerdo. Nos níveis com salto, aponte e pressione B à direita.",
+    "controls": "Mova com o joystick. A puxa e B salta. Botões apagados não estão disponíveis nesta missão.",
     "goal": "Collect every cheese, then head for the glowing burrow.",
     "keys": "Keys",
     "optimal": "Três estrelas: {{count}} passos",
@@ -72,10 +72,15 @@
     "position": "Mouse at column {{x}}, row {{y}}",
     "status": "{{collected}} de {{total}} queijos, {{moves}} passos",
     "joystick": "Joystick de movimento",
-    "joystickHint": "Mova com o joystick esquerdo. Nos níveis com salto, aponte e pressione B à direita.",
+    "joystickHint": "Mova com o joystick. A puxa e B salta. Botões apagados não estão disponíveis nesta missão.",
     "jump": "Saltar uma casa (B ou espaço)",
     "jumpButton": "B",
-    "jumpLabel": "Saltar"
+    "jumpLabel": "Saltar",
+    "pull": "Puxar caixa (X ou Shift)",
+    "pullButton": "A",
+    "pullLabel": "Puxar",
+    "pullUnavailable": "Não é possível puxar nesta missão.",
+    "jumpUnavailable": "Não é possível saltar nesta missão."
   },
   "pause": {
     "title": "A little breather.",
@@ -136,7 +141,7 @@
     "title": "Think small. Plan big.",
     "intro": "Only four directions. Everything else happens as you move.",
     "cheese": "Collect every cheese to unlock the burrow. There’s no time limit.",
-    "box": "Push one box at a time. You cannot pull it back.",
+    "box": "Segure A e mova o joystick para trás para puxar. Toque A para puxar a caixa à sua frente. No teclado, use X ou Shift. Precisa de espaço para recuar e chão firme para a caixa.",
     "key": "A key opens one matching door. Match its symbol as well as its color.",
     "fragile": "Cracked ground breaks when you leave. Ice keeps you sliding until you leave it or meet a wall.",
     "mechanisms": "Arrows force movement. Switches toggle linked mechanisms; plates need the mouse or a box on top.",
@@ -256,23 +261,23 @@
   "levels": {
     "1": {
       "name": "Rota 01",
-      "description": "As caixas só podem ser empurradas. Recolha o queijo antes de cobrir as duas placas."
+      "description": "Empurre ou puxe com A. Recolha o queijo antes de cobrir as duas placas."
     },
     "2": {
       "name": "Rota 02",
-      "description": "As caixas só podem ser empurradas. Recolha o queijo antes de cobrir as duas placas."
+      "description": "Empurre ou puxe com A. Recolha o queijo antes de cobrir as duas placas."
     },
     "3": {
       "name": "Rota 03",
-      "description": "As caixas só podem ser empurradas. Recolha o queijo antes de cobrir as duas placas."
+      "description": "Empurre ou puxe com A. Recolha o queijo antes de cobrir as duas placas."
     },
     "4": {
       "name": "Rota 04",
-      "description": "As caixas só podem ser empurradas. Recolha o queijo antes de cobrir as duas placas."
+      "description": "Empurre ou puxe com A. Recolha o queijo antes de cobrir as duas placas."
     },
     "5": {
       "name": "Rota 05",
-      "description": "As caixas só podem ser empurradas. Recolha o queijo antes de cobrir as duas placas."
+      "description": "Empurre ou puxe com A. Recolha o queijo antes de cobrir as duas placas."
     },
     "6": {
       "name": "Rota 06",

@@ -141,11 +141,12 @@
   "objective": "collect_all_and_exit",
   "rules": {
     "allowUndo": false,
-    "allowJump": false
+    "allowJump": false,
+    "allowPull": true
   },
   "scoring": {
-    "optimalMoves": 41,
-    "twoStarMoves": 60
+    "optimalMoves": 37,
+    "twoStarMoves": 54
   },
   "nextLevel": null
 }

@@ -3,7 +3,7 @@ import { DELTAS, type Action, type Level } from "./types";
 
 export function analyzeBoxRoute(level: Level, actions: Action[]) {
   let state = initialState(level);
-  let pushes = 0;
+  let boxMoves = 0;
   let turns = 0;
   const perBox: Record<string, number> = {};
   const directions = new Map<string, string>();
@@ -16,14 +16,14 @@ export function analyzeBoxRoute(level: Level, actions: Action[]) {
       if (directions.has(id) && directions.get(id) !== direction) turns++;
       directions.set(id, direction);
       perBox[id] = (perBox[id] ?? 0) + 1;
-      pushes++;
+      boxMoves++;
     }
     state = next;
   }
-  return { state, pushes, turns, perBox };
+  return { state, boxMoves, turns, perBox };
 }
 
-export function minimumBoxPushes(level: Level): number | null {
+export function boxMoveLowerBound(level: Level): number | null {
   const index = (point: { x: number; y: number }) =>
     point.y * level.width + point.x;
   const floor = new Set<number>();
@@ -70,7 +70,7 @@ export function minimumBoxPushes(level: Level): number | null {
     return reached;
   };
   const queue = [
-    { boxes, region: reachable(index(level.start), boxes), pushes: 0 },
+    { boxes, region: reachable(index(level.start), boxes), boxMoves: 0 },
   ];
   const seen = new Set<string>();
   for (let cursor = 0; cursor < queue.length; cursor++) {
@@ -78,29 +78,38 @@ export function minimumBoxPushes(level: Level): number | null {
     const signature = `${node.boxes.join(",")}:${Math.min(...node.region)}`;
     if (seen.has(signature)) continue;
     seen.add(signature);
-    if (goals.every((goal) => node.boxes.includes(goal))) return node.pushes;
+    if (goals.every((goal) => node.boxes.includes(goal))) return node.boxMoves;
+    const adjacent = (from: number, offset: number): number | null => {
+      if (offset === -1 && from % level.width === 0) return null;
+      if (offset === 1 && from % level.width === level.width - 1) return null;
+      const target = from + offset;
+      return floor.has(target) ? target : null;
+    };
     for (const box of node.boxes) {
       for (const offset of offsets) {
+        const beyond = adjacent(box, offset);
+        if (beyond === null || node.boxes.includes(beyond)) continue;
+        const behind = adjacent(box, -offset);
+        const retreat = adjacent(beyond, offset);
+        const destinations: number[] = [];
+        if (behind !== null && node.region.has(behind)) destinations.push(box);
         if (
-          Math.abs(offset) === 1 &&
-          (box % level.width === 0 || box % level.width === level.width - 1)
+          level.rules.allowPull &&
+          node.region.has(beyond) &&
+          retreat !== null &&
+          !node.boxes.includes(retreat)
         )
-          continue;
-        const beyond = box + offset;
-        if (
-          !node.region.has(box - offset) ||
-          !floor.has(beyond) ||
-          node.boxes.includes(beyond)
-        )
-          continue;
-        const next = node.boxes
-          .map((point) => (point === box ? beyond : point))
-          .sort((a, b) => a - b);
-        queue.push({
-          boxes: next,
-          region: reachable(box, next),
-          pushes: node.pushes + 1,
-        });
+          destinations.push(retreat);
+        for (const mouse of destinations) {
+          const next = node.boxes
+            .map((point) => (point === box ? beyond : point))
+            .sort((a, b) => a - b);
+          queue.push({
+            boxes: next,
+            region: reachable(mouse, next),
+            boxMoves: node.boxMoves + 1,
+          });
+        }
       }
     }
   }

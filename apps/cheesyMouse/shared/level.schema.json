@@ -236,6 +236,9 @@
         },
         "allowJump": {
           "type": "boolean"
+        },
+        "allowPull": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false

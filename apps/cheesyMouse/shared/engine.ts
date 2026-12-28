@@ -1,5 +1,6 @@
 import {
   DELTAS,
+  OPPOSITE,
   type Action,
   type Direction,
   type Entity,
@@ -108,8 +109,36 @@ export function move(
   if (previous.status !== "playing")
     return { state: previous, frames: [], moved: false };
   const jumping = action.startsWith("jump:");
-  const requested = (jumping ? action.slice(5) : action) as Direction;
-  if (jumping && !level.rules.allowJump)
+  const pulling = action.startsWith("pull:");
+  const requested = (
+    jumping || pulling ? action.slice(5) : action
+  ) as Direction;
+  if (
+    (jumping && !level.rules.allowJump) ||
+    (pulling && !level.rules.allowPull)
+  )
+    return { state: previous, frames: [], moved: false };
+  const pullOffset = DELTAS[requested];
+  const pulled = pulling
+    ? Object.entries(previous.boxes).find(([, position]) =>
+        same(position, {
+          x: previous.mouse.x - pullOffset.x,
+          y: previous.mouse.y - pullOffset.y,
+        }),
+      )
+    : undefined;
+  if (
+    pulling &&
+    (!pulled ||
+      terrainAt(level, previous.mouse) === "f" ||
+      blocked(level, previous, pulled[1], false) ||
+      Object.values(previous.boxes).some((box) =>
+        same(box, {
+          x: previous.mouse.x + pullOffset.x,
+          y: previous.mouse.y + pullOffset.y,
+        }),
+      ))
+  )
     return { state: previous, frames: [], moved: false };
   const state = structuredClone(previous);
   const frames: Frame[] = [];
@@ -165,7 +194,11 @@ export function move(
       cues.push("fragile");
     }
   };
-  const enter = (next: Point, isPortal = false): boolean => {
+  const enter = (
+    next: Point,
+    isPortal = false,
+    pullingId?: string,
+  ): boolean => {
     if (blocked(level, state, next)) return false;
     const plates = level.entities.filter((entity) => entity.type === "plate");
     const weighted = (point: Point) =>
@@ -216,13 +249,18 @@ export function move(
       state.opened.sort();
       cues.push("door");
     }
+    if (pullingId) {
+      state.boxes[pullingId] = { ...state.mouse };
+      pushed.add(pullingId);
+      cues.push("box");
+    }
     leave();
     if (!isPortal) {
       state.moves += jumpingEntry ? 2 : 1;
       cues.unshift("move");
     }
     state.mouse = next;
-    state.facing = direction;
+    state.facing = pullingId ? OPPOSITE[direction] : direction;
     for (const entity of level.entities.filter((e) => same(e, next))) {
       if (entity.type === "cheese" && state.remaining.includes(entity.id)) {
         state.remaining = state.remaining.filter((id) => id !== entity.id);
@@ -273,7 +311,10 @@ export function move(
       ))
   )
     return { state: previous, frames: [], moved: false };
-  if (!enter(landing)) return { state: previous, frames: [], moved: false };
+  if (!enter(landing, false, pulled?.[0]))
+    return { state: previous, frames: [], moved: false };
+  if (pulling && blocked(level, state, previous.mouse, false))
+    return { state: previous, frames: [], moved: false };
   jumpingEntry = false;
   capture();
 

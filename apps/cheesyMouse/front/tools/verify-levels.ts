@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { validateLevel } from "../../shared/validation";
-import { analyzeBoxRoute, minimumBoxPushes } from "../../shared/box-puzzle";
+import { analyzeBoxRoute, boxMoveLowerBound } from "../../shared/box-puzzle";
 import { solve } from "../../shared/solver";
 import type { CatalogEntry, Action } from "../../shared/types";
 
@@ -16,7 +16,7 @@ const solutions: Record<
 const metricsPath = resolve(directory, "puzzle-metrics.json");
 const metrics: Record<
   number,
-  { minimumPushes: number; pushes: number; turns: number; seed: number }
+  { minimumBoxMoves: number; boxMoves: number; turns: number; seed: number }
 > = JSON.parse(await readFile(metricsPath, "utf8"));
 const ids = new Set<number>();
 const certify = process.argv.includes("--certify");
@@ -39,27 +39,24 @@ for (const entry of catalog) {
     failed = true;
     continue;
   }
-  const { state, pushes, turns } = analyzeBoxRoute(level, result.solution);
-  const minimumPushes = minimumBoxPushes(level);
+  const { state, boxMoves, turns } = analyzeBoxRoute(level, result.solution);
+  const minimumBoxMoves = boxMoveLowerBound(level);
   if (metrics[entry.id]) {
-    if (
-      minimumPushes === null ||
-      minimumPushes < 10 + Math.floor((entry.id - 1) / 10)
-    ) {
-      console.error(entry.id, "insufficient box planning", minimumPushes);
+    if (minimumBoxMoves === null || minimumBoxMoves < 6) {
+      console.error(entry.id, "insufficient box planning", minimumBoxMoves);
       failed = true;
       continue;
     }
     if (certify)
       metrics[entry.id] = {
-        ...metrics[entry.id],
-        minimumPushes,
-        pushes,
+        seed: metrics[entry.id].seed,
+        minimumBoxMoves,
+        boxMoves,
         turns,
       };
     else if (
-      metrics[entry.id].minimumPushes !== minimumPushes ||
-      metrics[entry.id].pushes !== pushes ||
+      metrics[entry.id].minimumBoxMoves !== minimumBoxMoves ||
+      metrics[entry.id].boxMoves !== boxMoves ||
       metrics[entry.id].turns !== turns
     ) {
       console.error(entry.id, "puzzle metrics mismatch");

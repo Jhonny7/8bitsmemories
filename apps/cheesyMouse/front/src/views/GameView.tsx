@@ -88,7 +88,7 @@ export function GameView({
           speed={state.progress.settings.animationSpeed}
           onSwipe={
             state.progress.settings.controls !== "joystick"
-              ? (direction) => presenter.step(direction)
+              ? (direction) => presenter.tapDirection(direction)
               : undefined
           }
         />
@@ -108,26 +108,65 @@ export function GameView({
             <span>{t("game.controls")}</span>
           </div>
         )}
-        {level.rules.allowJump && (
-          <button
-            className="jump-button"
-            aria-label={t("game.jump")}
-            disabled={Boolean(state.drawer) || state.game?.status !== "playing"}
-            onPointerDown={(event) => {
-              event.currentTarget.setPointerCapture(event.pointerId);
-              presenter.setJumpHeld(true);
-            }}
-            onPointerUp={() => presenter.setJumpHeld(false)}
-            onPointerCancel={() => presenter.cancelJump()}
-            onLostPointerCapture={() => presenter.cancelJump()}
-            onClick={(event) => {
-              if (event.detail === 0) presenter.jump();
-            }}
-          >
-            <strong>{t("game.jumpButton")}</strong>
-            <span>{t("game.jumpLabel")}</span>
-          </button>
-        )}
+        <div className="action-buttons">
+          {(["pull", "jump"] as const).map((action) => {
+            const available = Boolean(
+              action === "pull" ? level.rules.allowPull : level.rules.allowJump,
+            );
+            return (
+              <button
+                key={action}
+                type="button"
+                className={`action-button ${action}-button`}
+                aria-label={t(`game.${action}`)}
+                title={t(
+                  available ? `game.${action}` : `game.${action}Unavailable`,
+                )}
+                aria-describedby={
+                  available ? undefined : `${action}-unavailable`
+                }
+                disabled={
+                  !available ||
+                  Boolean(state.drawer) ||
+                  !state.boardReady ||
+                  state.loading ||
+                  state.game?.status !== "playing"
+                }
+                onPointerDown={(event) => {
+                  event.currentTarget.setPointerCapture(event.pointerId);
+                  presenter.setActionHeld(action, true);
+                }}
+                onPointerUp={() => presenter.setActionHeld(action, false)}
+                onPointerCancel={() => presenter.cancelAction(action)}
+                onLostPointerCapture={() => presenter.cancelAction(action)}
+                onKeyDown={(event) => {
+                  if (event.code !== "Space") return;
+                  event.preventDefault();
+                  event.stopPropagation();
+                  if (!event.repeat) presenter.setActionHeld(action, true);
+                }}
+                onKeyUp={(event) => {
+                  if (event.code !== "Space") return;
+                  event.preventDefault();
+                  event.stopPropagation();
+                  presenter.setActionHeld(action, false);
+                }}
+                onClick={(event) => {
+                  if (event.detail === 0) presenter.performAction(action);
+                }}
+              >
+                <strong>{t(`game.${action}Button`)}</strong>
+                <span>{t(`game.${action}Label`)}</span>
+              </button>
+            );
+          })}
+          <span className="sr-only" id="pull-unavailable">
+            {t("game.pullUnavailable")}
+          </span>
+          <span className="sr-only" id="jump-unavailable">
+            {t("game.jumpUnavailable")}
+          </span>
+        </div>
       </div>
       <span className="sr-only" aria-live="polite">
         {t("game.status", {

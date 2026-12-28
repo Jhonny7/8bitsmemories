@@ -62,7 +62,7 @@
     "left": "左に移動",
     "right": "右に移動",
     "board": "Puzzle board: {{width}} columns and {{height}} rows",
-    "controls": "左のジョイスティックで移動。ジャンプ可能なステージでは方向を決めて右のBを押します。",
+    "controls": "ジョイスティックで移動、Aで引く、Bでジャンプ。暗いボタンはこのミッションでは使えません。",
     "goal": "Collect every cheese, then head for the glowing burrow.",
     "keys": "Keys",
     "optimal": "星3つ: {{count}}歩",
@@ -72,10 +72,15 @@
     "position": "Mouse at column {{x}}, row {{y}}",
     "status": "チーズ{{collected}}/{{total}}、{{moves}}歩",
     "joystick": "移動ジョイスティック",
-    "joystickHint": "左のジョイスティックで移動。ジャンプ可能なステージでは方向を決めて右のBを押します。",
+    "joystickHint": "ジョイスティックで移動、Aで引く、Bでジャンプ。暗いボタンはこのミッションでは使えません。",
     "jump": "1マス飛び越える（Bまたはスペース）",
     "jumpButton": "B",
-    "jumpLabel": "ジャンプ"
+    "jumpLabel": "ジャンプ",
+    "pull": "箱を引く（XまたはShift）",
+    "pullButton": "A",
+    "pullLabel": "引く",
+    "pullUnavailable": "このミッションでは箱を引けません。",
+    "jumpUnavailable": "このミッションではジャンプできません。"
   },
   "pause": {
     "title": "A little breather.",
@@ -136,7 +141,7 @@
     "title": "Think small. Plan big.",
     "intro": "Only four directions. Everything else happens as you move.",
     "cheese": "Collect every cheese to unlock the burrow. There’s no time limit.",
-    "box": "Push one box at a time. You cannot pull it back.",
+    "box": "Aを押しながらジョイスティックを後ろへ動かすと箱を引けます。Aをタップすると前の箱を引きます。キーボードはXかShift。後ろの空間と箱を置く固い床が必要です。",
     "key": "A key opens one matching door. Match its symbol as well as its color.",
     "fragile": "Cracked ground breaks when you leave. Ice keeps you sliding until you leave it or meet a wall.",
     "mechanisms": "Arrows force movement. Switches toggle linked mechanisms; plates need the mouse or a box on top.",
@@ -256,23 +261,23 @@
   "levels": {
     "1": {
       "name": "ルート 01",
-      "description": "箱は押すだけで引けません。両方のプレートに箱を置く前にチーズを集めよう。"
+      "description": "Aで箱を引けます。両方のプレートを箱で覆う前にチーズを集めよう。"
     },
     "2": {
       "name": "ルート 02",
-      "description": "箱は押すだけで引けません。両方のプレートに箱を置く前にチーズを集めよう。"
+      "description": "Aで箱を引けます。両方のプレートを箱で覆う前にチーズを集めよう。"
     },
     "3": {
       "name": "ルート 03",
-      "description": "箱は押すだけで引けません。両方のプレートに箱を置く前にチーズを集めよう。"
+      "description": "Aで箱を引けます。両方のプレートを箱で覆う前にチーズを集めよう。"
     },
     "4": {
       "name": "ルート 04",
-      "description": "箱は押すだけで引けません。両方のプレートに箱を置く前にチーズを集めよう。"
+      "description": "Aで箱を引けます。両方のプレートを箱で覆う前にチーズを集めよう。"
     },
     "5": {
       "name": "ルート 05",
-      "description": "箱は押すだけで引けません。両方のプレートに箱を置く前にチーズを集めよう。"
+      "description": "Aで箱を引けます。両方のプレートを箱で覆う前にチーズを集めよう。"
     },
     "6": {
       "name": "ルート 06",

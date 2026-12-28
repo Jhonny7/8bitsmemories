@@ -164,3 +164,5 @@ El contexto de arquitectura, frontend, niveles, arte, progreso y README describe
 El solucionador conserva Dijkstra por pasos. `shared/solver.ts` y `front/src/services/solver.worker.ts` amplían el límite a 180 000 estados para los nuevos rompecabezas; el worker conserva el límite temporal y la cancelación. El análisis compartido concentra también el recuento de empujes y giros para autoría y certificación.
 
 `front/tests/rendering.test.ts` también se actualiza para verificar tiempos de animación con un cambio de posición explícito, sin asumir que una dirección concreta está libre en el primer mapa.
+
+Entrega final de revisión 3: `artifacts/CheesyMouse-debug.apk` recompilado con Java 21, `CheesyMouse-web.zip`, `validation-summary.json`, `cheese-opening-mobile.png` y `cheese-campaign-mobile.png`. Los 108 recursos web coinciden con el APK y el ZIP. iOS queda sincronizado; no se recompiló su binario. Resultado final: 49 pruebas unitarias, 18 de Chrome y treinta soluciones certificadas aprobadas.

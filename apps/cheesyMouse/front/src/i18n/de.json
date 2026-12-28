@@ -62,7 +62,7 @@
     "left": "Nach links",
     "right": "Nach rechts",
     "board": "Puzzle board: {{width}} columns and {{height}} rows",
-    "controls": "Links mit dem Joystick bewegen. In Sprungleveln zielen und rechts B drücken.",
+    "controls": "Mit dem Joystick bewegen. A zieht und B springt. Gedimmte Tasten sind in dieser Mission nicht verfügbar.",
     "goal": "Collect every cheese, then head for the glowing burrow.",
     "keys": "Keys",
     "optimal": "Drei Sterne: {{count}} Schritte",
@@ -72,10 +72,15 @@
     "position": "Mouse at column {{x}}, row {{y}}",
     "status": "{{collected}} von {{total}} Käsen, {{moves}} Schritte",
     "joystick": "Bewegungsjoystick",
-    "joystickHint": "Links mit dem Joystick bewegen. In Sprungleveln zielen und rechts B drücken.",
+    "joystickHint": "Mit dem Joystick bewegen. A zieht und B springt. Gedimmte Tasten sind in dieser Mission nicht verfügbar.",
     "jump": "Ein Feld überspringen (B oder Leertaste)",
     "jumpButton": "B",
-    "jumpLabel": "Sprung"
+    "jumpLabel": "Sprung",
+    "pull": "Kiste ziehen (X oder Umschalt)",
+    "pullButton": "A",
+    "pullLabel": "Ziehen",
+    "pullUnavailable": "Ziehen ist in dieser Mission nicht verfügbar.",
+    "jumpUnavailable": "Springen ist in dieser Mission nicht verfügbar."
   },
   "pause": {
     "title": "A little breather.",
@@ -136,7 +141,7 @@
     "title": "Think small. Plan big.",
     "intro": "Only four directions. Everything else happens as you move.",
     "cheese": "Collect every cheese to unlock the burrow. There’s no time limit.",
-    "box": "Push one box at a time. You cannot pull it back.",
+    "box": "Halte A und bewege den Joystick rückwärts zum Ziehen. Tippe A, um die Kiste vor dir zu ziehen. Nutze X oder Umschalt auf der Tastatur. Du brauchst Platz hinter dir und festen Boden für die Kiste.",
     "key": "A key opens one matching door. Match its symbol as well as its color.",
     "fragile": "Cracked ground breaks when you leave. Ice keeps you sliding until you leave it or meet a wall.",
     "mechanisms": "Arrows force movement. Switches toggle linked mechanisms; plates need the mouse or a box on top.",
@@ -256,23 +261,23 @@
   "levels": {
     "1": {
       "name": "Route 01",
-      "description": "Kisten lassen sich nur schieben. Sammle den Käse, bevor du beide Platten belegst."
+      "description": "Schiebe oder ziehe mit A. Sammle den Käse, bevor du beide Platten belegst."
     },
     "2": {
       "name": "Route 02",
-      "description": "Kisten lassen sich nur schieben. Sammle den Käse, bevor du beide Platten belegst."
+      "description": "Schiebe oder ziehe mit A. Sammle den Käse, bevor du beide Platten belegst."
     },
     "3": {
       "name": "Route 03",
-      "description": "Kisten lassen sich nur schieben. Sammle den Käse, bevor du beide Platten belegst."
+      "description": "Schiebe oder ziehe mit A. Sammle den Käse, bevor du beide Platten belegst."
     },
     "4": {
       "name": "Route 04",
-      "description": "Kisten lassen sich nur schieben. Sammle den Käse, bevor du beide Platten belegst."
+      "description": "Schiebe oder ziehe mit A. Sammle den Käse, bevor du beide Platten belegst."
     },
     "5": {
       "name": "Route 05",
-      "description": "Kisten lassen sich nur schieben. Sammle den Käse, bevor du beide Platten belegst."
+      "description": "Schiebe oder ziehe mit A. Sammle den Käse, bevor du beide Platten belegst."
     },
     "6": {
       "name": "Route 06",

@@ -62,7 +62,7 @@
     "left": "向左移动",
     "right": "向右移动",
     "board": "Puzzle board: {{width}} columns and {{height}} rows",
-    "controls": "左侧摇杆移动。可跳跃的关卡中，选好方向后按右侧B。",
+    "controls": "摇杆移动，A拉箱子，B跳跃。变暗的按钮在本任务不可用。",
     "goal": "Collect every cheese, then head for the glowing burrow.",
     "keys": "Keys",
     "optimal": "三星：{{count}}步",
@@ -72,10 +72,15 @@
     "position": "Mouse at column {{x}}, row {{y}}",
     "status": "奶酪{{collected}}/{{total}}，{{moves}}步",
     "joystick": "移动摇杆",
-    "joystickHint": "左侧摇杆移动。可跳跃的关卡中，选好方向后按右侧B。",
+    "joystickHint": "摇杆移动，A拉箱子，B跳跃。变暗的按钮在本任务不可用。",
     "jump": "跳过一格（B或空格）",
     "jumpButton": "B",
-    "jumpLabel": "跳跃"
+    "jumpLabel": "跳跃",
+    "pull": "拉箱子（X或Shift）",
+    "pullButton": "A",
+    "pullLabel": "拉动",
+    "pullUnavailable": "本任务不能拉箱子。",
+    "jumpUnavailable": "本任务不能跳跃。"
   },
   "pause": {
     "title": "A little breather.",
@@ -136,7 +141,7 @@
     "title": "Think small. Plan big.",
     "intro": "Only four directions. Everything else happens as you move.",
     "cheese": "Collect every cheese to unlock the burrow. There’s no time limit.",
-    "box": "Push one box at a time. You cannot pull it back.",
+    "box": "按住A并向后移动摇杆来拉箱子。点按A拉动面前的箱子。键盘使用X或Shift。后方需要空位，箱子下方需要坚实地面。",
     "key": "A key opens one matching door. Match its symbol as well as its color.",
     "fragile": "Cracked ground breaks when you leave. Ice keeps you sliding until you leave it or meet a wall.",
     "mechanisms": "Arrows force movement. Switches toggle linked mechanisms; plates need the mouse or a box on top.",
@@ -256,23 +261,23 @@
   "levels": {
     "1": {
       "name": "路线 01",
-      "description": "箱子只能推，不能拉。先收集奶酪，再用箱子压住两个压板。"
+      "description": "可以推箱子或按A拉箱子。盖住两个压板前先收集奶酪。"
     },
     "2": {
       "name": "路线 02",
-      "description": "箱子只能推，不能拉。先收集奶酪，再用箱子压住两个压板。"
+      "description": "可以推箱子或按A拉箱子。盖住两个压板前先收集奶酪。"
     },
     "3": {
       "name": "路线 03",
-      "description": "箱子只能推，不能拉。先收集奶酪，再用箱子压住两个压板。"
+      "description": "可以推箱子或按A拉箱子。盖住两个压板前先收集奶酪。"
     },
     "4": {
       "name": "路线 04",
-      "description": "箱子只能推，不能拉。先收集奶酪，再用箱子压住两个压板。"
+      "description": "可以推箱子或按A拉箱子。盖住两个压板前先收集奶酪。"
     },
     "5": {
       "name": "路线 05",
-      "description": "箱子只能推，不能拉。先收集奶酪，再用箱子压住两个压板。"
+      "description": "可以推箱子或按A拉箱子。盖住两个压板前先收集奶酪。"
     },
     "6": {
       "name": "路线 06",

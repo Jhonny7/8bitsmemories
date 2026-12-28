@@ -62,7 +62,7 @@
     "left": "Mover a la izquierda",
     "right": "Mover a la derecha",
     "board": "Tablero: {{width}} columnas y {{height}} filas",
-    "controls": "Joystick izquierdo para moverte. En niveles con salto, apunta y pulsa B a la derecha.",
+    "controls": "Joystick para moverte. A para jalar y B para saltar. Los botones atenuados no están habilitados en esta misión.",
     "goal": "Recoge todos los quesos y vuelve a la madriguera iluminada.",
     "keys": "Llaves",
     "optimal": "Tres estrellas: {{count}} pasos",
@@ -72,10 +72,15 @@
     "position": "Ratón en columna {{x}}, fila {{y}}",
     "status": "{{collected}} de {{total}} quesos, {{moves}} pasos",
     "joystick": "Joystick de movimiento",
-    "joystickHint": "Joystick izquierdo para moverte. En niveles con salto, apunta y pulsa B a la derecha.",
+    "joystickHint": "Joystick para moverte. A para jalar y B para saltar. Los botones atenuados no están habilitados en esta misión.",
     "jump": "Saltar una casilla (B o espacio)",
     "jumpButton": "B",
-    "jumpLabel": "Saltar"
+    "jumpLabel": "Saltar",
+    "pull": "Jalar caja (X o Mayús)",
+    "pullButton": "A",
+    "pullLabel": "Jalar",
+    "pullUnavailable": "Esta misión no permite jalar cajas.",
+    "jumpUnavailable": "Esta misión no permite saltar."
   },
   "pause": {
     "title": "Un pequeño descanso.",
@@ -136,7 +141,7 @@
     "title": "Pequeños pasos. Grandes ideas.",
     "intro": "Solo cuatro direcciones. El resto ocurre al moverte.",
     "cheese": "Recoge todos los quesos para abrir la madriguera. No hay límite de tiempo.",
-    "box": "Empuja una caja a la vez. No puedes arrastrarla.",
+    "box": "Mantén A y mueve el joystick hacia atrás para jalar. Toca A para jalar la caja que tienes delante. Usa X o Mayús en teclado. Necesitas espacio libre para retroceder y suelo firme donde quede la caja.",
     "key": "Cada llave abre una puerta. Reconócelas por su símbolo y color.",
     "fragile": "El suelo agrietado se rompe al salir. El hielo te desliza hasta salir o chocar con un obstáculo.",
     "mechanisms": "Las flechas fuerzan el movimiento. Los interruptores alternan mecanismos; las placas necesitan al ratón o una caja encima.",
@@ -256,23 +261,23 @@
   "levels": {
     "1": {
       "name": "Dos cajas, una salida",
-      "description": "Las cajas se empujan, no se jalan. Recoge el queso antes de cubrir ambas placas."
+      "description": "Empuja o jala con A. Recoge el queso antes de cubrir ambas placas."
     },
     "2": {
       "name": "Reserva el pasillo",
-      "description": "Las cajas se empujan, no se jalan. Recoge el queso antes de cubrir ambas placas."
+      "description": "Empuja o jala con A. Recoge el queso antes de cubrir ambas placas."
     },
     "3": {
       "name": "El orden importa",
-      "description": "Las cajas se empujan, no se jalan. Recoge el queso antes de cubrir ambas placas."
+      "description": "Empuja o jala con A. Recoge el queso antes de cubrir ambas placas."
     },
     "4": {
       "name": "Sin espacio de sobra",
-      "description": "Las cajas se empujan, no se jalan. Recoge el queso antes de cubrir ambas placas."
+      "description": "Empuja o jala con A. Recoge el queso antes de cubrir ambas placas."
     },
     "5": {
       "name": "Último empujón",
-      "description": "Las cajas se empujan, no se jalan. Recoge el queso antes de cubrir ambas placas."
+      "description": "Empuja o jala con A. Recoge el queso antes de cubrir ambas placas."
     },
     "6": {
       "name": "La tercera compuerta",

@@ -62,7 +62,7 @@
     "left": "Move left",
     "right": "Move right",
     "board": "Puzzle board: {{width}} columns and {{height}} rows",
-    "controls": "Move with the left joystick. On jump levels, aim and press B on the right.",
+    "controls": "Move with the joystick. A pulls and B jumps. Dimmed buttons are unavailable in this mission.",
     "goal": "Collect every cheese, then head for the glowing burrow.",
     "keys": "Keys",
     "optimal": "Three stars: {{count}} steps",
@@ -72,10 +72,15 @@
     "position": "Mouse at column {{x}}, row {{y}}",
     "status": "{{collected}} of {{total}} cheeses, {{moves}} steps",
     "joystick": "Movement joystick",
-    "joystickHint": "Move with the left joystick. On jump levels, aim and press B on the right.",
+    "joystickHint": "Move with the joystick. A pulls and B jumps. Dimmed buttons are unavailable in this mission.",
     "jump": "Jump over one tile (B or Space)",
     "jumpButton": "B",
-    "jumpLabel": "Jump"
+    "jumpLabel": "Jump",
+    "pull": "Pull crate (X or Shift)",
+    "pullButton": "A",
+    "pullLabel": "Pull",
+    "pullUnavailable": "Pulling is unavailable in this mission.",
+    "jumpUnavailable": "Jumping is unavailable in this mission."
   },
   "pause": {
     "title": "A little breather.",
@@ -136,7 +141,7 @@
     "title": "Think small. Plan big.",
     "intro": "Only four directions. Everything else happens as you move.",
     "cheese": "Collect every cheese to unlock the burrow. There’s no time limit.",
-    "box": "Push one box at a time. You cannot pull it back.",
+    "box": "Hold A and move the joystick backward to pull. Tap A to pull the crate in front of you. Use X or Shift on a keyboard. You need room to step back and firm ground for the crate.",
     "key": "A key opens one matching door. Match its symbol as well as its color.",
     "fragile": "Cracked ground breaks when you leave. Ice keeps you sliding until you leave it or meet a wall.",
     "mechanisms": "Arrows force movement. Switches toggle linked mechanisms; plates need the mouse or a box on top.",
@@ -256,23 +261,23 @@
   "levels": {
     "1": {
       "name": "Two crates, one exit",
-      "description": "Crates can only be pushed. Collect the cheese before parking them on both plates."
+      "description": "Push or pull with A. Collect the cheese before covering both plates."
     },
     "2": {
       "name": "Keep the passage clear",
-      "description": "Crates can only be pushed. Collect the cheese before parking them on both plates."
+      "description": "Push or pull with A. Collect the cheese before covering both plates."
     },
     "3": {
       "name": "Order matters",
-      "description": "Crates can only be pushed. Collect the cheese before parking them on both plates."
+      "description": "Push or pull with A. Collect the cheese before covering both plates."
     },
     "4": {
       "name": "No room to spare",
-      "description": "Crates can only be pushed. Collect the cheese before parking them on both plates."
+      "description": "Push or pull with A. Collect the cheese before covering both plates."
     },
     "5": {
       "name": "The final push",
-      "description": "Crates can only be pushed. Collect the cheese before parking them on both plates."
+      "description": "Push or pull with A. Collect the cheese before covering both plates."
     },
     "6": {
       "name": "The third gate",

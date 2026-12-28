@@ -2,8 +2,71 @@
   "date": "2026-12-28",
   "campaignRevision": 3,
   "update": "Tactical crate puzzles from level 1 and a warm cheese retro identity",
-  "status": "final verification running",
-  "limits": [
-    "Native binary compilation and physical device testing not performed in this revision"
+  "status": "passed",
+  "unitTests": {
+    "passed": 49,
+    "failed": 0
+  },
+  "browserSuite": {
+    "passed": 18,
+    "failed": 0,
+    "campaignLevelsPlayed": 30,
+    "earnedStars": 90,
+    "decodedAudioFiles": 30,
+    "multitouchJump": true,
+    "localUbuntuFacesLoaded": 2,
+    "offlineReload": true
+  },
+  "puzzleQuality": {
+    "levels": 30,
+    "cratesAndPlatesFromLevelOne": true,
+    "openingMinimumPushes": 14,
+    "minimumPushRange": [
+      10,
+      15
+    ],
+    "minimumPushAlgorithm": "BFS of crate positions and reachable mouse regions with extra mechanics relaxed",
+    "openingDeadlockTest": "Irreversible legal push sequence within the first three pushes",
+    "allThirtyOptimalStepSolutionsCertifiedAndReplayed": true
+  },
+  "builds": {
+    "typescript": "passed",
+    "web": "passed",
+    "format": "passed",
+    "capacitorSync": "passed",
+    "androidDebug": "passed with Java 21",
+    "iosSimulatorUnsigned": "not rebuilt in this revision"
+  },
+  "distributionAssetsMatch": {
+    "fileCount": 108,
+    "targets": [
+      "web ZIP",
+      "Android synchronized public assets",
+      "iOS synchronized public assets",
+      "Android debug APK assets/public"
+    ]
+  },
+  "saveMigration": {
+    "version": 2,
+    "campaign": 3,
+    "starsUnlocksAndPreferencesRetained": true,
+    "previousCampaignStepRecordsArchived": true
+  },
+  "screenshots": [
+    "cheese-opening-mobile.png",
+    "cheese-campaign-mobile.png"
+  ],
+  "resolvedTestFixtures": [
+    "Movement timing no longer assumes a specific opening move",
+    "Hazard scenarios now set their own starting point"
+  ],
+  "preExistingWarnings": [
+    "Vite common-lib chunk approximately 579 KB",
+    "Gradle flatDir repository warning"
+  ],
+  "manualRemaining": [
+    "Physical device testing",
+    "iOS simulator build if needed",
+    "Store signing and publishing"
   ]
 }

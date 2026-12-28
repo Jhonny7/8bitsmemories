@@ -122,7 +122,9 @@ export function validateLevel(input: unknown): Validation {
     typeof input.rules.allowUndo !== "boolean" ||
     (input.rules.allowJump !== undefined &&
       typeof input.rules.allowJump !== "boolean") ||
-    !only(input.rules, ["allowUndo", "allowJump"])
+    (input.rules.allowPull !== undefined &&
+      typeof input.rules.allowPull !== "boolean") ||
+    !only(input.rules, ["allowUndo", "allowJump", "allowPull"])
   )
     add("structure", "rules");
   if (
