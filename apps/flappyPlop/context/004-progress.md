@@ -142,3 +142,11 @@ Todo el trabajo está bajo `apps/flappyPlop/`: README y .gitignore; `shared/{typ
 - Vite carga `FLAPPY_BASE_PATH` con `loadEnv`; `build:web` y `build:capacitor` seleccionan los modos correspondientes. Android/iOS usan el build capacitor antes de `cap sync`.
 - Validación: `npm run build:web` y `npm run build:capacitor` pasaron. Se inspeccionaron ambos `dist/index.html` y bundles: base web `/flappy-plop/`, base nativa `/`, API completa HTTPS y origen/ruta Socket.IO completos. No se ejecutó `cap sync` ni compilación nativa.
 
+# Build web para publicación por Git (28 de diciembre de 2026)
+
+- Se ejecutó `npm run build:web` desde `front/`; TypeScript y Vite terminaron correctamente y generaron `front/dist/` (40 MB), con `index.html`, assets, página pública, manifest y service worker.
+- Se verificó que `dist/index.html` referencia los assets bajo `/flappy-plop/`.
+- Se agregaron excepciones de ignore en el `.gitignore` raíz y el de la app para permitir versionar únicamente `front/dist/`. El resto de `dist/`, `node_modules/` y archivos `.env` conserva su exclusión.
+- Se corrigió la ruta de publicación documentada y los alias de Flappy Plop en `context/config.txt` a `/var/www/html/ar-sa.com.mx/8bitsmemories/apps/flappyPlop/`.
+- El build permanece local; para que el VPS lo reciba mediante `git pull`, el propietario debe incluir `front/dist/` en un commit y publicarlo en el remoto. No se ejecutaron operaciones de Git ni se subieron archivos al VPS.
+

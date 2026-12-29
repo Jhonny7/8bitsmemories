@@ -59,12 +59,15 @@ esac
 export NODE_ENV=production PORT="$PORT_VALUE"
 
 log "Instalando dependencias desde package-lock.json..."
-npm ci --no-audit --no-fund
+npm ci --include=dev --no-audit --no-fund
 
 log "Validando y compilando el backend..."
 npm run lint
 npm run build
 [[ -s "$BACKEND_DIR/dist/backend/src/main.js" ]] || fail "La compilación no generó dist/backend/src/main.js."
+
+log "Retirando dependencias de desarrollo..."
+npm prune --omit=dev --no-audit --no-fund
 
 duplicate_names="$(pm2 jlist | node -e '
 let raw = "";
