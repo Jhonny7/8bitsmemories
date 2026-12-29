@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-APP_ROOT="${FLAPPY_PLOP_APP_ROOT:-/var/www/html/ar-sa.com.mx/delivery-aldama}"
+APP_ROOT="${FLAPPY_PLOP_APP_ROOT:-/var/www/html/ar-sa.com.mx/8bitsmemories}"
 BACKEND_DIR="$APP_ROOT/apps/flappyPlop/backend"
 PM2_NAME="flappy-plop-backend"
 
