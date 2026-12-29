@@ -1075,6 +1075,12 @@ server {
         add_header Cache-Control "no-cache, no-store, must-revalidate";
     }
 
+    location = /flappy-plop/index.html {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/flappyPlop/front/dist/index.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
     location = /flappy-plop/manifest.webmanifest {
         alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/flappyPlop/front/dist/manifest.webmanifest;
         default_type application/manifest+json;
@@ -1095,7 +1101,7 @@ server {
 
     location ^~ /flappy-plop/ {
         alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/flappyPlop/front/dist/;
-        try_files $uri $uri/ /flappy-plop/index.html;
+        try_files $request_filename /flappy-plop/index.html;
         add_header Cache-Control "no-cache";
     }
 
@@ -2300,6 +2306,12 @@ server {
         add_header Cache-Control "no-cache, no-store, must-revalidate";
     }
 
+    location = /flappy-plop/index.html {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/flappyPlop/front/dist/index.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
     location = /flappy-plop/manifest.webmanifest {
         alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/flappyPlop/front/dist/manifest.webmanifest;
         default_type application/manifest+json;
@@ -2320,7 +2332,7 @@ server {
 
     location ^~ /flappy-plop/ {
         alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/flappyPlop/front/dist/;
-        try_files $uri $uri/ /flappy-plop/index.html;
+        try_files $request_filename /flappy-plop/index.html;
         add_header Cache-Control "no-cache";
     }
 

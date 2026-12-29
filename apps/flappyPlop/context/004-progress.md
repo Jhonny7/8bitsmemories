@@ -150,3 +150,10 @@ Todo el trabajo está bajo `apps/flappyPlop/`: README y .gitignore; `shared/{typ
 - Se corrigió la ruta de publicación documentada y los alias de Flappy Plop en `context/config.txt` a `/var/www/html/ar-sa.com.mx/8bitsmemories/apps/flappyPlop/`.
 - El build permanece local; para que el VPS lo reciba mediante `git pull`, el propietario debe incluir `front/dist/` en un commit y publicarlo en el remoto. No se ejecutaron operaciones de Git ni se subieron archivos al VPS.
 
+
+
+# Corrección de dependencias de build en deploy VPS (28 de diciembre de 2026)
+
+- `deploy-vps.sh` exporta `NODE_ENV=production`; npm omitía `typescript` y demás `devDependencies` durante `npm ci`, por eso no existía `tsc` al ejecutar lint.
+- La instalación ahora usa `npm ci --include=dev` para lint/compilación y ejecuta `npm prune --omit=dev` después de generar el backend y antes de iniciar PM2.
+- Validación ejecutada: `bash -n backend/scripts/deploy-vps.sh`. El despliegue VPS y la conexión a PostgreSQL no se ejecutaron.
