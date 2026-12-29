@@ -1,0 +1,1 @@
+import{W as n}from"./index-Clamq_wX.js";import"./material-C3LjRzkX.js";import"./react-xxE1au3H.js";import"./phaser-BwSGr_Za.js";class p extends n{async show(e){}async hide(e){}}export{p as SplashScreenWeb};

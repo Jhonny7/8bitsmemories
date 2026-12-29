@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Flappy Plop: World Tour",
+  "short_name": "Flappy Plop",
+  "description": "Un juego arcade de aves, ciudades y partidas rápidas.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#102f43",
+  "theme_color": "#172b37",
+  "icons": [
+    {
+      "src": "art/icon.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

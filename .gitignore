@@ -39,6 +39,10 @@ dist-ssr
 !apps/mrohlimpia/front/dist/**
 !apps/mrOhLimpia/front/dist/
 !apps/mrOhLimpia/front/dist/**
+
+# Flappy Plop publica su PWA versionando el build web.
+!apps/flappyPlop/front/dist/
+!apps/flappyPlop/front/dist/**
 *.local
 
 # TribuFi mantiene plugins nativos propios; sus proyectos Android/iOS deben
