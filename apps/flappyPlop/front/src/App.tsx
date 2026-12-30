@@ -5,16 +5,29 @@ import { GameContext } from "./context/GameContext";
 import { GameDrawer } from "./components/GameDrawer";
 import { MenuView } from "./views/MenuView";
 import { GameView } from "./views/GameView";
+import { hideHomeBanner, showHomeBanner } from "./services/ads";
 
 export default function App() {
   const game = usePlopPresenter();
   const { t, i18n } = useTranslation();
   const [showStudioIntro, setShowStudioIntro] = useState(true);
   useEffect(() => {
+    game.activateAudio();
+  }, [game.activateAudio]);
+
+  useEffect(() => {
     if (!showStudioIntro) return;
     const timeout = window.setTimeout(() => setShowStudioIntro(false), 2600);
     return () => window.clearTimeout(timeout);
   }, [showStudioIntro]);
+
+  useEffect(() => {
+    if (showStudioIntro || game.screen !== "menu") {
+      void hideHomeBanner();
+      return;
+    }
+    void showHomeBanner();
+  }, [game.screen, showStudioIntro]);
 
   const dismissStudioIntro = () => {
     game.activateAudio();

@@ -1,19 +1,43 @@
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LANGUAGES, type Language } from "../models/domain";
 import { useGame } from "../context/GameContext";
 import { GameIcon } from "../components/GameIcon";
 import { PixelBird } from "../components/PixelBird";
+import { getPrivacyOptionsRequired, showPrivacyOptions } from "../services/ads";
 
 export function PreferencesView() {
   const game = useGame();
   const { t } = useTranslation();
   const preferences = game.preferences;
+  const [privacyOptionsRequired, setPrivacyOptionsRequired] = useState(false);
+  const [privacyOptionsBusy, setPrivacyOptionsBusy] = useState(false);
+  const [privacyOptionsError, setPrivacyOptionsError] = useState(false);
+
+  useEffect(() => {
+    if (!game.nativePlatform) return;
+    let active = true;
+    void getPrivacyOptionsRequired()
+      .then((required) => { if (active) setPrivacyOptionsRequired(required); })
+      .catch(() => { if (active) setPrivacyOptionsError(true); });
+    return () => { active = false; };
+  }, [game.nativePlatform]);
+
   return <div className="preference-fields">
     <label className="field"><span>{t("settings.language")}</span><select value={preferences.language} onChange={(event) => game.changePreferences({ language: event.target.value as Language })}>{LANGUAGES.map((language) => <option key={language} value={language}>{t(`languages.${language}`)}</option>)}</select></label>
     <label className="field"><span>{t("settings.fontSize")}</span><select value={preferences.fontSize} onChange={(event) => game.changePreferences({ fontSize: Number(event.target.value) })}><option value={1}>{t("settings.normal")}</option><option value={1.15}>{t("settings.large")}</option><option value={1.3}>{t("settings.larger")}</option></select></label>
     <label className="field volume-field"><span>{t("settings.effects")}<strong>{t("common.percent", { value: Math.round(preferences.soundVolume * 100) })}</strong></span><input type="range" min={0} max={1} step={0.05} value={preferences.soundVolume} onChange={(event) => game.changePreferences({ soundVolume: Number(event.target.value) })} /></label>
     <label className="field volume-field"><span>{t("settings.music")}<strong>{t("common.percent", { value: Math.round(preferences.musicVolume * 100) })}</strong></span><input type="range" min={0} max={1} step={0.05} value={preferences.musicVolume} onChange={(event) => game.changePreferences({ musicVolume: Number(event.target.value) })} /></label>
     <label className="toggle-field"><span>{t("settings.vibration")}</span><input type="checkbox" checked={preferences.vibration} onChange={(event) => game.changePreferences({ vibration: event.target.checked })} /><span>{t(preferences.vibration ? "settings.on" : "settings.off")}</span></label>
+    {privacyOptionsRequired && <button className="button button-secondary" disabled={privacyOptionsBusy} onClick={() => {
+      setPrivacyOptionsBusy(true);
+      setPrivacyOptionsError(false);
+      void showPrivacyOptions()
+        .then(setPrivacyOptionsRequired)
+        .catch(() => setPrivacyOptionsError(true))
+        .finally(() => setPrivacyOptionsBusy(false));
+    }}>{t(privacyOptionsBusy ? "common.loading" : "settings.privacyOptions")}</button>}
+    {privacyOptionsError && <p className="field-hint message-error" role="alert">{t("errors.ADS_CONSENT_REQUIRED")}</p>}
     <p className="field-hint">{t("settings.saved")}</p><p className="field-hint">{t("settings.audioHint")}</p>
   </div>;
 }

@@ -16,7 +16,7 @@ export async function initializeNative(): Promise<void> {
     StatusBar.setBackgroundColor({ color: "#102f43" }),
     StatusBar.setOverlaysWebView({ overlay: true }),
     Keyboard.setAccessoryBarVisible({ isVisible: true }),
-    ScreenOrientation.unlock()
+    ScreenOrientation.lock({ orientation: "portrait" })
   ]);
   await App.addListener("appStateChange", ({ isActive }) => {
     window.dispatchEvent(new CustomEvent("plop:app-state", { detail: { isActive } }));
@@ -35,13 +35,13 @@ export async function setGameMode(active: boolean): Promise<void> {
     await Promise.allSettled([
       Keyboard.hide(),
       StatusBar.hide(),
-      ScreenOrientation.lock({ orientation: "landscape" })
+      ScreenOrientation.lock({ orientation: "portrait" })
     ]);
     return;
   }
   await Promise.allSettled([
     StatusBar.show(),
     StatusBar.setOverlaysWebView({ overlay: true }),
-    ScreenOrientation.unlock()
+    ScreenOrientation.lock({ orientation: "portrait" })
   ]);
 }

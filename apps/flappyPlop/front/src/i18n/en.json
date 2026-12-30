@@ -267,8 +267,8 @@
   "profile.backupCopy": "Copy private recovery code",
   "profile.backupCopied": "Recovery code copied. Save it somewhere private.",
   "errors.BACKUP_FAILED": "Could not copy the code. Try again before changing devices.",
-  "intro": {
-    "presents": "PRESENTS",
-    "skip": "Skip intro"
-  }
+  "intro.presents": "PRESENTS",
+  "intro.skip": "Skip intro",
+  "results.practice": "PRACTICE COMPLETE",
+  "settings.privacyOptions": "Privacy options"
 }

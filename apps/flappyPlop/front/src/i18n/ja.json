@@ -267,8 +267,8 @@
   "profile.backupCopy": "復元用コードをコピー",
   "profile.backupCopied": "復元コードをコピーしました。非公開の場所に保存してください。",
   "errors.BACKUP_FAILED": "コピーできませんでした。端末を変える前に再試行してください。",
-  "intro": {
-    "presents": "プレゼンツ",
-    "skip": "イントロをスキップ"
-  }
+  "intro.presents": "プレゼンツ",
+  "intro.skip": "イントロをスキップ",
+  "results.practice": "練習完了",
+  "settings.privacyOptions": "プライバシー設定"
 }

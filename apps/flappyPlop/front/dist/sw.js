@@ -1,9 +1,9 @@
 const CACHE_PREFIX = "flappy-plop-pwa-";
-const CACHE_NAME = `${CACHE_PREFIX}v1`;
+const CACHE_NAME = `${CACHE_PREFIX}v2`;
 const BASE_URL = new URL("./", self.location.href);
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.add(BASE_URL)));
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.add(new Request(BASE_URL, { cache: "reload" }))));
   self.skipWaiting();
 });
 
@@ -26,19 +26,21 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith((async () => {
-    const cached = await caches.match(request);
-    if (cached) return cached;
+    const cache = await caches.open(CACHE_NAME);
 
     try {
       const response = await fetch(request);
-      if (response.ok && response.type === "basic") {
-        const cache = await caches.open(CACHE_NAME);
+      const isHtml = response.headers.get("Content-Type")?.includes("text/html");
+      if (response.ok && response.type === "basic" && (!isHtml || request.mode === "navigate")) {
         await cache.put(request, response.clone());
       }
       return response;
     } catch (error) {
+      const cached = await cache.match(request);
+      if (cached) return cached;
+
       if (request.mode === "navigate") {
-        const offlinePage = await caches.match(BASE_URL);
+        const offlinePage = await cache.match(BASE_URL);
         if (offlinePage) return offlinePage;
       }
       throw error;

@@ -18,6 +18,7 @@ let ambienceGain: GainNode | null = null;
 let stage: string | null = null;
 let unlocked = false;
 let listenersAttached = false;
+let startupCuePlayed = false;
 let preferences: Pick<Preferences, "soundVolume" | "musicVolume"> = { soundVolume: 0.75, musicVolume: 0.35 };
 
 function loadBuffer(file: string): Promise<AudioBuffer> {
@@ -139,6 +140,13 @@ export async function unlockAudio(): Promise<void> {
     pending = null;
   });
   await pending;
+}
+
+export async function startAppAudio(): Promise<void> {
+  await unlockAudio();
+  if (startupCuePlayed || preferences.soundVolume === 0 || context?.state !== "running" || !buffer || !manifest) return;
+  startupCuePlayed = true;
+  playSound("menu");
 }
 
 export function playSound(key: string): void {

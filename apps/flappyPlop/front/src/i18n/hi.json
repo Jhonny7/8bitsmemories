@@ -267,8 +267,8 @@
   "profile.backupCopy": "निजी रिकवरी कोड कॉपी करें",
   "profile.backupCopied": "रिकवरी कोड कॉपी हुआ। इसे निजी स्थान पर रखें।",
   "errors.BACKUP_FAILED": "कोड कॉपी नहीं हुआ। डिवाइस बदलने से पहले फिर प्रयास करें।",
-  "intro": {
-    "presents": "प्रस्तुत करता है",
-    "skip": "इंट्रो छोड़ें"
-  }
+  "intro.presents": "प्रस्तुत करता है",
+  "intro.skip": "इंट्रो छोड़ें",
+  "results.practice": "अभ्यास पूरा हुआ",
+  "settings.privacyOptions": "गोपनीयता विकल्प"
 }

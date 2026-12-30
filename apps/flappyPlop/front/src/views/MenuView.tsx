@@ -1,11 +1,9 @@
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { BIRDS, SCENARIOS } from "../../../shared";
 import { useGame } from "../context/GameContext";
 import { GameIcon } from "../components/GameIcon";
 import { PixelBird } from "../components/PixelBird";
 import { WorldArt } from "../components/WorldArt";
-import { showHomeBanner } from "../services/ads";
 
 const NAV_ITEMS = [
   ["birds", "flutter_dash"],
@@ -19,14 +17,14 @@ const NAV_ITEMS = [
 export function MenuView() {
   const game = useGame();
   const { t } = useTranslation();
-  useEffect(() => showHomeBanner(), []);
   const bird = BIRDS.find((entry) => entry.id === game.selectedBird)!;
   const world = SCENARIOS.find((entry) => entry.id === game.selectedWorld)!;
   const experience = game.profile?.experience ?? game.campaign.experience;
   const level = game.profile?.level ?? game.campaignLevel;
   const experienceInLevel = experience % 250;
 
-  return <main className={`menu-screen ${game.nativePlatform ? "menu-screen-native-ads" : ""}`}>
+  return <div className={`menu-screen-shell ${game.nativePlatform ? "menu-screen-shell-native-ads" : ""}`}>
+    <main className="menu-screen">
     <header className="topbar">
       <div className="brand"><img src={`${import.meta.env.BASE_URL}art/icon.png`} alt="" /><span><strong>{t("app.logo")}</strong><small>{t("app.subtitle")}</small></span></div>
       <div className="topbar-actions">
@@ -50,7 +48,18 @@ export function MenuView() {
           <p className="flight-rule">{t("menu.rule")}</p>
         </section>
         <aside className="league-panel">
-          <div className="league-stat"><div><GameIcon name="military_tech" /><span>{t("stats.rating")}</span></div><strong>{game.profile?.rating ?? 1000}</strong><small>{t("common.level", { level })}</small><div className="level-progress"><div><span>{t("stats.xp")}</span><strong>{experienceInLevel} / 250</strong></div><div className="level-progress-track"><span style={{ width: `${experienceInLevel / 2.5}%` }} /></div></div></div>
+          <div className="league-stat">
+            <div className="rating-summary">
+              <GameIcon name="military_tech" />
+              <span>{t("stats.rating")}</span>
+              <strong>{game.profile?.rating ?? 1000}</strong>
+              <small>{t("common.level", { level })}</small>
+            </div>
+            <div className="level-progress">
+              <div><span>{t("stats.xp")}</span><strong>{experienceInLevel} / 250</strong></div>
+              <div className="level-progress-track"><span style={{ width: `${experienceInLevel / 2.5}%` }} /></div>
+            </div>
+          </div>
           <nav className="menu-nav" aria-label={t("app.title")}>{NAV_ITEMS.map(([name, icon]) => <button key={name} onClick={() => game.openSheet(name)}><GameIcon name={icon} /><span>{t(`menu.${name}`)}</span><GameIcon name="chevron_right" /></button>)}</nav>
           <p className="unlock-note"><GameIcon name="lock_open" />{t("menu.unlock")}</p>
         </aside>
@@ -62,6 +71,7 @@ export function MenuView() {
       })}</div>
       {game.storageError && <p role="alert" className="message message-error">{t("errors.STORAGE")}</p>}
     </div>
+    </main>
     <footer className="menu-footer"><span>{t("app.studio")}</span><small>{t("menu.campaignNote")}</small><button onClick={() => game.openSheet("help")}><GameIcon name="help_outline" />{t("menu.help")}</button></footer>
-  </main>;
+  </div>;
 }

@@ -267,8 +267,8 @@
   "profile.backupCopy": "Privaten Wiederherstellungscode kopieren",
   "profile.backupCopied": "Wiederherstellungscode kopiert. Bewahre ihn privat auf.",
   "errors.BACKUP_FAILED": "Code konnte nicht kopiert werden. Versuche es vor dem Gerätewechsel erneut.",
-  "intro": {
-    "presents": "PRÄSENTIERT",
-    "skip": "Intro überspringen"
-  }
+  "intro.presents": "PRÄSENTIERT",
+  "intro.skip": "Intro überspringen",
+  "results.practice": "ÜBUNG ABGESCHLOSSEN",
+  "settings.privacyOptions": "Datenschutzoptionen"
 }

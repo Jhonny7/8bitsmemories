@@ -1,10 +1,10 @@
 # Anuncios AdMob
 
-La app Android configura el Application ID de Flappy Plop `ca-app-pub-3466598562541644~7755386723`. Si no se pasa `FLAPPY_ADMOB_APP_ID` como propiedad Gradle, `android/app/build.gradle` utiliza ese ID de producción.
+La app Android usa el Application ID de pruebas de Google en variantes `debug` (`ca-app-pub-3940256099942544~3347511713`) y el Application ID de Flappy Plop en `release` (`ca-app-pub-3466598562541644~7755386723`). La propiedad Gradle `FLAPPY_ADMOB_APP_ID` permite sustituir el ID productivo al compilar release.
 
-El menú muestra un banner AdMob estándar (`BannerAdSize.BANNER`, anclado abajo al centro) con la unidad `ca-app-pub-3466598562541644/4154218918`. El banner se oculta al salir del menú y no se muestra durante la partida ni la cortinilla de marca. El menú reserva espacio inferior para evitar que el anuncio cubra el pie de página. No se habilita modo de prueba.
+El menú muestra un banner AdMob adaptable (`BannerAdSize.ADAPTIVE_BANNER`, ancho completo disponible, anclado abajo al centro) con la unidad `ca-app-pub-3466598562541644/4154218918`. El banner se oculta al salir del menú y no se muestra durante la partida ni la cortinilla de marca. El menú reserva dinámicamente el alto reportado por el SDK para evitar que el anuncio cubra el pie de página. El build de tienda usa el ID de bloque de producción; el build de desarrollo usa la unidad de banner de prueba de Google (`ca-app-pub-3940256099942544/9214589741`).
 
-El servicio compartido solicita consentimiento UMP antes de inicializar AdMob y lo reutilizan el banner y los anuncios recompensados. El banner solo se solicita en plataformas nativas; la web no emula publicidad.
+El servicio compartido solicita consentimiento UMP antes de inicializar AdMob y lo reutilizan el banner y los anuncios recompensados. Cuando UMP indica que se requiere, Ajustes muestra un acceso a Opciones de privacidad para que el usuario vuelva a abrir el formulario y cambie sus elecciones; después se actualiza la solicitud del banner. El banner solo se solicita en plataformas nativas; la web no emula publicidad.
 
 ## Anuncios recompensados
 
@@ -35,4 +35,11 @@ Las pruebas locales utilizan claves efímeras de prueba y comprueban callbacks c
 
 ## Pendientes externos
 
-El banner de inicio y su Application ID ya usan los IDs de producción proporcionados. Para las mejoras recompensadas aún faltan configurar una unidad propia, activar y probar el callback SSV en la consola de AdMob y servir el endpoint por HTTPS. También falta validar consentimiento UMP, entrega de banners/video y vibración en dispositivo. El build local no acredita que una unidad real entregue un anuncio ni que Google llegue al callback desplegado. No hay credenciales ni servidor de producción configurados por este trabajo.
+La unidad de banner y el Application ID de release usan los IDs de producción proporcionados. Para las mejoras recompensadas aún faltan configurar una unidad propia, activar y probar el callback SSV en la consola de AdMob y servir el endpoint por HTTPS. El propietario debe configurar los mensajes UMP y completar las declaraciones de privacidad y Data safety de Play Console según las señales reales de AdMob y sus prácticas de datos. Falta validar consentimiento UMP y entrega de anuncios en dispositivo. El build local no acredita que una unidad real entregue un anuncio ni que Google llegue al callback desplegado. No hay credenciales ni servidor de producción configurados por este trabajo.
+
+
+## Builds de prueba y publicación
+
+`npm run android:nopen` genera el bundle `capacitor-test` y sincroniza Android para desarrollo: usa el App ID de prueba y unidades de banner/recompensa de prueba de Google. Para preparar el bundle de tienda, ejecutar `npm run android:release:nopen` antes de generar el AAB release; selecciona `.env.capacitor`, el Application ID y la unidad de banner productivos. No abrir anuncios productivos durante pruebas manuales; Google exige usar unidades de prueba durante desarrollo para evitar tráfico accidental. El AAB firmado y la ficha de tienda requieren el keystore y configuración de Play Console del propietario.
+
+El banner adaptable se ancla abajo al centro y usa el ancho disponible de la pantalla. La pantalla nativa del menú reserva el alto reportado por el SDK en el borde inferior y desplaza su área desplazable arriba para que el banner quede debajo de las pestañas y el pie; se oculta en la intro y durante partidas. Este emplazamiento sigue el patrón anclado inferior y separado de controles de juego recomendado por la guía de banners.

@@ -8,7 +8,7 @@ import { mountGame } from "../game/runtime";
 import { type FoundMatch, type OfficialResult, type PlayerProfile, type Preferences, type Ranking, type RankingQuery, type Session, type Sheet } from "../models/domain";
 import { api } from "../services/api";
 import { anonymousUuid, clearSession, loadCredential, loadPreferences, loadSession, save, saveCredential, type RecoveryCredential } from "../services/storage";
-import { birdSound, configureAudio, playSound, setAmbience, unlockAudio } from "../services/audio";
+import { birdSound, configureAudio, playSound, setAmbience, startAppAudio, unlockAudio } from "../services/audio";
 import { MultiplayerService } from "../services/multiplayer";
 import { campaignBirds, campaignLevel, campaignRewards, campaignWorlds, loadCampaign, saveCampaign } from "../services/campaign";
 import { initializeNative, setGameMode } from "../services/native";
@@ -289,7 +289,7 @@ export function usePlopPresenter() {
   }, []);
 
   const activateAudio = useCallback(() => {
-    void unlockAudio().catch(() => undefined);
+    void startAppAudio().catch(() => undefined);
   }, []);
 
   const pause = useCallback(() => {

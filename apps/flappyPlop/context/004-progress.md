@@ -157,3 +157,78 @@ Todo el trabajo está bajo `apps/flappyPlop/`: README y .gitignore; `shared/{typ
 - `deploy-vps.sh` exporta `NODE_ENV=production`; npm omitía `typescript` y demás `devDependencies` durante `npm ci`, por eso no existía `tsc` al ejecutar lint.
 - La instalación ahora usa `npm ci --include=dev` para lint/compilación y ejecuta `npm prune --omit=dev` después de generar el backend y antes de iniciar PM2.
 - Validación ejecutada: `bash -n backend/scripts/deploy-vps.sh`. El despliegue VPS y la conexión a PostgreSQL no se ejecutaron.
+
+
+# Pantalla en blanco por rutas de Nginx (28 de diciembre de 2026)
+
+- Se confirmó con GET públicos que JavaScript, icono y un recurso inexistente recibían `200 text/html` con el contenido de `index.html`. El build ya tenía la base `/flappy-plop/` correcta.
+- Se reprodujo el fallo con Nginx local. Se retiró `try_files $request_filename` del alias de Flappy Plop en ambos servidores del `config.txt` raíz. Se sincronizaron únicamente las ubicaciones del frontend de Flappy Plop en `context/config.txt` y `backend/scripts/nginx.conf.example`. Recursos existentes se sirven directamente y los ausentes devuelven 404.
+- El service worker migra de v1 a v2, consulta primero la red y conserva caché como respaldo offline. No guarda HTML de peticiones de recursos. Se regeneró `front/dist/` con el worker actualizado.
+- Validaciones ejecutadas: `npm run build:web` (TypeScript/Vite), `nginx -t` del servidor local con las ubicaciones de Flappy Plop y `npm run test:deployment` con Chrome real. Todas pasaron. La comprobación cubre MIME de JS/CSS, manifest, firma PNG, 404, migración de caché, navegación actualizada, rechazo de HTML en caché de recursos y arranque sin conexión. No se compilaron plataformas nativas ni se ejecutó el despliegue del backend.
+- Pendiente en VPS: publicar `front/dist/`, aplicar las ubicaciones corregidas y validar/recargar Nginx. El intento SSH al host configurado que coincide con la IP pública del dominio fue rechazado con `Permission denied (publickey,password)`; no se modificó producción ni se ejecutó Git o SQL.
+
+
+# Orientación y controles de partida (29 de diciembre de 2026)
+
+- Las claves `intro.presents` e `intro.skip` estaban anidadas en los siete JSON pese a que i18next usa `keySeparator: false`. Se aplanaron para que ambas cadenas se resuelvan en es/en/pt/de/ja/zh/hi.
+- Android/iOS bloquean landscape mediante ScreenOrientation al comenzar una partida, incluso con el giro automático apagado. Web mantiene el viewport del navegador y rota el área de juego con CSS; el canvas Phaser se dimensiona al ancho de ese viewport horizontal para llenar el espacio disponible.
+- Los tres botones de acción se distribuyen en triángulo: aletear arriba, comer y plop abajo. Se ampliaron a 84 px, con 70 px para landscape de poca altura. El joystick permanece abajo a la izquierda.
+- `npm run build:web` y `npm run build:capacitor` pasaron. Se dejó `front/dist/` en modo web para publicación; no se sincronizaron plataformas ni se verificó en un teléfono físico.
+
+
+# Ajuste del canvas en vista vertical (29 de diciembre de 2026)
+
+- La captura del usuario mostró el juego rotado pero el canvas reducido: Phaser medía el rectángulo transformado como viewport vertical y ajustaba el modo FIT con esas dimensiones.
+- Se quitó la solicitud de fullscreen y bloqueo de orientación del navegador. En el fallback CSS vertical, el canvas toma el ancho del viewport antes de rotar el área de juego y deja de heredar los límites de tamaño del rectángulo vertical. Android conserva su bloqueo nativo de orientación.
+- `npm run build:web` se volvió a ejecutar para regenerar el build web con el ajuste. No se modificó el backend ni se hicieron operaciones externas.
+
+
+# Resultados de práctica y panel de rating (29 de diciembre de 2026)
+
+- Se añadió `results.practice` a es/en/pt/de/ja/zh/hi para que el resultado de campaña no muestre la clave de i18next.
+- Se reordenó el resumen del menú: icono, rating y nivel quedan en una cuadrícula propia, y experiencia/progreso ocupa su bloque debajo. El diseño permite que el texto largo se ajuste sin superponerse.
+- `npm run build:web` pasó y regeneró `front/dist/` en modo producción web. No se ejecutaron pruebas de navegador.
+
+
+# Preparación AdMob para Android (29 de diciembre de 2026)
+
+- Se verificaron los IDs entregados: Application ID `ca-app-pub-3466598562541644~7755386723` y unidad de banner `ca-app-pub-3466598562541644/4154218918`. El banner queda en menú, estándar 320 × 50 dp, bottom-center, fuera de la partida y con espacio reservado.
+- Android debug usa Application ID de prueba de Google. El modo `capacitor-test` usa unidades de prueba para banner y rewarded. `android:release:nopen` genera el bundle con IDs de producción.
+- Se añadió el acceso traducido a Opciones de privacidad cuando UMP reporta `REQUIRED`; al cambiar consentimiento se oculta y actualiza el banner.
+- Validación: `npm run android:nopen` y `npm run android:release:nopen` (build Capacitor + sync), `assembleDebug` y `assembleRelease` con JDK 21 pasaron. Los warnings Gradle existentes de `flatDir`, Android Gradle Plugin/compileSdk y APIs obsoletas no impidieron los builds. No se abrieron anuncios reales ni se firmó/subió la app.
+- Pendiente del propietario: configurar los mensajes UMP en AdMob; completar Data safety, política de privacidad y audiencia en Play Console conforme a las prácticas reales; configurar y validar una unidad rewarded/SSV si se desea publicar mejoras pagadas por anuncio.
+
+
+# Franja inferior para banner nativo (29 de diciembre de 2026)
+
+- El banner nativo permanecía sobre el menú porque el sitio solo agregaba padding al final del contenido, mientras el anuncio queda anclado al viewport. Cuando UMP/AdMob muestra el banner, ahora el menú queda en un scrollport de `100dvh - 56px`; la franja nativa ocupa el área inferior y las pestañas/pie se pueden recorrer por encima del anuncio.
+- Se conserva el formato estándar 320 × 50 dp y bottom-center. `android:release:nopen` mantiene los IDs de producción; Android debug mantiene los IDs de prueba para cumplir las recomendaciones de Google durante desarrollo.
+- El build Capacitor de release y `npx cap sync android` pasaron. No terminó una recompilación Gradle del APK tras este cambio porque la ejecución escalada fue rechazada; el APK unsigned anterior no contiene necesariamente esta corrección. Falta regenerar el APK/AAB y validar en dispositivo con la firma del propietario.
+
+
+# Audio al iniciar Flappy Plop (29 de diciembre de 2026)
+
+- El `AudioContext` solo se desbloqueaba al tocar/omitir la cortinilla. El cierre automático no iniciaba música ni el cue de presentación.
+- La app ahora intenta desbloquear audio al montar y reproduce una sola vez el cue existente `menu.wav` cuando el volumen de efectos está activo. El clic/tap de la intro conserva el intento como respaldo en navegadores que bloquean autoplay. Música y efectos siguen respetando sus volúmenes independientes.
+- Validación: `npm run build:web` y `npm run android:release:nopen` pasaron (build TypeScript/Vite y sincronización Capacitor). No se añadió ni regeneró audio; no se ejecutó Gradle ni se probó en dispositivo físico.
+
+
+# Banner adaptable a todo el ancho (29 de diciembre de 2026)
+
+- El banner del menú cambió de `BANNER` (320 × 50 dp) a `ADAPTIVE_BANNER`, anclado al borde inferior y dimensionado por AdMob al ancho disponible.
+- El listener `SizeChanged` actualiza el espacio reservado por el menú con el alto nativo reportado. Al ocultar el banner, se elimina el espacio y se retira el listener.
+- Validación: `npm run android:release:nopen` completó TypeScript, Vite y `npx cap sync android`. No se ejecutó Gradle ni se comprobó la presentación visual en un dispositivo físico.
+
+
+# Footer y recarga del banner (29 de diciembre de 2026)
+
+- El banner reemplaza el footer textual en Android/iOS. El área desplazable resta solo el alto del anuncio; el inset lo administra el SDK nativo, sin una fila vacía intermedia.
+- Las transiciones de AdMob se encolan con recuperación de errores. Cada entrada al menú oculta una vista anterior antes de pedir el banner otra vez; al salir del menú se oculta y se limpia el listener de tamaño.
+- Validación: `npm run android:release:nopen` completó TypeScript, Vite y `npx cap sync android`. No se ejecutó Gradle ni se pudo revisar el footer y el regreso de una partida en el dispositivo.
+
+
+# Banner controlado por estado y orientación portrait (30 de diciembre de 2026)
+
+- `App` controla la solicitud del banner desde `showStudioIntro` y `game.screen`. Al salir del menú se destruye la vista nativa; al volver se emite una solicitud nueva.
+- El contenedor completo del menú resta únicamente el alto reportado del banner; el `main` desplazable ocupa ese contenedor, sin un `min-height: 100dvh` residual. El dispositivo queda bloqueado en portrait y el canvas del juego conserva landscape mediante CSS.
+- Validación: `npm run android:nopen`, `assembleDebug`, `npm run android:release:nopen` y `assembleRelease` con JDK 21 pasaron. El teléfono se desconectó antes de instalar la compilación final; falta confirmar en dispositivo el portrait durante partida y la nueva solicitud del banner al regresar.

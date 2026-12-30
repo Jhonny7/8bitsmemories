@@ -18,8 +18,12 @@ android {
         }
     }
     buildTypes {
+        debug {
+            manifestPlaceholders = [ADMOB_APP_ID: 'ca-app-pub-3940256099942544~3347511713']
+        }
         release {
             minifyEnabled false
+            manifestPlaceholders = [ADMOB_APP_ID: project.findProperty('FLAPPY_ADMOB_APP_ID') ?: 'ca-app-pub-3466598562541644~7755386723']
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }

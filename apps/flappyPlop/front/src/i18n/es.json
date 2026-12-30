@@ -267,8 +267,8 @@
   "profile.backupCopy": "Copiar código privado de recuperación",
   "profile.backupCopied": "Código de recuperación copiado. Guárdalo en un lugar privado.",
   "errors.BACKUP_FAILED": "No pudimos copiar el código. Inténtalo de nuevo antes de cambiar de dispositivo.",
-  "intro": {
-    "presents": "PRESENTA",
-    "skip": "Omitir intro"
-  }
+  "intro.presents": "PRESENTA",
+  "intro.skip": "Omitir intro",
+  "results.practice": "PRÁCTICA COMPLETADA",
+  "settings.privacyOptions": "Opciones de privacidad"
 }

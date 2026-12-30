@@ -267,8 +267,8 @@
   "profile.backupCopy": "复制私人恢复代码",
   "profile.backupCopied": "恢复代码已复制，请保密保存。",
   "errors.BACKUP_FAILED": "无法复制代码，请在更换设备前重试。",
-  "intro": {
-    "presents": "呈现",
-    "skip": "跳过片头"
-  }
+  "intro.presents": "呈现",
+  "intro.skip": "跳过片头",
+  "results.practice": "练习完成",
+  "settings.privacyOptions": "隐私选项"
 }

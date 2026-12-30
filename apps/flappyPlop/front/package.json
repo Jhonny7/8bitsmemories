@@ -13,12 +13,16 @@
     "test:browser": "playwright test",
     "test:sprites": "node verification/sprites.mjs",
     "test:online": "node verification/online.mjs",
+    "test:deployment": "node verification/deployment.mjs",
     "assets:audio": "python3 tools/export-audio.py",
     "assets:geometry": "node tools/character-geometry.mjs",
-    "android:nopen": "npm run build:capacitor && npx cap sync android",
+    "android:nopen": "npm run build:capacitor:test && npx cap sync android",
     "android": "npm run android:nopen && npx cap open android",
-    "ios:nopen": "npm run build:capacitor && npx cap sync ios",
-    "assets:native": "capacitor-assets generate --android --assetPath resources --iconBackgroundColor '#102f43' --splashBackgroundColor '#102f43'"
+    "ios:nopen": "npm run build:capacitor:test && npx cap sync ios",
+    "assets:native": "capacitor-assets generate --android --assetPath resources --iconBackgroundColor '#102f43' --splashBackgroundColor '#102f43'",
+    "build:capacitor:test": "tsc -b && vite build --mode capacitor-test",
+    "android:release:nopen": "npm run build:capacitor && npx cap sync android",
+    "ios:release:nopen": "npm run build:capacitor && npx cap sync ios"
   },
   "dependencies": {
     "@capacitor-community/admob": "7.2.0",

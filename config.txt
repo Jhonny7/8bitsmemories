@@ -1101,7 +1101,6 @@ server {
 
     location ^~ /flappy-plop/ {
         alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/flappyPlop/front/dist/;
-        try_files $request_filename /flappy-plop/index.html;
         add_header Cache-Control "no-cache";
     }
 
@@ -2332,7 +2331,6 @@ server {
 
     location ^~ /flappy-plop/ {
         alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/flappyPlop/front/dist/;
-        try_files $request_filename /flappy-plop/index.html;
         add_header Cache-Control "no-cache";
     }
 
