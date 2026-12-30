@@ -1,4 +1,5 @@
 import type { BossKind, Enemy, EnemyState, GameSnapshot, Mission, Platform, Rect, WorldDefinition } from "./types";
+import temporalCycle from "./data/temporal-cycle.json";
 import { enemySpeciesForWorld } from "./catalog";
 import { hazardActive } from "./simulation";
 import { enemyVisual, enemyFrameBounds } from "./spriteCatalog";
@@ -249,7 +250,7 @@ export class PixelArt {
     for (const enemy of state.enemies) {
       if (enemy.alive && enemy.x > camera - 100 && enemy.x < camera + 580) this.enemy(enemy, t, world.id, world.key, reducedMotion);
     }
-    if (state.boss) this.boss(state.boss.kind, state.boss.x, state.boss.y, state.boss.facing, state.boss.phase, reducedMotion ? 0 : t, world.key, state.boss.phaseProgress, state.boss.hurt);
+    if (state.boss) this.boss(state.boss.kind, state.boss.x, state.boss.y, state.boss.facing, state.boss.phase, reducedMotion ? 0 : t, world.key, state.boss.phaseProgress, state.boss.hurt, state.boss.vulnerable);
     for (const shot of state.projectiles) {
       if (shot.kind === "wave") {
         c.fillStyle = "#a6eaff";
@@ -289,11 +290,62 @@ export class PixelArt {
       }
     }
     this.water(mission, state.environmentTime);
+    if (state.roar > 0) this.roar(state, reducedMotion);
     if (mission.chase && state.chaseX > camera - 80) this.chase(mission.chase.kind, state.chaseX, t);
     c.restore();
     this.weather(mission, state, reducedMotion);
+    if (state.globalRemaining !== null) this.anomaly(state.globalRemaining, reducedMotion ? 0 : t);
     c.fillStyle = "rgba(8, 19, 31, 0.12)";
     c.fillRect(0, 0, 480, 22);
+    c.restore();
+  }
+
+  private anomaly(remaining: number, time: number): void {
+    const c = this.ctx;
+    const urgency = 1 - Math.max(0, Math.min(1, remaining / temporalCycle.durationSeconds));
+    const width = 9 + urgency * 17;
+    c.save();
+    const glow = c.createLinearGradient(0, 0, width * 2, 0);
+    glow.addColorStop(0, `rgba(181, 112, 244, ${0.3 + urgency * 0.4})`);
+    glow.addColorStop(1, "rgba(116, 64, 179, 0)");
+    c.fillStyle = glow;
+    c.fillRect(0, 0, width * 2, 270);
+    c.strokeStyle = `rgba(229, 190, 255, ${0.35 + urgency * 0.35})`;
+    c.lineWidth = 1;
+    c.beginPath();
+    for (let y = 0; y <= 270; y += 18) {
+      const x = 3 + Math.sin(y * 0.33 + time * 1.2) * 2 + urgency * 3;
+      if (y === 0) c.moveTo(x, y);
+      else c.lineTo(x, y);
+    }
+    c.stroke();
+    c.restore();
+  }
+
+  private roar(state: GameSnapshot, reducedMotion: boolean): void {
+    const c = this.ctx;
+    const progress = reducedMotion ? 0.65 : 1 - state.roar / 0.65;
+    c.save();
+    c.translate(state.player.x + state.player.facing * 12, state.player.y - 6);
+    c.scale(state.player.facing, 1);
+    c.globalAlpha = reducedMotion ? 0.8 : Math.min(1, state.roar * 2);
+    c.strokeStyle = state.player.swimming ? "#b7f4ff" : "#ffde90";
+    c.lineWidth = state.player.swimming ? 2 : 3;
+    for (let index = 0; index < 3; index++) {
+      c.beginPath();
+      c.arc(0, 0, 24 + progress * 110 + index * 16, -0.72, 0.72);
+      c.stroke();
+    }
+    if (state.player.swimming) {
+      c.lineWidth = 1;
+      for (let index = 0; index < 6; index++) {
+        const angle = -0.6 + index * 0.24;
+        const distance = 30 + progress * 95 + index * 9;
+        c.beginPath();
+        c.arc(Math.cos(angle) * distance, Math.sin(angle) * distance, 2 + index % 3, 0, Math.PI * 2);
+        c.stroke();
+      }
+    }
     c.restore();
   }
 
@@ -733,7 +785,7 @@ export class PixelArt {
     c.restore();
   }
 
-  private boss(kind: BossKind, x: number, y: number, facing: number, phase: string, time: number, worldKey: string, progress: number, hurt: number): void {
+  private boss(kind: BossKind, x: number, y: number, facing: number, phase: string, time: number, worldKey: string, progress: number, hurt: number, vulnerable: boolean): void {
     const c = this.ctx;
     c.save();
     c.translate(Math.floor(x), Math.floor(y));
@@ -752,7 +804,7 @@ export class PixelArt {
     const species = kind === "orthocone" ? "orthoceratida" : kind;
     const sheet = this.enemySheets.get(species);
     if (sheet) {
-      const marine = ["anomalocaris", "orthocone", "pterygotus", "dunkleosteus"].includes(kind);
+      const marine = ["kimberella", "anomalocaris", "orthocone", "pterygotus", "dunkleosteus"].includes(kind);
       const frame = time === 0 ? 0 : phase === "warning" ? 1 : phase === "attack" ? 2 + Math.floor(progress * 6) % 2 : Math.floor(time * 5) % 4;
       const bounds = enemyFrameBounds(worldKey, species, frame);
       const height = marine ? 54 : kind === "arthropleura" ? 38 : 70;
@@ -763,7 +815,7 @@ export class PixelArt {
         c.fillRect(-2, -height - 5, 4, 10);
         c.fillRect(-2, -height + 8, 4, 3);
       }
-      if (phase === "recover") {
+      if (vulnerable) {
         c.strokeStyle = "#a5efd4";
         c.lineWidth = 1;
         c.strokeRect(-width / 2 - 3, marine ? -height / 2 - 3 : 13 - height, width + 6, height + 6);
@@ -771,8 +823,8 @@ export class PixelArt {
       c.restore();
       return;
     }
-    if (this.creatureSheet) {
-      const kinds: BossKind[] = ["anomalocaris", "orthocone", "pterygotus", "dunkleosteus", "arthropleura", "inostrancevia", "postosuchus", "allosaurus", "utahraptor", "trex", "gastornis", "kelenken", "smilodon"];
+    const kinds: BossKind[] = ["anomalocaris", "orthocone", "pterygotus", "dunkleosteus", "arthropleura", "inostrancevia", "postosuchus", "allosaurus", "utahraptor", "trex", "gastornis", "kelenken", "smilodon"];
+    if (this.creatureSheet && kinds.includes(kind)) {
       const bounds = this.spriteBounds(this.creatureSheet, "creatures", kinds.indexOf(kind), 4, 4);
       const marine = kinds.indexOf(kind) < 4;
       const height = marine ? 38 : kind === "arthropleura" ? 30 : 58;
@@ -786,12 +838,13 @@ export class PixelArt {
       c.restore();
       return;
     }
-    const marine = ["anomalocaris", "orthocone", "pterygotus", "dunkleosteus"].includes(kind);
+    const marine = ["kimberella", "anomalocaris", "orthocone", "pterygotus", "dunkleosteus"].includes(kind);
     const bird = ["gastornis", "kelenken"].includes(kind);
     const colors: Record<BossKind, string> = {
       anomalocaris: "#cf906b", orthocone: "#d4b391", pterygotus: "#8c99a7", dunkleosteus: "#678e9a",
       arthropleura: "#a07852", inostrancevia: "#ac8b72", postosuchus: "#99845f", allosaurus: "#b78b65",
       utahraptor: "#6f9a9c", trex: "#8a8e66", gastornis: "#b0a18a", kelenken: "#b5886a", smilodon: "#cbaf7c",
+      kimberella: "#c5a27d", spinosaurus: "#7f9e72", brown_bear: "#947453",
     };
     const color = phase === "warning" ? "#d2a070" : colors[kind];
     if (kind === "arthropleura") {

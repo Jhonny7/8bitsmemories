@@ -1,0 +1,160 @@
+{
+  "passed": true,
+  "paused": 5.600000000000001,
+  "exhausted": {
+    "remaining": 0,
+    "cycle": 1
+  },
+  "rewound": {
+    "remaining": 4320,
+    "cycle": 2
+  },
+  "recordsPreserved": true,
+  "guardians": [
+    {
+      "id": 1,
+      "species": "kimberella",
+      "environment": "aquatic",
+      "health": 6,
+      "maxHealth": 9,
+      "roar": 0.65,
+      "spriteWidth": 1280
+    },
+    {
+      "id": 2,
+      "species": "anomalocaris",
+      "environment": "aquatic",
+      "health": 6.666666666666666,
+      "maxHealth": 10,
+      "roar": 0.65,
+      "spriteWidth": 1280
+    },
+    {
+      "id": 3,
+      "species": "orthoceratida",
+      "environment": "aquatic",
+      "health": 7.333333333333334,
+      "maxHealth": 11,
+      "roar": 0.65,
+      "spriteWidth": 1280
+    },
+    {
+      "id": 4,
+      "species": "pterygotus",
+      "environment": "aquatic",
+      "health": 8,
+      "maxHealth": 12,
+      "roar": 0.65,
+      "spriteWidth": 1280
+    },
+    {
+      "id": 5,
+      "species": "dunkleosteus",
+      "environment": "aquatic",
+      "health": 8.666666666666668,
+      "maxHealth": 13,
+      "roar": 0.65,
+      "spriteWidth": 1280
+    },
+    {
+      "id": 6,
+      "species": "arthropleura",
+      "environment": "canopy",
+      "health": 5.25,
+      "maxHealth": 7,
+      "roar": 0.65,
+      "spriteWidth": 1280
+    },
+    {
+      "id": 7,
+      "species": "inostrancevia",
+      "environment": "ground",
+      "health": 5.25,
+      "maxHealth": 7,
+      "roar": 0.65,
+      "spriteWidth": 1280
+    },
+    {
+      "id": 8,
+      "species": "postosuchus",
+      "environment": "ground",
+      "health": 6,
+      "maxHealth": 8,
+      "roar": 0.65,
+      "spriteWidth": 1280
+    },
+    {
+      "id": 9,
+      "species": "allosaurus",
+      "environment": "canopy",
+      "health": 6,
+      "maxHealth": 8,
+      "roar": 0.65,
+      "spriteWidth": 1280
+    },
+    {
+      "id": 10,
+      "species": "utahraptor",
+      "environment": "canopy",
+      "health": 6.75,
+      "maxHealth": 9,
+      "roar": 0.65,
+      "spriteWidth": 1280
+    },
+    {
+      "id": 11,
+      "species": "spinosaurus",
+      "environment": "canopy",
+      "health": 9,
+      "maxHealth": 12,
+      "roar": 0.65,
+      "spriteWidth": 1280
+    },
+    {
+      "id": 12,
+      "species": "trex",
+      "environment": "canopy",
+      "health": 7.5,
+      "maxHealth": 10,
+      "roar": 0.65,
+      "spriteWidth": 1280
+    },
+    {
+      "id": 13,
+      "species": "gastornis",
+      "environment": "canopy",
+      "health": 8,
+      "maxHealth": 10,
+      "roar": 0.65,
+      "spriteWidth": 1280
+    },
+    {
+      "id": 14,
+      "species": "kelenken",
+      "environment": "canopy",
+      "health": 8.8,
+      "maxHealth": 11,
+      "roar": 0.65,
+      "spriteWidth": 1280
+    },
+    {
+      "id": 15,
+      "species": "smilodon",
+      "environment": "ice",
+      "health": 8.8,
+      "maxHealth": 11,
+      "roar": 0.65,
+      "spriteWidth": 1280
+    },
+    {
+      "id": 16,
+      "species": "brown_bear",
+      "environment": "ice",
+      "health": 9.6,
+      "maxHealth": 12,
+      "roar": 0.65,
+      "spriteWidth": 1280
+    }
+  ],
+  "errors": []
+}

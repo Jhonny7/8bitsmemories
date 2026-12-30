@@ -4,7 +4,7 @@
 
 Los diálogos conservan `SwipeableDrawer` inferior pero ocupan la pantalla como una escena: fondo regional completo, Chrono y su interlocutor presentes y caja de texto pixelada inferior con retrato ampliado. `StoryView` recorta las hojas existentes mediante SVG, sin mostrar cuadros vecinos ni agregar arte de otras franquicias. Se respeta movimiento reducido; el texto permanece completo y desplazable en pantallas pequeñas.
 
-El prólogo mantiene siete intervenciones basadas en `specs/dino/Dino_Chronos_Especificacion.txt`: impacto, piedra temporal, núcleos y búsqueda de refugio para proteger la manada sin borrar la extinción. Las siete traducciones explican ese objetivo. Las trece misiones con jefe abren su diálogo al entrar a la arena, a través de `RuntimeOptions.onBossEncounter`; el motor pausa simulación/reloj durante la lectura y reanuda al continuar u omitir. Las regiones sin jefe conservan su introducción. Maker omite el encuentro narrativo.
+El prólogo mantiene siete intervenciones basadas en `specs/dino/Dino_Chronos_Especificacion.txt`: impacto, piedra temporal, núcleos y búsqueda de refugio para proteger la manada sin borrar la extinción. Las siete traducciones explican ese objetivo. Las 16 misiones con jefe abren su diálogo al entrar a la arena, a través de `RuntimeOptions.onBossEncounter`; el motor pausa simulación/reloj durante la lectura y reanuda al continuar u omitir. Maker omite el encuentro narrativo.
 
 Balance y contrato de animación de jefes en `006-boss-combat.md`. `tests/dialogue-browser.mjs` usa el servidor Vite en 5188 y Chrome CDP en 9238, configurables mediante `DINO_TEST_URL` y `DINO_CDP_URL`. Capturas en `front/artifacts/dialogue/`.
 
@@ -15,7 +15,7 @@ React y React DOM 19.2.7 (versiones fijadas para coincidir con el bundle de `com
 ```text
 src/
 ├── game/          types, data, catalog, simulation, runtime, bridge, pixelArt, locales
-├── models/        campaignMetrics, profile, missionMaker
+├── models/        campaignMetrics, profile, temporalCycle, missionMaker
 ├── services/      api, storage, audio
 ├── presenters/    useDinoPresenter, useGameInput
 ├── context/       GameContext
@@ -41,13 +41,13 @@ No se usa `lucide-react`; los iconos pasan por `GameIcon` de la librería común
 - Paso fijo determinista de 1/60 s con acumulador; el render puede variar sin alterar resultados.
 - Movimiento con aceleración, fricción por superficie (roca, hielo, barro), salto con altura variable, buffer de salto y natación con corriente y oxígeno.
 - Salud según dificultad: Aventura 4, Clásica 3, Experta 2. El daño tiene invulnerabilidad temporal y el escudo absorbe un golpe.
-- Combate: sin dirección horizontal se ejecuta mordida frontal corta; con dirección se ejecuta coletazo amplio. El área se calcula en `attackBox()` y afecta a enemigos, jefes y rompibles.
+- Combate: sin dirección horizontal se ejecuta mordida frontal corta; con dirección se ejecuta coletazo amplio. El área se calcula en `attackBox()` y afecta a fauna y rompibles. Los guardianes de campaña requieren rugido con apertura y condiciones de entorno.
 - Rompibles (`breakables`): bloquean como sólidos hasta que el área de ataque los destruye; emiten sonido `break`.
 - Interruptores `pressure`: se activan al ser pisados por el jugador o al ser intersectados por un bloque `movable`. Los bloques se empujan al colisionar.
-- Jefes: vida, arena, periodicidad, patrones por `boss.kind` y barra en HUD. Los interruptores del jefe permiten una ruta no violenta y el núcleo se acredita al vencer.
+- Jefes: vida, arena, periodicidad, patrones por `boss.kind` y barra en HUD. Los interruptores del jefe crean una apertura de resonancia de 1,5 s; el golpe exige rugido. Se acreditan núcleos solo en los 13 encuentros originales (`boss.core !== false`).
 - Checkpoints: al perder por salud/fallo conservando tiempo se puede reintentar desde el último checkpoint, restaurando salud máxima y estado del jugador.
 - Poderes temporales: `bubble`, `slow`, `dash` y otros definidos por misión. Si hay varios, el HUD permite seleccionar uno antes de usar; `selectPower` no cambia durante un poder activo.
-- Final secreto: se desbloquea con al menos 13 núcleos perfectos y 300 fósiles.
+- Final secreto: se desbloquea con al menos 13 núcleos perfectos y 48 fósiles.
 
 ## Presentación y navegación
 
@@ -55,11 +55,11 @@ No se usa `lucide-react`; los iconos pasan por `GameIcon` de la librería común
 - Campaña de 16 misiones en 16 épocas, agrupada en 4 actos con títulos, descripciones, récords por dificultad y progreso.
 - Museo con tarjetas por espécimen: especie, ubicación, dieta, rasgos y dato.
 - Resultado muestra estrellas, mejor marca, reintento de checkpoint cuando aplica y final secreto.
-- HUD con vida máxima, energía, oxígeno, poder actual, selector de poder, tiempo, fósiles y barra de jefe.
+- HUD con vida máxima, energía, oxígeno, poder actual, selector de poder, tiempo, fósiles y barra de jefe. El indicador de aire se ubica sobre el joystick durante el nado; el enfriamiento del rugido aparece junto al botón de rugido para mantener despejada la parte central del canvas.
 - Todos los modales, hojas de detalle y overlays interactivos usan `SwipeableDrawer` de Material UI anclado abajo. No hay modales centrados propios.
 - Modo Maker accesible desde la navegación: editor visual desplazable para colocar y mover plataformas/checkpoints, ajustar inicio y meta, editar duración y longitud; guarda borradores locales, exporta JSON y prueba la misión. Durante la prueba permite colocar checkpoints en suelo y saltar al siguiente.
 - En cada misión hay diez especies distintas compatibles con su época. El Maker permite elegir especie y comportamiento, colocar/mover enemigos y configurar proyectiles de rama, burbuja de agua o fósil. Cada especie tiene un PNG independiente en `public/assets/enemies/<worldKey>/<species>.png`, con cuatro cuadros de locomoción transparentes; los atlas completos por época se conservan en `artifacts/sprites/enemy-atlases/` como fuentes que no se envían al build. `runtime.ts` carga las hojas del periodo y `pixelArt.ts` avanza sus cuadros según el comportamiento; `simulation.ts` actualiza patrulla, nado, vuelo, salto, carga y disparos.
-- Controles táctiles con joystick analógico para direcciones y botones de salto, ataque y poder; el teclado conserva flechas/WASD, espacio/K, J/B y L en escritorio.
+- Controles táctiles con joystick analógico para direcciones y botones de salto, ataque, poder y rugido; el teclado conserva flechas/WASD, espacio/K, J/B, L y R en escritorio.
 
 ## Internacionalización
 
@@ -93,7 +93,7 @@ npm run build
 npx cap sync
 ```
 
-- `npm test`: suite de 50 pruebas sobre catálogo, siete idiomas, métricas, simulación, combate, sprites, agua y Maker. Última ejecución: 48 correctas y dos fallas preexistentes de puntuación documentadas en `004-progress.md`. Las ocho pruebas nuevas de entorno pasan.
+- `npm test`: 76 pruebas correctas sobre catálogo, siete idiomas, métricas, simulación, combate, sprites, agua, Maker y audio. Incluye duración mínima de 210 s, navegación acuática con oxígeno en las tres dificultades, guardianes y ciclo global.
 - `npm run build`: TypeScript estricto (`tsc -b`) + Vite de producción.
 - Las dependencias se instalan localmente con npm desde `package.json`, `vendor/common-lib-1.1.74.tgz` y `package-lock.json`; no usar enlaces simbólicos a otras aplicaciones.
 - En desarrollo, `main.tsx` desregistra service workers heredados y borra Cache Storage al iniciar para evitar que un `sw.js` antiguo de otra app compartiendo `localhost:5173` intercepte la app; tras el primer inicio, recargar una vez.
@@ -106,6 +106,7 @@ npx cap sync
 - `artifacts/sprites/repack_sprites.py` permite reconstruir recursos desde las fuentes conservadas; no debe ejecutarse para una validación rutinaria porque reescribe PNG/JSON. `validation.json` documenta los 640 cuadros enemigos y 30 de Chrono comprobados.
 - `environment.ts` limita la paleta de vegetación por periodo. Las 16 misiones almacenan sus decoraciones con coordenadas en JSON. `environmentSprites.ts` comparte los recortes y el mosaico de plataformas entre `EnvironmentDrawing.tsx` y el canvas del juego. Las espinas son peligros independientes.
 - La simulación hunde al personaje suavemente y aplica una brazada por pulsación de salto/nado; mantener el botón pulsado no repite brazadas. La respiración depende de la cabeza: superficie y bolsas de aire recargan oxígeno; agotarlo causa daño. El HUD cambia el control a nadar y muestra el aviso de respirar.
+- Las misiones acuáticas sellan la superficie con agua sobre el escenario y techo sólido. `breathing` permite ajustar `capacity` y `refillRate` en JSON; `GameSnapshot.maxOxygen` mantiene proporcional el HUD. En campaña usan slow y necesitan las cámaras de aire, sin inmunidad de burbuja obligatoria para completar la ruta.
 - El Maker ofrece miniaturas de diez especies por época, piezas naturales compatibles, cuatro tipos de plataforma, superficies, longitud en cuadros, agua, aire, espinas y checkpoints. El modelo comparte validación de apoyo/agua al colocar o mover checkpoints. No modifica la campaña original; conserva borradores locales, exportación y prueba aislada del progreso.
 - El inspector del Maker permite posicionar el agua con Y negativa hasta -270 px. Al moverla conserva el borde inferior y amplía su altura, así puede cubrir el nivel por arriba de la pantalla; la validación del catálogo acepta ese rango y el personaje sigue bajo el agua sin recuperar oxígeno hasta llegar a una bolsa de aire.
 - La simulación limita el centro del personaje al borde superior visible (Y=12 px, medio alto del cuerpo), también al trepar lianas. En agua que cubre ese borde, las corrientes hacia arriba no permiten escapar ni recuperar oxígeno fuera de pantalla.
@@ -146,6 +147,13 @@ npx cap sync
 - Pruebas humanas de duración real de las misiones, balance, medallas, jefes y accesibilidad; revisión visual final.
 - Configurar `VITE_API_URL`, HTTPS y CORS del backend en el entorno de despliegue.
 
+## Música de campaña de 16 bits
+
+- `services/music-manifest.json` configura las siete pistas locales por escena y mundo: título, océano, dosel, roca/estepa, extinción, hielo y guardián. El tema acuático es una composición original generada con Sound; las otras seis pistas reorquestan las notas originales de DinoRewind con flauta, marimba, percusión de madera/piedra y bajos suaves. No usan melodías de juegos de referencia.
+- `services/audio.ts` decodifica MP3 en Web Audio, repite los buffers y hace entradas/salidas graduales al cambiar de pista. Pausa, volumen cero y pestaña oculta detienen la reproducción y conservan su posición; las solicitudes obsoletas se cancelan. La caché conserva como máximo dos buffers y el cambio de snapshot no reinicia la canción.
+- Los MP3 viven en `public/audio/music/`. Originales, WAV finales y medidas viven en `artifacts/audio/`; los archivos privados de continuación quedan fuera de Git y de `public/`. `tools/export-music.py` permite repetir la edición de timbres y exportación; instalar sus herramientas en un entorno temporal con `pip install -r tools/requirements-audio.txt`.
+- `node tests/campaign-browser.mjs` comprueba decodificación, duración, pico y RMS de los siete MP3 y dibuja escenas de agua, lianas, extinción e hielo. Requiere Vite en 5188 y Chrome CDP en 9338, configurables con `DINO_TEST_URL` y `DINO_CDP_URL`; guarda evidencia en `artifacts/campaign/`.
+
 ## Sprites de entorno, lianas, nubes y huecos
 
 - `public/art/environment-atlas.png` contiene 30 dibujos con transparencia: vegetación, hongos, materiales, roca plana, nube, objetos de misión, liana, espinas, checkpoint, mecanismo, caja, roca y portal. `game/data/environment-frames.json` conserva las dimensiones y el recorte de cada uno. Plantas y objetos mantienen proporción; las plataformas usan nueve secciones con repetición de textura y extremos conservados. El render limita los parches a la cámara.
@@ -157,3 +165,11 @@ npx cap sync
 - La campaña incorpora rutas opcionales con nubes, lianas y vegetación compatible, todas con coordenadas en JSON. No se introducen niveles en TypeScript.
 - La simulación emite un evento independiente cuando Chrono recibe daño o su escudo absorbe un golpe. `runtime` lo transmite al presenter y `services/haptics.ts` utiliza `@capacitor/haptics` en Android/iOS y `navigator.vibrate` donde existe en web. Respeta la preferencia de vibración; golpear a un jefe no activa este evento.
 - `node tests/environment-browser.mjs`: con Vite en `127.0.0.1:5188` y Chrome CDP en `127.0.0.1:9238`, comprueba filtros, huecos, lianas, escudos, nubes, guardado, modo de prueba, anchura móvil, render animado, agarre y vibración web con doble. Crea capturas en `artifacts/environment/`. Usa un perfil de Chrome desechable; inicializa las preferencias y borradores de ese origen.
+
+## Guardianes y reloj global persistente
+
+`game/data/temporal-cycle.json` configura 4320 s de juego activo por ciclo. La simulación recibe el presupuesto al iniciar y emite `globalRemaining` en el snapshot. `models/temporalCycle.ts` valida migración, descenso monótono, formato y rebobinado. El presenter guarda el contador con el perfil local aproximadamente cada segundo y fuerza guardado en pausa, resultado, salida y cierre de página. Cambiar o reiniciar una misión no lo repone; relojes y checkpoints solo afectan el estado local de la misión. El Maker no consume este presupuesto.
+
+A cero se pierde por anomalía antes de evaluar el portal. Menú y resultado ofrecen rebobinar solo al agotarlo: restaura el presupuesto, incrementa el ciclo y mantiene progreso permanente. El HUD presenta tiempo global, borde de anomalía, recarga del rugido y consejos de apertura. Los 16 guardianes usan hojas regionales existentes de cuatro cuadros y reglas de `boss.roar` en JSON. Mecánicas y límites en `006-boss-combat.md`; traducciones en los siete idiomas.
+
+`tests/temporal-cycle-browser.mjs` usa Vite 5188 y Chrome CDP 9338, configurables con `DINO_TEST_URL` y `DINO_CDP_URL`. Comprueba cuatro botones, rugido, pausa, expiración, rebobinado, récords conservados y persistencia tras recargar, además de sprites y golpes en las 16 arenas. Evidencia en `artifacts/encounters/`.

@@ -144,8 +144,8 @@ export function createGameRuntime(host: HTMLElement, options: RuntimeOptions): G
       }
     }
 
-    create(data: { mission: Mission; difficulty: Difficulty }): void {
-      this.simulation = new Simulation(data.mission, data.difficulty);
+    create(data: { mission: Mission; difficulty: Difficulty; globalRemaining?: number }): void {
+      this.simulation = new Simulation(data.mission, data.difficulty, data.globalRemaining);
       this.paused = false;
       this.settled = false;
       this.hudTime = 0;
@@ -251,10 +251,10 @@ export function createGameRuntime(host: HTMLElement, options: RuntimeOptions): G
       stopOtherScenes("LandscapeScene");
       game.scene.start("LandscapeScene", { world });
     },
-    start(mission, difficulty) {
+    start(mission, difficulty, globalRemaining) {
       stopOtherScenes("MissionScene");
       if (game.scene.isActive("MissionScene")) game.scene.stop("MissionScene");
-      game.scene.start("MissionScene", { mission, difficulty });
+      game.scene.start("MissionScene", { mission, difficulty, globalRemaining });
     },
     command(command: GameCommand) {
       const scene = game.scene.getScene("MissionScene") as MissionScene | null;
@@ -265,6 +265,7 @@ export function createGameRuntime(host: HTMLElement, options: RuntimeOptions): G
       if (!scene) return;
       scene.paused = paused;
       scene.simulation?.clearInput();
+      if (scene.simulation) options.onSnapshot(scene.simulation.snapshot());
       setMusicScene(paused ? "silent" : "mission", scene.simulation?.mission.world);
     },
     resumeCheckpoint() {

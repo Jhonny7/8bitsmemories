@@ -70,7 +70,7 @@
     "dietLabel": "Dieta",
     "traitsLabel": "Rasgos",
     "location": {
-      "1": "Edad de los fósiles de Ediacara",
+      "1": "Mar Blanco, Rusia y Ediacara, Australia",
       "2": "Esquistos de Burgess, Canadá",
       "3": "Depósitos del mar Báltico",
       "4": "Escocia y Nueva York",
@@ -80,15 +80,15 @@
       "8": "Suroeste de EE. UU.",
       "9": "Oeste de EE. UU. y Portugal",
       "10": "Utah, EE. UU.",
-      "11": "Edad de los fósiles de Ediacara",
+      "11": "Norte de África",
       "12": "Oeste de Norteamérica",
       "13": "Europa",
       "14": "Patagonia, Argentina",
       "15": "Norteamérica y Sudamérica",
-      "16": "Edad de los fósiles de Ediacara"
+      "16": "Eurasia y Norteamérica"
     },
     "diet": {
-      "1": "Sin dieta asignada",
+      "1": "Probablemente pastador microbiano",
       "2": "Carnívoro",
       "3": "Carnívoro",
       "4": "Carnívoro",
@@ -98,15 +98,15 @@
       "8": "Carnívoro",
       "9": "Carnívoro",
       "10": "Carnívoro",
-      "11": "Sin dieta asignada",
+      "11": "Principalmente piscívoro",
       "12": "Carnívoro",
       "13": "Herbívoro",
       "14": "Carnívoro",
       "15": "Carnívoro",
-      "16": "Sin dieta asignada"
+      "16": "Omnívoro"
     },
     "traits": {
-      "1": "Fauna pendiente de revisión",
+      "1": "Cuerpo ovalado y desplazamiento sobre el fondo marino",
       "2": "Ojos grandes y apéndices frontales prensiles",
       "3": "Concha recta con cámaras",
       "4": "Artrópodo acuático blindado con pinzas",
@@ -116,15 +116,15 @@
       "8": "Pariente terrestre de los cocodrilos",
       "9": "Gran terópodo de tres dedos",
       "10": "Cuerpo emplumado y garra curvada alzada",
-      "11": "Fauna pendiente de revisión",
+      "11": "Hocico largo, dientes cónicos y vela dorsal",
       "12": "Mandíbula enorme y brazos diminutos",
       "13": "Gran ave no voladora de pico robusto",
       "14": "Ave no voladora alta de pico ganchudo",
       "15": "Largos caninos de sable y patas delanteras poderosas",
-      "16": "Fauna pendiente de revisión"
+      "16": "Garras largas, olfato agudo y joroba muscular en los hombros"
     },
     "facts": {
-      "1": "Este escenario explorable no tiene un espécimen principal.",
+      "1": "Kimberella fue un animal del Ediacárico. Sus rastros se interpretan como señales de alimentación sobre tapetes microbianos; su parentesco exacto sigue en debate.",
       "2": "Anomalocaris fue un radiodonto nadador de los mares cámbricos. Sus apéndices frontales y grandes ojos ayudaban a encontrar alimento; no era un dinosaurio.",
       "3": "Los cefalópodos ortocónicos tenían conchas rectas divididas en cámaras. Muchos cazaban en mares ordovícicos, mucho antes de los dinosaurios.",
       "4": "Pterygotus fue un euriptérido, un artrópodo acuático extinto. Sus apéndices prensiles no eran la cola venenosa de un escorpión.",
@@ -134,12 +134,12 @@
       "8": "Postosuchus fue un pseudosuquio terrestre del Triásico tardío. Era pariente del linaje de los cocodrilos, no un dinosaurio.",
       "9": "Allosaurus fue un gran terópodo del Jurásico tardío. Sus fósiles aparecen en el oeste de Norteamérica y en Portugal.",
       "10": "Utahraptor fue un gran dromeosaurio emplumado del Cretácico temprano de Utah. Su segundo dedo elevado tenía una garra curvada.",
-      "11": "Este escenario explorable no tiene un espécimen principal.",
+      "11": "Spinosaurus fue un gran terópodo del Cretácico del norte de África. Sus adaptaciones acuáticas y su forma de nadar siguen siendo objeto de investigación; el encuentro en Iberia es ficticio.",
       "12": "Tyrannosaurus rex vivió al oeste de Norteamérica al final del Cretácico. Los dinosaurios no avianos desaparecieron hace unos 66 millones de años.",
       "13": "Gastornis fue un ave grande no voladora del Paleógeno. Su pico y los análisis de isótopos apoyan una dieta principalmente vegetal.",
       "14": "Kelenken fue un gran fororrácido no volador de la Patagonia miocena. Se conoce por un esqueleto parcial; muchos aspectos de su vida siguen siendo inciertos.",
       "15": "Smilodon fue un felino de dientes de sable de América. No era un tigre; su linaje se extinguió cerca del final del Pleistoceno.",
-      "16": "Este escenario explorable no tiene un espécimen principal."
+      "16": "El oso pardo, Ursus arctos, vive desde antes del Holoceno y aún existe. Su dieta varía según la región y la estación."
     },
     "noGuardian": "Sin guardián",
     "noGuardianDescription": "Esta época explorable no tiene jefe asignado."
@@ -216,7 +216,17 @@
     "swim": "Nadar",
     "breathe": "¡Busca aire!",
     "releaseVine": "Soltar liana",
-    "climbHint": "Arriba/abajo: trepar · Salto: soltar"
+    "climbHint": "Arriba/abajo: trepar · Salto: soltar",
+    "roar": "Rugir",
+    "roarReady": "Rugido listo",
+    "roarCooldown": "Rugido en {{seconds}} s",
+    "bossOpening": "¡Ahora! Colócate y ruge hacia el guardián.",
+    "bossHints": {
+      "aquatic": "Nada a la altura del guardián y ruge cuando se recupere.",
+      "ground": "Detente sobre suelo firme y ruge durante la recuperación.",
+      "canopy": "Alcanza una percha elevada, mira al guardián y ruge durante la recuperación.",
+      "ice": "Frena sobre el hielo y ruge cuando el guardián se recupere."
+    }
   },
   "result": {
     "win": "Un momento para la historia.",
@@ -231,16 +241,17 @@
       "time": "Se agotó el tiempo.",
       "health": "Chrono necesita un respiro.",
       "fall": "Cuidado con el siguiente paso.",
-      "chase": "El mundo te alcanzó."
+      "chase": "El mundo te alcanzó.",
+      "anomaly": "La anomalía alcanzó a Chrono. El ciclo ha terminado."
     }
   },
   "help": {
-    "story": "Un meteorito rompió el Núcleo Chrono. Guía a Chrono por 16 épocas, reúne fósiles, recupera los núcleos y vuelve a casa.",
-    "keys": "Mover: flechas / WASD · Saltar: Espacio / K · Atacar: J / B · Poder: L · Pausa: Escape",
+    "story": "Chrono huye de una anomalía temporal. Recorre 16 épocas y reúne los 13 núcleos para cerrar la fractura y encontrar refugio para su manada. El reloj global persiste entre misiones; al agotarse puedes rebobinar conservando tus logros.",
+    "keys": "Mover: flechas / WASD · Saltar: Espacio / K · Atacar: J / B · Poder: L · Rugir: R · Pausa: Escape",
     "rules": "Llega al portal antes de que se agote el tiempo. En el agua pulsa Salto/Nadar para dar una brazada; sin pulsar te hundes. Abajo permite bucear. Sal a la superficie o entra en bolsas de aire antes de agotar el oxígeno. Recoge relojes, fósiles y energía.",
     "combat": "Ataca sin dirección para una mordida corta y fuerte; muévete al atacar para un coletazo amplio. Rompe cajas y rocas en tu camino.",
     "assist": "En Aventura tienes más tiempo, vida extra y guías luminosas hacia interruptores sin activar y el portal.",
-    "boss": "Los jefes avisan antes de atacar. Observa, esquiva y ataca cuando se recuperen. Algunos encuentros requieren activar interruptores.",
+    "boss": "Cada época tiene un guardián y un checkpoint antes de su arena. Esquiva su ataque y usa el rugido durante su recuperación: alinea la profundidad en agua, detente en tierra, busca una percha elevada en las copas o frena en hielo. Los interruptores abren una ventana de resonancia; no dañan al guardián.",
     "ads": "Los anuncios opcionales están preparados solo para menús y resultados. No hay proveedor ni anuncios activos."
   },
   "intro": {
@@ -789,5 +800,13 @@
       }
     },
     "skip": "Omitir"
+  },
+  "cycle": {
+    "title": "Anomalía",
+    "number": "Ciclo {{number}}",
+    "remaining": "Tiempo global: {{time}}",
+    "expired": "La anomalía agotó este ciclo. Rebobina para continuar.",
+    "rewind": "Rebobinar ciclo",
+    "hint": "El reloj avanza al jugar y se detiene en pausas y menús. Rebobinar conserva núcleos, fósiles y récords."
   }
 }

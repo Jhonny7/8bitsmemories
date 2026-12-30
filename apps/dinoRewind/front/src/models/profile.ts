@@ -1,4 +1,5 @@
 import type { CampaignProgress, Difficulty } from "../game/types";
+import type { TemporalCycle } from "./temporalCycle";
 
 export const LANGUAGES = ["es", "en", "pt", "de", "ja", "zh", "hi"] as const;
 export type Language = typeof LANGUAGES[number];
@@ -12,7 +13,7 @@ export type Preferences = {
   difficulty: Difficulty;
 };
 export type Account = { id: string; alias: string; token: string };
-export type SavedProfile = { version: 1; progress: CampaignProgress; preferences: Preferences; account: Account | null };
+export type SavedProfile = { version: 1; progress: CampaignProgress; preferences: Preferences; account: Account | null; temporalCycle: TemporalCycle };
 export type Screen = "boot" | "introVideo" | "introVideoTransition" | "title" | "menu" | "playing";
 export type Sheet = "missions" | "museum" | "settings" | "profile" | "help" | "pause" | "result" | "delete" | "maker" | "story" | null;
 export type SyncState = "local" | "syncing" | "synced" | "offline";

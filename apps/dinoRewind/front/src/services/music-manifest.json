@@ -1,0 +1,22 @@
+{
+  "menu": "audio/music/herd-theme.mp3",
+  "boss": "audio/music/guardian-pulse.mp3",
+  "worlds": {
+    "1": "audio/music/tidal-memory.mp3",
+    "2": "audio/music/tidal-memory.mp3",
+    "3": "audio/music/tidal-memory.mp3",
+    "4": "audio/music/tidal-memory.mp3",
+    "5": "audio/music/tidal-memory.mp3",
+    "6": "audio/music/fern-canopy.mp3",
+    "7": "audio/music/stone-horizon.mp3",
+    "8": "audio/music/stone-horizon.mp3",
+    "9": "audio/music/fern-canopy.mp3",
+    "10": "audio/music/fern-canopy.mp3",
+    "11": "audio/music/fern-canopy.mp3",
+    "12": "audio/music/ember-run.mp3",
+    "13": "audio/music/fern-canopy.mp3",
+    "14": "audio/music/stone-horizon.mp3",
+    "15": "audio/music/frost-echo.mp3",
+    "16": "audio/music/fern-canopy.mp3"
+  }
+}

@@ -1,5 +1,9 @@
 import "./catalog.test";
 import "./environment.test";
+import "./audio.test";
+import "./aquatic-route.test";
+import "./encounters.test";
+import "./temporal-cycle.test";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { MISSIONS } from "../src/game/catalog";
@@ -32,6 +36,11 @@ function fixture(changes: Partial<Mission> = {}): Mission {
     chase: null,
     waterLevel: null,
     wind: 0,
+    breathing: undefined,
+    vines: [],
+    gaps: [],
+    movables: [],
+    breakables: [],
     ...changes,
   };
 }
@@ -268,6 +277,7 @@ test("every campaign enemy damages on contact, including enemies in old harmless
       const simulation = new Simulation(fixture({
         enemies: [{ ...enemy, x: 40, y: 228, speed: 0, patrol: 0, attack: undefined }],
       }));
+      simulation.enemies[0].phaseOffset = 0;
       frames(simulation, 0.05);
       assert.equal(simulation.player.health, 2, `${mission.id}/${enemy.species}`);
     }
@@ -419,6 +429,50 @@ test("exhausting underwater oxygen removes health and an aquatic checkpoint rest
   assert.equal(simulation.player.y, 140);
 });
 
+test("mission breathing settings control capacity, refill speed and checkpoint restoration", () => {
+  const simulation = new Simulation(fixture({
+    playerStart: { x: 80, y: 140 },
+    waters: [{ x: 0, y: -24, w: 1000, h: 294, currentX: 0, currentY: 0 }],
+    airPockets: [{ x: 60, y: 115, w: 60, h: 60 }],
+    checkpoints: [{ x: 80, y: 140 }],
+    breathing: { capacity: 8, refillRate: 2 },
+  }));
+  assert.equal(simulation.oxygen, 8);
+  assert.equal(simulation.snapshot().maxOxygen, 8);
+  simulation.oxygen = 3;
+  frames(simulation, 0.5);
+  assert.ok(Math.abs(simulation.oxygen - 4) < 0.05);
+  simulation.player.x = 160;
+  const before = simulation.oxygen;
+  frames(simulation, 0.5);
+  assert.ok(Math.abs(simulation.oxygen - before + 0.5) < 0.05);
+  simulation.phase = "lost";
+  simulation.reason = "health";
+  simulation.oxygen = 0;
+  assert.equal(simulation.resumeCheckpoint(), true);
+  assert.equal(simulation.oxygen, 8);
+});
+
+test("long pursuit missions retry from a checkpoint with the chase behind and the clock preserved", () => {
+  const simulation = new Simulation(fixture({
+    playerStart: { x: 160, y: 228 },
+    checkpoints: [{ x: 160, y: 228 }],
+    chase: { kind: "collapse", speed: 80, startDelay: 1 },
+  }));
+  frames(simulation, 6);
+  assert.equal(simulation.reason, "chase");
+  const remaining = simulation.remaining;
+  assert.equal(simulation.resumeCheckpoint(), true);
+  assert.equal(simulation.player.x, 160);
+  assert.equal(simulation.remaining, remaining);
+  assert.ok(simulation.snapshot().chaseX < simulation.player.x - 100);
+  frames(simulation, 0.5);
+  assert.equal(simulation.phase, "playing");
+  simulation.phase = "lost";
+  simulation.remaining = 0;
+  assert.equal(simulation.resumeCheckpoint(), false);
+});
+
 test("species sizes and collision bounds preserve large animals and feet alignment", () => {
   const tyrannosaur = enemyVisual("trex");
   const mammoth = enemyVisual("mammuthus");
@@ -461,7 +515,8 @@ test("visual mission editing places and resizes pieces without mutating the camp
   const removed = deleteBuilderItem(moved, placed.selected);
   assert.equal(removed.platforms.length, mission.platforms.length);
   assert.equal(JSON.stringify(mission), before);
-  assert.equal(canDeleteBuilderItem(mission, { type: "enemy", index: 0 }), false);
+  const uniqueFauna = { ...mission, enemies: mission.enemies.filter((enemy, index, enemies) => enemies.findIndex((entry) => entry.species === enemy.species) === index) };
+  assert.equal(canDeleteBuilderItem(uniqueFauna, { type: "enemy", index: 0 }), false);
 
   for (const tool of ["water", "air", "decoration", "hazard", "enemy", "checkpoint"] as const) {
     const next = placeBuilderItem(mission, { ...brush, tool }, { x: 240, y: 168 });

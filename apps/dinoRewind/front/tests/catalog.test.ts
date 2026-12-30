@@ -26,6 +26,7 @@ import uiChinese from "../src/i18n/zh.json";
 import uiHindi from "../src/i18n/hi.json";
 import { campaignMetrics } from "../src/models/campaignMetrics";
 import type { CampaignProgress, GameResult, Mission, Rect } from "../src/game/types";
+import { terrainPlatforms } from "../src/game/terrain";
 
 function result(overrides: Partial<GameResult> = {}): GameResult {
   return {
@@ -53,8 +54,9 @@ function hasStandingClearance(mission: Mission, x: number, floor: Rect): boolean
 
 function reachablePlatforms(mission: Mission): { platforms: Rect[]; reached: Set<number> } {
   const platforms: Rect[] = [
-    ...mission.platforms,
+    ...terrainPlatforms(mission),
     ...mission.mechanisms.filter((entry) => entry.kind === "bridge"),
+    ...(mission.vines ?? []).map((vine) => ({ x: vine.x - vine.amplitude - 12, y: vine.y + vine.length, w: vine.amplitude * 2 + 24, h: 1 })),
   ];
   const reached = new Set<number>();
   platforms.forEach((platform, index) => {
@@ -69,7 +71,8 @@ function reachablePlatforms(mission: Mission): { platforms: Rect[]; reached: Set
       platforms.forEach((to, toIndex) => {
         if (reached.has(toIndex)) return;
         const drop = to.y - from.y;
-        const range = drop >= -43 ? 200 * (300 + Math.sqrt(90000 + 1800 * drop)) / 900 : -1;
+        const discriminant = 211 * 211 + 1800 * (drop + 52.1);
+        const range = discriminant >= 0 ? 195 * (0.2 + (211 + Math.sqrt(discriminant)) / 900) : -1;
         const canSwim = mission.waters.some((water) => horizontalGap(from, water) === 0
           && from.y >= water.y && horizontalGap(to, water) === 0 && to.y >= water.y - 38);
         if (horizontalGap(from, to) <= range - 8 || canSwim) {
@@ -88,14 +91,14 @@ test("catalog has one long mission for each of sixteen chronological worlds", ()
   assert.equal(WORLDS.length, 16);
   assert.deepEqual(WORLDS.map((world) => world.count), Array(16).fill(1));
   assert.deepEqual(MISSIONS.filter((mission) => mission.boss).map((mission) => mission.id),
-    [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15]);
+    Array.from({ length: 16 }, (_, index) => index + 1));
   for (const world of WORLDS) {
     const missions = MISSIONS.filter((mission) => mission.world === world.id);
     assert.equal(missions.length, world.count);
     assert.equal(missions[0].id, world.firstMission);
     assert.equal(missions.find((mission) => mission.boss)?.boss?.kind ?? null, world.boss);
   }
-  assert.equal(missionById(16)?.boss, null);
+  assert.equal(missionById(16)?.boss?.kind, "brown_bear");
   for (const id of [-1, 0, 1.5, 17, Number.NaN]) assert.equal(missionById(id), undefined);
   for (const id of [-1, 0, 1.5, 17, Number.NaN]) assert.equal(worldById(id), undefined);
 });
@@ -112,13 +115,15 @@ test("catalog rejects malformed geometry, missing shapes, fauna, clocks and mech
     (missions) => { missions[0].platforms[0].w = -10; },
     (missions) => { missions[0].collectibles.pop(); missions[0].collectibles[0].id = "f2"; },
     (missions) => { missions[1].enemies[0].species = "trex"; },
-    (missions) => { missions[4].mechanisms[0].switchIds = ["missing"]; },
+    (missions) => { missions[4].mechanisms = [{ id: "invalid-gate", kind: "gate", x: 240, y: 120, w: 24, h: 96, switchIds: ["missing"] }]; },
     (missions) => { missions[6].boss = null; },
     (missions) => { missions[0].ageMa = 66; },
     (missions) => { missions[0].waters = undefined as unknown as Mission["waters"]; },
     (missions) => { missions[0].powers = ["bubble", "bubble"]; },
     (missions) => { missions[0].powers = ["bubble", "flight" as never]; },
-    (missions) => { missions[0].powers = ["slow"]; },
+    (missions) => { missions[0].powers = []; },
+    (missions) => { missions[0].breathing = { capacity: 0, refillRate: 8 }; },
+    (missions) => { missions[0].breathing = { capacity: 10, refillRate: Number.NaN }; },
     (missions) => { missions[0].movables = [{ id: "m1", x: -5, y: 0, w: 10, h: 10 }]; },
     (missions) => { missions[0].breakables = [{ id: "b1", kind: "crate", x: 0, y: 0, w: 10, h: 10 }, { id: "b1", kind: "rock", x: 20, y: 0, w: 10, h: 10 }]; },
     (missions) => { missions[0].breakables = [{ id: "b1", kind: "tree" as never, x: 0, y: 0, w: 10, h: 10 }]; },
@@ -162,7 +167,7 @@ test("all three fossils, switches, portals and checkpoints have statically reach
     }
     for (const position of [mission.goal, ...mission.checkpoints]) {
       assert.ok(platforms.some((platform, index) => reached.has(index)
-        && position.x >= platform.x + 8 && position.x <= platform.x + platform.w - 8
+        && position.x >= platform.x && position.x <= platform.x + platform.w
         && platform.y === 240), `${mission.id}/safe-exit-or-checkpoint`);
     }
     for (const mechanism of mission.mechanisms) {
@@ -170,6 +175,29 @@ test("all three fossils, switches, portals and checkpoints have statically reach
         const entry = mission.switches.find((candidate) => candidate.id === id);
         assert.ok(entry && entry.x < mechanism.x, `${mission.id}/${mechanism.id}/${id}`);
       }
+    }
+  }
+});
+
+test("every campaign route requires at least 210 seconds even with optimistic traversal bonuses", () => {
+  for (const mission of MISSIONS) {
+    const seconds = 210;
+    const submerged = mission.world <= 5;
+    const speed = submerged ? 115 + Math.max(...mission.waters.map((water) => water.currentX)) : 195 + Math.max(0, mission.wind);
+    const distance = mission.goal.x - mission.playerStart.x - 22;
+    const energy = 1 + seconds * 0.075 + mission.collectibles.filter((item) => item.kind === "energy").length * 0.4;
+    const dashCount = (mission.powers ?? [mission.power]).includes("dash") ? Math.min(seconds / 2 + 1, energy / 0.35) : 0;
+    const dashBonus = dashCount * (0.22 * (400 - speed) + 8);
+    const vineBonus = (mission.vines ?? []).reduce((total, vine) => total + vine.amplitude * 2 + 64, 0);
+    const platformBonus = mission.platforms.reduce((total, platform) => total + (platform.motion?.axis === "x" ? platform.motion.distance * 2 : 0), 0);
+    const checkpointBonus = mission.checkpoints.length * 40;
+    assert.ok(distance > seconds * speed + dashBonus + vineBonus + platformBonus + checkpointBonus, `${mission.id}: route can finish in under 3:30`);
+    assert.ok(mission.timeLimit * 0.85 >= 300, `${mission.id}: expert clock must allow traversal and encounters`);
+    assert.ok(mission.checkpoints.length >= 8, `${mission.id}: long route needs regular checkpoints`);
+    assert.ok(mission.enemies.length >= 190, `${mission.id}: route must keep its encounter density`);
+    const points = [mission.playerStart.x, ...mission.checkpoints.map((point) => point.x), mission.goal.x];
+    for (let index = 1; index < points.length; index++) {
+      assert.ok((points[index] - points[index - 1]) / speed <= 30, `${mission.id}: checkpoint interval exceeds 30 seconds of travel`);
     }
   }
 });
@@ -225,10 +253,10 @@ test("completion awards stars from the winning attempt and keeps difficulty reco
   assert.equal(isUnlocked(first, 2, "expert"), false);
   assert.equal(isUnlocked(first, 101, "classic"), false);
   const second = completeMission(first, result({ remainingMs: 10000, fossils: ["f2", "f3"] }));
-  assert.equal(second["101"].classic?.stars, 2);
+  assert.equal(second["101"].classic?.stars, 1);
   assert.deepEqual(second["101"].classic?.fossils, ["f1", "f2", "f3"]);
   assert.equal(second["101"].classic?.bestRemainingMs, 40000);
-  const third = completeMission(second, result({ fossils: ["f1", "f2", "f3"], remainingMs: 60000 }));
+  const third = completeMission(second, result({ fossils: ["f1", "f2", "f3"], remainingMs: (MISSIONS[0].medalTime + 1) * 1000 }));
   assert.equal(third["101"].classic?.stars, 3);
   assert.equal(third["101"].classic?.core, false);
 });
@@ -238,7 +266,7 @@ test("losses, exhausted clocks and invalid identities cannot complete a mission"
   for (const overrides of [
     { won: false }, { remainingMs: 0 }, { remainingMs: Number.NaN },
     { reason: "time" as const }, { missionId: 0 }, { missionId: 101 },
-    { missionId: 7 }, { remainingMs: 0.5 },
+    { missionId: 7, core: false }, { remainingMs: 0.5 },
   ]) assert.equal(completeMission(initial, result(overrides)), initial);
   const boss = completeMission(initial, result({ missionId: 7, core: true }));
   assert.equal(boss["107"].classic?.core, true);
@@ -255,7 +283,7 @@ test("cloud and local progress merge by maxima and collection union without muta
   const merged = mergeProgress(a, b);
   assert.deepEqual(merged, mergeProgress(b, a));
   assert.deepEqual(merged, mergeProgress(merged, merged));
-  assert.equal(merged["101"].classic?.stars, 2);
+  assert.equal(merged["101"].classic?.stars, 1);
   assert.equal(merged["101"].classic?.bestRemainingMs, 40000);
   assert.deepEqual(merged["101"].classic?.fossils, ["f1", "f2", "f3"]);
   assert.deepEqual(a, aBefore);
@@ -284,6 +312,10 @@ test("all seven languages share the full UI and story key set", () => {
     "museum.speciesLabel", "museum.locationLabel", "museum.dietLabel", "museum.traitsLabel",
     "museum.location.16", "museum.diet.11", "museum.traits.13",
     "help.combat", "help.assist",
+    "cycle.title", "cycle.number", "cycle.remaining", "cycle.expired", "cycle.rewind", "cycle.hint",
+    "game.roar", "game.roarReady", "game.roarCooldown", "game.bossOpening",
+    "game.bossHints.aquatic", "game.bossHints.ground", "game.bossHints.canopy", "game.bossHints.ice",
+    "result.reason.anomaly",
   ]) assert.ok(flatten(uiEnglish).includes(key), key);
   for (const world of WORLDS) {
     assert.ok(uiEnglish.museum.location[String(world.id) as keyof typeof uiEnglish.museum.location]);

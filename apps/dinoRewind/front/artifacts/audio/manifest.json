@@ -1,0 +1,40 @@
+{
+  "sources": "Aquatic music: Sound original. Other tracks: instrument edits of DinoRewind's existing procedural note sequences.",
+  "tracks": {
+    "tidal-memory": {
+      "file": "audio/music/tidal-memory.mp3",
+      "duration": 62.75,
+      "peakDb": -2.85
+    },
+    "herd-theme": {
+      "file": "audio/music/herd-theme.mp3",
+      "duration": 34.286,
+      "peakDb": -2.85
+    },
+    "fern-canopy": {
+      "file": "audio/music/fern-canopy.mp3",
+      "duration": 33.103,
+      "peakDb": -2.85
+    },
+    "stone-horizon": {
+      "file": "audio/music/stone-horizon.mp3",
+      "duration": 30.968,
+      "peakDb": -2.85
+    },
+    "ember-run": {
+      "file": "audio/music/ember-run.mp3",
+      "duration": 26.301,
+      "peakDb": -2.85
+    },
+    "frost-echo": {
+      "file": "audio/music/frost-echo.mp3",
+      "duration": 38.4,
+      "peakDb": -2.85
+    },
+    "guardian-pulse": {
+      "file": "audio/music/guardian-pulse.mp3",
+      "duration": 29.538,
+      "peakDb": -2.85
+    }
+  }
+}

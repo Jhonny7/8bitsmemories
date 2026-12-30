@@ -70,7 +70,7 @@
     "dietLabel": "Diet",
     "traitsLabel": "Traits",
     "location": {
-      "1": "Ediacaran fossil beds",
+      "1": "White Sea, Russia and Ediacara, Australia",
       "2": "Burgess Shale, Canada",
       "3": "Baltic Sea deposits",
       "4": "Scotland and New York",
@@ -80,15 +80,15 @@
       "8": "Southwestern USA",
       "9": "Western USA and Portugal",
       "10": "Utah, USA",
-      "11": "Ediacaran fossil beds",
+      "11": "North Africa",
       "12": "Western North America",
       "13": "Europe",
       "14": "Patagonia, Argentina",
       "15": "North and South America",
-      "16": "Ediacaran fossil beds"
+      "16": "Eurasia and North America"
     },
     "diet": {
-      "1": "No diet assigned",
+      "1": "Probably a microbial grazer",
       "2": "Carnivore",
       "3": "Carnivore",
       "4": "Carnivore",
@@ -98,15 +98,15 @@
       "8": "Carnivore",
       "9": "Carnivore",
       "10": "Carnivore",
-      "11": "No diet assigned",
+      "11": "Mainly fish eater",
       "12": "Carnivore",
       "13": "Herbivore",
       "14": "Carnivore",
       "15": "Carnivore",
-      "16": "No diet assigned"
+      "16": "Omnivore"
     },
     "traits": {
-      "1": "Fauna pending review",
+      "1": "Oval body and movement along the seafloor",
       "2": "Large eyes and grasping frontal appendages",
       "3": "Straight, chambered shell",
       "4": "Armored aquatic arthropod with pincers",
@@ -116,15 +116,15 @@
       "8": "Terrestrial crocodile relative",
       "9": "Large three-fingered theropod",
       "10": "Feathered body and raised sickle claw",
-      "11": "Fauna pending review",
+      "11": "Long snout, conical teeth and dorsal sail",
       "12": "Massive jaws and tiny arms",
       "13": "Large flightless bird with a heavy beak",
       "14": "Tall flightless bird with a hooked beak",
       "15": "Long saber canines and powerful forelimbs",
-      "16": "Fauna pending review"
+      "16": "Long claws, keen smell and muscular shoulder hump"
     },
     "facts": {
-      "1": "This explorable epoch has no featured specimen.",
+      "1": "Kimberella was an Ediacaran animal. Its traces are interpreted as feeding marks on microbial mats; its exact relationships remain debated.",
       "2": "Anomalocaris was a swimming radiodont of Cambrian seas. Its frontal appendages and large eyes helped it find food; it was not a dinosaur.",
       "3": "Orthoconic cephalopods carried straight chambered shells. Many hunted in Ordovician seas, long before dinosaurs appeared.",
       "4": "Pterygotus was a eurypterid, an extinct aquatic arthropod. Its grasping appendages were not a scorpion’s venomous tail.",
@@ -134,12 +134,12 @@
       "8": "Postosuchus was a terrestrial pseudosuchian from the Late Triassic. It was a relative of the crocodile lineage, not a dinosaur.",
       "9": "Allosaurus was a large theropod of the Late Jurassic. Its fossils occur in western North America and Portugal.",
       "10": "Utahraptor was a large feathered dromaeosaur from Early Cretaceous Utah. Its raised second toe carried a curved claw.",
-      "11": "This explorable epoch has no featured specimen.",
+      "11": "Spinosaurus was a large Cretaceous theropod from North Africa. Its aquatic adaptations and swimming remain under study; this encounter in Iberia is fictional.",
       "12": "Tyrannosaurus rex lived in western North America at the end of the Cretaceous. Non-avian dinosaurs disappeared about 66 million years ago.",
       "13": "Gastornis was a large flightless bird of the Paleogene. Evidence from its beak and isotopes supports a mainly plant-based diet.",
       "14": "Kelenken was a large flightless phorusrhacid from Miocene Patagonia. It is known from a partial skeleton, so many aspects of its life remain uncertain.",
       "15": "Smilodon was a saber-toothed cat of the Americas. It was not a tiger; its lineage became extinct near the end of the Pleistocene.",
-      "16": "This explorable epoch has no featured specimen."
+      "16": "The brown bear, Ursus arctos, predates the Holocene and still lives today. Its diet varies by region and season."
     },
     "noGuardian": "No guardian",
     "noGuardianDescription": "This explorable epoch has no assigned boss."
@@ -216,7 +216,17 @@
     "swim": "Swim",
     "breathe": "Find air!",
     "releaseVine": "Release vine",
-    "climbHint": "Up/down: climb · Jump: release"
+    "climbHint": "Up/down: climb · Jump: release",
+    "roar": "Roar",
+    "roarReady": "Roar ready",
+    "roarCooldown": "Roar in {{seconds}} s",
+    "bossOpening": "Now! Get into position and roar toward the guardian.",
+    "bossHints": {
+      "aquatic": "Swim at the guardian’s depth and roar during recovery.",
+      "ground": "Stop on firm ground and roar during recovery.",
+      "canopy": "Reach a raised perch, face the guardian and roar during recovery.",
+      "ice": "Brake on the ice and roar during the guardian’s recovery."
+    }
   },
   "result": {
     "win": "A moment in history.",
@@ -231,16 +241,17 @@
       "time": "Time ran out.",
       "health": "Chrono needs a breather.",
       "fall": "Watch your footing.",
-      "chase": "The world caught up."
+      "chase": "The world caught up.",
+      "anomaly": "The anomaly caught Chrono. This cycle has ended."
     }
   },
   "help": {
-    "story": "A meteor shattered the Chrono Core. Guide Chrono through 16 epochs, gather fossils, recover the cores and return home.",
-    "keys": "Move: arrows / WASD · Jump: Space / K · Attack: J / B · Power: L · Pause: Escape",
+    "story": "Chrono is fleeing a temporal anomaly. Explore 16 eras and recover the 13 cores to close the fracture and find shelter for his herd. The global clock persists between missions; when it expires, rewind while keeping your achievements.",
+    "keys": "Move: arrows / WASD · Jump: Space / K · Attack: J / B · Power: L · Roar: R · Pause: Escape",
     "rules": "Reach the portal before time runs out. In water, tap Jump/Swim for an upward stroke; release to sink. Down lets you dive. Reach the surface or an air pocket before oxygen runs out. Collect clocks, fossils and energy.",
     "combat": "Attack without direction for a short, strong bite; move while attacking for a wide tail sweep. Break crates and rocks in your path.",
     "assist": "In Adventure you have more time, extra health and glowing guides toward unactivated switches and the portal.",
-    "boss": "Bosses telegraph attacks. Watch their warning, evade, then strike during recovery. Some encounters require nearby switches.",
+    "boss": "Every era has a guardian and a checkpoint before its arena. Dodge its attack, then roar during recovery: match depth underwater, stop on land, reach a raised perch in the canopy or brake on ice. Switches open a resonance window; they do not damage the guardian.",
     "ads": "Optional ad placements are prepared for menus and results only. No ad provider or live ad units are enabled."
   },
   "intro": {
@@ -789,5 +800,13 @@
       }
     },
     "skip": "Skip"
+  },
+  "cycle": {
+    "title": "Anomaly",
+    "number": "Cycle {{number}}",
+    "remaining": "Global time: {{time}}",
+    "expired": "The anomaly exhausted this cycle. Rewind to continue.",
+    "rewind": "Rewind cycle",
+    "hint": "Time advances during play and stops in pauses and menus. Rewinding preserves cores, fossils and records."
   }
 }

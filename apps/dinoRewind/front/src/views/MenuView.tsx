@@ -3,6 +3,7 @@ import { useGame } from "../context/GameContext";
 import { MISSIONS, WORLDS, isUnlocked, progressForMission, worldById } from "../game/catalog";
 import { GameIcon } from "../components/GameIcon";
 import { WorldBackdrop } from "../components/WorldBackdrop";
+import { formatCycleTime } from "../models/temporalCycle";
 
 export function MenuView() {
   const game = useGame();
@@ -36,10 +37,18 @@ export function MenuView() {
       </nav>
       <section className="expedition-content">
         <div className="page-heading"><div><p className="eyebrow">{t("app.eyebrow")}</p><h1>{t("menu.title")}</h1><p className="muted">{t("menu.subtitle")}</p></div><button className="difficulty-pill" onClick={() => game.openSheet("settings")}><GameIcon name="sports_esports" />{t(`settings.${difficulty}`)}<GameIcon name="expand_more" /></button></div>
+        <div className={`temporal-cycle-panel ${game.temporalCycle.remaining <= 0 ? "expired" : ""}`} role="status">
+          <GameIcon name="hourglass_bottom" />
+          <div><strong>{t("cycle.title")}</strong><span>{t("cycle.number", { number: game.temporalCycle.cycle })}</span></div>
+          <strong>{formatCycleTime(game.temporalCycle.remaining)}</strong>
+          {game.temporalCycle.remaining <= 0
+            ? <button className="button button-primary" onClick={game.rewindCycle}>{t("cycle.rewind")}</button>
+            : <small>{t("cycle.hint")}</small>}
+        </div>
         <div className="journey-grid">
           <article className="continue-card" style={{ "--world-accent": world.palette.accent } as React.CSSProperties}>
             <div className="period-art"><WorldBackdrop worldKey={world.key} /><span className="period-chip">{t(world.eraKey)}</span><div className="art-coordinate">{t(world.ageKey)}</div></div>
-            <div className="continue-copy"><p className="eyebrow">{t("app.chapter", { number: world.id })}</p><h2>{t(world.nameKey)}</h2><p>{t(game.nextMission.nameKey)}</p><button className="button button-primary" onClick={() => game.start(game.nextMission.id)}><GameIcon name="play_arrow" />{t("menu.continue")}<span className="button-key">{String(game.nextMission.id).padStart(2, "0")}</span></button></div>
+            <div className="continue-copy"><p className="eyebrow">{t("app.chapter", { number: world.id })}</p><h2>{t(world.nameKey)}</h2><p>{t(game.nextMission.nameKey)}</p><button className="button button-primary" disabled={game.temporalCycle.remaining <= 0} onClick={() => game.start(game.nextMission.id)}><GameIcon name="play_arrow" />{t("menu.continue")}<span className="button-key">{String(game.nextMission.id).padStart(2, "0")}</span></button></div>
           </article>
           <article className="progress-card"><div className="section-label"><GameIcon name="flag" /><span>{t("menu.campaign")}</span><span className="progress-fraction">{completed}<small> / 16</small></span></div><div className="progress-track"><span style={{ width: `${completed / 16 * 100}%` }} /></div><div className="stat-pair"><div><GameIcon name="star" /><strong>{stars}<small> / 48</small></strong><span>{t("menu.stars")}</span></div><div><GameIcon name="pets" /><strong>{fossils}</strong><span>{t("menu.fossils")}</span></div></div><div className="timeline-dots">{WORLDS.map((period) => <span key={period.id} className={period.id < world.id ? "done" : period.id === world.id ? "current" : ""} />)}</div><button className="text-button" onClick={() => game.openSheet("missions")}>{t("campaign.title")}<GameIcon name="arrow_forward" /></button></article>
         </div>

@@ -4,7 +4,7 @@ export type RuntimeMode = "boot" | "title" | "menu" | "mission";
 export interface GameRuntime {
   title(): void;
   menu(world?: number): void;
-  start(mission: Mission, difficulty: Difficulty): void;
+  start(mission: Mission, difficulty: Difficulty, globalRemaining?: number): void;
   command(command: GameCommand): void;
   pause(paused: boolean): void;
   resumeCheckpoint(): boolean;

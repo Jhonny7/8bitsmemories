@@ -8,7 +8,7 @@ export default defineConfig(({ isSsrBuild }) => ({
     chunkSizeWarningLimit: 1700,
     rollupOptions: {
       output: {
-        manualChunks: isSsrBuild ? undefined : { phaser: ["phaser"], react: ["react", "react-dom"], material: ["@mui/material"] }
+        manualChunks: isSsrBuild ? undefined : { campaign: ["./src/game/catalog.ts"], phaser: ["phaser"], react: ["react", "react-dom"], material: ["@mui/material"] }
       }
     }
   },

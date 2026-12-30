@@ -6,7 +6,7 @@
     "eraKey": "worlds.w1.era",
     "ageKey": "worlds.w1.age",
     "region": "Ediacara Hills, Australia",
-    "boss": null,
+    "boss": "kimberella",
     "firstMission": 1,
     "count": 1,
     "palette": {
@@ -196,7 +196,7 @@
     "eraKey": "worlds.w11.era",
     "ageKey": "worlds.w11.age",
     "region": "Castro Verde, Iberia",
-    "boss": null,
+    "boss": "spinosaurus",
     "firstMission": 11,
     "count": 1,
     "palette": {
@@ -291,7 +291,7 @@
     "eraKey": "worlds.w16.era",
     "ageKey": "worlds.w16.age",
     "region": "Star Carr, Yorkshire",
-    "boss": null,
+    "boss": "brown_bear",
     "firstMission": 16,
     "count": 1,
     "palette": {

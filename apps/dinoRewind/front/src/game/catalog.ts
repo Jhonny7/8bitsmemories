@@ -32,11 +32,11 @@ const worldKeys = [
   "lateCretaceous", "paleogene", "neogene", "quaternary", "holocene",
 ];
 const bossKinds = [
-  null, "anomalocaris", "orthocone", "pterygotus", "dunkleosteus", "arthropleura",
-  "inostrancevia", "postosuchus", "allosaurus", "utahraptor", null, "trex",
-  "gastornis", "kelenken", "smilodon", null,
+  "kimberella", "anomalocaris", "orthocone", "pterygotus", "dunkleosteus", "arthropleura",
+  "inostrancevia", "postosuchus", "allosaurus", "utahraptor", "spinosaurus", "trex",
+  "gastornis", "kelenken", "smilodon", "brown_bear",
 ];
-const bossMissions = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15];
+const bossMissions = Array.from({ length: 16 }, (_, index) => index + 1);
 const difficulties: Difficulty[] = ["adventure", "classic", "expert"];
 const surfaces = ["rock", "sand", "wood", "mud", "ice", "hot", "flatRock"];
 const nativeSpecies = [
@@ -177,6 +177,13 @@ export function validateMissionCatalog(input: unknown): string[] {
     require(within(value.timeLimit, 300, 420), "timeLimit", "outside 300–420 seconds");
     require(within(value.timeCap, isNumber(value.timeLimit) ? value.timeLimit : Number.POSITIVE_INFINITY, 420), "timeCap", "invalid clock cap");
     require(within(value.medalTime, 1, isNumber(value.timeLimit) ? value.timeLimit - 1 : 0), "medalTime", "invalid remaining-time target");
+    if (value.breathing !== undefined) {
+      require(isRecord(value.breathing), "breathing", "expected object");
+      if (isRecord(value.breathing)) {
+        require(within(value.breathing.capacity, 4, 30), "breathing.capacity", "outside 4–30 seconds");
+        require(within(value.breathing.refillRate, 1, 20), "breathing.refillRate", "outside 1–20 seconds per second");
+      }
+    }
     require(enumValue(value.weather, ["clear", "rain", "mist", "sandstorm", "ash", "snow"]), "weather", "unknown weather");
     require(within(value.wind, -60, 60), "wind", "outside playable range");
     require(enumValue(value.power, ["bubble", "slow", "dash"]), "power", "unknown power");
@@ -325,6 +332,17 @@ export function validateMissionCatalog(input: unknown): string[] {
         require(within(boss.arenaStart, 0, width) && within(boss.arenaEnd, isNumber(boss.arenaStart) ? boss.arenaStart + 200 : width + 1, width), "boss.arena", "invalid arena");
         require(within(boss.period, 1, 15), "boss.period", "invalid attack period");
         require(validReferences(boss.switchIds), "boss.switchIds", "missing, duplicate or unknown switch");
+        if (boss.core !== undefined) require(typeof boss.core === "boolean", "boss.core", "expected boolean");
+        if (boss.roar !== undefined) {
+          require(isRecord(boss.roar), "boss.roar", "expected object");
+          if (isRecord(boss.roar)) {
+            require(enumValue(boss.roar.environment, ["aquatic", "ground", "canopy", "ice"]), "boss.roar.environment", "unknown encounter environment");
+            require(within(boss.roar.range, 48, 320), "boss.roar.range", "outside 48–320 pixels");
+            require(within(boss.roar.verticalTolerance, 12, 200), "boss.roar.verticalTolerance", "outside 12–200 pixels");
+            require(Number.isInteger(boss.roar.hits) && within(boss.roar.hits, 2, 12), "boss.roar.hits", "outside 2–12 roars");
+            require(within(boss.roar.minimumHeight, 0, 160), "boss.roar.minimumHeight", "outside stage height");
+          }
+        }
       }
     } else require(value.boss === null, "boss", "guardian belongs to another mission");
     if (value.chase !== null) {
@@ -392,7 +410,7 @@ export function completeMission(progress: CampaignProgress, result: GameResult):
   const mission = missionById(result.missionId);
   if (!mission || !result.won || result.reason !== null || !difficulties.includes(result.difficulty)
     || !Number.isFinite(result.remainingMs) || result.remainingMs <= 0
-    || Boolean(mission.boss && !result.core)) return progress;
+    || Boolean(mission.boss && mission.boss.core !== false && !result.core)) return progress;
   const allowedFossils = new Set(mission.collectibles.filter((entry) => entry.kind === "fossil").map((entry) => entry.id));
   const fossils = [...new Set(result.fossils.filter((id) => allowedFossils.has(id)))].sort();
   const remainingMs = Math.min(Math.floor(result.remainingMs), mission.timeCap * 1000);
@@ -401,7 +419,7 @@ export function completeMission(progress: CampaignProgress, result: GameResult):
     stars: 1 + Number(fossils.length === 3) + Number(remainingMs >= mission.medalTime * 1000),
     bestRemainingMs: remainingMs,
     fossils,
-    core: Boolean(mission.boss && result.core),
+    core: Boolean(mission.boss && mission.boss.core !== false && result.core),
   };
   const key = progressIdForMission(mission.id);
   return {

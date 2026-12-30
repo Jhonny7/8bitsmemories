@@ -70,7 +70,7 @@
     "dietLabel": "Ernährung",
     "traitsLabel": "Merkmale",
     "location": {
-      "1": "Fossillager von Ediacara",
+      "1": "Weißes Meer, Russland und Ediacara, Australien",
       "2": "Burgess-Schiefer, Kanada",
       "3": "Ablagerungen der Ostsee",
       "4": "Schottland und New York",
@@ -80,15 +80,15 @@
       "8": "Südwesten der USA",
       "9": "Westen der USA und Portugal",
       "10": "Utah, USA",
-      "11": "Fossillager von Ediacara",
+      "11": "Nordafrika",
       "12": "Westen Nordamerikas",
       "13": "Europa",
       "14": "Patagonien, Argentinien",
       "15": "Nord- und Südamerika",
-      "16": "Fossillager von Ediacara"
+      "16": "Eurasien und Nordamerika"
     },
     "diet": {
-      "1": "Keine Ernährung zugeordnet",
+      "1": "Wahrscheinlich Weidegänger auf Mikrobenmatten",
       "2": "Fleischfresser",
       "3": "Fleischfresser",
       "4": "Fleischfresser",
@@ -98,15 +98,15 @@
       "8": "Fleischfresser",
       "9": "Fleischfresser",
       "10": "Fleischfresser",
-      "11": "Keine Ernährung zugeordnet",
+      "11": "Überwiegend Fischfresser",
       "12": "Fleischfresser",
       "13": "Pflanzenfresser",
       "14": "Fleischfresser",
       "15": "Fleischfresser",
-      "16": "Keine Ernährung zugeordnet"
+      "16": "Allesfresser"
     },
     "traits": {
-      "1": "Fauna noch zu prüfen",
+      "1": "Ovaler Körper und Fortbewegung am Meeresboden",
       "2": "Große Augen und greifende Frontalanhänge",
       "3": "Gerades, gekammertes Gehäuse",
       "4": "Gepanzerter Wassertier-Arthropode mit Scheren",
@@ -116,15 +116,15 @@
       "8": "Landlebender Krokodil-Verwandter",
       "9": "Großer dreifingriger Theropode",
       "10": "Gefiederter Körper und erhobene Sichelkralle",
-      "11": "Fauna noch zu prüfen",
+      "11": "Lange Schnauze, kegelförmige Zähne und Rückensegel",
       "12": "Massive Kiefer und winzige Arme",
       "13": "Großer flugunfähiger Vogel mit kräftigem Schnabel",
       "14": "Hoher flugunfähiger Vogel mit Hakenschnabel",
       "15": "Lange Säbelzähne und kräftige Vorderbeine",
-      "16": "Fauna noch zu prüfen"
+      "16": "Lange Krallen, feiner Geruchssinn und kräftiger Schulterbuckel"
     },
     "facts": {
-      "1": "Dieses erkundbare Erdzeitalter hat kein Leittier.",
+      "1": "Kimberella war ein Tier des Ediacariums. Seine Spuren werden als Fraßspuren auf Mikrobenmatten gedeutet; seine genaue Verwandtschaft ist umstritten.",
       "2": "Anomalocaris war ein schwimmender Radiodont der kambrischen Meere. Fangarme und große Augen halfen bei der Nahrungssuche. Er war kein Dinosaurier.",
       "3": "Orthokone Kopffüßer trugen gerade, gekammerte Schalen. Viele jagten in ordovizischen Meeren, lange vor den Dinosauriern.",
       "4": "Pterygotus war ein Eurypteride, ein ausgestorbener aquatischer Gliederfüßer. Seine Greifarme waren kein giftiger Skorpionschwanz.",
@@ -134,12 +134,12 @@
       "8": "Postosuchus war ein landlebender Pseudosuchier der späten Trias. Er gehörte zur Krokodillinie und war kein Dinosaurier.",
       "9": "Allosaurus war ein großer Theropode des späten Jura. Fossilien sind aus dem westlichen Nordamerika und Portugal bekannt.",
       "10": "Utahraptor war ein großer gefiederter Dromaeosaurier aus der frühen Kreide von Utah. Seine erhobene zweite Zehe trug eine gebogene Kralle.",
-      "11": "Dieses erkundbare Erdzeitalter hat kein Leittier.",
+      "11": "Spinosaurus war ein großer Theropode der Kreidezeit aus Nordafrika. Seine Wasseranpassungen und Schwimmweise werden weiter erforscht; die Begegnung in Iberien ist fiktiv.",
       "12": "Tyrannosaurus rex lebte am Ende der Kreide im westlichen Nordamerika. Nichtvogel-Dinosaurier verschwanden vor etwa 66 Millionen Jahren.",
       "13": "Gastornis war ein großer flugunfähiger Vogel des Paläogens. Schnabel und Isotopenanalysen sprechen für überwiegend pflanzliche Nahrung.",
       "14": "Kelenken war ein großer flugunfähiger Phorusrhacide aus dem miozänen Patagonien. Nur ein Teilskelett ist bekannt, vieles bleibt ungewiss.",
       "15": "Smilodon war eine Säbelzahnkatze aus Amerika. Er war kein Tiger; seine Linie starb gegen Ende des Pleistozäns aus.",
-      "16": "Dieses erkundbare Erdzeitalter hat kein Leittier."
+      "16": "Der Braunbär, Ursus arctos, lebte schon vor dem Holozän und existiert noch heute. Seine Nahrung variiert nach Region und Jahreszeit."
     },
     "noGuardian": "Kein Wächter",
     "noGuardianDescription": "Diesem erkundbaren Erdzeitalter ist kein Boss zugeordnet."
@@ -216,7 +216,17 @@
     "swim": "Schwimmen",
     "breathe": "Hole Luft!",
     "releaseVine": "Liane loslassen",
-    "climbHint": "Oben/unten: klettern · Sprung: loslassen"
+    "climbHint": "Oben/unten: klettern · Sprung: loslassen",
+    "roar": "Brüllen",
+    "roarReady": "Brüllen bereit",
+    "roarCooldown": "Brüllen in {{seconds}} s",
+    "bossOpening": "Jetzt! Positioniere dich und brülle zum Wächter.",
+    "bossHints": {
+      "aquatic": "Schwimme auf Höhe des Wächters und brülle in seiner Erholung.",
+      "ground": "Halte auf festem Boden an und brülle in der Erholungsphase.",
+      "canopy": "Erreiche einen erhöhten Vorsprung, blicke zum Wächter und brülle in seiner Erholung.",
+      "ice": "Bremse auf dem Eis und brülle in der Erholungsphase."
+    }
   },
   "result": {
     "win": "Ein historischer Moment.",
@@ -231,16 +241,17 @@
       "time": "Die Zeit ist abgelaufen.",
       "health": "Chrono braucht eine Pause.",
       "fall": "Achte auf deinen nächsten Schritt.",
-      "chase": "Die Welt hat dich eingeholt."
+      "chase": "Die Welt hat dich eingeholt.",
+      "anomaly": "Die Anomalie hat Chrono eingeholt. Dieser Zyklus ist vorbei."
     }
   },
   "help": {
-    "story": "Ein Meteorit zerbrach den Chrono-Kern. Führe Chrono durch 16 Erdzeitalter, sammle Fossilien und Kerne und kehre nach Hause zurück.",
-    "keys": "Bewegen: Pfeile / WASD · Springen: Leertaste / K · Angriff: J / B · Kraft: L · Pause: Escape",
+    "story": "Chrono flieht vor einer Zeitanomalie. Erkunde 16 Epochen und sammle die 13 Kerne, um den Riss zu schließen und Schutz für seine Herde zu finden. Die globale Uhr bleibt zwischen Missionen erhalten. Nach ihrem Ablauf kannst du zurückspulen und deine Erfolge behalten.",
+    "keys": "Bewegen: Pfeile / WASD · Springen: Leertaste / K · Angriff: J / B · Kraft: L · Brüllen: R · Pause: Escape",
     "rules": "Erreiche das Portal, bevor die Zeit abläuft. Tippe im Wasser auf Springen/Schwimmen für einen Schwimmzug nach oben; ohne Tippen sinkst du. Mit Unten tauchst du. Erreiche die Oberfläche oder eine Lufttasche, bevor der Sauerstoff ausgeht. Sammle Uhren, Fossilien und Energie.",
     "combat": "Angriff ohne Richtung löst einen kurzen, starken Biss aus; mit Bewegung einen breiten Schwanzschlag. Zerstöre Kisten und Felsen im Weg.",
     "assist": "In Abenteuer hast du mehr Zeit, zusätzliche Gesundheit und leuchtende Hinweise zu nicht aktivierten Schaltern und zum Portal.",
-    "boss": "Bosse kündigen Angriffe an. Weiche aus und schlage in der Erholungsphase zu. Manche Kämpfe benötigen Schalter.",
+    "boss": "Jede Epoche hat einen Wächter und einen Kontrollpunkt vor der Arena. Weiche aus und brülle während seiner Erholung: gleiche unter Wasser die Tiefe an, halte an Land an, erreiche im Blätterdach einen erhöhten Vorsprung oder bremse auf Eis. Schalter öffnen ein Resonanzfenster; sie verletzen den Wächter nicht.",
     "ads": "Optionale Anzeigenplätze nur in Menüs und Ergebnissen. Kein Anbieter oder aktive Anzeigen eingerichtet."
   },
   "intro": {
@@ -789,5 +800,13 @@
       }
     },
     "skip": "Überspringen"
+  },
+  "cycle": {
+    "title": "Anomalie",
+    "number": "Zyklus {{number}}",
+    "remaining": "Globale Zeit: {{time}}",
+    "expired": "Die Anomalie hat diesen Zyklus beendet. Spule zurück, um fortzufahren.",
+    "rewind": "Zyklus zurückspulen",
+    "hint": "Die Zeit läuft beim Spielen und stoppt in Pausen und Menüs. Beim Zurückspulen bleiben Kerne, Fossilien und Rekorde erhalten."
   }
 }

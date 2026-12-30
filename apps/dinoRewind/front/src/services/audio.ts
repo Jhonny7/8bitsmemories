@@ -1,32 +1,117 @@
+import musicManifest from "./music-manifest.json";
 import type { SoundEvent } from "../game/types";
 
-type Composition = { root: number; tempo: number; scale: number[]; melody: number[]; bass: number[]; wave: OscillatorType };
-
-const compositions: Composition[] = [
-  { root: 48, tempo: 112, scale: [0, 2, 4, 7, 9], melody: [0, -1, 2, 3, 4, -1, 3, 2, 0, 1, 2, -1, 3, 2, 1, -1], bass: [0, 0, -5, -5], wave: "triangle" },
-  { root: 50, tempo: 102, scale: [0, 2, 3, 7, 10], melody: [0, 2, -1, 4, 3, 2, -1, 1, 0, -1, 3, 2, 4, -1, 2, 1], bass: [0, -2, -5, -2], wave: "sine" },
-  { root: 45, tempo: 116, scale: [0, 2, 3, 5, 7], melody: [0, 0, 3, -1, 2, 4, 3, -1, 1, 1, 4, 2, 3, -1, 1, 0], bass: [0, -3, -5, 0], wave: "triangle" },
-  { root: 47, tempo: 124, scale: [0, 1, 3, 7, 8], melody: [0, 3, 2, 4, -1, 2, 1, 0, 0, 4, 3, 2, -1, 3, 1, -1], bass: [0, -1, -5, -1], wave: "square" },
-  { root: 43, tempo: 106, scale: [0, 2, 5, 7, 9], melody: [0, -1, 1, 3, -1, 4, 2, 1, 0, 2, 3, -1, 4, 3, -1, 1], bass: [0, -5, -3, -5], wave: "triangle" },
-  { root: 44, tempo: 130, scale: [0, 1, 4, 5, 7], melody: [0, 1, 0, 3, 4, -1, 3, 1, 0, 1, 4, 3, -1, 1, 0, -1], bass: [0, 0, -1, -5], wave: "square" },
-  { root: 46, tempo: 122, scale: [0, 2, 3, 5, 9], melody: [0, 2, 4, 2, 1, -1, 3, 1, 0, 2, 3, 4, 2, -1, 1, -1], bass: [0, -3, -2, -5], wave: "triangle" },
-  { root: 48, tempo: 118, scale: [0, 2, 4, 5, 7, 9], melody: [0, 2, 4, -1, 5, 4, 2, 1, 0, 3, 5, 4, 2, 1, 2, -1], bass: [0, -5, -3, -5], wave: "triangle" },
-  { root: 49, tempo: 138, scale: [0, 2, 3, 7, 9], melody: [0, 3, 0, 2, 4, 3, 2, -1, 1, 4, 1, 3, 4, 2, 1, -1], bass: [0, -2, -3, -5], wave: "square" },
-  { root: 42, tempo: 146, scale: [0, 1, 3, 5, 7], melody: [0, 0, 1, 4, 3, 1, 0, -1, 0, 3, 4, 3, 1, 0, 1, -1], bass: [0, -1, -3, -5], wave: "square" },
-  { root: 52, tempo: 100, scale: [0, 2, 4, 7, 11], melody: [0, 2, -1, 3, 4, -1, 2, 1, 0, -1, 1, 2, 4, 3, 2, -1], bass: [0, -5, -4, -5], wave: "sine" },
-  { root: 50, tempo: 126, scale: [0, 2, 3, 5, 7, 10], melody: [0, 3, 2, 5, -1, 4, 2, 1, 0, 2, 4, 3, 5, -1, 2, 0], bass: [0, -3, -5, -2], wave: "triangle" },
-  { root: 47, tempo: 92, scale: [0, 2, 4, 6, 7, 9], melody: [0, -1, 3, 4, -1, 5, 4, 2, 0, 2, -1, 4, 5, 3, 2, -1], bass: [0, -5, -2, -5], wave: "sine" }
-];
+type MusicScene = "menu" | "mission" | "silent";
+type MusicPlayback = {
+  path: string;
+  source: AudioBufferSourceNode;
+  gain: GainNode;
+  startedAt: number;
+  offset: number;
+};
 
 let context: AudioContext | undefined;
 let effects = 0.65;
 let music = 0.35;
-let musicTimer: ReturnType<typeof setTimeout> | undefined;
-let beat = 0;
 let world = 1;
-let scene: "menu" | "mission" | "silent" = "menu";
+let scene: MusicScene = "menu";
 let boss = false;
 let voiceAudio: HTMLAudioElement | undefined;
+let playback: MusicPlayback | undefined;
+let pausedTrack: { path: string; offset: number } | undefined;
+let musicLoad: { path: string; controller: AbortController; revision: number } | undefined;
+let musicRevision = 0;
+let failedTrack: string | undefined;
+let visibilityRegistered = false;
+const musicBuffers = new Map<string, AudioBuffer>();
+
+function selectedTrack(): string | undefined {
+  if (scene === "silent") return undefined;
+  if (scene === "menu") return musicManifest.menu;
+  if (boss) return musicManifest.boss;
+  return (musicManifest.worlds as Record<string, string>)[String(world)];
+}
+
+function playableTrack(): string | undefined {
+  return context?.state === "running" && music > 0 && !document.hidden ? selectedTrack() : undefined;
+}
+
+function cancelMusicLoad(): void {
+  if (!musicLoad) return;
+  musicRevision++;
+  musicLoad.controller.abort();
+  musicLoad = undefined;
+}
+
+function stopMusic(preservePosition: boolean): void {
+  if (!playback || !context) return;
+  const current = playback;
+  playback = undefined;
+  pausedTrack = preservePosition ? {
+    path: current.path,
+    offset: (current.offset + context.currentTime - current.startedAt) % current.source.buffer!.duration
+  } : undefined;
+  const at = context.currentTime;
+  current.gain.gain.cancelScheduledValues(at);
+  current.gain.gain.setValueAtTime(current.gain.gain.value, at);
+  current.gain.gain.linearRampToValueAtTime(0, at + 0.16);
+  current.source.stop(at + 0.17);
+}
+
+async function loadMusic(path: string, controller: AbortController): Promise<AudioBuffer> {
+  const cached = musicBuffers.get(path);
+  if (cached) {
+    musicBuffers.delete(path);
+    musicBuffers.set(path, cached);
+    return cached;
+  }
+  const response = await fetch(`${import.meta.env.BASE_URL}${path}`, { signal: controller.signal });
+  if (!response.ok) throw new Error("MUSIC_LOAD_FAILED");
+  const buffer = await context!.decodeAudioData(await response.arrayBuffer());
+  if (controller.signal.aborted) throw new DOMException("Music request cancelled", "AbortError");
+  musicBuffers.set(path, buffer);
+  while (musicBuffers.size > 2) musicBuffers.delete(musicBuffers.keys().next().value!);
+  return buffer;
+}
+
+function updateMusic(): void {
+  const path = playableTrack();
+  if (!path) {
+    cancelMusicLoad();
+    stopMusic(true);
+    return;
+  }
+  if (playback?.path === path || musicLoad?.path === path || failedTrack === path) return;
+  cancelMusicLoad();
+  stopMusic(false);
+  const controller = new AbortController();
+  const revision = ++musicRevision;
+  musicLoad = { path, controller, revision };
+  void loadMusic(path, controller).then((buffer) => {
+    if (!context || revision !== musicRevision || playableTrack() !== path) return;
+    const source = context.createBufferSource();
+    const gain = context.createGain();
+    const at = context.currentTime;
+    const offset = pausedTrack?.path === path ? pausedTrack.offset % buffer.duration : 0;
+    pausedTrack = undefined;
+    source.buffer = buffer;
+    source.loop = true;
+    gain.gain.setValueAtTime(0, at);
+    gain.gain.linearRampToValueAtTime(music, at + 0.2);
+    source.connect(gain);
+    gain.connect(context.destination);
+    source.onended = () => {
+      source.disconnect();
+      gain.disconnect();
+    };
+    source.start(at, offset);
+    playback = { path, source, gain, startedAt: at, offset };
+  }).catch(() => {
+    if (revision === musicRevision && !controller.signal.aborted) failedTrack = path;
+  }).finally(() => {
+    if (musicLoad?.revision === revision) musicLoad = undefined;
+  });
+}
 
 function tone(frequency: number, duration: number, volume: number, type: OscillatorType = "square", destination?: number, delay = 0) {
   if (!context || context.state !== "running" || volume <= 0) return;
@@ -71,38 +156,41 @@ function midi(note: number) {
   return 440 * 2 ** ((note - 69) / 12);
 }
 
-function tick() {
-  const composition = compositions[(world - 1) % compositions.length];
-  const tempo = scene === "menu" ? 106 : composition.tempo + (boss ? 20 : 0);
-  const duration = 60 / tempo / 2;
-  if (scene !== "silent" && !document.hidden) {
-    const melody = scene === "menu" ? compositions[0] : composition;
-    const degree = melody.melody[beat % melody.melody.length];
-    if (degree >= 0) tone(midi(melody.root + 12 + melody.scale[degree]), duration * 0.85, music * 0.36, melody.wave);
-    if (beat % 4 === 0) tone(midi(melody.root - 12 + melody.bass[Math.floor(beat / 4) % 4]), duration * 2.8, music * 0.45, "triangle");
-    if (scene === "mission" && beat % 2 === 0) noise(0.035, music * 0.18, 4200, true);
-    if (scene === "mission" && beat % 4 === 0) tone(105, 0.1, music * 0.35, "sine", 35);
-    if (boss && beat % 2 === 1) tone(midi(composition.root - 12), 0.09, music * 0.3, "sawtooth");
-    beat++;
-  }
-  musicTimer = setTimeout(tick, duration * 1000);
-}
-
 export async function unlockAudio(): Promise<void> {
   try {
     const Audio = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!Audio) return;
-    context ??= new Audio();
+    if (!context) {
+      context = new Audio();
+      context.addEventListener("statechange", updateMusic);
+    }
     if (context.state === "suspended") await context.resume();
-    if (!musicTimer) tick();
+    if (!visibilityRegistered) {
+      visibilityRegistered = true;
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) failedTrack = undefined;
+        updateMusic();
+      });
+    }
+    failedTrack = undefined;
+    updateMusic();
   } catch {
     return;
   }
 }
 
 export function setAudioPreferences(preferences: { music: number; effects: number }): void {
-  music = Math.max(0, Math.min(1, preferences.music));
-  effects = Math.max(0, Math.min(1, preferences.effects));
+  music = Number.isFinite(preferences.music) ? Math.max(0, Math.min(1, preferences.music)) : 0;
+  effects = Number.isFinite(preferences.effects) ? Math.max(0, Math.min(1, preferences.effects)) : 0;
+  if (voiceAudio) voiceAudio.volume = effects;
+  if (playback && context && music > 0) {
+    const at = context.currentTime;
+    playback.gain.gain.cancelScheduledValues(at);
+    playback.gain.gain.setValueAtTime(playback.gain.gain.value, at);
+    playback.gain.gain.linearRampToValueAtTime(music, at + 0.08);
+  }
+  failedTrack = undefined;
+  updateMusic();
 }
 
 export function playVoice(): void {
@@ -142,10 +230,13 @@ export function playSound(event: SoundEvent): void {
   if (event === "attack" || event === "hurt" || event === "break") noise(0.09, effects * 0.45, event === "break" ? 900 : 1600);
 }
 
-export function setMusicScene(nextScene: "menu" | "mission" | "silent", nextWorld = 1, bossActive = false): void {
-  const targetWorld = Math.max(1, Math.min(16, Math.floor(nextWorld)));
-  if (scene !== nextScene || world !== targetWorld || boss !== bossActive) beat = 0;
+export function setMusicScene(nextScene: MusicScene, nextWorld = 1, bossActive = false): void {
+  const previousTrack = selectedTrack();
+  world = Number.isFinite(nextWorld) ? Math.max(1, Math.min(16, Math.floor(nextWorld))) : 1;
   scene = nextScene;
-  world = targetWorld;
   boss = bossActive;
+  if (selectedTrack() !== previousTrack) {
+    failedTrack = undefined;
+    updateMusic();
+  }
 }

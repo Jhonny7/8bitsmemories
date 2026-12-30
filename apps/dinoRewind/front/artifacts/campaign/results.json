@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "tracks": [
+    {
+      "path": "audio/music/herd-theme.mp3",
+      "duration": 34.28570833333333,
+      "peak": 0.7201333045959473,
+      "rms": 0.15847703675614905
+    },
+    {
+      "path": "audio/music/guardian-pulse.mp3",
+      "duration": 29.538458333333335,
+      "peak": 0.7201586961746216,
+      "rms": 0.144830992080421
+    },
+    {
+      "path": "audio/music/tidal-memory.mp3",
+      "duration": 62.75,
+      "peak": 0.5839171409606934,
+      "rms": 0.12757081272274423
+    },
+    {
+      "path": "audio/music/fern-canopy.mp3",
+      "duration": 33.1034375,
+      "peak": 0.7209420800209045,
+      "rms": 0.1396523336120939
+    },
+    {
+      "path": "audio/music/stone-horizon.mp3",
+      "duration": 30.96775,
+      "peak": 0.7201945781707764,
+      "rms": 0.14649586721167937
+    },
+    {
+      "path": "audio/music/ember-run.mp3",
+      "duration": 26.301375,
+      "peak": 0.7204052209854126,
+      "rms": 0.14529964036276927
+    },
+    {
+      "path": "audio/music/frost-echo.mp3",
+      "duration": 38.4,
+      "peak": 0.7202551960945129,
+      "rms": 0.11453721851915584
+    }
+  ],
+  "samples": [
+    {
+      "id": 1,
+      "enemies": 198,
+      "platforms": 121,
+      "averageFrameMs": 1.1066666667660077
+    },
+    {
+      "id": 6,
+      "enemies": 311,
+      "platforms": 349,
+      "averageFrameMs": 0.2
+    },
+    {
+      "id": 12,
+      "enemies": 335,
+      "platforms": 316,
+      "averageFrameMs": 0.18999999997516473
+    },
+    {
+      "id": 15,
+      "enemies": 309,
+      "platforms": 299,
+      "averageFrameMs": 0.19666666661699614
+    }
+  ]
+}

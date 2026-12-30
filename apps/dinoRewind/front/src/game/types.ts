@@ -40,8 +40,18 @@ export type Movable = Rect & { id: string };
 export type Breakable = Rect & { id: string; kind: "crate" | "rock" };
 export type TemporalPower = "bubble" | "slow" | "dash";
 export type Mechanism = Rect & { id: string; kind: "gate" | "bridge"; switchIds: string[] };
-export type BossKind = "anomalocaris" | "orthocone" | "pterygotus" | "dunkleosteus" | "arthropleura" | "inostrancevia" | "postosuchus" | "allosaurus" | "utahraptor" | "trex" | "gastornis" | "kelenken" | "smilodon";
-export type Boss = Point & { kind: BossKind; health: number; arenaStart: number; arenaEnd: number; period: number; switchIds: string[] };
+export type BossKind = "kimberella" | "anomalocaris" | "orthocone" | "pterygotus" | "dunkleosteus" | "arthropleura" | "inostrancevia" | "postosuchus" | "allosaurus" | "utahraptor" | "spinosaurus" | "trex" | "gastornis" | "kelenken" | "smilodon" | "brown_bear";
+export type EncounterEnvironment = "aquatic" | "ground" | "canopy" | "ice";
+export type Boss = Point & {
+  kind: BossKind;
+  health: number;
+  arenaStart: number;
+  arenaEnd: number;
+  period: number;
+  switchIds: string[];
+  core?: boolean;
+  roar?: { environment: EncounterEnvironment; range: number; verticalTolerance: number; hits: number; minimumHeight: number };
+};
 export type Mission = {
   id: number;
   world: number;
@@ -55,6 +65,7 @@ export type Mission = {
   timeLimit: number;
   timeCap: number;
   medalTime: number;
+  breathing?: { capacity: number; refillRate: number };
   width: number;
   groundY: number;
   playerStart: Point;
@@ -101,15 +112,18 @@ export type MissionProgress = {
 };
 export type CampaignProgress = Record<string, Partial<Record<Difficulty, MissionProgress>>>;
 export type PlayerState = Point & { vx: number; vy: number; facing: -1 | 1; grounded: boolean; swimming: boolean; health: number; maxHealth: number; shield: boolean; invulnerable: number; attack: number; attackKind: "bite" | "tail"; pose: "idle" | "walk" | "run" | "jump" | "swim" | "attack" | "climb" | "crouch" | "lookUp" | "hurt" | "dead" };
-export type EnemyState = Enemy & { alive: boolean; facing: -1 | 1; warning: boolean; originX: number; originY: number; attackCooldown: number };
-export type BossState = Point & { health: number; maxHealth: number; phase: "idle" | "warning" | "attack" | "recover" | "defeated"; phaseProgress: number; hurt: number; facing: -1 | 1; kind: BossKind; active: boolean };
+export type EnemyState = Enemy & { alive: boolean; facing: -1 | 1; warning: boolean; originX: number; originY: number; attackCooldown: number; phaseOffset: number };
+export type BossState = Point & { health: number; maxHealth: number; phase: "idle" | "warning" | "attack" | "recover" | "defeated"; phaseProgress: number; hurt: number; facing: -1 | 1; kind: BossKind; active: boolean; encounter: EncounterEnvironment; vulnerable: boolean };
 export type GameSnapshot = {
   phase: "playing" | "won" | "lost";
-  reason: "time" | "health" | "fall" | "chase" | null;
+  reason: "time" | "health" | "fall" | "chase" | "anomaly" | null;
   difficulty: Difficulty;
   elapsed: number;
   environmentTime: number;
   remaining: number;
+  globalRemaining: number | null;
+  roar: number;
+  roarCooldown: number;
   player: PlayerState;
   enemies: EnemyState[];
   boss: BossState | null;
@@ -127,11 +141,12 @@ export type GameSnapshot = {
   chaseX: number;
   checkpoint: number;
   oxygen: number;
+  maxOxygen: number;
   projectiles: Array<Point & { id: number; kind: "wave" | "rock" | "jet" | "branch" | "bubble" | "fossil" }>;
   movables: Movable[];
   power: TemporalPower;
 };
 export type GameResult = { missionId: number; difficulty: Difficulty; won: boolean; reason: GameSnapshot["reason"]; remainingMs: number; fossils: string[]; stars: number; core: boolean };
-export type GameInput = { axis: number; vertical: number; jump: boolean; attack: boolean; power: boolean };
-export type GameCommand = { type: "axis"; value: number } | { type: "vertical"; value: number } | { type: "jump" | "attack" | "power"; active: boolean } | { type: "selectPower"; value: TemporalPower };
+export type GameInput = { axis: number; vertical: number; jump: boolean; attack: boolean; power: boolean; roar: boolean };
+export type GameCommand = { type: "axis"; value: number } | { type: "vertical"; value: number } | { type: "jump" | "attack" | "power" | "roar"; active: boolean } | { type: "selectPower"; value: TemporalPower };
 export type SoundEvent = "jump" | "attack" | "break" | "hurt" | "fossil" | "clock" | "switch" | "power" | "win" | "lose" | "roar" | "step" | "warning";

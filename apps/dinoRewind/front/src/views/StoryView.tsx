@@ -7,10 +7,10 @@ import { WorldBackdrop } from "../components/WorldBackdrop";
 import { enemyFrameBounds } from "../game/spriteCatalog";
 
 const guardianByWorld: Record<string, string> = {
-  ediacaran: "dickinsonia",
+  ediacaran: "kimberella",
   ordovician: "orthoceratida",
   middleCretaceous: "spinosaurus",
-  holocene: "aurochs",
+  holocene: "brown_bear",
 };
 
 function portraitSource(portrait: string, worldKey?: string, boss?: string | null): string | null {
@@ -18,7 +18,7 @@ function portraitSource(portrait: string, worldKey?: string, boss?: string | nul
   if (portrait === "family") return `${base}art/chrono-mother-portrait.png`;
   if (portrait === "anomaly") return `${base}art/temporal-echo-portrait.png`;
   if (portrait === "enemy" && worldKey) {
-    const enemy = guardianByWorld[worldKey] || boss;
+    const enemy = boss === "orthocone" ? "orthoceratida" : boss || guardianByWorld[worldKey];
     return enemy ? `${base}assets/enemies/${worldKey}/${enemy}.png` : null;
   }
   return null;

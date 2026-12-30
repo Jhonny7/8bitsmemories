@@ -1,5 +1,6 @@
 import { defaultPreferences, validateAccount, validatePreferences, validateProgress, type SavedProfile } from "../models/profile";
 import { mergeProgress } from "../game/catalog";
+import { createTemporalCycle, validateTemporalCycle } from "../models/temporalCycle";
 
 const KEY = "dino-rewind.profile.v1";
 const INTRO_VIDEO_HIDDEN_KEY = "dino-rewind.intro-video-hidden.v1";
@@ -48,12 +49,13 @@ export function loadProfile(): SavedProfile {
       version: 1,
       progress: mergeProgress({}, validateProgress(value.progress)),
       preferences: validatePreferences(value.preferences),
-      account: validateAccount(value.account)
+      account: validateAccount(value.account),
+      temporalCycle: validateTemporalCycle(value.temporalCycle)
     };
   } catch {
-    return { version: 1, progress: {}, preferences: defaultPreferences(), account: null };
+    return { version: 1, progress: {}, preferences: defaultPreferences(), account: null, temporalCycle: createTemporalCycle() };
   }
-  return { version: 1, progress: {}, preferences: defaultPreferences(), account: null };
+  return { version: 1, progress: {}, preferences: defaultPreferences(), account: null, temporalCycle: createTemporalCycle() };
 }
 
 export function saveProfile(profile: SavedProfile): boolean {

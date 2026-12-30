@@ -1,0 +1,11 @@
+{
+  "source": "Original procedural compositions previously used by DinoRewind; the note sequences are preserved for instrument reorchestration.",
+  "tracks": {
+    "herd-theme": { "root": 48, "tempo": 112, "scale": [0, 2, 4, 7, 9], "melody": [0, -1, 2, 3, 4, -1, 3, 2, 0, 1, 2, -1, 3, 2, 1, -1], "bass": [0, 0, -5, -5], "timbre": "flute" },
+    "fern-canopy": { "root": 45, "tempo": 116, "scale": [0, 2, 3, 5, 7], "melody": [0, 0, 3, -1, 2, 4, 3, -1, 1, 1, 4, 2, 3, -1, 1, 0], "bass": [0, -3, -5, 0], "timbre": "wood" },
+    "stone-horizon": { "root": 47, "tempo": 124, "scale": [0, 1, 3, 7, 8], "melody": [0, 3, 2, 4, -1, 2, 1, 0, 0, 4, 3, 2, -1, 3, 1, -1], "bass": [0, -1, -5, -1], "timbre": "wood" },
+    "ember-run": { "root": 42, "tempo": 146, "scale": [0, 1, 3, 5, 7], "melody": [0, 0, 1, 4, 3, 1, 0, -1, 0, 3, 4, 3, 1, 0, 1, -1], "bass": [0, -1, -3, -5], "timbre": "wood" },
+    "frost-echo": { "root": 52, "tempo": 100, "scale": [0, 2, 4, 7, 11], "melody": [0, 2, -1, 3, 4, -1, 2, 1, 0, -1, 1, 2, 4, 3, 2, -1], "bass": [0, -5, -4, -5], "timbre": "glass" },
+    "guardian-pulse": { "root": 44, "tempo": 130, "scale": [0, 1, 4, 5, 7], "melody": [0, 1, 0, 3, 4, -1, 3, 1, 0, 1, 4, 3, -1, 1, 0, -1], "bass": [0, 0, -1, -5], "timbre": "wood" }
+  }
+}

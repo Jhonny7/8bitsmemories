@@ -122,7 +122,8 @@ export function ResultView() {
   if (!result) return null;
   const next = missionById(result.missionId + 1);
   const record = progressForMission(game.profile.progress, result.missionId)?.[result.difficulty];
-  const canRetryCheckpoint = !result.won && Boolean(game.snapshot?.checkpoint) && (game.snapshot?.remaining ?? 0) > 0 && result.reason !== "chase";
+  const cycleExpired = !game.makerTest && game.temporalCycle.remaining <= 0;
+  const canRetryCheckpoint = !result.won && Boolean(game.snapshot?.checkpoint) && (game.snapshot?.remaining ?? 0) > 0 && !cycleExpired;
   return <div className="result-view">
     <div className={`result-emblem ${result.won ? "victory" : ""}`}><GameIcon name={result.won ? "emoji_events" : "hourglass_empty"} /></div>
     <p className="eyebrow">{t("campaign.mission", { number: result.missionId })}</p>
@@ -134,8 +135,9 @@ export function ResultView() {
     {result.won && record && <p className="result-best"><GameIcon name="military_tech" />{t("result.best", { seconds: Math.ceil(record.bestRemainingMs / 1000) })}</p>}
     <p className="muted compact-note">{t("result.record")}</p>
     {canRetryCheckpoint && <button className="button button-primary full-width" onClick={game.checkpoint}><GameIcon name="restore" />{t("result.checkpoint")}</button>}
-    {result.won && next && !game.makerTest && <button className="button button-primary full-width" onClick={() => game.start(next.id)}>{t("result.next")}<GameIcon name="arrow_forward" /></button>}
-    {game.makerTest ? <button className="button button-secondary full-width" onClick={game.returnToMaker}><GameIcon name="build" />{t("maker.return")}</button> : <button className={`button ${result.won ? "button-secondary" : "button-primary"} full-width`} onClick={() => game.start(game.mission.id)}><GameIcon name="replay" />{t("game.restart")}</button>}
+    {result.won && next && !game.makerTest && !cycleExpired && <button className="button button-primary full-width" onClick={() => game.start(next.id)}>{t("result.next")}<GameIcon name="arrow_forward" /></button>}
+    {cycleExpired && <button className="button button-primary full-width" onClick={game.rewindCycle}><GameIcon name="history" />{t("cycle.rewind")}</button>}
+    {game.makerTest ? <button className="button button-secondary full-width" onClick={game.returnToMaker}><GameIcon name="build" />{t("maker.return")}</button> : !cycleExpired && <button className={`button ${result.won ? "button-secondary" : "button-primary"} full-width`} onClick={() => game.start(game.mission.id)}><GameIcon name="replay" />{t("game.restart")}</button>}
     <button className="text-button full-width" onClick={game.menu}>{t("game.quit")}</button>
   </div>;
 }

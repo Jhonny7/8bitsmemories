@@ -75,9 +75,13 @@ export class Simulation {
   reason: GameSnapshot["reason"] = null;
   elapsed = 0;
   remaining: number;
+  globalRemaining: number | null;
+  roar = 0;
+  roarCooldown = 0;
   environmentTime = 0;
   energy = 1;
   oxygen = 12;
+  readonly maxOxygen: number;
   powerActive = 0;
   powerCooldown = 0;
   checkpoint = 0;
@@ -85,7 +89,7 @@ export class Simulation {
   power: TemporalPower;
   readonly movables: Array<Movable & { vy: number }>;
   private accumulator = 0;
-  private input: GameInput = { axis: 0, vertical: 0, jump: false, attack: false, power: false };
+  private input: GameInput = { axis: 0, vertical: 0, jump: false, attack: false, power: false, roar: false };
   private lastInput: GameInput = { ...this.input };
   private jumpBuffer = 0;
   private jumpHold = 0;
@@ -101,6 +105,8 @@ export class Simulation {
   private bossInvulnerability = 0;
   private bossSwitchHits = new Set<string>();
   private lastBossPhase = "idle";
+  private bossResonance = 0;
+  private roarRequested = false;
   private projectiles: Projectile[] = [];
   private projectileId = 0;
   private damageEvents = 0;
@@ -108,14 +114,19 @@ export class Simulation {
   private attachedVine: string | null = null;
   private vineDistance = 0;
   private vineCooldown = 0;
+  private chaseRestartX = 0;
+  private chaseRestartTime = 0;
 
-  constructor(mission: Mission, difficulty: Difficulty = "classic") {
+  constructor(mission: Mission, difficulty: Difficulty = "classic", globalRemaining?: number) {
     this.mission = mission;
+    this.maxOxygen = mission.breathing?.capacity ?? 12;
+    this.oxygen = this.maxOxygen;
     this.power = mission.power;
     this.movables = (mission.movables ?? []).map((movable) => ({ ...movable, vy: 0 }));
     this.difficulty = difficulty;
     const multiplier = difficulty === "adventure" ? 1.4 : difficulty === "expert" ? 0.85 : 1;
     this.remaining = mission.timeLimit * multiplier;
+    this.globalRemaining = globalRemaining === undefined ? null : Number.isFinite(globalRemaining) ? Math.max(0, globalRemaining) : 0;
     this.player = {
       ...mission.playerStart,
       vx: 0,
@@ -153,6 +164,8 @@ export class Simulation {
       hurt: 0,
       facing: -1,
       active: false,
+      encounter: mission.boss.roar?.environment ?? (["kimberella", "anomalocaris", "orthocone", "pterygotus", "dunkleosteus"].includes(mission.boss.kind) ? "aquatic" : "ground"),
+      vulnerable: false,
     } : null;
     this.player.swimming = Boolean(this.waterAtPlayer());
     if (this.player.swimming) this.player.pose = "swim";
@@ -167,14 +180,14 @@ export class Simulation {
   }
 
   resumeCheckpoint(): boolean {
-    if (this.phase !== "lost" || this.remaining <= 0 || this.checkpoint === 0 || this.reason === "chase") return false;
+    if (this.phase !== "lost" || this.remaining <= 0 || this.globalRemaining === 0 || this.checkpoint === 0) return false;
     const point = this.mission.checkpoints[this.checkpoint - 1];
     this.player.x = point.x;
     this.player.y = point.y;
     this.player.vx = 0;
     this.player.vy = 0;
     this.player.health = this.player.maxHealth;
-    this.oxygen = 12;
+    this.oxygen = this.maxOxygen;
     this.player.invulnerable = 1.5;
     this.player.swimming = Boolean(this.waterAtPlayer());
     this.player.pose = this.player.swimming ? "swim" : "idle";
@@ -184,6 +197,9 @@ export class Simulation {
     this.reason = null;
     this.standingPlatform = null;
     this.attachedVine = null;
+    this.chaseRestartX = point.x;
+    this.chaseRestartTime = this.elapsed;
+    this.projectiles = [];
     this.clearInput();
     return true;
   }
@@ -213,7 +229,7 @@ export class Simulation {
     this.player.swimming = Boolean(this.waterAtPlayer());
     this.player.grounded = !this.player.swimming;
     this.player.pose = this.player.swimming ? "swim" : "idle";
-    this.oxygen = 12;
+    this.oxygen = this.maxOxygen;
     this.standingPlatform = null;
     this.attachedVine = null;
     this.checkpoint = index + 1;
@@ -222,7 +238,7 @@ export class Simulation {
   }
 
   clearInput(): void {
-    this.input = { axis: 0, vertical: 0, jump: false, attack: false, power: false };
+    this.input = { axis: 0, vertical: 0, jump: false, attack: false, power: false, roar: false };
     this.lastInput = { ...this.input };
     this.jumpBuffer = 0;
   }
@@ -244,6 +260,9 @@ export class Simulation {
       elapsed: this.elapsed,
       environmentTime: this.environmentTime,
       remaining: Math.max(0, this.remaining),
+      globalRemaining: this.globalRemaining,
+      roar: this.roar,
+      roarCooldown: this.roarCooldown,
       player: { ...this.player },
       enemies: this.enemies.map((enemy) => ({ ...enemy })),
       boss: this.boss ? { ...this.boss } : null,
@@ -256,6 +275,7 @@ export class Simulation {
       fossils: this.fossilIds().length,
       energy: this.energy,
       oxygen: this.oxygen,
+      maxOxygen: this.maxOxygen,
       powerActive: this.powerActive,
       powerCooldown: this.powerCooldown,
       cameraX: clamp(this.player.x - 160, 0, this.mission.width - 480),
@@ -279,7 +299,7 @@ export class Simulation {
       remainingMs,
       fossils,
       stars: won ? 1 + Number(fossils.length === 3) + Number(remainingMs >= this.mission.medalTime * 1000) : 0,
-      core: won && this.mission.boss !== null,
+      core: won && this.mission.boss !== null && this.mission.boss.core !== false,
     };
   }
 
@@ -299,6 +319,14 @@ export class Simulation {
 
   private step(dt: number): void {
     this.elapsed += dt;
+    if (this.globalRemaining !== null) {
+      this.globalRemaining = Math.max(0, this.globalRemaining - dt);
+      if (this.globalRemaining < 0.00001) {
+        this.globalRemaining = 0;
+        this.lose("anomaly");
+        return;
+      }
+    }
     this.remaining -= dt;
     if (this.remaining <= 0.00001) {
       this.remaining = 0;
@@ -312,6 +340,15 @@ export class Simulation {
     this.player.invulnerable = Math.max(0, this.player.invulnerable - dt);
     this.player.attack = Math.max(0, this.player.attack - dt);
     this.attackCooldown = Math.max(0, this.attackCooldown - dt);
+    this.roar = Math.max(0, this.roar - dt);
+    this.roarCooldown = Math.max(0, this.roarCooldown - dt);
+    this.bossResonance = Math.max(0, this.bossResonance - environmentDt);
+    this.roarRequested = this.input.roar && !this.lastInput.roar && this.roarCooldown === 0;
+    if (this.roarRequested) {
+      this.roar = 0.65;
+      this.roarCooldown = 3;
+      this.sounds.push("roar");
+    }
     this.bossInvulnerability = Math.max(0, this.bossInvulnerability - dt);
     if (this.boss) this.boss.hurt = Math.max(0, this.boss.hurt - dt);
     this.powerActive = Math.max(0, this.powerActive - dt);
@@ -460,7 +497,7 @@ export class Simulation {
       this.oxygen = Math.max(0, this.oxygen - dt);
       if (this.oxygen === 0) this.damage();
     } else {
-      this.oxygen = Math.min(12, this.oxygen + dt * 9);
+      this.oxygen = Math.min(this.maxOxygen, this.oxygen + dt * (this.mission.breathing?.refillRate ?? 9));
     }
   }
 
@@ -702,7 +739,7 @@ export class Simulation {
       boss.facing = this.player.x < boss.x ? -1 : 1;
     }
     boss.active = true;
-    this.bossTime += dt;
+    if (this.bossResonance === 0) this.bossTime += dt;
     const t = this.bossTime;
     const enraged = boss.health <= boss.maxHealth * 0.5;
     const period = Math.max(3.2, definition.period);
@@ -719,6 +756,10 @@ export class Simulation {
     const phaseStart = boss.phase === "idle" ? 0 : boss.phase === "warning" ? warningStart : boss.phase === "attack" ? attackStart : recoveryStart;
     const phaseDuration = boss.phase === "idle" ? idleDuration : boss.phase === "warning" ? warningDuration : boss.phase === "attack" ? attackDuration : recoveryDuration;
     boss.phaseProgress = clamp((phaseTime - phaseStart) / phaseDuration, 0, 1);
+    if (this.bossResonance > 0) {
+      boss.phase = "recover";
+      boss.phaseProgress = 1 - this.bossResonance / 1.5;
+    }
     if (boss.phase === "warning" && this.lastBossPhase !== "warning") {
       boss.facing = this.player.x < boss.x ? -1 : 1;
       this.sounds.push("warning");
@@ -733,19 +774,35 @@ export class Simulation {
       boss.x += boss.facing * speed * 0.7 * dt;
     }
     boss.x = clamp(boss.x, definition.arenaStart + 20, definition.arenaEnd - 20);
-    if (boss.kind === "anomalocaris") boss.y = definition.y + Math.sin(t * 1.5) * 30;
+    if (boss.encounter === "aquatic") boss.y = definition.y + Math.sin(t * (boss.kind === "dunkleosteus" ? 0.8 : 1.5)) * (boss.kind === "orthocone" ? 12 : 30);
     else if (["allosaurus", "utahraptor", "smilodon", "inostrancevia"].includes(boss.kind)) {
       const leap = boss.kind === "utahraptor" ? 65 : boss.kind === "allosaurus" ? 38 : 22;
       boss.y = definition.y - (charging ? Math.sin(boss.phaseProgress * Math.PI) * leap : 0);
-    } else if (boss.kind === "orthocone") boss.y = definition.y + Math.sin(t * 0.5) * 12;
-    else boss.y = definition.y;
+    } else boss.y = definition.y;
 
     const hitbox = this.attackBox();
-    if (hitbox && boss.phase === "recover" && intersects(hitbox, body(boss, boss.kind === "arthropleura" ? 68 : 38, 32)) && !this.attackHits.has("boss")) {
+    boss.vulnerable = boss.phase === "recover" && this.canRoarAtBoss();
+    if (definition.roar && this.roarRequested && boss.vulnerable) {
+      const hits = definition.roar.hits + (this.difficulty === "expert" ? 1 : 0);
+      this.hitBoss(boss.maxHealth / hits);
+    }
+    if (!definition.roar && hitbox && boss.phase === "recover" && intersects(hitbox, body(boss, boss.kind === "arthropleura" ? 68 : 38, 32)) && !this.attackHits.has("boss")) {
       this.attackHits.add("boss");
       this.hitBoss(this.player.attackKind === "tail" ? 1.25 : 1);
     }
-    if (intersects(body(this.player), body(boss, boss.kind === "arthropleura" ? 68 : 38, 32)) && boss.phase !== "recover") this.damage();
+    if (boss.health > 0 && intersects(body(this.player), body(boss, boss.kind === "arthropleura" ? 68 : 38, 32)) && boss.phase !== "recover") this.damage();
+  }
+
+  private canRoarAtBoss(): boolean {
+    const boss = this.boss;
+    const settings = this.mission.boss?.roar;
+    if (!boss || !settings) return false;
+    const dx = boss.x - this.player.x;
+    if (Math.abs(dx) > settings.range || Math.abs(dx) > 14 && Math.sign(dx) !== this.player.facing) return false;
+    if (Math.abs(boss.y - this.player.y) > settings.verticalTolerance) return false;
+    if (settings.environment === "aquatic") return this.player.swimming;
+    if (settings.environment === "canopy") return this.player.grounded && this.player.y <= this.mission.groundY - settings.minimumHeight;
+    return this.player.grounded && Math.abs(this.player.vx) <= (settings.environment === "ice" ? 30 : 45);
   }
 
   private bossAttack(boss: BossState, t: number): void {
@@ -763,7 +820,7 @@ export class Simulation {
     } else if (boss.kind === "orthocone") {
       this.fire(boss.x, boss.y, facing * 190, 0, "jet");
       this.fire(boss.x, boss.y + 18, facing * 150, 20, "jet");
-    } else if (boss.kind === "anomalocaris") {
+    } else if (boss.kind === "anomalocaris" || boss.kind === "kimberella") {
       this.fire(boss.x, boss.y, facing * 190, Math.sin(t * 2) * 35, "jet");
       this.fire(boss.x, boss.y, facing * 150, Math.cos(t * 2) * 45, "jet");
     } else if (boss.kind === "dunkleosteus") {
@@ -772,7 +829,7 @@ export class Simulation {
       this.fire(this.player.x + 50, -10, -20, 110, "rock");
     } else if (boss.kind === "postosuchus") {
       this.fire(boss.x, groundY, facing * 155, 0, "wave");
-    } else if (boss.kind === "allosaurus") {
+    } else if (boss.kind === "allosaurus" || boss.kind === "spinosaurus") {
       this.fire(this.player.x + 50, -10, -20, 110, "rock");
       this.fire(this.player.x - 70, -10, 20, 110, "rock");
     } else if (boss.kind === "utahraptor") {
@@ -781,7 +838,7 @@ export class Simulation {
       this.fire(boss.x, groundY - 8, facing * 130, 0, "wave");
     } else if (boss.kind === "kelenken") {
       this.fire(this.player.x + 50, -10, -20, 110, "rock");
-    } else if (boss.kind === "smilodon") {
+    } else if (boss.kind === "smilodon" || boss.kind === "brown_bear") {
       this.fire(this.player.x + 45, -10, -25, 115, "rock");
     }
   }
@@ -807,11 +864,13 @@ export class Simulation {
   private hitBoss(amount: number): void {
     if (!this.boss || this.boss.health <= 0 || this.bossInvulnerability > 0) return;
     this.boss.health = Math.max(0, this.boss.health - amount);
+    if (this.boss.health < 0.00001) this.boss.health = 0;
     this.bossInvulnerability = 0.5;
     this.boss.hurt = 0.2;
     this.sounds.push("hurt");
     if (this.boss.health === 0) {
       this.boss.phase = "defeated";
+      this.boss.vulnerable = false;
       this.projectiles = [];
       this.sounds.push("power");
     }
@@ -848,7 +907,11 @@ export class Simulation {
         if (!wasActive && !this.bossSwitchHits.has(item.id) && this.mission.boss?.switchIds.includes(item.id) && this.boss) {
           this.bossSwitchHits.add(item.id);
           this.bossInvulnerability = 0;
-          this.hitBoss(this.boss.maxHealth * 0.4 / this.mission.boss.switchIds.length);
+          if (this.mission.boss.roar) {
+            this.bossTime = 0;
+            this.bossResonance = 1.5;
+            this.sounds.push("switch");
+          } else this.hitBoss(this.boss.maxHealth * 0.4 / this.mission.boss.switchIds.length);
         }
       } else if (item.latching === false) this.activated.delete(item.id);
     }
@@ -874,7 +937,7 @@ export class Simulation {
   private chaseX(): number {
     const chase = this.mission.chase;
     if (!chase) return -1000;
-    return -140 + Math.max(0, this.elapsed - chase.startDelay) * chase.speed;
+    return this.chaseRestartX - 140 + Math.max(0, this.elapsed - this.chaseRestartTime - chase.startDelay) * chase.speed;
   }
 
   private damage(): void {

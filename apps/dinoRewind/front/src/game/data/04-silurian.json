@@ -6,2392 +6,4786 @@
     "missionNumber": 1,
     "nameKey": "missions.m4.name",
     "objectiveKey": "missions.m4.objective",
-    "design": "pools@180+560 > beach@740+630 > pools@1370+680 > crumble@180+680 > islands@860+570 > crumble@1430+620 > mist@180+590 > bowl@770+710 > arch@1480+620 > garden@180+620 > shelf@800+660 > steps@1460+550 > tide@180+690 > cave@870+660 > locks1@1530+550 > islands@180+570 > tide@750+730 > crumble@1480+650 > bowl@180+660 > steps@840+560",
     "region": "Ludlow, Avalonia",
     "ageMa": 423,
-    "timeLimit": 300,
-    "timeCap": 360,
-    "medalTime": 60,
-    "width": 16680,
+    "design": "Abyssal relay 4: sealed water ceiling; 30 alternating deep/shallow breath chambers every 850px; staggered rock slaloms; 8 fauna encounters per leg; sheltered recharge ledges; three optional fossil detours; final guardian arena with separated breath stations.",
+    "timeLimit": 420,
+    "timeCap": 420,
+    "medalTime": 80,
+    "width": 26432,
     "groundY": 240,
     "playerStart": {
-      "x": 60,
-      "y": 132
+      "x": 92,
+      "y": 88
     },
     "goal": {
-      "x": 16615,
+      "x": 26367,
       "y": 220
     },
-    "weather": "clear",
+    "weather": "rain",
     "wind": 0,
     "chase": null,
     "waterLevel": null,
-    "power": "bubble",
+    "power": "slow",
+    "powers": [
+      "slow"
+    ],
+    "breathing": {
+      "capacity": 10.8,
+      "refillRate": 6.5
+    },
     "platforms": [
       {
-        "id": "s1-p1",
-        "x": 235,
-        "y": 208,
-        "w": 100,
+        "id": "cavern-ceiling",
+        "x": 0,
+        "y": 0,
+        "w": 26432,
+        "h": 24,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "seabed-1",
+        "x": 0,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-2",
+        "x": 850,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-3",
+        "x": 1700,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-4",
+        "x": 2550,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-5",
+        "x": 3400,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-6",
+        "x": 4250,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-7",
+        "x": 5100,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-8",
+        "x": 5950,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-9",
+        "x": 6800,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-10",
+        "x": 7650,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-11",
+        "x": 8500,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-12",
+        "x": 9350,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-13",
+        "x": 10200,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-14",
+        "x": 11050,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-15",
+        "x": 11900,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-16",
+        "x": 12750,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-17",
+        "x": 13600,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-18",
+        "x": 14450,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-19",
+        "x": 15300,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-20",
+        "x": 16150,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-21",
+        "x": 17000,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-22",
+        "x": 17850,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-23",
+        "x": 18700,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-24",
+        "x": 19550,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-25",
+        "x": 20400,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-26",
+        "x": 21250,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-27",
+        "x": 22100,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-28",
+        "x": 22950,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-29",
+        "x": 23800,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-30",
+        "x": 24650,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-31",
+        "x": 25500,
+        "y": 240,
+        "w": 850,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "seabed-32",
+        "x": 26350,
+        "y": 240,
+        "w": 82,
+        "h": 30,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "breath-ledge-0",
+        "x": 60,
+        "y": 100,
+        "w": 64,
+        "h": 12,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-0",
+        "x": 347,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "slalom-floor-0",
+        "x": 662,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-floor-1",
+        "x": 1231,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-1",
+        "x": 1537,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "breath-ledge-2",
+        "x": 1760,
+        "y": 100,
+        "w": 64,
+        "h": 12,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-2",
+        "x": 2030,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "slalom-floor-2",
+        "x": 2336,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-floor-3",
+        "x": 2914,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-3",
+        "x": 3228,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "breath-ledge-4",
+        "x": 3460,
+        "y": 100,
+        "w": 64,
+        "h": 12,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-4",
+        "x": 3747,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "slalom-floor-4",
+        "x": 4062,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-floor-5",
+        "x": 4631,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-5",
+        "x": 4937,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "breath-ledge-6",
+        "x": 5160,
+        "y": 100,
+        "w": 64,
+        "h": 12,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-6",
+        "x": 5430,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "slalom-floor-6",
+        "x": 5736,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-floor-7",
+        "x": 6314,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-7",
+        "x": 6628,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "fossil-shelf-1",
+        "x": 6418,
+        "y": 139,
+        "w": 48,
+        "h": 10,
+        "kind": "oneWay",
+        "surface": "flatRock"
+      },
+      {
+        "id": "breath-ledge-8",
+        "x": 6860,
+        "y": 100,
+        "w": 64,
+        "h": 12,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-8",
+        "x": 7147,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "slalom-floor-8",
+        "x": 7462,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-floor-9",
+        "x": 8031,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-9",
+        "x": 8337,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "breath-ledge-10",
+        "x": 8560,
+        "y": 100,
+        "w": 64,
+        "h": 12,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-10",
+        "x": 8830,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "slalom-floor-10",
+        "x": 9136,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-floor-11",
+        "x": 9714,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-11",
+        "x": 10028,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "breath-ledge-12",
+        "x": 10260,
+        "y": 100,
+        "w": 64,
+        "h": 12,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-12",
+        "x": 10547,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "slalom-floor-12",
+        "x": 10862,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-floor-13",
+        "x": 11431,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-13",
+        "x": 11737,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "breath-ledge-14",
+        "x": 11960,
+        "y": 100,
+        "w": 64,
+        "h": 12,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-14",
+        "x": 12230,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "slalom-floor-14",
+        "x": 12536,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-floor-15",
+        "x": 13114,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-15",
+        "x": 13428,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "fossil-shelf-2",
+        "x": 13218,
+        "y": 228,
+        "w": 48,
+        "h": 10,
+        "kind": "oneWay",
+        "surface": "flatRock"
+      },
+      {
+        "id": "breath-ledge-16",
+        "x": 13660,
+        "y": 100,
+        "w": 64,
+        "h": 12,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-16",
+        "x": 13947,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "slalom-floor-16",
+        "x": 14262,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-floor-17",
+        "x": 14831,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-17",
+        "x": 15137,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "breath-ledge-18",
+        "x": 15360,
+        "y": 100,
+        "w": 64,
+        "h": 12,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-18",
+        "x": 15630,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "slalom-floor-18",
+        "x": 15936,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-floor-19",
+        "x": 16514,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-19",
+        "x": 16828,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "breath-ledge-20",
+        "x": 17060,
+        "y": 100,
+        "w": 64,
+        "h": 12,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-20",
+        "x": 17347,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "slalom-floor-20",
+        "x": 17662,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-floor-21",
+        "x": 18231,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-21",
+        "x": 18537,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "breath-ledge-22",
+        "x": 18760,
+        "y": 100,
+        "w": 64,
+        "h": 12,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-22",
+        "x": 19030,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "slalom-floor-22",
+        "x": 19336,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "fossil-shelf-3",
+        "x": 19168,
+        "y": 139,
+        "w": 48,
+        "h": 10,
+        "kind": "oneWay",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-floor-23",
+        "x": 19914,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-23",
+        "x": 20228,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "breath-ledge-24",
+        "x": 20460,
+        "y": 100,
+        "w": 64,
+        "h": 12,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-24",
+        "x": 20747,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "slalom-floor-24",
+        "x": 21062,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-floor-25",
+        "x": 21631,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-25",
+        "x": 21937,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "breath-ledge-26",
+        "x": 22160,
+        "y": 100,
+        "w": 64,
+        "h": 12,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-26",
+        "x": 22430,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "slalom-floor-26",
+        "x": 22736,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-floor-27",
+        "x": 23314,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-27",
+        "x": 23628,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "breath-ledge-28",
+        "x": 23860,
+        "y": 100,
+        "w": 64,
+        "h": 12,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-28",
+        "x": 24147,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "slalom-floor-28",
+        "x": 24462,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-floor-29",
+        "x": 25031,
+        "y": 108,
+        "w": 38,
+        "h": 132,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "slalom-ceiling-29",
+        "x": 25337,
+        "y": 24,
+        "w": 38,
+        "h": 140,
+        "kind": "solid",
+        "surface": "rock"
+      },
+      {
+        "id": "breath-ledge-30",
+        "x": 25560,
+        "y": 100,
+        "w": 64,
+        "h": 12,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "arena-high-switch-ledge",
+        "x": 25920,
+        "y": 100,
+        "w": 64,
+        "h": 12,
+        "kind": "solid",
+        "surface": "flatRock"
+      },
+      {
+        "id": "arena-breath-ledge-0",
+        "x": 25692,
+        "y": 100,
+        "w": 80,
         "h": 12,
         "kind": "oneWay",
         "surface": "flatRock"
       },
       {
-        "id": "s1-p2",
-        "x": 368,
-        "y": 176,
-        "w": 100,
+        "id": "arena-breath-ledge-1",
+        "x": 25992,
+        "y": 100,
+        "w": 80,
         "h": 12,
         "kind": "oneWay",
-        "surface": "rock"
+        "surface": "flatRock"
       },
       {
-        "id": "s1-p3",
-        "x": 502,
-        "y": 208,
-        "w": 100,
+        "id": "arena-breath-ledge-2",
+        "x": 26242,
+        "y": 100,
+        "w": 80,
         "h": 12,
         "kind": "oneWay",
-        "surface": "rock"
+        "surface": "flatRock"
       },
       {
-        "id": "s1-p4",
-        "x": 635,
-        "y": 176,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s1-p5",
-        "x": 853,
-        "y": 208,
-        "w": 110,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s1-p6",
-        "x": 1036,
-        "y": 174,
-        "w": 125,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s1-p7",
-        "x": 1181,
-        "y": 205,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s1-p8",
-        "x": 1425,
-        "y": 208,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s1-p9",
-        "x": 1598,
-        "y": 176,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s1-p10",
-        "x": 1772,
-        "y": 208,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s1-p11",
-        "x": 1945,
-        "y": 176,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s1-p12",
-        "x": 0,
-        "y": 240,
-        "w": 2470,
-        "h": 30,
-        "kind": "solid",
-        "surface": "rock"
-      },
-      {
-        "id": "s2-p1",
-        "x": 2705,
-        "y": 222,
-        "w": 100,
-        "h": 12,
-        "kind": "crumble",
-        "surface": "rock",
-        "delay": 1.1
-      },
-      {
-        "id": "s2-p2",
-        "x": 2838,
-        "y": 206,
-        "w": 100,
-        "h": 12,
-        "kind": "crumble",
-        "surface": "rock",
-        "delay": 1.1
-      },
-      {
-        "id": "s2-p3",
-        "x": 2970,
-        "y": 190,
-        "w": 100,
-        "h": 12,
-        "kind": "crumble",
-        "surface": "rock",
-        "delay": 1.1
-      },
-      {
-        "id": "s2-p4",
-        "x": 3102,
-        "y": 222,
-        "w": 100,
-        "h": 12,
-        "kind": "crumble",
-        "surface": "rock",
-        "delay": 1.1
-      },
-      {
-        "id": "s2-p5",
-        "x": 3235,
-        "y": 206,
-        "w": 100,
-        "h": 12,
-        "kind": "crumble",
-        "surface": "rock",
-        "delay": 1.1
-      },
-      {
-        "id": "s2-p6",
-        "x": 3385,
-        "y": 222,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s2-p7",
-        "x": 3525,
-        "y": 206,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s2-p8",
-        "x": 3665,
-        "y": 190,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s2-p9",
-        "x": 3805,
-        "y": 222,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s2-p10",
-        "x": 3955,
-        "y": 222,
-        "w": 100,
-        "h": 12,
-        "kind": "crumble",
-        "surface": "rock",
-        "delay": 1.1
-      },
-      {
-        "id": "s2-p11",
-        "x": 4072,
-        "y": 206,
-        "w": 100,
-        "h": 12,
-        "kind": "crumble",
-        "surface": "rock",
-        "delay": 1.1
-      },
-      {
-        "id": "s2-p12",
-        "x": 4190,
-        "y": 190,
-        "w": 100,
-        "h": 12,
-        "kind": "crumble",
-        "surface": "rock",
-        "delay": 1.1
-      },
-      {
-        "id": "s2-p13",
-        "x": 4308,
-        "y": 222,
-        "w": 100,
-        "h": 12,
-        "kind": "crumble",
-        "surface": "rock",
-        "delay": 1.1
-      },
-      {
-        "id": "s2-p14",
-        "x": 4425,
-        "y": 206,
-        "w": 100,
-        "h": 12,
-        "kind": "crumble",
-        "surface": "rock",
-        "delay": 1.1
-      },
-      {
-        "id": "s2-p15",
-        "x": 2470,
-        "y": 240,
-        "w": 260,
-        "h": 30,
-        "kind": "solid",
-        "surface": "rock"
-      },
-      {
-        "id": "s2-p16",
-        "x": 3260,
-        "y": 240,
-        "w": 150,
-        "h": 30,
-        "kind": "solid",
-        "surface": "rock"
-      },
-      {
-        "id": "s2-p17",
-        "x": 3830,
-        "y": 240,
-        "w": 150,
-        "h": 30,
-        "kind": "solid",
-        "surface": "rock"
-      },
-      {
-        "id": "s2-p18",
-        "x": 4450,
-        "y": 240,
-        "w": 490,
-        "h": 30,
-        "kind": "solid",
-        "surface": "rock"
-      },
-      {
-        "id": "s3-p1",
-        "x": 5226,
-        "y": 208,
-        "w": 110,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s3-p2",
-        "x": 5397,
-        "y": 174,
-        "w": 125,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s3-p3",
-        "x": 5533,
-        "y": 205,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s3-p4",
-        "x": 5765,
-        "y": 208,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s3-p5",
-        "x": 5948,
-        "y": 176,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s3-p6",
-        "x": 6132,
-        "y": 208,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s3-p7",
-        "x": 6315,
-        "y": 176,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s3-p8",
-        "x": 6480,
-        "y": 142,
-        "w": 205,
-        "h": 18,
-        "kind": "solid",
-        "surface": "rock"
-      },
-      {
-        "id": "s3-p9",
-        "x": 6786,
-        "y": 92,
-        "w": 174,
-        "h": 18,
-        "kind": "solid",
-        "surface": "rock"
-      },
-      {
-        "id": "s3-p10",
-        "x": 6625,
-        "y": 208,
+        "id": "guardian-refuge-ledge",
+        "x": 25404,
+        "y": 100,
         "w": 96,
         "h": 12,
         "kind": "oneWay",
         "surface": "rock"
-      },
-      {
-        "id": "s3-p11",
-        "x": 6707,
-        "y": 176,
-        "w": 96,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s3-p12",
-        "x": 6789,
-        "y": 144,
-        "w": 96,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s3-p13",
-        "x": 4940,
-        "y": 240,
-        "w": 534,
-        "h": 30,
-        "kind": "solid",
-        "surface": "rock"
-      },
-      {
-        "id": "s3-p14",
-        "x": 5550,
-        "y": 240,
-        "w": 1910,
-        "h": 30,
-        "kind": "solid",
-        "surface": "rock"
-      },
-      {
-        "id": "s4-p1",
-        "x": 7752,
-        "y": 208,
-        "w": 110,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s4-p2",
-        "x": 7931,
-        "y": 174,
-        "w": 125,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s4-p3",
-        "x": 8074,
-        "y": 205,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s4-p4",
-        "x": 8305,
-        "y": 208,
-        "w": 96,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s4-p5",
-        "x": 8387,
-        "y": 176,
-        "w": 96,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s4-p6",
-        "x": 8469,
-        "y": 144,
-        "w": 96,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s4-p7",
-        "x": 8560,
-        "y": 144,
-        "w": 300,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s4-p8",
-        "x": 8810,
-        "y": 184,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s4-p9",
-        "x": 8955,
-        "y": 204,
-        "w": 90,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s4-p10",
-        "x": 9058,
-        "y": 168,
-        "w": 90,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s4-p11",
-        "x": 9160,
-        "y": 132,
-        "w": 90,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s4-p12",
-        "x": 9262,
-        "y": 168,
-        "w": 90,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s4-p13",
-        "x": 9365,
-        "y": 204,
-        "w": 90,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s4-p14",
-        "x": 7460,
-        "y": 240,
-        "w": 552,
-        "h": 30,
-        "kind": "solid",
-        "surface": "rock"
-      },
-      {
-        "id": "s4-p15",
-        "x": 8088,
-        "y": 240,
-        "w": 297,
-        "h": 30,
-        "kind": "solid",
-        "surface": "rock"
-      },
-      {
-        "id": "s4-p16",
-        "x": 8795,
-        "y": 240,
-        "w": 250,
-        "h": 30,
-        "kind": "solid",
-        "surface": "rock"
-      },
-      {
-        "id": "s4-p17",
-        "x": 9345,
-        "y": 240,
-        "w": 545,
-        "h": 30,
-        "kind": "solid",
-        "surface": "rock"
-      },
-      {
-        "id": "s5-p1",
-        "x": 10125,
-        "y": 208,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s5-p2",
-        "x": 10302,
-        "y": 176,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s5-p3",
-        "x": 10478,
-        "y": 208,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s5-p4",
-        "x": 10655,
-        "y": 176,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s5-p5",
-        "x": 10820,
-        "y": 142,
-        "w": 218,
-        "h": 18,
-        "kind": "solid",
-        "surface": "rock"
-      },
-      {
-        "id": "s5-p6",
-        "x": 11149,
-        "y": 92,
-        "w": 185,
-        "h": 18,
-        "kind": "solid",
-        "surface": "rock"
-      },
-      {
-        "id": "s5-p7",
-        "x": 10978,
-        "y": 208,
-        "w": 96,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s5-p8",
-        "x": 11060,
-        "y": 176,
-        "w": 96,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s5-p9",
-        "x": 11142,
-        "y": 144,
-        "w": 96,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s5-p10",
-        "x": 11500,
-        "y": 208,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s5-p11",
-        "x": 11610,
-        "y": 176,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s5-p12",
-        "x": 11720,
-        "y": 208,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s5-p13",
-        "x": 9890,
-        "y": 240,
-        "w": 2500,
-        "h": 30,
-        "kind": "solid",
-        "surface": "rock"
-      },
-      {
-        "id": "s6-p1",
-        "x": 12625,
-        "y": 222,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s6-p2",
-        "x": 12765,
-        "y": 206,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s6-p3",
-        "x": 12905,
-        "y": 190,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s6-p4",
-        "x": 13045,
-        "y": 222,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s6-p5",
-        "x": 13195,
-        "y": 208,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s6-p6",
-        "x": 13385,
-        "y": 176,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s6-p7",
-        "x": 13575,
-        "y": 208,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s6-p8",
-        "x": 13765,
-        "y": 176,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s6-p9",
-        "x": 13925,
-        "y": 222,
-        "w": 100,
-        "h": 12,
-        "kind": "crumble",
-        "surface": "rock",
-        "delay": 1.1
-      },
-      {
-        "id": "s6-p10",
-        "x": 14050,
-        "y": 206,
-        "w": 100,
-        "h": 12,
-        "kind": "crumble",
-        "surface": "rock",
-        "delay": 1.1
-      },
-      {
-        "id": "s6-p11",
-        "x": 14175,
-        "y": 190,
-        "w": 100,
-        "h": 12,
-        "kind": "crumble",
-        "surface": "rock",
-        "delay": 1.1
-      },
-      {
-        "id": "s6-p12",
-        "x": 14300,
-        "y": 222,
-        "w": 100,
-        "h": 12,
-        "kind": "crumble",
-        "surface": "rock",
-        "delay": 1.1
-      },
-      {
-        "id": "s6-p13",
-        "x": 14425,
-        "y": 206,
-        "w": 100,
-        "h": 12,
-        "kind": "crumble",
-        "surface": "rock",
-        "delay": 1.1
-      },
-      {
-        "id": "s6-p14",
-        "x": 12390,
-        "y": 240,
-        "w": 260,
-        "h": 30,
-        "kind": "solid",
-        "surface": "rock"
-      },
-      {
-        "id": "s6-p15",
-        "x": 13070,
-        "y": 240,
-        "w": 880,
-        "h": 30,
-        "kind": "solid",
-        "surface": "rock"
-      },
-      {
-        "id": "s6-p16",
-        "x": 14450,
-        "y": 240,
-        "w": 490,
-        "h": 30,
-        "kind": "solid",
-        "surface": "rock"
-      },
-      {
-        "id": "s7-p1",
-        "x": 15175,
-        "y": 208,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s7-p2",
-        "x": 15342,
-        "y": 176,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s7-p3",
-        "x": 15508,
-        "y": 208,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s7-p4",
-        "x": 15675,
-        "y": 176,
-        "w": 100,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s7-p5",
-        "x": 15815,
-        "y": 204,
-        "w": 90,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s7-p6",
-        "x": 15920,
-        "y": 168,
-        "w": 90,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s7-p7",
-        "x": 16025,
-        "y": 132,
-        "w": 90,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s7-p8",
-        "x": 16130,
-        "y": 168,
-        "w": 90,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s7-p9",
-        "x": 16235,
-        "y": 204,
-        "w": 90,
-        "h": 12,
-        "kind": "oneWay",
-        "surface": "rock"
-      },
-      {
-        "id": "s7-p10",
-        "x": 14940,
-        "y": 240,
-        "w": 965,
-        "h": 30,
-        "kind": "solid",
-        "surface": "rock"
-      },
-      {
-        "id": "s7-p11",
-        "x": 16215,
-        "y": 240,
-        "w": 465,
-        "h": 30,
-        "kind": "solid",
-        "surface": "rock"
-      },
-      {
-        "id": "aquatic-seabed",
-        "x": 0,
-        "y": 252,
-        "w": 16680,
-        "h": 18,
-        "kind": "solid",
-        "surface": "sand"
       }
     ],
     "enemies": [
       {
-        "id": "s4-enemy1",
+        "id": "reef-1-fauna-1",
         "species": "eurypterid",
         "kind": "swimmer",
-        "x": 1516,
-        "y": 130,
-        "patrol": 75,
-        "speed": 25,
-        "period": 3.3,
-        "attack": {
-          "projectile": "bubble",
-          "period": 3.7,
-          "speed": 75
-        }
+        "x": 228,
+        "y": 149,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
       },
       {
-        "id": "s4-enemy2",
+        "id": "reef-1-fauna-2",
         "species": "pterygotus",
         "kind": "swimmer",
-        "x": 3033,
-        "y": 130,
-        "patrol": 67,
-        "speed": 44,
-        "period": 3.5,
-        "attack": {
-          "projectile": "bubble",
-          "period": 4.2,
-          "speed": 87
-        }
+        "x": 313,
+        "y": 206,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
       },
       {
-        "id": "s4-enemy3",
+        "id": "reef-1-fauna-3",
         "species": "cephalaspis",
         "kind": "swimmer",
-        "x": 4549,
-        "y": 133,
-        "patrol": 79,
-        "speed": 53,
-        "period": 3.8000000000000003
+        "x": 458,
+        "y": 174,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
       },
       {
-        "id": "s4-enemy4",
+        "id": "reef-1-fauna-4",
         "species": "thelodus",
         "kind": "swimmer",
-        "x": 6065,
-        "y": 188,
-        "patrol": 55,
-        "speed": 62,
-        "period": 4.1,
-        "attack": {
-          "projectile": "bubble",
-          "period": 3.7,
-          "speed": 111
-        }
+        "x": 560,
+        "y": 78,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
       },
       {
-        "id": "s4-enemy5",
+        "id": "reef-1-fauna-5",
         "species": "climatius",
         "kind": "swimmer",
-        "x": 7582,
-        "y": 191,
-        "patrol": 67,
-        "speed": 35,
-        "period": 3.2,
-        "attack": {
-          "projectile": "bubble",
-          "period": 4.2,
-          "speed": 75
-        }
+        "x": 678,
+        "y": 72,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
       },
       {
-        "id": "s4-enemy6",
+        "id": "reef-1-fauna-6",
         "species": "acanthodes",
         "kind": "swimmer",
-        "x": 9098,
-        "y": 130,
-        "patrol": 79,
-        "speed": 44,
-        "period": 3.5
+        "x": 798,
+        "y": 155,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
       },
       {
-        "id": "s4-enemy7",
+        "id": "reef-1-fauna-7",
         "species": "scyphocrinites",
-        "kind": "ambusher",
-        "x": 10615,
-        "y": 228,
-        "patrol": 0,
-        "speed": 0,
-        "period": 3.8000000000000003
+        "kind": "swimmer",
+        "x": 483,
+        "y": 76,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
       },
       {
-        "id": "s4-enemy8",
+        "id": "reef-1-fauna-8",
         "species": "pentamerus",
-        "kind": "ambusher",
-        "x": 12131,
-        "y": 228,
-        "patrol": 0,
-        "speed": 0,
-        "period": 4.1
+        "kind": "swimmer",
+        "x": 772,
+        "y": 209,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
       },
       {
-        "id": "s4-enemy9",
+        "id": "reef-2-fauna-1",
         "species": "cyrtoceras",
         "kind": "swimmer",
-        "x": 13647,
-        "y": 130,
-        "patrol": 79,
-        "speed": 35,
-        "period": 3.2
+        "x": 1078,
+        "y": 131,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
       },
       {
-        "id": "s4-enemy10",
+        "id": "reef-2-fauna-2",
         "species": "encrinurus",
         "kind": "swimmer",
-        "x": 15164,
-        "y": 130,
-        "patrol": 55,
-        "speed": 44,
-        "period": 3.5,
+        "x": 1163,
+        "y": 74,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-2-fauna-3",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 1308,
+        "y": 106,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-2-fauna-4",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 1410,
+        "y": 202,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-2-fauna-5",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 1528,
+        "y": 208,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-2-fauna-6",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 1648,
+        "y": 125,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-2-fauna-7",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 1333,
+        "y": 204,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-2-fauna-8",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 1622,
+        "y": 71,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-3-fauna-1",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 1928,
+        "y": 149,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-3-fauna-2",
+        "species": "pentamerus",
+        "kind": "swimmer",
+        "x": 2013,
+        "y": 206,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-3-fauna-3",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 2158,
+        "y": 174,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-3-fauna-4",
+        "species": "encrinurus",
+        "kind": "swimmer",
+        "x": 2260,
+        "y": 78,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-3-fauna-5",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 2378,
+        "y": 72,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-3-fauna-6",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 2498,
+        "y": 155,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-3-fauna-7",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 2183,
+        "y": 76,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-3-fauna-8",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 2472,
+        "y": 209,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-4-fauna-1",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 2778,
+        "y": 131,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-4-fauna-2",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 2863,
+        "y": 74,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-4-fauna-3",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 3008,
+        "y": 106,
+        "patrol": 12,
+        "speed": 54,
+        "period": 3.8,
         "attack": {
           "projectile": "bubble",
-          "period": 3.7,
-          "speed": 87
+          "period": 2.9,
+          "speed": 58
         }
+      },
+      {
+        "id": "reef-4-fauna-4",
+        "species": "pentamerus",
+        "kind": "swimmer",
+        "x": 3110,
+        "y": 202,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-4-fauna-5",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 3228,
+        "y": 208,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-4-fauna-6",
+        "species": "encrinurus",
+        "kind": "swimmer",
+        "x": 3348,
+        "y": 125,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-4-fauna-7",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 3033,
+        "y": 204,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-4-fauna-8",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 3322,
+        "y": 71,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-5-fauna-1",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 3628,
+        "y": 149,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-5-fauna-2",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 3713,
+        "y": 206,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-5-fauna-3",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 3858,
+        "y": 174,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-5-fauna-4",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 3960,
+        "y": 78,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-5-fauna-5",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 4078,
+        "y": 72,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-5-fauna-6",
+        "species": "pentamerus",
+        "kind": "swimmer",
+        "x": 4198,
+        "y": 155,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-5-fauna-7",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 3883,
+        "y": 76,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-5-fauna-8",
+        "species": "encrinurus",
+        "kind": "swimmer",
+        "x": 4172,
+        "y": 209,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-6-fauna-1",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 4478,
+        "y": 131,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-6-fauna-2",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 4563,
+        "y": 74,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-6-fauna-3",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 4708,
+        "y": 106,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-6-fauna-4",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 4810,
+        "y": 202,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-6-fauna-5",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 4928,
+        "y": 208,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-6-fauna-6",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 5048,
+        "y": 125,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-6-fauna-7",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 4733,
+        "y": 204,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-6-fauna-8",
+        "species": "pentamerus",
+        "kind": "swimmer",
+        "x": 5022,
+        "y": 71,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-7-fauna-1",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 5328,
+        "y": 149,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-7-fauna-2",
+        "species": "encrinurus",
+        "kind": "swimmer",
+        "x": 5413,
+        "y": 206,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-7-fauna-3",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 5558,
+        "y": 174,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-7-fauna-4",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 5660,
+        "y": 78,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-7-fauna-5",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 5778,
+        "y": 72,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-7-fauna-6",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 5898,
+        "y": 155,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-7-fauna-7",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 5583,
+        "y": 76,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-7-fauna-8",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 5872,
+        "y": 209,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-8-fauna-1",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 6178,
+        "y": 131,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-8-fauna-2",
+        "species": "pentamerus",
+        "kind": "swimmer",
+        "x": 6263,
+        "y": 74,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-8-fauna-3",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 6408,
+        "y": 106,
+        "patrol": 12,
+        "speed": 54,
+        "period": 3.8,
+        "attack": {
+          "projectile": "bubble",
+          "period": 2.9,
+          "speed": 58
+        }
+      },
+      {
+        "id": "reef-8-fauna-4",
+        "species": "encrinurus",
+        "kind": "swimmer",
+        "x": 6510,
+        "y": 202,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-8-fauna-5",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 6628,
+        "y": 208,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-8-fauna-6",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 6748,
+        "y": 125,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-8-fauna-7",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 6433,
+        "y": 204,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-8-fauna-8",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 6722,
+        "y": 71,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-9-fauna-1",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 7028,
+        "y": 149,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-9-fauna-2",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 7113,
+        "y": 206,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-9-fauna-3",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 7258,
+        "y": 174,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-9-fauna-4",
+        "species": "pentamerus",
+        "kind": "swimmer",
+        "x": 7360,
+        "y": 78,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-9-fauna-5",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 7478,
+        "y": 72,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-9-fauna-6",
+        "species": "encrinurus",
+        "kind": "swimmer",
+        "x": 7598,
+        "y": 155,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-9-fauna-7",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 7283,
+        "y": 76,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-9-fauna-8",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 7572,
+        "y": 209,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-10-fauna-1",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 7878,
+        "y": 131,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-10-fauna-2",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 7963,
+        "y": 74,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-10-fauna-3",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 8108,
+        "y": 106,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-10-fauna-4",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 8210,
+        "y": 202,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-10-fauna-5",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 8328,
+        "y": 208,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-10-fauna-6",
+        "species": "pentamerus",
+        "kind": "swimmer",
+        "x": 8448,
+        "y": 125,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-10-fauna-7",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 8133,
+        "y": 204,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-10-fauna-8",
+        "species": "encrinurus",
+        "kind": "swimmer",
+        "x": 8422,
+        "y": 71,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-11-fauna-1",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 8728,
+        "y": 149,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-11-fauna-2",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 8813,
+        "y": 206,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-11-fauna-3",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 8958,
+        "y": 174,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-11-fauna-4",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 9060,
+        "y": 78,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-11-fauna-5",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 9178,
+        "y": 72,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-11-fauna-6",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 9298,
+        "y": 155,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-11-fauna-7",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 8983,
+        "y": 76,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-11-fauna-8",
+        "species": "pentamerus",
+        "kind": "swimmer",
+        "x": 9272,
+        "y": 209,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-12-fauna-1",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 9578,
+        "y": 131,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-12-fauna-2",
+        "species": "encrinurus",
+        "kind": "swimmer",
+        "x": 9663,
+        "y": 74,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-12-fauna-3",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 9808,
+        "y": 106,
+        "patrol": 12,
+        "speed": 54,
+        "period": 3.8,
+        "attack": {
+          "projectile": "bubble",
+          "period": 2.9,
+          "speed": 58
+        }
+      },
+      {
+        "id": "reef-12-fauna-4",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 9910,
+        "y": 202,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-12-fauna-5",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 10028,
+        "y": 208,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-12-fauna-6",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 10148,
+        "y": 125,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-12-fauna-7",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 9833,
+        "y": 204,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-12-fauna-8",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 10122,
+        "y": 71,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-13-fauna-1",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 10428,
+        "y": 149,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-13-fauna-2",
+        "species": "pentamerus",
+        "kind": "swimmer",
+        "x": 10513,
+        "y": 206,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-13-fauna-3",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 10658,
+        "y": 174,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-13-fauna-4",
+        "species": "encrinurus",
+        "kind": "swimmer",
+        "x": 10760,
+        "y": 78,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-13-fauna-5",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 10878,
+        "y": 72,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-13-fauna-6",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 10998,
+        "y": 155,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-13-fauna-7",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 10683,
+        "y": 76,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-13-fauna-8",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 10972,
+        "y": 209,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-14-fauna-1",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 11278,
+        "y": 131,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-14-fauna-2",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 11363,
+        "y": 74,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-14-fauna-3",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 11508,
+        "y": 106,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-14-fauna-4",
+        "species": "pentamerus",
+        "kind": "swimmer",
+        "x": 11610,
+        "y": 202,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-14-fauna-5",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 11728,
+        "y": 208,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-14-fauna-6",
+        "species": "encrinurus",
+        "kind": "swimmer",
+        "x": 11848,
+        "y": 125,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-14-fauna-7",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 11533,
+        "y": 204,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-14-fauna-8",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 11822,
+        "y": 71,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-15-fauna-1",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 12128,
+        "y": 149,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-15-fauna-2",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 12213,
+        "y": 206,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-15-fauna-3",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 12358,
+        "y": 174,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-15-fauna-4",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 12460,
+        "y": 78,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-15-fauna-5",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 12578,
+        "y": 72,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-15-fauna-6",
+        "species": "pentamerus",
+        "kind": "swimmer",
+        "x": 12698,
+        "y": 155,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-15-fauna-7",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 12383,
+        "y": 76,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-15-fauna-8",
+        "species": "encrinurus",
+        "kind": "swimmer",
+        "x": 12672,
+        "y": 209,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-16-fauna-1",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 12978,
+        "y": 131,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-16-fauna-2",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 13063,
+        "y": 74,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-16-fauna-3",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 13208,
+        "y": 106,
+        "patrol": 12,
+        "speed": 54,
+        "period": 3.8,
+        "attack": {
+          "projectile": "bubble",
+          "period": 2.9,
+          "speed": 58
+        }
+      },
+      {
+        "id": "reef-16-fauna-4",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 13310,
+        "y": 202,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-16-fauna-5",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 13428,
+        "y": 208,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-16-fauna-6",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 13548,
+        "y": 125,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-16-fauna-7",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 13233,
+        "y": 204,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-16-fauna-8",
+        "species": "pentamerus",
+        "kind": "swimmer",
+        "x": 13522,
+        "y": 71,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-17-fauna-1",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 13828,
+        "y": 149,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-17-fauna-2",
+        "species": "encrinurus",
+        "kind": "swimmer",
+        "x": 13913,
+        "y": 206,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-17-fauna-3",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 14058,
+        "y": 174,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-17-fauna-4",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 14160,
+        "y": 78,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-17-fauna-5",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 14278,
+        "y": 72,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-17-fauna-6",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 14398,
+        "y": 155,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-17-fauna-7",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 14083,
+        "y": 76,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-17-fauna-8",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 14372,
+        "y": 209,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-18-fauna-1",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 14678,
+        "y": 131,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-18-fauna-2",
+        "species": "pentamerus",
+        "kind": "swimmer",
+        "x": 14763,
+        "y": 74,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-18-fauna-3",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 14908,
+        "y": 106,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-18-fauna-4",
+        "species": "encrinurus",
+        "kind": "swimmer",
+        "x": 15010,
+        "y": 202,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-18-fauna-5",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 15128,
+        "y": 208,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-18-fauna-6",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 15248,
+        "y": 125,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-18-fauna-7",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 14933,
+        "y": 204,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-18-fauna-8",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 15222,
+        "y": 71,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-19-fauna-1",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 15528,
+        "y": 149,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-19-fauna-2",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 15613,
+        "y": 206,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-19-fauna-3",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 15758,
+        "y": 174,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-19-fauna-4",
+        "species": "pentamerus",
+        "kind": "swimmer",
+        "x": 15860,
+        "y": 78,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-19-fauna-5",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 15978,
+        "y": 72,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-19-fauna-6",
+        "species": "encrinurus",
+        "kind": "swimmer",
+        "x": 16098,
+        "y": 155,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-19-fauna-7",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 15783,
+        "y": 76,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-19-fauna-8",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 16072,
+        "y": 209,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-20-fauna-1",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 16378,
+        "y": 131,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-20-fauna-2",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 16463,
+        "y": 74,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-20-fauna-3",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 16608,
+        "y": 106,
+        "patrol": 12,
+        "speed": 54,
+        "period": 3.8,
+        "attack": {
+          "projectile": "bubble",
+          "period": 2.9,
+          "speed": 58
+        }
+      },
+      {
+        "id": "reef-20-fauna-4",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 16710,
+        "y": 202,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-20-fauna-5",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 16828,
+        "y": 208,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-20-fauna-6",
+        "species": "pentamerus",
+        "kind": "swimmer",
+        "x": 16948,
+        "y": 125,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-20-fauna-7",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 16633,
+        "y": 204,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-20-fauna-8",
+        "species": "encrinurus",
+        "kind": "swimmer",
+        "x": 16922,
+        "y": 71,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-21-fauna-1",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 17228,
+        "y": 149,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-21-fauna-2",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 17313,
+        "y": 206,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-21-fauna-3",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 17458,
+        "y": 174,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-21-fauna-4",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 17560,
+        "y": 78,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-21-fauna-5",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 17678,
+        "y": 72,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-21-fauna-6",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 17798,
+        "y": 155,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-21-fauna-7",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 17483,
+        "y": 76,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-21-fauna-8",
+        "species": "pentamerus",
+        "kind": "swimmer",
+        "x": 17772,
+        "y": 209,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-22-fauna-1",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 18078,
+        "y": 131,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-22-fauna-2",
+        "species": "encrinurus",
+        "kind": "swimmer",
+        "x": 18163,
+        "y": 74,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-22-fauna-3",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 18308,
+        "y": 106,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-22-fauna-4",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 18410,
+        "y": 202,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-22-fauna-5",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 18528,
+        "y": 208,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-22-fauna-6",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 18648,
+        "y": 125,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-22-fauna-7",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 18333,
+        "y": 204,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-22-fauna-8",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 18622,
+        "y": 71,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-23-fauna-1",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 18928,
+        "y": 149,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-23-fauna-2",
+        "species": "pentamerus",
+        "kind": "swimmer",
+        "x": 19013,
+        "y": 206,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-23-fauna-3",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 19158,
+        "y": 174,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-23-fauna-4",
+        "species": "encrinurus",
+        "kind": "swimmer",
+        "x": 19260,
+        "y": 78,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-23-fauna-5",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 19378,
+        "y": 72,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-23-fauna-6",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 19498,
+        "y": 155,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-23-fauna-7",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 19183,
+        "y": 76,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-23-fauna-8",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 19472,
+        "y": 209,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-24-fauna-1",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 19778,
+        "y": 131,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-24-fauna-2",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 19863,
+        "y": 74,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-24-fauna-3",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 20008,
+        "y": 106,
+        "patrol": 12,
+        "speed": 54,
+        "period": 3.8,
+        "attack": {
+          "projectile": "bubble",
+          "period": 2.9,
+          "speed": 58
+        }
+      },
+      {
+        "id": "reef-24-fauna-4",
+        "species": "pentamerus",
+        "kind": "swimmer",
+        "x": 20110,
+        "y": 202,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-24-fauna-5",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 20228,
+        "y": 208,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-24-fauna-6",
+        "species": "encrinurus",
+        "kind": "swimmer",
+        "x": 20348,
+        "y": 125,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-24-fauna-7",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 20033,
+        "y": 204,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-24-fauna-8",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 20322,
+        "y": 71,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-25-fauna-1",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 20628,
+        "y": 149,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-25-fauna-2",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 20713,
+        "y": 206,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-25-fauna-3",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 20858,
+        "y": 174,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-25-fauna-4",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 20960,
+        "y": 78,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-25-fauna-5",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 21078,
+        "y": 72,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-25-fauna-6",
+        "species": "pentamerus",
+        "kind": "swimmer",
+        "x": 21198,
+        "y": 155,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-25-fauna-7",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 20883,
+        "y": 76,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-25-fauna-8",
+        "species": "encrinurus",
+        "kind": "swimmer",
+        "x": 21172,
+        "y": 209,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-26-fauna-1",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 21478,
+        "y": 131,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-26-fauna-2",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 21563,
+        "y": 74,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-26-fauna-3",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 21708,
+        "y": 106,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-26-fauna-4",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 21810,
+        "y": 202,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-26-fauna-5",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 21928,
+        "y": 208,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-26-fauna-6",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 22048,
+        "y": 125,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-26-fauna-7",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 21733,
+        "y": 204,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-26-fauna-8",
+        "species": "pentamerus",
+        "kind": "swimmer",
+        "x": 22022,
+        "y": 71,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-27-fauna-1",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 22328,
+        "y": 149,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-27-fauna-2",
+        "species": "encrinurus",
+        "kind": "swimmer",
+        "x": 22413,
+        "y": 206,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-27-fauna-3",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 22558,
+        "y": 174,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-27-fauna-4",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 22660,
+        "y": 78,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-27-fauna-5",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 22778,
+        "y": 72,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-27-fauna-6",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 22898,
+        "y": 155,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-27-fauna-7",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 22583,
+        "y": 76,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-27-fauna-8",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 22872,
+        "y": 209,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-28-fauna-1",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 23178,
+        "y": 131,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-28-fauna-2",
+        "species": "pentamerus",
+        "kind": "swimmer",
+        "x": 23263,
+        "y": 74,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-28-fauna-3",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 23408,
+        "y": 106,
+        "patrol": 12,
+        "speed": 54,
+        "period": 3.8,
+        "attack": {
+          "projectile": "bubble",
+          "period": 2.9,
+          "speed": 58
+        }
+      },
+      {
+        "id": "reef-28-fauna-4",
+        "species": "encrinurus",
+        "kind": "swimmer",
+        "x": 23510,
+        "y": 202,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-28-fauna-5",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 23628,
+        "y": 208,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-28-fauna-6",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 23748,
+        "y": 125,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-28-fauna-7",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 23433,
+        "y": 204,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-28-fauna-8",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 23722,
+        "y": 71,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-29-fauna-1",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 24028,
+        "y": 149,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-29-fauna-2",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 24113,
+        "y": 206,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-29-fauna-3",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 24258,
+        "y": 174,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-29-fauna-4",
+        "species": "pentamerus",
+        "kind": "swimmer",
+        "x": 24360,
+        "y": 78,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-29-fauna-5",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 24478,
+        "y": 72,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-29-fauna-6",
+        "species": "encrinurus",
+        "kind": "swimmer",
+        "x": 24598,
+        "y": 155,
+        "patrol": 34,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-29-fauna-7",
+        "species": "eurypterid",
+        "kind": "swimmer",
+        "x": 24283,
+        "y": 76,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-29-fauna-8",
+        "species": "pterygotus",
+        "kind": "swimmer",
+        "x": 24572,
+        "y": 209,
+        "patrol": 26,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-30-fauna-1",
+        "species": "cephalaspis",
+        "kind": "swimmer",
+        "x": 24878,
+        "y": 131,
+        "patrol": 18,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-30-fauna-2",
+        "species": "thelodus",
+        "kind": "swimmer",
+        "x": 24963,
+        "y": 74,
+        "patrol": 26,
+        "speed": 50,
+        "period": 3.45
+      },
+      {
+        "id": "reef-30-fauna-3",
+        "species": "climatius",
+        "kind": "swimmer",
+        "x": 25108,
+        "y": 106,
+        "patrol": 34,
+        "speed": 54,
+        "period": 3.8
+      },
+      {
+        "id": "reef-30-fauna-4",
+        "species": "acanthodes",
+        "kind": "swimmer",
+        "x": 25210,
+        "y": 202,
+        "patrol": 18,
+        "speed": 58,
+        "period": 4.15
+      },
+      {
+        "id": "reef-30-fauna-5",
+        "species": "scyphocrinites",
+        "kind": "swimmer",
+        "x": 25328,
+        "y": 208,
+        "patrol": 26,
+        "speed": 46,
+        "period": 3.1
+      },
+      {
+        "id": "reef-30-fauna-7",
+        "species": "cyrtoceras",
+        "kind": "swimmer",
+        "x": 25133,
+        "y": 204,
+        "patrol": 18,
+        "speed": 54,
+        "period": 3.8
       }
     ],
     "hazards": [
       {
-        "id": "s3-h1",
-        "x": 5545,
-        "y": 202,
-        "w": 42,
-        "h": 38,
-        "kind": "gas",
-        "period": 4.8,
-        "phase": 1.4
+        "id": "coral-tip-1",
+        "kind": "spikes",
+        "x": 344,
+        "y": 161,
+        "w": 44,
+        "h": 9,
+        "period": 3,
+        "phase": 0.0
+      },
+      {
+        "id": "coral-tip-3",
+        "kind": "spikes",
+        "x": 2027,
+        "y": 161,
+        "w": 44,
+        "h": 9,
+        "period": 3,
+        "phase": 0.6
+      },
+      {
+        "id": "coral-tip-5",
+        "kind": "spikes",
+        "x": 3744,
+        "y": 161,
+        "w": 44,
+        "h": 9,
+        "period": 3,
+        "phase": 1.2
+      },
+      {
+        "id": "coral-tip-7",
+        "kind": "spikes",
+        "x": 5427,
+        "y": 161,
+        "w": 44,
+        "h": 9,
+        "period": 3,
+        "phase": 1.7999999999999998
+      },
+      {
+        "id": "coral-tip-9",
+        "kind": "spikes",
+        "x": 7144,
+        "y": 161,
+        "w": 44,
+        "h": 9,
+        "period": 3,
+        "phase": 2.4
+      },
+      {
+        "id": "coral-tip-11",
+        "kind": "spikes",
+        "x": 8827,
+        "y": 161,
+        "w": 44,
+        "h": 9,
+        "period": 3,
+        "phase": 3.0
+      },
+      {
+        "id": "coral-tip-13",
+        "kind": "spikes",
+        "x": 10544,
+        "y": 161,
+        "w": 44,
+        "h": 9,
+        "period": 3,
+        "phase": 3.5999999999999996
+      },
+      {
+        "id": "coral-tip-15",
+        "kind": "spikes",
+        "x": 12227,
+        "y": 161,
+        "w": 44,
+        "h": 9,
+        "period": 3,
+        "phase": 4.2
+      },
+      {
+        "id": "coral-tip-17",
+        "kind": "spikes",
+        "x": 13944,
+        "y": 161,
+        "w": 44,
+        "h": 9,
+        "period": 3,
+        "phase": 4.8
+      },
+      {
+        "id": "coral-tip-19",
+        "kind": "spikes",
+        "x": 15627,
+        "y": 161,
+        "w": 44,
+        "h": 9,
+        "period": 3,
+        "phase": 5.3999999999999995
+      },
+      {
+        "id": "coral-tip-21",
+        "kind": "spikes",
+        "x": 17344,
+        "y": 161,
+        "w": 44,
+        "h": 9,
+        "period": 3,
+        "phase": 6.0
+      },
+      {
+        "id": "coral-tip-23",
+        "kind": "spikes",
+        "x": 19027,
+        "y": 161,
+        "w": 44,
+        "h": 9,
+        "period": 3,
+        "phase": 6.6
+      },
+      {
+        "id": "coral-tip-25",
+        "kind": "spikes",
+        "x": 20744,
+        "y": 161,
+        "w": 44,
+        "h": 9,
+        "period": 3,
+        "phase": 7.199999999999999
+      },
+      {
+        "id": "coral-tip-27",
+        "kind": "spikes",
+        "x": 22427,
+        "y": 161,
+        "w": 44,
+        "h": 9,
+        "period": 3,
+        "phase": 7.8
+      },
+      {
+        "id": "coral-tip-29",
+        "kind": "spikes",
+        "x": 24144,
+        "y": 161,
+        "w": 44,
+        "h": 9,
+        "period": 3,
+        "phase": 8.4
       }
     ],
     "waters": [
       {
         "x": 0,
-        "y": 36,
-        "w": 16680,
-        "h": 234,
-        "currentX": 0,
+        "y": -24,
+        "w": 26432,
+        "h": 294,
+        "currentX": -7,
         "currentY": 0
       }
     ],
     "airPockets": [
       {
-        "x": 0,
-        "y": 72,
-        "w": 144,
-        "h": 96
-      },
-      {
-        "x": 480,
-        "y": 64,
+        "x": 44,
+        "y": 60,
         "w": 96,
-        "h": 72
+        "h": 32
       },
       {
-        "x": 1200,
-        "y": 64,
+        "x": 917,
+        "y": 202,
+        "w": 50,
+        "h": 38
+      },
+      {
+        "x": 1767,
+        "y": 60,
+        "w": 50,
+        "h": 32
+      },
+      {
+        "x": 2617,
+        "y": 202,
+        "w": 50,
+        "h": 38
+      },
+      {
+        "x": 3467,
+        "y": 60,
+        "w": 50,
+        "h": 32
+      },
+      {
+        "x": 4317,
+        "y": 202,
+        "w": 50,
+        "h": 38
+      },
+      {
+        "x": 5167,
+        "y": 60,
+        "w": 50,
+        "h": 32
+      },
+      {
+        "x": 6017,
+        "y": 202,
+        "w": 50,
+        "h": 38
+      },
+      {
+        "x": 6867,
+        "y": 60,
+        "w": 50,
+        "h": 32
+      },
+      {
+        "x": 7717,
+        "y": 202,
+        "w": 50,
+        "h": 38
+      },
+      {
+        "x": 8567,
+        "y": 60,
+        "w": 50,
+        "h": 32
+      },
+      {
+        "x": 9417,
+        "y": 202,
+        "w": 50,
+        "h": 38
+      },
+      {
+        "x": 10267,
+        "y": 60,
+        "w": 50,
+        "h": 32
+      },
+      {
+        "x": 11117,
+        "y": 202,
+        "w": 50,
+        "h": 38
+      },
+      {
+        "x": 11967,
+        "y": 60,
+        "w": 50,
+        "h": 32
+      },
+      {
+        "x": 12817,
+        "y": 202,
+        "w": 50,
+        "h": 38
+      },
+      {
+        "x": 13667,
+        "y": 60,
+        "w": 50,
+        "h": 32
+      },
+      {
+        "x": 14517,
+        "y": 202,
+        "w": 50,
+        "h": 38
+      },
+      {
+        "x": 15367,
+        "y": 60,
+        "w": 50,
+        "h": 32
+      },
+      {
+        "x": 16217,
+        "y": 202,
+        "w": 50,
+        "h": 38
+      },
+      {
+        "x": 17067,
+        "y": 60,
+        "w": 50,
+        "h": 32
+      },
+      {
+        "x": 17917,
+        "y": 202,
+        "w": 50,
+        "h": 38
+      },
+      {
+        "x": 18767,
+        "y": 60,
+        "w": 50,
+        "h": 32
+      },
+      {
+        "x": 19617,
+        "y": 202,
+        "w": 50,
+        "h": 38
+      },
+      {
+        "x": 20467,
+        "y": 60,
+        "w": 50,
+        "h": 32
+      },
+      {
+        "x": 21317,
+        "y": 202,
+        "w": 50,
+        "h": 38
+      },
+      {
+        "x": 22167,
+        "y": 60,
+        "w": 50,
+        "h": 32
+      },
+      {
+        "x": 23017,
+        "y": 202,
+        "w": 50,
+        "h": 38
+      },
+      {
+        "x": 23867,
+        "y": 60,
+        "w": 50,
+        "h": 32
+      },
+      {
+        "x": 24717,
+        "y": 202,
+        "w": 50,
+        "h": 38
+      },
+      {
+        "x": 25555,
+        "y": 60,
+        "w": 74,
+        "h": 32
+      },
+      {
+        "x": 25692,
+        "y": 62,
+        "w": 80,
+        "h": 38
+      },
+      {
+        "x": 25992,
+        "y": 62,
+        "w": 80,
+        "h": 38
+      },
+      {
+        "x": 26242,
+        "y": 62,
+        "w": 80,
+        "h": 38
+      },
+      {
+        "x": 25404,
+        "y": 60,
         "w": 96,
-        "h": 72
-      },
-      {
-        "x": 1920,
-        "y": 64,
-        "w": 96,
-        "h": 72
-      },
-      {
-        "x": 2640,
-        "y": 64,
-        "w": 96,
-        "h": 72
-      },
-      {
-        "x": 3360,
-        "y": 64,
-        "w": 96,
-        "h": 72
-      },
-      {
-        "x": 4080,
-        "y": 64,
-        "w": 96,
-        "h": 72
-      },
-      {
-        "x": 4800,
-        "y": 64,
-        "w": 96,
-        "h": 72
-      },
-      {
-        "x": 5520,
-        "y": 64,
-        "w": 96,
-        "h": 72
-      },
-      {
-        "x": 6240,
-        "y": 64,
-        "w": 96,
-        "h": 72
-      },
-      {
-        "x": 6960,
-        "y": 64,
-        "w": 96,
-        "h": 72
-      },
-      {
-        "x": 7680,
-        "y": 64,
-        "w": 96,
-        "h": 72
-      },
-      {
-        "x": 8400,
-        "y": 64,
-        "w": 96,
-        "h": 72
-      },
-      {
-        "x": 9120,
-        "y": 64,
-        "w": 96,
-        "h": 72
-      },
-      {
-        "x": 9840,
-        "y": 64,
-        "w": 96,
-        "h": 72
-      },
-      {
-        "x": 10560,
-        "y": 64,
-        "w": 96,
-        "h": 72
-      },
-      {
-        "x": 11280,
-        "y": 64,
-        "w": 96,
-        "h": 72
-      },
-      {
-        "x": 12000,
-        "y": 64,
-        "w": 96,
-        "h": 72
-      },
-      {
-        "x": 12720,
-        "y": 64,
-        "w": 96,
-        "h": 72
-      },
-      {
-        "x": 13440,
-        "y": 64,
-        "w": 96,
-        "h": 72
-      },
-      {
-        "x": 14160,
-        "y": 64,
-        "w": 96,
-        "h": 72
-      },
-      {
-        "x": 14880,
-        "y": 64,
-        "w": 96,
-        "h": 72
-      },
-      {
-        "x": 15600,
-        "y": 64,
-        "w": 96,
-        "h": 72
-      },
-      {
-        "x": 16320,
-        "y": 64,
-        "w": 96,
-        "h": 72
-      },
-      {
-        "x": 1122,
-        "y": 168,
-        "w": 128,
-        "h": 80
-      },
-      {
-        "x": 2466,
-        "y": 168,
-        "w": 128,
-        "h": 80
-      },
-      {
-        "x": 3796,
-        "y": 168,
-        "w": 128,
-        "h": 80
-      },
-      {
-        "x": 4936,
-        "y": 168,
-        "w": 128,
-        "h": 80
-      },
-      {
-        "x": 6086,
-        "y": 168,
-        "w": 128,
-        "h": 80
-      },
-      {
-        "x": 7456,
-        "y": 168,
-        "w": 128,
-        "h": 80
-      },
-      {
-        "x": 8761,
-        "y": 168,
-        "w": 128,
-        "h": 80
-      },
-      {
-        "x": 9886,
-        "y": 168,
-        "w": 128,
-        "h": 80
-      },
-      {
-        "x": 11026,
-        "y": 168,
-        "w": 128,
-        "h": 80
-      },
-      {
-        "x": 12386,
-        "y": 168,
-        "w": 128,
-        "h": 80
-      },
-      {
-        "x": 13550,
-        "y": 168,
-        "w": 128,
-        "h": 80
-      },
-      {
-        "x": 14936,
-        "y": 168,
-        "w": 128,
-        "h": 80
-      },
-      {
-        "x": 16551,
-        "y": 160,
-        "w": 128,
-        "h": 80
+        "h": 40
       }
     ],
     "collectibles": [
       {
-        "id": "s1-c4",
-        "x": 431,
-        "y": 156,
-        "kind": "clock5"
+        "id": "relay-clock-0",
+        "kind": "clock5",
+        "x": 568,
+        "y": 83
       },
       {
-        "id": "s1-c5",
-        "x": 2190,
-        "y": 216,
-        "kind": "energy"
+        "id": "relay-clock-3",
+        "kind": "clock5",
+        "x": 3118,
+        "y": 83
       },
       {
-        "id": "s1-c6",
-        "x": 125,
-        "y": 215,
-        "kind": "shield"
-      },
-      {
-        "id": "s2-c4",
-        "x": 3033,
-        "y": 170,
-        "kind": "clock5"
-      },
-      {
-        "id": "s2-c5",
-        "x": 4660,
-        "y": 216,
-        "kind": "energy"
-      },
-      {
-        "id": "s2-c6",
-        "x": 2595,
-        "y": 215,
-        "kind": "shield"
-      },
-      {
-        "id": "s3-c4",
-        "x": 5475,
-        "y": 154,
-        "kind": "clock5"
-      },
-      {
-        "id": "s3-c5",
-        "x": 7180,
-        "y": 216,
-        "kind": "energy"
-      },
-      {
-        "id": "s3-c6",
-        "x": 5065,
-        "y": 215,
-        "kind": "shield"
-      },
-      {
-        "id": "s4-c4",
-        "x": 8009,
-        "y": 154,
-        "kind": "clock5"
-      },
-      {
-        "id": "s4-c5",
-        "x": 9610,
-        "y": 216,
-        "kind": "energy"
-      },
-      {
-        "id": "s4-c6",
-        "x": 7585,
-        "y": 215,
-        "kind": "shield"
-      },
-      {
-        "id": "s5-c4",
-        "x": 10365,
-        "y": 156,
-        "kind": "clock5"
-      },
-      {
-        "id": "s5-c5",
-        "x": 12110,
-        "y": 216,
-        "kind": "energy"
-      },
-      {
-        "id": "s5-c6",
-        "x": 10015,
-        "y": 215,
-        "kind": "shield"
-      },
-      {
-        "id": "s6-c4",
-        "x": 12968,
-        "y": 170,
-        "kind": "clock5"
-      },
-      {
-        "id": "s6-c5",
-        "x": 14660,
-        "y": 216,
-        "kind": "energy"
-      },
-      {
-        "id": "s6-c6",
-        "x": 12515,
-        "y": 215,
-        "kind": "shield"
-      },
-      {
-        "id": "s7-c4",
-        "x": 15405,
-        "y": 156,
-        "kind": "clock5"
-      },
-      {
-        "id": "s7-c5",
-        "x": 16400,
-        "y": 216,
-        "kind": "energy"
-      },
-      {
-        "id": "s7-c6",
-        "x": 15065,
-        "y": 215,
-        "kind": "shield"
+        "id": "relay-clock-6",
+        "kind": "clock5",
+        "x": 5668,
+        "y": 83
       },
       {
         "id": "f1",
         "kind": "fossil",
-        "x": 3336,
-        "y": 228
+        "x": 6442,
+        "y": 119
+      },
+      {
+        "id": "relay-clock-9",
+        "kind": "clock5",
+        "x": 8218,
+        "y": 83
+      },
+      {
+        "id": "relay-clock-12",
+        "kind": "clock5",
+        "x": 10768,
+        "y": 83
       },
       {
         "id": "f2",
         "kind": "fossil",
-        "x": 8340,
-        "y": 228
+        "x": 13242,
+        "y": 208
+      },
+      {
+        "id": "relay-clock-15",
+        "kind": "clock5",
+        "x": 13318,
+        "y": 83
+      },
+      {
+        "id": "relay-clock-18",
+        "kind": "clock5",
+        "x": 15868,
+        "y": 83
+      },
+      {
+        "id": "relay-clock-21",
+        "kind": "clock5",
+        "x": 18418,
+        "y": 83
       },
       {
         "id": "f3",
         "kind": "fossil",
-        "x": 13344,
-        "y": 228
+        "x": 19192,
+        "y": 119
+      },
+      {
+        "id": "relay-clock-24",
+        "kind": "clock5",
+        "x": 20968,
+        "y": 83
+      },
+      {
+        "id": "relay-clock-27",
+        "kind": "clock5",
+        "x": 23518,
+        "y": 83
+      },
+      {
+        "id": "arena-energy",
+        "kind": "energy",
+        "x": 25672,
+        "y": 194
+      },
+      {
+        "id": "final-clock",
+        "kind": "clock10",
+        "x": 26282,
+        "y": 210
       }
     ],
     "switches": [
       {
-        "id": "s5-s1",
-        "x": 11475,
-        "y": 214,
-        "w": 26,
-        "h": 26,
-        "kind": "touch"
+        "id": "arena-left",
+        "kind": "attack",
+        "x": 25702,
+        "y": 216,
+        "w": 20,
+        "h": 24
       },
       {
-        "id": "s7-s1",
-        "x": 15358,
-        "y": 150,
-        "w": 26,
-        "h": 26,
-        "kind": "touch"
+        "id": "arena-high",
+        "kind": "attack",
+        "x": 25942,
+        "y": 76,
+        "w": 20,
+        "h": 24
       },
       {
-        "id": "s7-s2",
-        "x": 15775,
-        "y": 214,
-        "w": 26,
-        "h": 26,
-        "kind": "attack"
-      },
-      {
-        "id": "s7-s3",
-        "x": 16175,
-        "y": 142,
-        "w": 26,
-        "h": 26,
-        "kind": "pressure"
+        "id": "arena-right",
+        "kind": "attack",
+        "x": 26232,
+        "y": 216,
+        "w": 20,
+        "h": 24
       }
     ],
-    "mechanisms": [
-      {
-        "id": "s5-g1",
-        "x": 11900,
-        "y": 174,
-        "w": 24,
-        "h": 66,
-        "kind": "gate",
-        "switchIds": [
-          "s5-s1"
-        ]
-      },
-      {
-        "id": "s7-coreGate",
-        "x": 16520,
-        "y": 162,
-        "w": 22,
-        "h": 78,
-        "kind": "gate",
-        "switchIds": [
-          "s7-s1",
-          "s7-s2",
-          "s7-s3"
-        ]
-      }
-    ],
+    "mechanisms": [],
     "checkpoints": [
       {
-        "x": 1186,
+        "x": 2642,
         "y": 228
       },
       {
-        "x": 2530,
+        "x": 5192,
+        "y": 88
+      },
+      {
+        "x": 7742,
         "y": 228
       },
       {
-        "x": 3860,
+        "x": 10292,
+        "y": 88
+      },
+      {
+        "x": 12842,
         "y": 228
       },
       {
-        "x": 5000,
+        "x": 15392,
+        "y": 88
+      },
+      {
+        "x": 17942,
         "y": 228
       },
       {
-        "x": 6150,
+        "x": 20492,
+        "y": 88
+      },
+      {
+        "x": 23042,
         "y": 228
       },
       {
-        "x": 7520,
-        "y": 228
-      },
-      {
-        "x": 8825,
-        "y": 228
-      },
-      {
-        "x": 9950,
-        "y": 228
-      },
-      {
-        "x": 11090,
-        "y": 228
-      },
-      {
-        "x": 12450,
-        "y": 228
-      },
-      {
-        "x": 13614,
-        "y": 228
-      },
-      {
-        "x": 15000,
-        "y": 228
+        "x": 25452,
+        "y": 88
       }
     ],
     "boss": {
       "kind": "pterygotus",
-      "x": 16260,
-      "y": 194,
-      "health": 11,
-      "arenaStart": 15100,
-      "arenaEnd": 16500,
-      "period": 4.56,
+      "x": 26032,
+      "y": 190,
+      "health": 12,
+      "arenaStart": 25652,
+      "arenaEnd": 26332,
+      "period": 4.760000000000001,
       "switchIds": [
-        "s7-s1",
-        "s7-s2",
-        "s7-s3"
-      ]
+        "arena-left",
+        "arena-high",
+        "arena-right"
+      ],
+      "roar": {
+        "environment": "aquatic",
+        "range": 190,
+        "verticalTolerance": 34,
+        "hits": 3,
+        "minimumHeight": 0
+      },
+      "core": true
     },
-    "movables": [],
-    "breakables": [],
     "decorations": [
       {
-        "id": "era-plant-1",
+        "id": "flora-0-140",
         "kind": "algae",
-        "x": 120,
-        "y": 204,
+        "x": 232,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-2",
-        "kind": "coral",
-        "x": 288,
-        "y": 216,
-        "w": 48,
-        "h": 36
-      },
-      {
-        "id": "era-plant-3",
+        "id": "flora-0-400",
         "kind": "frond",
-        "x": 456,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-4",
-        "kind": "algae",
-        "x": 624,
-        "y": 204,
+        "x": 492,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-5",
-        "kind": "coral",
-        "x": 792,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-0-740",
+        "kind": "algae",
+        "x": 832,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-6",
+        "id": "flora-1-140",
+        "kind": "algae",
+        "x": 1082,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-1-400",
         "kind": "frond",
-        "x": 960,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-7",
-        "kind": "algae",
-        "x": 1128,
-        "y": 204,
+        "x": 1342,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-8",
-        "kind": "coral",
-        "x": 1296,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-1-740",
+        "kind": "algae",
+        "x": 1682,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-9",
+        "id": "flora-2-140",
+        "kind": "algae",
+        "x": 1932,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-2-400",
         "kind": "frond",
-        "x": 1464,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-10",
-        "kind": "algae",
-        "x": 1632,
-        "y": 204,
+        "x": 2192,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-11",
-        "kind": "coral",
-        "x": 1800,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-2-740",
+        "kind": "algae",
+        "x": 2532,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-12",
+        "id": "flora-3-140",
+        "kind": "algae",
+        "x": 2782,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-3-400",
         "kind": "frond",
-        "x": 1968,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-13",
-        "kind": "algae",
-        "x": 2136,
-        "y": 204,
+        "x": 3042,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-14",
-        "kind": "coral",
-        "x": 2304,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-3-740",
+        "kind": "algae",
+        "x": 3382,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-15",
+        "id": "flora-4-140",
+        "kind": "algae",
+        "x": 3632,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-4-400",
         "kind": "frond",
-        "x": 2472,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-16",
-        "kind": "algae",
-        "x": 2640,
-        "y": 204,
+        "x": 3892,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-17",
-        "kind": "coral",
-        "x": 2808,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-4-740",
+        "kind": "algae",
+        "x": 4232,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-18",
+        "id": "flora-5-140",
+        "kind": "algae",
+        "x": 4482,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-5-400",
         "kind": "frond",
-        "x": 2976,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-19",
-        "kind": "algae",
-        "x": 3144,
-        "y": 204,
+        "x": 4742,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-20",
-        "kind": "coral",
-        "x": 3312,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-5-740",
+        "kind": "algae",
+        "x": 5082,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-21",
+        "id": "flora-6-140",
+        "kind": "algae",
+        "x": 5332,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-6-400",
         "kind": "frond",
-        "x": 3480,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-22",
-        "kind": "algae",
-        "x": 3648,
-        "y": 204,
+        "x": 5592,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-23",
-        "kind": "coral",
-        "x": 3816,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-6-740",
+        "kind": "algae",
+        "x": 5932,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-24",
+        "id": "flora-7-140",
+        "kind": "algae",
+        "x": 6182,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-7-400",
         "kind": "frond",
-        "x": 3984,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-25",
-        "kind": "algae",
-        "x": 4152,
-        "y": 204,
+        "x": 6442,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-26",
-        "kind": "coral",
-        "x": 4320,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-7-740",
+        "kind": "algae",
+        "x": 6782,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-27",
+        "id": "flora-8-140",
+        "kind": "algae",
+        "x": 7032,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-8-400",
         "kind": "frond",
-        "x": 4488,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-28",
-        "kind": "algae",
-        "x": 4656,
-        "y": 204,
+        "x": 7292,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-29",
-        "kind": "coral",
-        "x": 4824,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-8-740",
+        "kind": "algae",
+        "x": 7632,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-30",
+        "id": "flora-9-140",
+        "kind": "algae",
+        "x": 7882,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-9-400",
         "kind": "frond",
-        "x": 4992,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-31",
-        "kind": "algae",
-        "x": 5160,
-        "y": 204,
+        "x": 8142,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-32",
-        "kind": "coral",
-        "x": 5328,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-9-740",
+        "kind": "algae",
+        "x": 8482,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-33",
+        "id": "flora-10-140",
+        "kind": "algae",
+        "x": 8732,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-10-400",
         "kind": "frond",
-        "x": 5496,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-34",
-        "kind": "algae",
-        "x": 5664,
-        "y": 204,
+        "x": 8992,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-35",
-        "kind": "coral",
-        "x": 5832,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-10-740",
+        "kind": "algae",
+        "x": 9332,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-36",
+        "id": "flora-11-140",
+        "kind": "algae",
+        "x": 9582,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-11-400",
         "kind": "frond",
-        "x": 6000,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-37",
-        "kind": "algae",
-        "x": 6168,
-        "y": 204,
+        "x": 9842,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-38",
-        "kind": "coral",
-        "x": 6336,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-11-740",
+        "kind": "algae",
+        "x": 10182,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-39",
+        "id": "flora-12-140",
+        "kind": "algae",
+        "x": 10432,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-12-400",
         "kind": "frond",
-        "x": 6504,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-40",
-        "kind": "algae",
-        "x": 6672,
-        "y": 204,
+        "x": 10692,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-41",
-        "kind": "coral",
-        "x": 6840,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-12-740",
+        "kind": "algae",
+        "x": 11032,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-42",
+        "id": "flora-13-140",
+        "kind": "algae",
+        "x": 11282,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-13-400",
         "kind": "frond",
-        "x": 7008,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-43",
-        "kind": "algae",
-        "x": 7176,
-        "y": 204,
+        "x": 11542,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-44",
-        "kind": "coral",
-        "x": 7344,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-13-740",
+        "kind": "algae",
+        "x": 11882,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-45",
+        "id": "flora-14-140",
+        "kind": "algae",
+        "x": 12132,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-14-400",
         "kind": "frond",
-        "x": 7512,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-46",
-        "kind": "algae",
-        "x": 7680,
-        "y": 204,
+        "x": 12392,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-47",
-        "kind": "coral",
-        "x": 7848,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-14-740",
+        "kind": "algae",
+        "x": 12732,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-48",
+        "id": "flora-15-140",
+        "kind": "algae",
+        "x": 12982,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-15-400",
         "kind": "frond",
-        "x": 8016,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-49",
-        "kind": "algae",
-        "x": 8184,
-        "y": 204,
+        "x": 13242,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-50",
-        "kind": "coral",
-        "x": 8352,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-15-740",
+        "kind": "algae",
+        "x": 13582,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-51",
+        "id": "flora-16-140",
+        "kind": "algae",
+        "x": 13832,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-16-400",
         "kind": "frond",
-        "x": 8520,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-52",
-        "kind": "algae",
-        "x": 8688,
-        "y": 204,
+        "x": 14092,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-53",
-        "kind": "coral",
-        "x": 8856,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-16-740",
+        "kind": "algae",
+        "x": 14432,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-54",
+        "id": "flora-17-140",
+        "kind": "algae",
+        "x": 14682,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-17-400",
         "kind": "frond",
-        "x": 9024,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-55",
-        "kind": "algae",
-        "x": 9192,
-        "y": 204,
+        "x": 14942,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-56",
-        "kind": "coral",
-        "x": 9360,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-17-740",
+        "kind": "algae",
+        "x": 15282,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-57",
+        "id": "flora-18-140",
+        "kind": "algae",
+        "x": 15532,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-18-400",
         "kind": "frond",
-        "x": 9528,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-58",
-        "kind": "algae",
-        "x": 9696,
-        "y": 204,
+        "x": 15792,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-59",
-        "kind": "coral",
-        "x": 9864,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-18-740",
+        "kind": "algae",
+        "x": 16132,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-60",
+        "id": "flora-19-140",
+        "kind": "algae",
+        "x": 16382,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-19-400",
         "kind": "frond",
-        "x": 10032,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-61",
-        "kind": "algae",
-        "x": 10200,
-        "y": 204,
+        "x": 16642,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-62",
-        "kind": "coral",
-        "x": 10368,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-19-740",
+        "kind": "algae",
+        "x": 16982,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-63",
+        "id": "flora-20-140",
+        "kind": "algae",
+        "x": 17232,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-20-400",
         "kind": "frond",
-        "x": 10536,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-64",
-        "kind": "algae",
-        "x": 10704,
-        "y": 204,
+        "x": 17492,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-65",
-        "kind": "coral",
-        "x": 10872,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-20-740",
+        "kind": "algae",
+        "x": 17832,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-66",
+        "id": "flora-21-140",
+        "kind": "algae",
+        "x": 18082,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-21-400",
         "kind": "frond",
-        "x": 11040,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-67",
-        "kind": "algae",
-        "x": 11208,
-        "y": 204,
+        "x": 18342,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-68",
-        "kind": "coral",
-        "x": 11376,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-21-740",
+        "kind": "algae",
+        "x": 18682,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-69",
+        "id": "flora-22-140",
+        "kind": "algae",
+        "x": 18932,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-22-400",
         "kind": "frond",
-        "x": 11544,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-70",
-        "kind": "algae",
-        "x": 11712,
-        "y": 204,
+        "x": 19192,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-71",
-        "kind": "coral",
-        "x": 11880,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-22-740",
+        "kind": "algae",
+        "x": 19532,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-72",
+        "id": "flora-23-140",
+        "kind": "algae",
+        "x": 19782,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-23-400",
         "kind": "frond",
-        "x": 12048,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-73",
-        "kind": "algae",
-        "x": 12216,
-        "y": 204,
+        "x": 20042,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-74",
-        "kind": "coral",
-        "x": 12384,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-23-740",
+        "kind": "algae",
+        "x": 20382,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-75",
+        "id": "flora-24-140",
+        "kind": "algae",
+        "x": 20632,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-24-400",
         "kind": "frond",
-        "x": 12552,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-76",
-        "kind": "algae",
-        "x": 12720,
-        "y": 204,
+        "x": 20892,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-77",
-        "kind": "coral",
-        "x": 12888,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-24-740",
+        "kind": "algae",
+        "x": 21232,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-78",
+        "id": "flora-25-140",
+        "kind": "algae",
+        "x": 21482,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-25-400",
         "kind": "frond",
-        "x": 13056,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-79",
-        "kind": "algae",
-        "x": 13224,
-        "y": 204,
+        "x": 21742,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-80",
-        "kind": "coral",
-        "x": 13392,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-25-740",
+        "kind": "algae",
+        "x": 22082,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-81",
+        "id": "flora-26-140",
+        "kind": "algae",
+        "x": 22332,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-26-400",
         "kind": "frond",
-        "x": 13560,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-82",
-        "kind": "algae",
-        "x": 13728,
-        "y": 204,
+        "x": 22592,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-83",
-        "kind": "coral",
-        "x": 13896,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-26-740",
+        "kind": "algae",
+        "x": 22932,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-84",
+        "id": "flora-27-140",
+        "kind": "algae",
+        "x": 23182,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-27-400",
         "kind": "frond",
-        "x": 14064,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-85",
-        "kind": "algae",
-        "x": 14232,
-        "y": 204,
+        "x": 23442,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-86",
-        "kind": "coral",
-        "x": 14400,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-27-740",
+        "kind": "algae",
+        "x": 23782,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-87",
+        "id": "flora-28-140",
+        "kind": "algae",
+        "x": 24032,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-28-400",
         "kind": "frond",
-        "x": 14568,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-88",
-        "kind": "algae",
-        "x": 14736,
-        "y": 204,
+        "x": 24292,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-89",
-        "kind": "coral",
-        "x": 14904,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "id": "flora-28-740",
+        "kind": "algae",
+        "x": 24632,
+        "y": 198,
+        "w": 24,
+        "h": 42
       },
       {
-        "id": "era-plant-90",
+        "id": "flora-29-140",
+        "kind": "algae",
+        "x": 24882,
+        "y": 198,
+        "w": 24,
+        "h": 42
+      },
+      {
+        "id": "flora-29-400",
         "kind": "frond",
-        "x": 15072,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-91",
-        "kind": "algae",
-        "x": 15240,
-        "y": 204,
+        "x": 25142,
+        "y": 198,
         "w": 24,
-        "h": 48
+        "h": 42
       },
       {
-        "id": "era-plant-92",
-        "kind": "coral",
-        "x": 15408,
-        "y": 216,
-        "w": 48,
-        "h": 36
-      },
-      {
-        "id": "era-plant-93",
-        "kind": "frond",
-        "x": 15576,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-94",
+        "id": "flora-29-740",
         "kind": "algae",
-        "x": 15744,
-        "y": 204,
+        "x": 25482,
+        "y": 198,
         "w": 24,
-        "h": 48
-      },
-      {
-        "id": "era-plant-95",
-        "kind": "coral",
-        "x": 15912,
-        "y": 216,
-        "w": 48,
-        "h": 36
-      },
-      {
-        "id": "era-plant-96",
-        "kind": "frond",
-        "x": 16080,
-        "y": 192,
-        "w": 36,
-        "h": 60
-      },
-      {
-        "id": "era-plant-97",
-        "kind": "algae",
-        "x": 16248,
-        "y": 204,
-        "w": 24,
-        "h": 48
-      },
-      {
-        "id": "era-plant-98",
-        "kind": "coral",
-        "x": 16416,
-        "y": 216,
-        "w": 48,
-        "h": 36
+        "h": 42
       }
-    ]
+    ],
+    "vines": [],
+    "gaps": []
   }
 ]

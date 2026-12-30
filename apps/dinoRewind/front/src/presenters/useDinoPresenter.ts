@@ -13,6 +13,7 @@ import i18n from "../i18n";
 import { campaignMetrics } from "../models/campaignMetrics";
 import { useGameInput } from "./useGameInput";
 import { vibrateOnDamage } from "../services/haptics";
+import { createTemporalCycle, rewindTemporalCycle, updateTemporalCycle } from "../models/temporalCycle";
 
 export function useDinoPresenter() {
   const [profile, setProfile] = useState(loadProfile);
@@ -34,15 +35,26 @@ export function useDinoPresenter() {
   const shownStories = useRef(new Set<string>());
   const makerTestRef = useRef(false);
   makerTestRef.current = makerTest;
+  const temporalCycleRef = useRef(profile.temporalCycle);
+  const lastCycleCommit = useRef(0);
   const [syncRetry, setSyncRetry] = useState(0);
   const [loadedAccount, setLoadedAccount] = useState("");
   const latest = useRef({ screen, sheet });
   latest.current = { screen, sheet };
+  const flushCycle = useCallback((persistImmediately = false) => {
+    const temporalCycle = temporalCycleRef.current;
+    profileRef.current = { ...profileRef.current, temporalCycle };
+    setProfile((current) => current.temporalCycle.remaining === temporalCycle.remaining && current.temporalCycle.cycle === temporalCycle.cycle
+      ? current : { ...current, temporalCycle });
+    lastCycleCommit.current = performance.now();
+    if (persistImmediately) setStorageError(!saveProfile(profileRef.current));
+  }, []);
   const pause = useCallback(() => {
     if (latest.current.screen !== "playing" || latest.current.sheet) return;
     runtime.current?.pause(true);
+    flushCycle(true);
     setSheet("pause");
-  }, []);
+  }, [flushCycle]);
   const input = useGameInput(runtime, screen === "playing" && sheet === null, pause);
 
   const attachRuntime = useCallback((host: HTMLElement) => {
@@ -55,12 +67,17 @@ export function useDinoPresenter() {
       },
       onSnapshot(value) {
         const now = performance.now();
+        if (!makerTestRef.current && value.globalRemaining !== null) {
+          temporalCycleRef.current = updateTemporalCycle(temporalCycleRef.current, value.globalRemaining);
+          if (now - lastCycleCommit.current >= 1000 || value.phase !== "playing") flushCycle();
+        }
         if (now - lastSnapshot > 70 || value.phase !== "playing") {
           setSnapshot(value);
           lastSnapshot = now;
         }
       },
       onResult(value) {
+        if (!makerTestRef.current) flushCycle(true);
         setResult(value);
         setSheet("result");
         if (value.won && !makerTestRef.current) setProfile((current) => ({ ...current, progress: completeMission(current.progress, value) }));
@@ -80,20 +97,24 @@ export function useDinoPresenter() {
       }
     });
     return () => {
+      if (!makerTestRef.current) flushCycle(true);
       runtime.current?.destroy();
       runtime.current = null;
     };
-  }, []);
+  }, [flushCycle]);
 
   useEffect(() => {
     setStorageError(!saveProfile(profile));
+  }, [profile]);
+
+  useEffect(() => {
     document.documentElement.style.fontSize = `${profile.preferences.fontSize * 16}px`;
     document.documentElement.style.setProperty("--button-scale", String(profile.preferences.buttonScale));
     document.documentElement.lang = profile.preferences.language;
     void i18n.changeLanguage(profile.preferences.language);
     document.title = `${i18n.t("app.title")}: ${i18n.t("app.subtitle")}`;
     setAudioPreferences(profile.preferences);
-  }, [profile]);
+  }, [profile.preferences]);
 
   useEffect(() => {
     if (story) playVoice();
@@ -103,10 +124,12 @@ export function useDinoPresenter() {
   useEffect(() => {
     const visibility = () => { if (document.hidden) pause(); };
     const blur = () => pause();
+    const pageHide = () => flushCycle(true);
     const online = () => setSyncRetry((value) => value + 1);
     document.addEventListener("visibilitychange", visibility);
     window.addEventListener("blur", blur);
     window.addEventListener("online", online);
+    window.addEventListener("pagehide", pageHide);
     let remove: (() => void) | undefined;
     if (Capacitor.isNativePlatform()) void NativeApp.addListener("appStateChange", (state) => {
       if (!state.isActive) pause();
@@ -115,9 +138,10 @@ export function useDinoPresenter() {
       document.removeEventListener("visibilitychange", visibility);
       window.removeEventListener("blur", blur);
       window.removeEventListener("online", online);
+      window.removeEventListener("pagehide", pageHide);
       remove?.();
     };
-  }, [pause]);
+  }, [pause, flushCycle]);
 
   useEffect(() => {
     const account = profile.account;
@@ -158,6 +182,11 @@ export function useDinoPresenter() {
     setProfile((current) => ({ ...current, preferences: { ...current.preferences, ...change } }));
   };
   const launchMission = (id: number) => {
+    if (!makerTestRef.current) flushCycle(true);
+    if (temporalCycleRef.current.remaining <= 0) {
+      setMessage("cycle.expired");
+      return;
+    }
     const next = missionById(id);
     const current = profileRef.current;
     if (!next || !isUnlocked(current.progress, id, current.preferences.difficulty)) return;
@@ -167,13 +196,18 @@ export function useDinoPresenter() {
     setSheet(null);
     setResult(null);
     setMakerTest(false);
+    makerTestRef.current = false;
     setMakerDraftMission(null);
     setScreen("playing");
     void unlockAudio().catch(() => undefined);
-    runtime.current?.start(next, current.preferences.difficulty);
+    runtime.current?.start(next, current.preferences.difficulty, temporalCycleRef.current.remaining);
     (document.activeElement as HTMLElement | null)?.blur();
   };
   const start = (id: number) => {
+    if (temporalCycleRef.current.remaining <= 0) {
+      setMessage("cycle.expired");
+      return;
+    }
     const next = missionById(id);
     const current = profileRef.current;
     if (!next || !isUnlocked(current.progress, id, current.preferences.difficulty)) return;
@@ -217,12 +251,14 @@ export function useDinoPresenter() {
     else runtime.current?.pause(false);
   };
   const testMakerMission = (draftMission: Mission, startAt?: Point) => {
+    if (!makerTestRef.current) flushCycle(true);
     input.release();
     const testMission = startAt ? { ...draftMission, playerStart: { ...startAt } } : draftMission;
     setMission(testMission);
     setSnapshot(null);
     setResult(null);
     setMakerTest(true);
+    makerTestRef.current = true;
     setMakerDraftMission(draftMission);
     setSheet(null);
     setScreen("playing");
@@ -243,12 +279,26 @@ export function useDinoPresenter() {
   };
   const nextMission = MISSIONS.find((entry) => isUnlocked(profile.progress, entry.id, profile.preferences.difficulty) && !progressForMission(profile.progress, entry.id)?.[profile.preferences.difficulty]?.stars) || MISSIONS[MISSIONS.length - 1];
   const menu = () => {
+    if (!makerTestRef.current) flushCycle(true);
     input.release();
     setMakerTest(false);
+    makerTestRef.current = false;
     setMakerDraftMission(null);
     setScreen("menu");
     setSheet(null);
     runtime.current?.menu(worldById(nextMission.world)?.id || 1);
+  };
+  const rewindCycle = () => {
+    if (temporalCycleRef.current.remaining > 0 || makerTestRef.current) return;
+    input.release();
+    runtime.current?.menu(worldById(nextMission.world)?.id || 1);
+    temporalCycleRef.current = rewindTemporalCycle(temporalCycleRef.current);
+    flushCycle(true);
+    setSnapshot(null);
+    setResult(null);
+    setMessage("");
+    setSheet(null);
+    setScreen("menu");
   };
   const enter = () => {
     void unlockAudio().then(() => playSound("roar")).catch(() => undefined);
@@ -327,7 +377,8 @@ export function useDinoPresenter() {
     const account = profileRef.current.account;
     try {
       if (account) await api.delete(account.token);
-      setProfile((current) => ({ ...current, account: null, progress: {} }));
+      temporalCycleRef.current = createTemporalCycle();
+      setProfile((current) => ({ ...current, account: null, progress: {}, temporalCycle: temporalCycleRef.current }));
       setSheet("profile");
       setMessage(account ? "profile.deleted" : "profile.cleared");
     } catch { setMessage("error.generic"); }
@@ -336,9 +387,10 @@ export function useDinoPresenter() {
 
   return {
     profile, screen, sheet, mission, snapshot, result, sync, busy, message, storageError, nextMission, makerTest, makerDraftMission, story,
+    temporalCycle: profile.temporalCycle,
     metrics: campaignMetrics(profile.progress, profile.preferences.difficulty),
     input, attachRuntime, preferences, start, menu, enter, finishIntroVideo, completeIntroTransition, hideIntroVideo, pause, openSheet, closeSheet,
-    register, restore, backup, deleteAccount, checkpoint, selectPower, testMakerMission, addMakerCheckpoint, jumpMakerCheckpoint, returnToMaker, advanceStory, skipStory,
+    register, restore, backup, deleteAccount, checkpoint, selectPower, testMakerMission, addMakerCheckpoint, jumpMakerCheckpoint, returnToMaker, advanceStory, skipStory, rewindCycle,
     retrySync: () => setSyncRetry((value) => value + 1)
   };
 }

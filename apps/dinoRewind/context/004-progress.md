@@ -223,3 +223,50 @@ Las épocas que comparten ilustración siguen compartiéndola; no se generó art
 - La paleta separa la herramienta **Embestida** de Fauna. Al seleccionar un checkpoint aparece **Probar desde esta marca**, que inicia la prueba desde el punto seleccionado sin sobrescribir el inicio guardado del borrador.
 - Se corrigió la fase de embestida para IDs largos aleatorios del Maker: el desfase ahora usa un hash acotado en vez de convertir todos los dígitos del ID en un número grande. El grupo avanza todo el tiempo salvo durante el aviso breve previo a la carga.
 
+# Campaña exigente, mínimo 3:30 y nueva música (30 de diciembre de 2026)
+
+- Rediseñados los 16 JSON de misión, conservando los 13 guardianes: 25.412–26.507 px en agua y 48.000 px en tierra, 198–339 enemigos y 10–13 checkpoints por misión. Encuentros de fauna, saltos, obstáculos, plataformas móviles/derrumbables, mecanismos y lianas se intercalan con refugios. Todo el terreno continúa en JSON, sin niveles ocultos en TypeScript.
+- Una prueba de presupuesto de movimiento comprueba que ninguna ruta completa pueda terminar en menos de 210 s, incluso concediendo velocidad máxima, energía/dash, alcance de lianas, plataformas y tolerancias de checkpoints. El reloj base/tope queda en 420 s y conserva multiplicadores por dificultad y relojes opcionales.
+- Agua sellada arriba, slaloms de roca, bolsillos estrechos y corrientes contrarias. `Mission.breathing` configura capacidad/recarga, y `GameSnapshot.maxOxygen` mantiene correcto el HUD. Quince recorridos de navegación real (cinco mundos por tres dificultades) completaron las cámaras sin ahogarse: 307,2–379,6 s y 2,50–1,27 s mínimos de aire. La prueba aísla navegación y respiración; no pretende acreditar una campaña humana con combate.
+- Lianas con fauna voladora compatible donde existen sprites (Meganeura, Archaeopteryx, Quetzalcoatlus, Argentavis); perchas, saltadores y proyectiles disputan los tramos aéreos de las demás épocas. Los checkpoints de persecución ahora permiten reintentar sin quedar atrapado por una amenaza que ya pasó el punto; conservan tiempo y progreso y limpian proyectiles.
+- Siete MP3 locales con paleta prehistórica de 16 bits, configurados en `services/music-manifest.json`. Tema acuático original generado con Sound y seis reorquestaciones de notas originales de DinoRewind, con flautas, marimbas, madera/piedra y bajos suaves. `audio.ts` controla buffers en loop, caché de dos pistas, transiciones, pausas, visibilidad, volumen y cargas canceladas. Fuentes/medidas en `artifacts/audio/`; herramientas reproducibles en `tools/export-music.py` y `tools/requirements-audio.txt`. Los archivos privados `.dat` no se distribuyen.
+- Corregida la propiedad faltante `EnemyState.phaseOffset`, detectada por TypeScript. Las pruebas antiguas se actualizaron para entidades repetidas, salto mantenido, lianas y puntuación por intento; las dos fallas históricas de expectativas de estrellas ya no aparecen.
+- `npm test`: 63/63 correctas. `npm run build`: correcto, con catálogo separado en el chunk `campaign` para mantener el bundle principal acotado. `npx cap sync`: Android, iOS y web correctos, incluyendo `pod install` y las siete pistas.
+- `node tests/campaign-browser.mjs`: correcto; siete pistas decodificadas, duraciones/picos/RMS válidos y cuatro ambientes renderizados con sprites reales. Capturas y datos en `artifacts/campaign/`; se revisaron agua, lianas, extinción e hielo. No se generó APK/AAB ni se publicó en tiendas.
+- Pendiente manual: partidas humanas completas para calibrar combate, guardianes, comodidad auditiva y rendimiento en Android/iOS físicos. La prueba de respiración, el límite inferior de tiempo y el render no sustituyen esa valoración.
+
+
+# Guardianes en las 16 épocas, rugido y ciclo global (30 de diciembre de 2026)
+
+## Resultado
+
+- Las 16 misiones tienen un villano con sprite regional de cuatro cuadros y movimiento por fases. Se mantienen los 13 núcleos originales; Kimberella (1), Spinosaurus (11) y oso pardo (16) son guardianes de paso sin fragmento adicional. Sus fichas del museo se completaron en siete idiomas.
+- Checkpoint seguro antes de cada encuentro, con aire en agua y fauna de patrulla alejada del refugio. La campaña conserva rutas de más de 210 s y queda con 197–338 enemigos por misión tras estos ajustes de seguridad.
+- Rugido permanente en táctil y tecla R, 0,65 s de efecto y 3 s de recarga, sin repetir al mantener pulsado. Solo daña durante recuperación/resonancia y exige alineación acuática, apoyo estable, percha elevada o frenado en hielo. Los mecanismos crean aperturas; no sustituyen al rugido con daño directo.
+- La anomalía tiene un presupuesto global configurable de 72 minutos activos. Se conserva localmente entre misiones, reinicios y recargas; pausa, menús, narrativa y segundo plano lo detienen. Los relojes recogidos no lo rellenan. A cero, derrota por anomalía y acción para rebobinar el ciclo conservando logros. Maker no consume tiempo global.
+- HUD con contador, recarga y consejos del entorno; ondas de rugido/burbujas, apertura del guardián y borde de anomalía. Textos nuevos y ayuda completos en es/en/pt/de/ja/zh/hi. El smoke de navegador detectó claves nuevas ausentes; se corrigieron y se añadieron a la regresión de idiomas.
+
+## Archivos modificados
+
+- Contratos y motor: `front/src/game/{types,simulation,catalog,bridge,runtime,pixelArt}.ts`.
+- Datos: las 16 misiones `front/src/game/data/01-*.json` a `16-*.json`, `worlds.json` y nuevo `temporal-cycle.json`. La geometría y reglas de encuentros permanecen en JSON.
+- Modelo/persistencia/coordinación: `front/src/models/{profile,temporalCycle}.ts`, `front/src/services/storage.ts` y `front/src/presenters/{useDinoPresenter,useGameInput}.ts`.
+- Presentación: `front/src/components/TouchControls.tsx`, `front/src/views/{GameView,MenuView,DrawerViews,StoryView}.tsx`, `front/src/styles.scss` y los siete `front/src/i18n/*.json`.
+- Pruebas: `front/tests/{game,catalog,encounters,temporal-cycle}.test.ts` y `front/tests/temporal-cycle-browser.mjs`. Evidencia en `front/artifacts/encounters/`.
+- Contexto: README, arquitectura, frontend, progreso, diseño de campaña y `006-boss-combat.md`.
+- Distribución: `front/dist/` y assets web de `front/android/app/src/main/assets/public/` y `front/ios/App/App/public/` sincronizados mediante Capacitor. No se modificó manualmente código nativo.
+
+## Validaciones ejecutadas
+
+- `npm test`: **76/76 correctas**, cero fallidas. Incluye derrota de los 16 guardianes en Clásico y Experto sobre la geometría original, con fauna/peligros aislados y colocación del jugador para comprobar ventanas; respeta rangos y alturas JSON. También comprueba 13 núcleos, animación, condiciones incorrectas, pulsación mantenida, resonancia, tiempo global, checkpoint y migración del guardado. No quedan fallas preexistentes en esta suite.
+- `node tests/temporal-cycle-browser.mjs`: **correcto**, pantalla móvil 844×390, cuatro controles, rugido por R, pausa que conserva el contador, expiración, rebobinado a ciclo 2, récords conservados y persistencia al recargar. Carga de hojas regionales y golpe de rugido válido en las 16 arenas, cero excepciones JavaScript. Se revisaron las capturas de HUD y combates acuático/suelo/copas/hielo.
+- `npm run build`: **correcto**, TypeScript y Vite, 559 módulos. Main 1240,64 kB y catálogo separado 1376,91 kB antes de gzip.
+- `npx cap sync`: **correcto** en Android, iOS y web, incluido `pod install`; se mantienen los cinco plugins existentes.
+
+El contador global es local al dispositivo; no se amplió el contrato del backend. No se ejecutaron operaciones Git, SQL ni despliegues. Pendientes manuales: partidas humanas completas para ajustar dificultad y duración de ciclos, rendimiento/controles en Android/iOS físicos y generación/firma de binarios para tiendas. Las pruebas aisladas de combate no sustituyen una campaña humana completa.
+
+## Distribución del aire y rugido en HUD
+
+- La barra de oxígeno se movió a la esquina inferior izquierda, encima del joystick, para que acompañe la maniobra de nado sin cruzar la franja superior de la escena.
+- Se quitó la pastilla independiente de disponibilidad del rugido. El tiempo de recarga ahora aparece en una insignia pequeña sobre su botón táctil, junto al control que lo ejecuta; el nombre accesible sigue indicando si está listo o en recarga. El HUD superior queda con energía/poder y los avisos temporales del jefe.
+- Cambios en `front/src/views/GameView.tsx`, `front/src/components/TouchControls.tsx` y `front/src/styles.scss`. No se agregaron ni ejecutaron pruebas para este ajuste visual.

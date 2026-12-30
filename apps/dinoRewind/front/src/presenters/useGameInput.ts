@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import type { GameRuntime } from "../game/bridge";
 
-export type InputAction = "left" | "right" | "up" | "down" | "jump" | "attack" | "power";
+export type InputAction = "left" | "right" | "up" | "down" | "jump" | "attack" | "power" | "roar";
 type InputVector = { axis: number; vertical: number };
 
 export function useGameInput(runtime: React.RefObject<GameRuntime | null>, enabled: boolean, onPause: () => void) {
@@ -15,7 +15,7 @@ export function useGameInput(runtime: React.RefObject<GameRuntime | null>, enabl
     }), { axis: 0, vertical: 0 });
     runtime.current?.command({ type: "axis", value: Math.max(-1, Math.min(1, Number(actions.has("right")) - Number(actions.has("left")) + vector.axis)) });
     runtime.current?.command({ type: "vertical", value: Math.max(-1, Math.min(1, Number(actions.has("down")) - Number(actions.has("up")) + vector.vertical)) });
-    for (const type of ["jump", "attack", "power"] as const) runtime.current?.command({ type, active: actions.has(type) });
+    for (const type of ["jump", "attack", "power", "roar"] as const) runtime.current?.command({ type, active: actions.has(type) });
   }, [runtime]);
   const release = useCallback(() => {
     held.current.clear();
@@ -41,7 +41,7 @@ export function useGameInput(runtime: React.RefObject<GameRuntime | null>, enabl
     const mapping: Record<string, InputAction> = {
       ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right",
       ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down",
-      Space: "jump", KeyK: "jump", KeyJ: "attack", KeyB: "attack", KeyL: "power"
+      Space: "jump", KeyK: "jump", KeyJ: "attack", KeyB: "attack", KeyL: "power", KeyR: "roar"
     };
     const handle = (event: KeyboardEvent) => {
       const active = event.type === "keydown";

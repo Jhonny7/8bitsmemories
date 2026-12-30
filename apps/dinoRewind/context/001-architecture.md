@@ -2,7 +2,7 @@
 
 ## Propósito y alcance
 
-Dino Rewind: Escape Extinction es una campaña de plataformas y exploración de 16 misiones largas, una por cada una de 16 épocas geológicas. Chrono, un viajero ficticio, recupera fósiles, activa mecanismos y restaura el registro temporal. El catálogo jugable, la simulación y la interfaz viven en `front/`; la identidad por alias y la sincronización de progreso viven en `backend/` NestJS con PostgreSQL.
+Dino Rewind: Escape Extinction es una campaña de plataformas y exploración de 16 misiones largas, una por cada una de 16 épocas geológicas. Chrono, un viajero ficticio, huye de la anomalía, recupera los 13 núcleos, reúne fósiles y busca refugio para su manada. El catálogo jugable, la simulación y la interfaz viven en `front/`; la identidad por alias y la sincronización de progreso viven en `backend/` NestJS con PostgreSQL.
 
 El alcance actual cubre el frontend web/Capacitor completo, los datos de las 16 misiones, la simulación determinista, la persistencia local y opcional en nube, siete idiomas y documentación operativa. No incluye ranking competitivo, Cuentas con contraseña, recuperación de alias ni contenido cosmético adicional al registro narrativo.
 
@@ -35,16 +35,19 @@ apps/dinoRewind/
 2. `useGameInput` traduce teclado, botones táctiles y controles a `GameCommand`.
 3. `simulation.ts` ejecuta pasos fijos de 1/60 s sin depender del render. Produce `GameSnapshot`, `GameResult` y eventos de sonido. La misma entrada produce el mismo estado a cualquier frecuencia de render.
 4. `runtime.ts` conecta el ciclo de Phaser con la simulación y expone el puente `GameRuntime`. `pixelArt.ts` dibuja el snapshot en canvas.
-5. `GameView`, `DrawerViews` y `MakerView` presentan el snapshot, formularios y herramientas de edición; `useDinoPresenter` coordina partida, pausa, checkpoint, poderes, resultados y sincronización.
+5. `GameView`, `DrawerViews` y `MakerView` presentan el snapshot, formularios y herramientas de edición; `useDinoPresenter` coordina partida, pausa, checkpoint, poderes, rugido, ciclo global, resultados y sincronización.
 6. `storage.ts` persiste perfil y progreso localmente. `api.ts` registra/consulta la identidad y sincroniza progreso con `backend/` cuando hay configuración y conectividad.
 
 ## Modelo de dominio
 
 - **Dificultad**: `adventure`, `classic`, `expert`. Ajusta reloj y salud máxima (4, 3 y 2 vidas respectivamente).
-- **Misión**: una ruta larga por época con reloj de 300 s, plataformas, peligros, aguas, fósiles, interruptores, mecanismos, checkpoints, jefe, persecución, poderes y opcionalmente `movables` y `breakables`.
+- **Misión**: una ruta de al menos 210 s por época con reloj base/tope de 420 s, plataformas, peligros, aguas, fósiles, interruptores, mecanismos, checkpoints, jefe, persecución, poderes y opcionalmente `movables`, `breakables` y `breathing`.
+- **Respiración**: `breathing.capacity` define segundos de oxígeno y `breathing.refillRate` la recarga por segundo; sin configuración se conservan 12 y 9. El snapshot expone `maxOxygen` para el HUD. Los checkpoints restauran esa reserva y, en persecuciones, recolocan la amenaza detrás sin devolver tiempo al reloj.
+- **Ciclo temporal**: `models/temporalCycle.ts` valida y conserva el presupuesto global de juego activo (72 minutos en `game/data/temporal-cycle.json`). El presenter lo persiste con el perfil local; pausa, menús y Maker no lo consumen. Agotarlo causa derrota por anomalía y permite rebobinar sin borrar logros. No cambia el contrato de nube.
+- **Música**: `services/music-manifest.json` relaciona menú, guardián y mundos con siete MP3 locales. `audio.ts` gestiona carga, loops, transiciones, volumen y pausa con Web Audio. Los efectos conservan síntesis independiente.
 - **Mecanismo**: compuerta, puente o ascensor controlado por interruptores. Los interruptores `touch`, `attack` y `pressure` requieren activación; los `pressure` también responden a bloques movibles.
-- **Combate**: mordida direccional corta sin eje de movimiento y coletazo amplio con eje. Ambos usan `attackBox` direccional contra enemigos, jefes y rompibles.
-- **Progreso**: guarda récords nuevos bajo claves 101–116. Al leer progreso antiguo, agrupa los IDs originales 1–100 por mundo sin colisionarlos. El núcleo se obtiene al completar una misión con jefe.
+- **Combate**: mordida direccional corta sin eje de movimiento y coletazo amplio con eje. Ambos usan `attackBox` direccional contra fauna y rompibles. Los 16 guardianes de campaña requieren rugido durante recuperación y condiciones específicas de agua, suelo, copas o hielo (`006-boss-combat.md`).
+- **Progreso**: guarda récords nuevos bajo claves 101–116. Al leer progreso antiguo, agrupa los IDs originales 1–100 por mundo sin colisionarlos. El núcleo se obtiene al completar una misión cuyo jefe tiene `core !== false`; son exactamente 13 de los 16 guardianes.
 - **Final secreto**: requiere al menos 13 núcleos perfectos (3 estrellas con núcleo) y 48 fósiles en el perfil local.
 
 ## Backend y contratos
@@ -90,7 +93,7 @@ Desde `backend/`: `npm install`, `npm run lint`, `npm test`, `npm run build`, y 
 ## Estado actual y validación
 
 - Frontend web compila con TypeScript estricto y Vite.
-- `npm test` del frontend ejecuta 28 pruebas: catálogo, siete idiomas, métricas, simulación, combate direccional, rompibles, presión, salud por dificultad, checkpoint, poderes y niveles.
+- `npm test` del frontend ejecuta 76 pruebas: catálogo, siete idiomas, métricas, simulación, combate, checkpoint, audio, recorrido mínimo y navegación acuática en las tres dificultades, rugido de los 16 guardianes y persistencia del ciclo global.
 - Los proyectos `android/` e `ios/` están generados y sincronizados con los assets web.
 - No se ejecutaron compilaciones nativas de tienda, pruebas humanas de juego ni validaciones contra PostgreSQL real.
 
