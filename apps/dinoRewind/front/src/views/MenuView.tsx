@@ -4,8 +4,12 @@ import { MISSIONS, WORLDS, isUnlocked, progressForMission, worldById } from "../
 import { GameIcon } from "../components/GameIcon";
 import { WorldBackdrop } from "../components/WorldBackdrop";
 import { formatCycleTime } from "../models/temporalCycle";
+import type { usePwaInstall } from "../hooks/usePwaInstall";
+import { GameIcon as InstallIcon } from "../components/GameIcon";
 
-export function MenuView() {
+type PwaInstall = ReturnType<typeof usePwaInstall>;
+
+export function MenuView({ pwaInstall }: { pwaInstall: PwaInstall }) {
   const game = useGame();
   const { t } = useTranslation();
   const difficulty = game.profile.preferences.difficulty;
@@ -22,6 +26,7 @@ export function MenuView() {
       <div className="topbar-actions">
         <span className={`sync-state sync-${game.sync}`} role="status"><span />{t(`sync.${game.sync}`)}</span>
         {game.sync === "offline" && <button className="icon-button" onClick={game.retrySync} aria-label={t("app.retry")}><GameIcon name="sync" /></button>}
+        {!pwaInstall.installed && <span className="pwa-install-action"><button className="pwa-install-button" onClick={() => void pwaInstall.install()}><InstallIcon name="download" />{t("pwa.install")}</button>{pwaInstall.showHelp && <small role="status">{t("pwa.help")}</small>}</span>}
         <button className="traveler-button" onClick={() => game.openSheet("profile")}><GameIcon name="person" /><span>{game.profile.account?.alias || t("app.guest")}</span></button>
       </div>
     </header>

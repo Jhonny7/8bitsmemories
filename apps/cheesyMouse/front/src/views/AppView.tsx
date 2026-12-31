@@ -9,6 +9,7 @@ import { GameView } from "./GameView";
 import { ArtIcon } from "../components/Art";
 import { Button, IconButton, UiIcon } from "../components/UI";
 import { totalStars } from "../models/storage";
+import { usePwaInstall } from "../hooks/usePwaInstall";
 
 export function AppView({
   presenter,
@@ -19,6 +20,7 @@ export function AppView({
 }) {
   const { t } = useTranslation();
   const state = useSyncExternalStore(presenter.subscribe, presenter.snapshot);
+  const pwaInstall = usePwaInstall();
   useEffect(() => presenter.bindInputs(), [presenter]);
   const navigation: { screen: Screen; icon: string }[] = [
     { screen: "home", icon: "explore" },
@@ -85,9 +87,11 @@ export function AppView({
                 label={t("nav.settings")}
                 onClick={() => presenter.showDrawer("settings")}
               />
+              {!pwaInstall.installed && <Button className="pwa-install-button" icon="download" onClick={() => void pwaInstall.install()}>{t("pwa.install")}</Button>}
             </div>
           </header>
         )}
+        {pwaInstall.showHelp && state.screen !== "game" && <p className="pwa-install-help" role="status">{t("pwa.help")}</p>}
         {state.saveWarning && (
           <div className="save-warning" role="alert">
             <UiIcon name="warning_amber" />

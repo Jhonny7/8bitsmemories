@@ -1138,6 +1138,123 @@ server {
         proxy_buffering off;
     }
 
+    # === DINO REWIND PWA (8bitsmemories) ===
+    location = /dino-rewind {
+        return 301 /dino-rewind/publicidad;
+    }
+    location = /dino-rewind/publicidad.html {
+        return 301 /dino-rewind/publicidad;
+    }
+    location = /dino-rewind/publicidad {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/dinoRewind/front/dist/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+    location = /dino-rewind/ {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/dinoRewind/front/dist/index.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+    location = /dino-rewind/index.html {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/dinoRewind/front/dist/index.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+    location = /dino-rewind/manifest.webmanifest {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/dinoRewind/front/dist/manifest.webmanifest;
+        default_type application/manifest+json;
+        add_header Cache-Control "no-cache";
+    }
+    location = /dino-rewind/sw.js {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/dinoRewind/front/dist/sw.js;
+        default_type application/javascript;
+        add_header Service-Worker-Allowed "/dino-rewind/";
+        add_header Cache-Control "no-cache";
+    }
+    location ^~ /dino-rewind/ {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/dinoRewind/front/dist/;
+        try_files $uri $uri/ /dino-rewind/index.html;
+        add_header Cache-Control "no-cache";
+    }
+
+    # === CHEESY MOUSE PWA (8bitsmemories) ===
+    location = /cheesy-mouse {
+        return 301 /cheesy-mouse/publicidad;
+    }
+    location = /cheesy-mouse/publicidad.html {
+        return 301 /cheesy-mouse/publicidad;
+    }
+    location = /cheesy-mouse/publicidad {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/cheesyMouse/front/dist/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+    location = /cheesy-mouse/ {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/cheesyMouse/front/dist/index.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+    location = /cheesy-mouse/index.html {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/cheesyMouse/front/dist/index.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+    location = /cheesy-mouse/manifest.webmanifest {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/cheesyMouse/front/dist/manifest.webmanifest;
+        default_type application/manifest+json;
+        add_header Cache-Control "no-cache";
+    }
+    location = /cheesy-mouse/sw.js {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/cheesyMouse/front/dist/sw.js;
+        default_type application/javascript;
+        add_header Service-Worker-Allowed "/cheesy-mouse/";
+        add_header Cache-Control "no-cache";
+    }
+    location ^~ /cheesy-mouse/ {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/cheesyMouse/front/dist/;
+        try_files $uri $uri/ /cheesy-mouse/index.html;
+        add_header Cache-Control "no-cache";
+    }
+
+    # === DINODEX PWA (delivery-aldama) ===
+    location = /dino-dex {
+        return 301 /dino-dex/publicidad;
+    }
+    location = /dino-dex/publicidad.html {
+        return 301 /dino-dex/publicidad;
+    }
+    location = /dino-dex/publicidad {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/dinoDex/front/dist/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+    location = /dino-dex/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/dinoDex/front/dist/index.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+    location = /dino-dex/index.html {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/dinoDex/front/dist/index.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+    location = /dino-dex/manifest.webmanifest {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/dinoDex/front/dist/manifest.webmanifest;
+        default_type application/manifest+json;
+        add_header Cache-Control "no-cache";
+    }
+    location = /dino-dex/sw.js {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/dinoDex/front/dist/sw.js;
+        default_type application/javascript;
+        add_header Service-Worker-Allowed "/dino-dex/";
+        add_header Cache-Control "no-cache";
+    }
+    location ^~ /dino-dex/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/dinoDex/front/dist/;
+        try_files $uri $uri/ /dino-dex/index.html;
+        add_header Cache-Control "no-cache";
+    }
+
     # === HAMMER RUSH PUBLIC SITE ===
     location = /hammer-rush {
         return 301 /hammer-rush/publicidad;
@@ -2366,6 +2483,123 @@ server {
         proxy_read_timeout 600s;
         proxy_send_timeout 600s;
         proxy_buffering off;
+    }
+
+    # === DINO REWIND PWA (8bitsmemories) ===
+    location = /dino-rewind {
+        return 301 /dino-rewind/publicidad;
+    }
+    location = /dino-rewind/publicidad.html {
+        return 301 /dino-rewind/publicidad;
+    }
+    location = /dino-rewind/publicidad {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/dinoRewind/front/dist/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+    location = /dino-rewind/ {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/dinoRewind/front/dist/index.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+    location = /dino-rewind/index.html {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/dinoRewind/front/dist/index.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+    location = /dino-rewind/manifest.webmanifest {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/dinoRewind/front/dist/manifest.webmanifest;
+        default_type application/manifest+json;
+        add_header Cache-Control "no-cache";
+    }
+    location = /dino-rewind/sw.js {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/dinoRewind/front/dist/sw.js;
+        default_type application/javascript;
+        add_header Service-Worker-Allowed "/dino-rewind/";
+        add_header Cache-Control "no-cache";
+    }
+    location ^~ /dino-rewind/ {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/dinoRewind/front/dist/;
+        try_files $uri $uri/ /dino-rewind/index.html;
+        add_header Cache-Control "no-cache";
+    }
+
+    # === CHEESY MOUSE PWA (8bitsmemories) ===
+    location = /cheesy-mouse {
+        return 301 /cheesy-mouse/publicidad;
+    }
+    location = /cheesy-mouse/publicidad.html {
+        return 301 /cheesy-mouse/publicidad;
+    }
+    location = /cheesy-mouse/publicidad {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/cheesyMouse/front/dist/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+    location = /cheesy-mouse/ {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/cheesyMouse/front/dist/index.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+    location = /cheesy-mouse/index.html {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/cheesyMouse/front/dist/index.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+    location = /cheesy-mouse/manifest.webmanifest {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/cheesyMouse/front/dist/manifest.webmanifest;
+        default_type application/manifest+json;
+        add_header Cache-Control "no-cache";
+    }
+    location = /cheesy-mouse/sw.js {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/cheesyMouse/front/dist/sw.js;
+        default_type application/javascript;
+        add_header Service-Worker-Allowed "/cheesy-mouse/";
+        add_header Cache-Control "no-cache";
+    }
+    location ^~ /cheesy-mouse/ {
+        alias /var/www/html/ar-sa.com.mx/8bitsmemories/apps/cheesyMouse/front/dist/;
+        try_files $uri $uri/ /cheesy-mouse/index.html;
+        add_header Cache-Control "no-cache";
+    }
+
+    # === DINODEX PWA (delivery-aldama) ===
+    location = /dino-dex {
+        return 301 /dino-dex/publicidad;
+    }
+    location = /dino-dex/publicidad.html {
+        return 301 /dino-dex/publicidad;
+    }
+    location = /dino-dex/publicidad {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/dinoDex/front/dist/publicidad.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+    location = /dino-dex/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/dinoDex/front/dist/index.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+    location = /dino-dex/index.html {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/dinoDex/front/dist/index.html;
+        default_type text/html;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+    location = /dino-dex/manifest.webmanifest {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/dinoDex/front/dist/manifest.webmanifest;
+        default_type application/manifest+json;
+        add_header Cache-Control "no-cache";
+    }
+    location = /dino-dex/sw.js {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/dinoDex/front/dist/sw.js;
+        default_type application/javascript;
+        add_header Service-Worker-Allowed "/dino-dex/";
+        add_header Cache-Control "no-cache";
+    }
+    location ^~ /dino-dex/ {
+        alias /var/www/html/ar-sa.com.mx/delivery-aldama/apps/dinoDex/front/dist/;
+        try_files $uri $uri/ /dino-dex/index.html;
+        add_header Cache-Control "no-cache";
     }
 
     # === HAMMER RUSH PUBLIC SITE ===

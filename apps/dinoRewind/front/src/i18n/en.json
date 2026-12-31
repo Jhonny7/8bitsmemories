@@ -808,5 +808,9 @@
     "expired": "The anomaly exhausted this cycle. Rewind to continue.",
     "rewind": "Rewind cycle",
     "hint": "Time advances during play and stops in pauses and menus. Rewinding preserves cores, fossils and records."
+  },
+  "pwa": {
+    "install": "Install app",
+    "help": "On iPhone, use Share then Add to Home Screen. In other browsers, open the menu to install."
   }
 }

@@ -115,6 +115,12 @@ npx cap sync
 - El presenter conserva historial, selección y autoguardado con errores visibles; el canvas muestra el arrastre antes de confirmar un único cambio. Los botones del modo de prueba mantienen contraste sobre el escenario.
 - Los campos numéricos del inspector y ajustes de misión ofrecen botones `+`/`−` con límites y etiquetas accesibles en siete idiomas. Posición, largo, alto y ancho de nivel se ajustan por píxel sin aplicar el snap de arrastre; los valores escritos quedan editables mientras se teclean.
 
+## PWA y distribución web
+
+Vite publica bajo `/dino-rewind/`. `public/manifest.webmanifest`, `public/sw.js` y `public/logo.png` describen la instalación y el modo sin conexión; `logo-512.png` debe conservar dimensiones 512×512. `public/publicidad.html` es la página de entrada publicitaria en español, inglés, portugués, alemán, japonés, chino e hindi; su CTA “Jugar” abre la app. El botón de instalación del menú usa `beforeinstallprompt` cuando está disponible y muestra instrucciones para Safari/iOS.
+
+El contenido publicable está en `front/dist/`, versionado mediante excepciones específicas en el `.gitignore` raíz. `config.txt` sirve `/dino-rewind/publicidad`, el manifiesto, el service worker y los recursos de esa carpeta; el mismo archivo se mantiene idéntico en `delivery_aldama` para el VPS.
+
 ## Fondos continuos, miniaturas y daño enemigo
 
 - `backdropCatalog.ts` relaciona la clave estable de cada mundo con su escena del atlas de 1672×941, compartida por juego y miniaturas. Evita usar el ordinal de las 16 épocas sobre un atlas anterior con otra distribución. Las épocas acuáticas reutilizan escenarios submarinos; las nuevas épocas comparten arte existente compatible.

@@ -58,6 +58,12 @@ Antes de compilar, revisar `cap sync`: copia `dist`, actualiza referencias a los
 
 El primer gesto desbloquea `AudioContext` y precarga el banco `audio/feedback/`. Los pasos alternan dos clips; quesos y derrotas incorporan chillidos del ratón. Cada ítem, mecanismo y peligro tiene su evento y sonido. Los volúmenes de música y efectos siguen independientes; pausa y silencio detienen fuentes activas.
 
+## PWA y distribución web
+
+Vite publica bajo `/cheesy-mouse/`. `public/manifest.webmanifest`, el service worker generado en build y los iconos de `public/art/` habilitan la instalación y el modo sin conexión. `public/publicidad.html` es la entrada publicitaria localizada a siete idiomas; todos sus enlaces de acción dicen “Jugar”. El botón de instalación de la app usa `beforeinstallprompt` y ofrece instrucciones para Safari/iOS.
+
+El build publicable está en `front/dist/` y se conserva en Git mediante excepciones específicas del `.gitignore` raíz. `config.txt` sirve la página publicitaria, el manifiesto, el service worker y los recursos desde esa carpeta; ambos repositorios mantienen una copia idéntica para el VPS.
+
 Los efectos originales nuevos proceden de Sound (`audiogen:generate-audio`). `tools/prepare-feedback-audio.py <wav-principal> <wav-adiciones>` recorta los dos originales preservados en `artifacts/audio/feedback-v2/` y `feedback-additions/`, exporta 24 WAV mono a 24 kHz y registra duración, pico y RMS en `public/audio/feedback/index.json`. No se sintetiza música nueva. `tools/translations.py` aplica al final `update-feedback-locales.py`, evitando perder los textos de pasos y joystick al regenerar idiomas.
 
 ## Presentación retro

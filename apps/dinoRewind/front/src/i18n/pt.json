@@ -808,5 +808,9 @@
     "expired": "A anomalia esgotou este ciclo. Rebobine para continuar.",
     "rewind": "Rebobinar ciclo",
     "hint": "O relógio avança ao jogar e para nas pausas e nos menus. Rebobinar preserva núcleos, fósseis e recordes."
+  },
+  "pwa": {
+    "install": "Instalar app",
+    "help": "No iPhone, use Compartilhar e Adicionar à Tela de Início. Em outros navegadores, abra o menu."
   }
 }

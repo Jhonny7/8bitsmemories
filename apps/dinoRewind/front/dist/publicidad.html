@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#071d28" />
+    <meta name="description" content="" />
+    <link rel="icon" href="./logo.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>Dino Rewind</title>
+    <style>
+      :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #071d28; color: #f7f2df; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: radial-gradient(ellipse at 78% 0, #245b64, transparent 44%), #071d28; }
+      .wrap { width: min(1080px, calc(100% - 32px)); margin: auto; }
+      header, footer { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 0; }
+      header { border-bottom: 1px solid #ffffff24; }
+      .brand { display: flex; align-items: center; gap: 10px; color: inherit; font-weight: 800; text-decoration: none; }
+      .brand img { width: 44px; height: 44px; image-rendering: pixelated; }
+      .hero { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 40px; padding: 62px 0; }
+      .eyebrow { color: #f2cb70; font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+      h1 { margin: 10px 0; font-size: clamp(2.5rem, 7vw, 5rem); line-height: .98; }
+      p { color: #d2dedb; line-height: 1.65; }
+      .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border: 1px solid #f2cb70; border-radius: 7px; background: #f2cb70; color: #172b2c; font-weight: 800; text-decoration: none; }
+      .hero img { display: block; width: 100%; border: 1px solid #f2cb7055; border-radius: 10px; image-rendering: pixelated; }
+      section { padding: 28px 0 52px; }
+      .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .card { padding: 20px; border: 1px solid #f2cb7038; border-radius: 9px; background: #102c35; }
+      .card h2 { margin-top: 0; color: #f2cb70; font-size: 1.15rem; }
+      footer { border-top: 1px solid #ffffff24; color: #aebfc1; font-size: .9rem; }
+      @media (max-width: 700px) { .hero { grid-template-columns: 1fr; padding: 38px 0; } .features { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <header class="wrap"><a class="brand" href="./"><img src="./logo.png" alt="" /><span data-text="brand"></span></a><a class="button" href="./" data-text="play"></a></header>
+    <main>
+      <section class="wrap hero"><div><p class="eyebrow" data-text="eyebrow"></p><h1 data-text="title"></h1><p data-text="intro"></p><a class="button" href="./" data-text="play"></a></div><img src="./art/title-meadow.png" data-alt="imageAlt" alt="" /></section>
+      <section class="wrap features"><article class="card"><h2 data-text="oneTitle"></h2><p data-text="one"></p></article><article class="card"><h2 data-text="twoTitle"></h2><p data-text="two"></p></article><article class="card"><h2 data-text="threeTitle"></h2><p data-text="three"></p></article></section>
+      <section class="wrap"><article class="card"><h2 data-text="privacyTitle"></h2><p data-text="privacy"></p></article></section>
+    </main>
+    <footer class="wrap"><span data-text="footer"></span><a href="./" data-text="play"></a></footer>
+    <script>
+      const language = ["es", "en", "pt", "de", "ja", "zh", "hi"].includes(navigator.language.split("-")[0].toLowerCase()) ? navigator.language.split("-")[0].toLowerCase() : "en";
+      fetch(`./marketing/i18n.json`).then((response) => response.json()).then((catalog) => {
+        const messages = catalog[language] || catalog.en;
+        document.documentElement.lang = language;
+        document.title = messages.pageTitle;
+        document.querySelector('meta[name="description"]').content = messages.description;
+        document.querySelectorAll("[data-text]").forEach((element) => { element.textContent = messages[element.dataset.text] || ""; });
+        document.querySelectorAll("[data-alt]").forEach((element) => { element.alt = messages[element.dataset.alt] || ""; });
+      });
+    </script>
+  </body>
+</html>

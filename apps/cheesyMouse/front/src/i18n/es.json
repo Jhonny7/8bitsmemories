@@ -414,5 +414,9 @@
     "ja": "日本語",
     "zh": "中文",
     "hi": "हिन्दी"
+  },
+  "pwa": {
+    "install": "Instalar app",
+    "help": "En iPhone: Compartir y Añadir a pantalla de inicio. En otros navegadores, abre el menú para instalar."
   }
 }

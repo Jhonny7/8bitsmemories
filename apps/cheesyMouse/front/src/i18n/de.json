@@ -414,5 +414,9 @@
     "ja": "日本語",
     "zh": "中文",
     "hi": "हिन्दी"
+  },
+  "pwa": {
+    "install": "App installieren",
+    "help": "Auf dem iPhone: Teilen und Zum Home-Bildschirm. In anderen Browsern das Menü öffnen."
   }
 }

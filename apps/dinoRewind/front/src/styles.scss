@@ -373,6 +373,39 @@ h3 {
   gap: 18px;
 }
 
+.pwa-install-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pwa-install-action>small {
+  max-width: 260px;
+  color: #e1d7bc;
+  font-size: 0.62rem;
+}
+
+.pwa-install-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid #edc975;
+  border-radius: 8px;
+  background: #173340;
+  color: #ffe6a8;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pwa-install-button .game-icon {
+  font-size: 18px;
+}
+
 .sync-state {
   display: inline-flex;
   align-items: center;

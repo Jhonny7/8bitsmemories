@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig(({ isSsrBuild }) => ({
-  base: process.env.DINO_BASE_PATH || "/",
+  base: process.env.DINO_BASE_PATH || "/dino-rewind/",
   plugins: [react()],
   build: {
     chunkSizeWarningLimit: 1700,

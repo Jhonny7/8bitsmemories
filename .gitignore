@@ -16,6 +16,11 @@ ios
 release
 dist
 dist-ssr
+# Versionar builds web PWA publicados por Nginx.
+!apps/dinoRewind/front/dist/
+!apps/dinoRewind/front/dist/**
+!apps/cheesyMouse/front/dist/
+!apps/cheesyMouse/front/dist/**
 # PeeRush publica su build web de producción mediante Nginx.
 !apps/peeRush/front/dist/
 !apps/peeRush/front/dist/**

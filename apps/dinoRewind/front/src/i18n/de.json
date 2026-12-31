@@ -808,5 +808,9 @@
     "expired": "Die Anomalie hat diesen Zyklus beendet. Spule zurück, um fortzufahren.",
     "rewind": "Zyklus zurückspulen",
     "hint": "Die Zeit läuft beim Spielen und stoppt in Pausen und Menüs. Beim Zurückspulen bleiben Kerne, Fossilien und Rekorde erhalten."
+  },
+  "pwa": {
+    "install": "App installieren",
+    "help": "Auf dem iPhone: Teilen und Zum Home-Bildschirm. In anderen Browsern das Menü öffnen."
   }
 }

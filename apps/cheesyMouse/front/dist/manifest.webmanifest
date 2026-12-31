@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Cheesy Mouse",
   "short_name": "Cheesy Mouse",
-  "description": "Cheesy Mouse",
+  "description": "A cozy retro puzzle adventure with a clever little mouse.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
@@ -10,6 +10,7 @@
   "orientation": "portrait-primary",
   "theme_color": "#24150f",
   "background_color": "#24150f",
+  "categories": ["games", "puzzle"],
   "icons": [
     {
       "src": "art/icon-192.png",

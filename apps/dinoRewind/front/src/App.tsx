@@ -6,10 +6,20 @@ import { MenuView } from "./views/MenuView";
 import { GameView } from "./views/GameView";
 import { GameIcon } from "./components/GameIcon";
 import { useEffect } from "react";
+import { usePwaInstall } from "./hooks/usePwaInstall";
+
+type PwaInstall = ReturnType<typeof usePwaInstall>;
+
+function InstallButton({ install, showHelp, installed }: PwaInstall) {
+  const { t } = useTranslation();
+  if (installed) return null;
+  return <span className="pwa-install-action"><button className="pwa-install-button" onClick={() => void install()}><GameIcon name="download" />{t("pwa.install")}</button>{showHelp && <small role="status">{t("pwa.help")}</small>}</span>;
+}
 
 function GameShell() {
   const game = useGame();
   const { t } = useTranslation();
+  const pwaInstall = usePwaInstall();
 
   useEffect(() => {
     setTimeout(() => {
@@ -53,8 +63,8 @@ function GameShell() {
       />
       <button className="intro-video-dismiss" onClick={game.hideIntroVideo}>{t("intro.neverShow")}</button>
     </main>}
-    {(game.screen === "title" || game.screen === "introVideoTransition") && <main className="title-screen"><div className="title-top"><span className="studio-badge">{t("intro.studio")}</span></div><div className="title-wordmark"><p>{t("app.eyebrow")}</p><h1><span>{t("app.title")}</span></h1><h2>{t("app.subtitle")}</h2></div><button className="press-start" onClick={game.enter}><GameIcon name="play_arrow" />{t("app.start")}<GameIcon name="play_arrow" /></button><footer className="title-footer"><span>{t("menu.missions")}</span><button className="icon-button" onClick={() => game.openSheet("settings")} aria-label={t("menu.settings")}><GameIcon name="tune" /></button></footer></main>}
-    {game.screen === "menu" && <MenuView />}
+    {(game.screen === "title" || game.screen === "introVideoTransition") && <main className="title-screen"><div className="title-top"><span className="studio-badge">{t("intro.studio")}</span><InstallButton {...pwaInstall} /></div><div className="title-wordmark"><p>{t("app.eyebrow")}</p><h1><span>{t("app.title")}</span></h1><h2>{t("app.subtitle")}</h2></div><button className="press-start" onClick={game.enter}><GameIcon name="play_arrow" />{t("app.start")}<GameIcon name="play_arrow" /></button><footer className="title-footer"><span>{t("menu.missions")}</span><button className="icon-button" onClick={() => game.openSheet("settings")} aria-label={t("menu.settings")}><GameIcon name="tune" /></button></footer></main>}
+    {game.screen === "menu" && <MenuView pwaInstall={pwaInstall} />}
     {game.screen === "playing" && <GameView />}
     <GameDrawer />
   </div>;
